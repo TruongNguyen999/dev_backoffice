@@ -1,0 +1,13 @@
+<div class='d-flex flex-column'>
+  <span *ngIf='!!label'>{{ label | transloco }}</span>
+  <nz-input-number
+    [nzMax]='max'
+    [nzMin]='min'
+    [nzPlaceHolder]='placeHolder | transloco'
+    [formControl]='control'
+    [nzFormatter]='formatter'
+  ></nz-input-number>
+  <div *ngIf="control.touched && control.getError('required')" class='text-danger'>
+    {{ 'errors.required' | transloco }}
+  </div>
+</div>

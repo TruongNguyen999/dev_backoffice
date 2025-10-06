@@ -1,0 +1,125 @@
+<div class="business-layout layout-wrapper">
+  <!-- Right Side: Business List -->
+  <div class="business-list-section">
+    <div class="title">
+      <h3>Doanh nghiệp</h3>
+    </div>
+
+    <div class="business-list-wrapper" *ngIf="company">
+      <ng-container>
+        <div class="business-list">
+          <div class="business-card">
+            <div class="card-content" style="align-items: center;">
+              <!-- Company Info -->
+              <div class="company-info">
+                <h4 class="company-name" style="margin-bottom: 24px;">
+                  {{ company.name }}
+                </h4>
+
+                <div class="d-flex align-items-center" style="gap: 12px;">
+                  <div class="company-details">
+                    <div class="detail-item">
+                      <span class="label_info">Địa chỉ:</span>
+                    </div>
+
+                    <div class="detail-item">
+                      <span class="label_info">Website:</span>
+                    </div>
+
+                    <div class="detail-row">
+                      <div class="detail-item">
+                        <span class="label_info">Phone:</span>
+                      </div>
+                    </div>
+
+                    <div class="detail-row">
+                      <div class="detail-item">
+                        <span class="label_info">Email:</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="company-details">
+                    <div class="detail-item" *ngIf="company.address">
+                      <span class="detail-text">{{ company.address }}</span>
+                    </div>
+
+                    <div class="detail-item" *ngIf="company.contact_website">
+                      <a
+                        [href]="company.website"
+                        target="_blank"
+                        class="detail-link"
+                      >
+                        {{ company.contact_website }}
+                      </a>
+                    </div>
+
+                    <div class="detail-row">
+                      <div class="detail-item" *ngIf="company.contact_phone">
+                        <span class="detail-text">{{
+                          company.contact_phone
+                        }}</span>
+                      </div>
+                    </div>
+
+                    <div class="detail-row">
+                      <div class="detail-item" *ngIf="company.contact_email">
+                        <span class="detail-text">{{
+                          company.contact_email
+                        }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  nz-button
+                  nzType="primary"
+                  nzSize="small"
+                  class="access-button"
+                  (click)="onSelect('')"
+                  *ngIf="isSupperAdmin"
+                >
+                  Truy cập
+                  <i nz-icon type="arrow-right"></i>
+                </button>
+              </div>
+              <!-- Company Logo -->
+              <div class="company-logo">
+                <img
+                  [src]="company.image || 'assets/img/no-product-image.png'"
+                  alt="{{ company.name }} logo"
+                  (error)="onImageError($event)"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="business-list-wrapper">
+      <div class="row">
+        <div class="col-md-3 site_item" *ngFor="let item of rows">
+          <div class="card mb-4">
+            <div class="card-body">
+              <h5 class="card-title" style="font-size: 18px;">
+                {{ item.name }}
+              </h5>
+              <p class="card-text">{{ item.address }}</p>
+              <button
+                nz-button
+                nzType="primary"
+                nzSize="small"
+                class="access-button"
+                (click)="onSelect(item)"
+              >
+                Truy cập
+                <i nz-icon type="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="sites"></be-hierarchy-filter>
+          <be-suggestion-filter
+            beCustomers
+            [formControl]="customers"
+            label="customer"
+            placeHolder="customer_placeholder"
+          ></be-suggestion-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">{{ 'view' | transloco }}</button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table>
+
+<ng-template #customerTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['_customer_id']" [routerLink]="['/customers/d/', row['_customer_id']]">
+    {{ row['_customer_name'] }}
+  </a>
+</ng-template>
+
+<ng-template #noOfOrderTmp tableCellDef let-data let-row="row" let-col="col">
+  <a
+    [routerLink]="['/reports/sale/history']"
+    [queryParams]="{
+      customers: row['_customer_id'],
+      sites: queryParams.sites,
+      from: queryParams.dateRange[0],
+      to: queryParams.dateRange[1],
+      status: ORDER_STATUS_EXCLUDE_LAY_BY
+    }"
+  >
+    {{ row['_no_of_orders'] }}
+  </a>
+</ng-template>
+
+<ng-template #paidTmp tableCellDef let-data let-row="row" let-col="col">
+<a (click)="showPaymentDetail(row['_customer_id'])">{{ row['_paid'] | i18nCurrency }}</a>
+</ng-template>
+
+<ng-template #paidTotalTmp tableCellDef let-data let-row="row" let-col="col">
+  {{ row['_paid'] | i18nCurrency }}
+</ng-template>
+
+<ng-template #modalContent>
+  <be-customer-payment-detail></be-customer-payment-detail>
+</ng-template>

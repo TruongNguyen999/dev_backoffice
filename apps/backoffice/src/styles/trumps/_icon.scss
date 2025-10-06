@@ -1,0 +1,14 @@
+.default-icon-size {
+  font-size: 3rem !important;
+}
+
+.status-dot {
+  border-radius: 50%;
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  &.blue {
+    background-color: $bo-blue-color;
+  }
+}
+

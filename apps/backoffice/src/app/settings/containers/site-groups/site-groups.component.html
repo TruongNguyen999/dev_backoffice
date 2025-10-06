@@ -1,0 +1,39 @@
+<div class="buttons">
+  <button nz-button nzType="primary" routerLink="/settings/site-groups/create">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    {{ 'site_groups' | transloco }}
+  </button>
+</div>
+<br />
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [useFrontPagination]="false"
+></be-core-table>
+
+<ng-template #renderCellAction tableCellDef let-data let-row="row" let-col="col">
+  <div>
+    <div class="action" *ngIf="row['id']" [routerLink]="['/settings/site-groups', row['id']]">
+      <i nz-icon nzType="edit" nzTheme="outline"></i>
+    </div>
+  </div>
+</ng-template>
+<!-- 
+<nz-card *ngFor="let sitegroup of rows;let i = index">
+  <div class="location-item-container" [routerLink]="['/settings/site-groups', id]">
+    <div class="name-container">
+      <i nz-icon nzType="environment" nzTheme="outline" class="icon"></i>
+      <div>
+        <span class="index">{{index}}.</span>
+      </div>
+      <div>
+        <span class="name">{{sitegroup.name}}</span>
+        <div class="notes">
+          {{sitegroup.notes}}
+        </div>
+      </div>
+    </div>
+  </div>
+</nz-card> -->

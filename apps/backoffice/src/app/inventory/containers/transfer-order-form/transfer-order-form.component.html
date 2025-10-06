@@ -1,0 +1,86 @@
+<div class="grid-container">
+  <div class="row">
+    <div class="col-md-8">
+      <nz-card>
+        <div class="section-container mb-3" [formGroup]="searchProductForm">
+          <be-product-suggestion selectMode='default' [returnMode]="'object'" formControlName="product_id" placeHolder="search_product"
+            [searchParams]="{ warehouse_id: warehouseIdValue }" (itemSelected)="onProductSelected($event)"></be-product-suggestion>
+          <!-- <be-suggestion-filter mode='single' beProducts4Sale formControlName="product_id" placeHolder="search_product"></be-suggestion-filter> -->
+        </div>
+        <div class="section-container" style="width: 100%;" [formGroup]="stockOrderItemForm">
+          <nz-table [nzData]="productsFormArray.value" [nzShowPagination]="false" nzSize="small" style="width: 100%;">
+            <thead>
+              <tr>
+                <th style="width: 30px;">{{ 'index_header' | transloco }}</th>
+                <th>{{ 'name' | transloco }}</th>
+                <th style="width: 100px;">{{ 'unit' | transloco }}</th>
+                <th style="width: 100px;">{{ 'stock_on_hand' | transloco }}</th>
+                <th style="width: 100px;">{{ 'quantity' | transloco }}</th>
+                <th style="width: 90px;">{{ 'action' | transloco }}</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <ng-container *ngFor="
+                  let productControl of productsFormArray.controls;
+                  let i = index
+                ">
+                <tr class="editable-row">
+                  <td>{{ i + 1 }}</td>
+                  <td>
+                    {{ productControl.get('name').value }}
+                  </td>
+                  <td>
+                    {{ productControl.get('unit').value }}
+                  </td>
+                  <td>
+                    {{ productControl.get('stock_quantity').value }}
+                  </td>
+                  <td>
+                    <be-number-input [formControl]="productControl.get('quantity')"></be-number-input>
+                  </td>
+                  <td>
+                    <a nz-popconfirm [nzPopconfirmTitle]="'product_list.confirm_delete' | transloco" (nzOnConfirm)="onRemoveProduct(i)">
+                      <i nz-icon nzType="delete" nzTheme="outline"></i>
+                    </a>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </nz-table>
+        </div>
+      </nz-card>
+    </div>
+    <div class="col-md-4">
+      <nz-spin [nzSpinning]="loading">
+        <nz-card [nzTitle]="info_purchase | transloco" [formGroup]="stockOrderForm">
+          <div class="order-info">
+            <input type="hidden" formControlName="transaction_category" />
+            <input type="hidden" formControlName="transaction_type" />
+            <be-date-picker [label]="'date'" formControlName="transaction_date" showTime="true"></be-date-picker>
+            <be-select-filter beWarehouses formControlName="warehouse_id" label="inventory.purchase_transfers.from_warehouse" placeHolder="select_warehouse"
+              mode="single"></be-select-filter>
+            <be-select-filter beWarehouses formControlName="to_warehouse_id" label="inventory.purchase_transfers.to_warehouse" placeHolder="select_warehouse"
+              mode="single"></be-select-filter>
+            <be-select-filter beInventoryStatus formControlName="status" label="status" placeHolder="all_status" mode="single"></be-select-filter>
+            <be-text-input [label]="'notes'" formControlName="note"></be-text-input>
+          </div>
+        </nz-card>
+      </nz-spin>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-md-12 buttons">
+      <button nz-button nzType="default" nzShape="round" type="button" (click)="onCancel()">
+        {{ 'cancel' | transloco }}
+      </button>
+      <button nz-button nzType="primary" nzShape="round" (click)="createDraftOrder()">
+        {{ 'save' | transloco }}
+      </button>
+      <button nz-button nzType="primary" nzShape="round" (click)="resetDraftOrder()">
+        {{ 'reset' | transloco }}
+      </button>
+    </div>
+  </div>
+</div>

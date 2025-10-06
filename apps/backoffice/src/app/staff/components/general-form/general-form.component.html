@@ -1,0 +1,70 @@
+<form [formGroup]="createStaffForm">
+
+  <div class="title">{{'staff.information' | transloco}}</div>
+
+  <div class="content-container">
+
+    <nz-upload
+      [nzBeforeUpload]="beforeUploadAvatar"
+      [nzShowUploadList]="false"
+      nzFileType="image/png,image/jpeg,image/jpg,image/webp"
+      nzName="avatar"
+      nzListType="picture-card"
+      class="avatar-uploader"
+    >
+      <ng-container *ngIf="!avatarUrl.value">
+        <i class="upload-icon" nz-icon [nzType]="isUploadingImage ? 'loading' : 'plus'"></i>
+        <div class="ant-upload-text">Upload</div>
+      </ng-container>
+      <img *ngIf="avatarUrl.value" [src]="avatarUrl.value" style="width: 100%"/>
+    </nz-upload>
+
+    <div class="row">
+      <div class="input-title">{{'staff.code' | transloco}}</div>
+      <be-text-input formControlName="staffCode" placeHolder="staff.code"></be-text-input>
+    </div>
+
+    <div class="row">
+      <div class="input-title">{{'staff.name' | transloco}}</div>
+      <div class="name-input-container">
+        <be-text-input formControlName="firstName" placeHolder="staff.first_name"></be-text-input>
+        <be-text-input formControlName="middleName" placeHolder="staff.middle_name"></be-text-input>
+        <be-text-input formControlName="lastName" placeHolder="staff.last_name"></be-text-input>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="input-title">{{'staff.birthday' | transloco}}</div>
+      <be-date-picker formControlName="birthday" freeSelect="true"></be-date-picker>
+    </div>
+
+    <div class="row">
+      <div class="input-title">{{'staff.phone' | transloco}}</div>
+      <be-text-input formControlName="phone" placeHolder="staff.phone"></be-text-input>
+    </div>
+
+    <div class="row">
+      <div class="input-title">{{'staff.email' | transloco}}</div>
+      <be-text-input formControlName="email" placeHolder="staff.email"></be-text-input>
+    </div>
+
+    <div class="row">
+      <div class="input-title">{{'staff.address' | transloco}}</div>
+      <be-text-input formControlName="address" placeHolder="staff.address"></be-text-input>
+    </div>
+
+    <div class="row">
+      <div></div>
+      <div class="address-input-container">
+        <be-text-input formControlName="state" placeHolder="staff.state"></be-text-input>
+        <be-text-input formControlName="city" placeHolder="staff.city"></be-text-input>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="input-title">{{'staff.postal_code' | transloco}}</div>
+      <be-text-input formControlName="postalCode" placeHolder="staff.postal_code"></be-text-input>
+    </div>
+
+  </div>
+</form>

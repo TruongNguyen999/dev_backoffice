@@ -1,0 +1,65 @@
+<div class="be-filters">
+  <div class="filter-line">
+    <div>
+      <button nz-button nzType="primary" (click)="goBack()"><i nz-icon nzType="left"></i>{{ 'back' | transloco }}</button>
+    </div>
+    <div class="form-actions">
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </div>
+</div>
+
+<nz-card>
+  <div class="line-info">
+    <div><strong>{{ 'sale_no' | transloco }}: </strong>{{ orderInfo._sale_no }}</div>
+    <div><strong>{{ 'customer' | transloco }}: </strong>{{ orderInfo._customer_name }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'sale_date' | transloco }}: </strong>{{ orderInfo._sale_date | i18nDate:'PPpp' }}</div>
+    <div><strong>{{ 'customer_code' | transloco }}: </strong>{{ orderInfo._customer_code }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'net' | transloco }}: </strong>{{ orderInfo._net | i18nCurrency }}</div>
+    <div><strong>{{ 'tips' | transloco }}: </strong>{{ orderInfo._tips | i18nCurrency }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'discount' | transloco }}: </strong>{{ orderInfo._discount | i18nCurrency }}</div>
+    <div><strong>{{ 'total' | transloco }}: </strong>{{ orderInfo._total | i18nCurrency }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'coupon' | transloco }}: </strong>{{ orderInfo._discount_coupon | i18nCurrency }}</div>
+    <div><strong>{{ 'paid' | transloco }}: </strong>{{ orderInfo._paid | i18nCurrency }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'reward_discount' | transloco }}: </strong>{{ orderInfo._discount_reward | i18nCurrency }}</div>
+    <div><strong>{{ 'to_pay' | transloco }}: </strong>{{ orderInfo._to_pay | i18nCurrency }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'tax' | transloco }}: </strong>{{ orderInfo._tax | i18nCurrency }}</div>
+    <div><strong>{{ 'notes' | transloco }}: </strong>{{ orderInfo._notes }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'surcharge' | transloco }}: </strong>{{ orderInfo._surcharge | i18nCurrency }}</div>
+    <div></div>
+  </div>
+  <div>
+    <div><strong>{{ 'revenue' | transloco }}: </strong>{{ orderInfo._revenue | i18nCurrency }}</div>
+    <div></div>
+  </div>
+</nz-card>
+<br />
+<be-core-table
+  [allColumns]="itemColumns"
+  [reportId]="reportId"
+  [rows]="rows"
+  [isLoading]="isLoading"
+  [title]="'sale-detailed' | transloco"
+></be-core-table>
+<br />
+<be-core-table
+  [allColumns]="paymentColumns"
+  [reportId]="paymentReportId"
+  [rows]="paymentRows"
+  [isLoading]="isLoading"
+  [title]="'payment_detail' | transloco"
+></be-core-table>

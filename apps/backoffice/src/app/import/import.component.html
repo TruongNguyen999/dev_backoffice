@@ -1,0 +1,85 @@
+<div class="import-page">
+  <section class="mb-3">
+    <nz-spin [nzSpinning]="isDownloadingTemplate" [nzTip]="('downloading' | transloco) + '...'">
+      <nz-card [nzTitle]="'import_template' | transloco">
+        <div>
+          <span>{{ templateTitle | transloco }}</span>
+          <br />
+
+          <span class="be-text-primary">
+            <i nz-icon nzType="download" nzTheme="outline"></i>
+          </span>
+          <a href="#" (click)="$event.preventDefault(); downloadTemplate()">
+            {{ 'import.download_excel_action' | transloco }}
+          </a>
+        </div>
+      </nz-card>
+    </nz-spin>
+  </section>
+
+  <section>
+    <nz-spin
+      [nzSpinning]="
+        status === IMPORT_STATUS.VALIDATING ||
+        status === IMPORT_STATUS.PENDING ||
+        status === IMPORT_STATUS.LOADING
+      "
+      [nzTip]="('validating' | transloco) + '...'"
+    >
+      <nz-card [nzTitle]="title | transloco">
+        <div>
+          <button nz-button nzType="default" [disabled]="uploadButtonDisabled" (click)="onUploadButtonClick(fileInput)">
+            <i nz-icon nzType="upload" nzTheme="outline"></i>
+            <span>{{ 'choose_file_btn' | transloco }} (xls, xlsx)</span>
+          </button>
+
+          <input
+            #fileInput hidden type="file"
+            (change)="onChange($event); fileInput.value = null"
+            accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          >
+        </div>
+        <div *ngIf="showProgress">
+          <nz-progress [nzPercent]="percent" [nzStatus]="progressBarStatus"></nz-progress>
+
+          <ng-container *ngIf="completed && !hasError && !errorMsg">
+            <nz-alert
+              nzType="success"
+              [nzMessage]="'upload_success' | transloco"
+            ></nz-alert>
+          </ng-container>
+
+          <ng-container *ngIf="completed && hasError">
+            <nz-alert
+              nzType="error"
+              [nzMessage]="'import_error' | transloco"
+              [nzDescription]="errorDescriptionTemplate"
+            ></nz-alert>
+          </ng-container>
+
+          <ng-container *ngIf="completed && errorMsg">
+            <nz-alert
+              nzType="error"
+              [nzMessage]="errorMsg"
+            ></nz-alert>
+          </ng-container>
+        </div>
+      </nz-card>
+    </nz-spin>
+  </section>
+</div>
+
+<ng-template #errorDescriptionTemplate>
+  <div>
+    <span>{{ 'download' | transloco }}</span>
+    <a href="#" (click)="$event.preventDefault(); downloadErrorFile();">
+      {{ 'error_file' | transloco }}
+    </a>
+  </div>
+  <div>
+    {{ 'import_error' | transloco }}: {{ error }}
+  </div>
+  <div>
+    {{ 'create_success' | transloco }}: {{ success }}
+  </div>
+</ng-template>

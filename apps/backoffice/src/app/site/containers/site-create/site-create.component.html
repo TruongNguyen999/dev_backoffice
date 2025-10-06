@@ -1,0 +1,370 @@
+<div class="row align-items-center mb-3">
+  <div class="col-md-6 d-flex align-items-center">
+    <h4 class="m-0 p-0"><a href="/cpt-structure/list" class="pr-1"><i nz-icon nzType="left" nzTheme="outline"></i></a>
+    </h4>
+    <h4 class="m-0 p-0"> {{isEditMode ? 'Chỉnh sửa' : 'Tạo mới'}} chi nhánh</h4>
+  </div>
+  <div class="col-md-6 text-right">
+    <button *ngIf="isEditMode" nz-button nzType="danger" class="btn-danger px-2" (click)="delete()">
+      <i nz-icon nzType="delete" nzTheme="outline"></i>
+    </button>
+    <button nz-button routerLink="/cpt-structure/list">
+      Hủy
+    </button>
+    <button nz-button nzType="primary" (click)="onSave()">
+      <i nz-icon nzType="save" nzTheme="outline"></i>
+      Lưu chi nhánh
+    </button>
+  </div>
+</div>
+<nz-spin [nzSpinning]="isLoading">
+  <div class="brand-create-container" [formGroup]="formGroup">
+    <div class="form-content">
+      <div class="row split">
+        <div class="col-md-6 section">
+          <h2>Thông tin chung</h2>
+          <div class="form-group">
+            <div class="form-group">
+              <label>Mã chi nhánh <span class="required">*</span></label>
+              <input formControlName="code" nz-input placeholder="Mã chi nhánh" type="text" />
+              <div *ngIf="code.touched && code.errors?.required" class="text-danger">
+                Bắt buộc nhập
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Tên chi nhánh <span class="required">*</span></label>
+              <input formControlName="name" nz-input placeholder="Tên chi nhánh" type="text" />
+              <div *ngIf="name.touched && name.errors?.required" class="text-danger">
+                Bắt buộc nhập
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Thương hiệu <span class="required">*</span></label>
+              <nz-select formControlName="siteGroupIdForm" [nzPlaceHolder]="'Thương hiệu'"
+                (ngModelChange)="onSiteGroupChange()">
+                <nz-option *ngFor="let option of siteGroups" [nzValue]="option.id" [nzLabel]="option.name"></nz-option>
+              </nz-select>
+              <div *ngIf="siteGroupIdForm.touched && siteGroupIdForm.errors?.required" class="text-danger">
+                Không được để trống
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Chi nhánh cha</label>
+              <nz-select formControlName="parentSiteId" [nzPlaceHolder]="'Chi nhánh cha'">
+                <nz-option *ngFor="let option of sites" [nzValue]="option.id" [nzLabel]="option.name"></nz-option>
+              </nz-select>
+              <div *ngIf="parentSiteId.touched && parentSiteId.errors?.required" class="text-danger">
+                Không được để trống
+              </div>
+            </div>
+
+            <div class="form-row split">
+              <div class="col">
+                <label>Lĩnh vực kinh doanh <span class="required">*</span></label>
+                <nz-select formControlName="businessType" [nzPlaceHolder]="'Lĩnh vực kinh doanh'">
+                  <nz-option *ngFor="let option of businessFieldOptions" [nzValue]="option.value"
+                    [nzLabel]="option.label"></nz-option>
+                </nz-select>
+                <div *ngIf="businessType.touched && businessType.errors?.required" class="text-danger">
+                  Không được để trống
+                </div>
+              </div>
+              <div class="col">
+                <label>Trạng thái hoạt động <span class="required">*</span></label>
+                <nz-select formControlName="active" [nzPlaceHolder]="'Trạng thái hoạt động'">
+                  <nz-option *ngFor="let status of statusOptions" [nzValue]="status.value"
+                    [nzLabel]="status.label"></nz-option>
+                </nz-select>
+                <div *ngIf="active.touched && active.errors?.required" class="text-danger">
+                  Không được để trống
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row split">
+              <div class="col">
+                <label>Tên miền phụ <span class="required">*</span></label>
+                <input formControlName="subdomain" nz-input placeholder="tho-phat" type="text" />
+                <div *ngIf="subdomain.touched && subdomain.errors?.required" class="text-danger">
+                  Bắt buộc nhập
+                </div>
+              </div>
+              <div class="col">
+                <label>Website</label>
+                <input formControlName="website" nz-input placeholder="https://thophat.com/" type="text" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Logo</label>
+              <div class="upload-section">
+                <nz-upload [nzBeforeUpload]="beforeUploadLogo" [nzShowUploadList]="false" [nzMultiple]="false"
+                  class="upload-box">
+                  <ng-container *ngIf="!logoPreview">
+                    <div class="upload-hint">
+                      <i nz-icon nzType="upload"></i>
+                      <p>Kéo và thả hoặc: <a>Tải ảnh lên</a></p>
+                      <p class="sub-text">Hỗ trợ tệp: GIF, PNG, JPG, JPEG</p>
+                      <p class="sub-text">và tối đa 10 MB</p>
+                    </div>
+                  </ng-container>
+                </nz-upload>
+                <div *ngIf="logoPreview" class="preview-container mt-3">
+                  <img [src]="logoPreview | fullImageUrl" class="preview-image" />
+                  <div class="preview-overlay" (click)="removeLogo($event)">
+                    <i nz-icon nzType="delete" class="delete-icon"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 section">
+          <h2>Thông tin liên hệ</h2>
+          <div class="form-group">
+            <div class="form-group">
+              <label>Người đại diện <span class="required">*</span></label>
+              <nz-select formControlName="representative" [nzPlaceHolder]="'Nguyễn Văn An'">
+                <nz-option *ngFor="let emp of employeeList" [nzValue]="emp.id" [nzLabel]="emp.name"></nz-option>
+              </nz-select>
+              <div *ngIf="representative.touched && representative.errors?.required" class="text-danger">
+                Không được để trống
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Mã số thuế</label>
+              <input formControlName="taxNumber" nz-input placeholder="0312345687" type="text" />
+            </div>
+
+            <div class="form-group">
+              <label>Số điện thoại <span class="required">*</span></label>
+              <input formControlName="phone" nz-input placeholder="0912345678" type="text" />
+              <div *ngIf="phone.touched && phone.errors?.required" class="text-danger">
+                Bắt buộc nhập
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Địa chỉ <span class="required">*</span></label>
+              <input formControlName="address" nz-input placeholder="Nguyễn Tri Phương, Phường An Đông, Thành phố Huế"
+                type="text" />
+              <div *ngIf="address.touched && address.errors?.required" class="text-danger">
+                Bắt buộc nhập
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Thời gian làm việc</label>
+              <nz-time-picker formControlName="startTime" [nzFormat]="'HH:mm'"
+                [nzPlaceHolder]="'08:00'"></nz-time-picker>
+              <span class="time-separator">-</span>
+              <nz-time-picker formControlName="endTime" [nzFormat]="'HH:mm'" [nzPlaceHolder]="'17:00'"></nz-time-picker>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-12 section my-3" *ngIf="rows.length > 0">
+    <div class="d-flex justify-content-between align-items-center">
+      <h4>Chi nhánh con</h4>
+    </div>
+  </div>
+
+  <div class="col-md-12 section rounded" *ngIf="rows.length > 0">
+    <div class="filters mb-3" style="width: 100%;display: flex;align-items: center;gap: 10px;">
+      <input nz-input [(ngModel)]="searchSiteQuery" (ngModelChange)="filterPolicies()"
+        placeholder="Tìm kiếm theo tên, số điện thoại, người đại diện" class="search-input"
+        [ngModelOptions]="{standalone: true}" />
+      <nz-select [(ngModel)]="selectedSiteStatus" (ngModelChange)="filterPolicies()" nzPlaceHolder="Trạng thái"
+        nzAllowClear class="status-select" style="width: 200px;" [ngModelOptions]="{standalone: true}">
+        <nz-option *ngFor="let status of StatusList" [nzValue]="status.value" [nzLabel]="status.name"></nz-option>
+      </nz-select>
+    </div>
+
+    <nz-table [nzData]="rows" [nzBordered]="true" [nzPageSize]="pageSize" [nzTotal]="total" [nzPageIndex]="pageIndex"
+      [nzShowPagination]="true" [nzFrontPagination]="false" [nzPageSizeOptions]="[10, 20, 50, 100]"
+      (nzPageIndexChange)="onPageChange($event)" (nzPageSizeChange)="onPageSizeChange($event)">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Tên chi nhánh</th>
+          <th>Tên thương hiệu</th>
+          <th>Địa chỉ</th>
+          <th>Số điện thoại</th>
+          <th>Sub-domain</th>
+          <th>Người đại diện</th>
+          <th>Trạng thái</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of rows; let i = index">
+          <td>{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td class="site-name">
+            {{ item.name }}
+          </td>
+          <td class="brand-name">{{ item.site_group_name }}</td>
+          <td class="address">{{ item.address }}</td>
+          <td class="phone">{{ item.phone }}</td>
+          <td class="subdomain">
+            <a>{{ item.subDomain }}</a>
+          </td>
+          <td class="representative">{{ item.representative }}</td>
+          <td class="status">
+            <span [ngClass]="{
+                  'status-active': item.status === 'active',
+                  'status-inactive': item.status === 'inactive',
+                  'status-pending': item.status === 'pending',
+                  'status-suspended': item.status === 'suspended'
+                }">
+              {{ formatStatus(item.status) }}
+            </span>
+          </td>
+          <td class="actions">
+            <a [routerLink]="['/site/create', item.id]">
+              <i nz-icon nzType="edit" class="action-icon edit-icon" title="Chỉnh sửa"></i>
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+
+  <div class="col-md-12 section my-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <h4>Thông tin pháp lý</h4>
+      <button nz-button (click)="showPolicyDrawer()">
+        Thêm chính sách
+      </button>
+    </div>
+  </div>
+
+  <div class="col-md-12 section rounded">
+    <div class="filters" style="width: 100%;display: flex;align-items: center;gap: 10px;">
+      <input nz-input [(ngModel)]="searchQuery" (ngModelChange)="filterPolicies()"
+        placeholder="Tìm kiếm theo tên chính sách, ngày tạo" class="search-input"
+        [ngModelOptions]="{standalone: true}" />
+      <nz-select [(ngModel)]="selectedStatus" (ngModelChange)="filterPolicies()" nzPlaceHolder="Lọc theo trạng thái"
+        nzAllowClear class="status-select" style="width: 200px;" [ngModelOptions]="{standalone: true}">
+        <nz-option *ngFor="let status of StatusList" [nzValue]="status.value" [nzLabel]="status.name"></nz-option>
+      </nz-select>
+    </div>
+
+    <nz-table #policyTable [nzData]="policies" [nzShowPagination]="false" class="policy-table">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Tên chính sách</th>
+          <th>Ngày tạo</th>
+          <th>Trạng thái</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let policy of policyTable.data; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ policy.name }}</td>
+          <td>{{ policy.createdDate | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <nz-tag [nzColor]="policy.status ? 'blue' : 'red'">
+              {{ policy.status ? 'Đang áp dụng' : 'Ngừng áp dụng' }}
+            </nz-tag>
+          </td>
+          <td>
+            <button nz-button nzType="link" (click)="editPolicy(policy, i)">
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </button>
+            <button nz-button nzType="link" nzDanger (click)="deletePolicy(policy)">
+              <i nz-icon nzType="delete" nzTheme="outline"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+
+  <!-- Add policy drawer -->
+  <nz-drawer [nzVisible]="isPolicyDrawerVisible" [nzTitle]="'Chi tiết chính sách'" [nzWidth]="520"
+    (nzOnClose)="closePolicyDrawer()" [nzPlacement]="'right'">
+    <form [formGroup]="policyForm" class="policy-form">
+      <div class="form-group">
+        <label>Tên chính sách <span class="required">*</span></label>
+        <input nz-input formControlName="name" placeholder="Giấy phép công ty/cửa hàng" />
+        <div *ngIf="policyForm.get('name')?.touched && policyForm.get('name')?.errors?.required" class="text-danger">
+          Bắt buộc nhập tên chính sách
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Ngày tạo <span class="required">*</span></label>
+        <nz-date-picker formControlName="createdDate" [nzFormat]="'dd/MM/yyyy'" style="width: 100%">
+        </nz-date-picker>
+      </div>
+
+      <div class="form-group">
+        <label>Trạng thái <span class="required">*</span></label>
+        <nz-select formControlName="status" [nzPlaceHolder]="'Chọn trạng thái'">
+          <nz-option [nzValue]="true" [nzLabel]="'Đang áp dụng'"></nz-option>
+          <nz-option [nzValue]="false" [nzLabel]="'Ngừng áp dụng'"></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="form-group">
+        <label>File đính kèm</label>
+        <nz-upload [nzBeforeUpload]="beforeUploadPolicy" [nzShowUploadList]="false" [nzMultiple]="true"
+          class="upload-box">
+          <div class="upload-hint">
+            <i nz-icon nzType="upload"></i>
+            <p>Kéo và thả hoặc: <a>Tải file lên</a></p>
+            <p class="sub-text">Hỗ trợ tệp: PDF, DOC, DOCX</p>
+            <p class="sub-text">và tối đa 10 MB</p>
+          </div>
+        </nz-upload>
+
+        <!-- Add this section to display uploaded files -->
+        <div class="uploaded-files" *ngIf="uploadedFiles.length > 0">
+          <div *ngFor="let file of uploadedFiles; let i = index" class="file-item">
+            <div class="file-info">
+              <i nz-icon nzType="file-pdf" *ngIf="file.filename.toLowerCase().endsWith('.pdf')"></i>
+              <i nz-icon nzType="file-word"
+                *ngIf="file.filename.toLowerCase().endsWith('.doc') || file.filename.toLowerCase().endsWith('.docx')"></i>
+              <span class="filename">{{ file.filename }}</span>
+            </div>
+            <button class="remove-btn" (click)="removeFile(i)">
+              <i nz-icon nzType="delete"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" *ngIf="sites.length > 0">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <label class="mb-0">Chi nhánh áp dụng <span class="required">*</span></label>
+          <a (click)="toggleSelectAllSites()">
+            {{ isAllSitesSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả' }}
+          </a>
+        </div>
+        <div class="sites-container mb-3">
+          <label nz-checkbox *ngFor="let site of sites" [nzValue]="site.id" class="site-checkbox"
+            [(ngModel)]="site.checked" [ngModelOptions]="{standalone: true}">
+            {{ site.name }}
+          </label>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center">
+        <button nz-button class="m-0" (click)="closePolicyDrawer()">Hủy</button>
+        <button nz-button nzType="primary" class=" m-0" (click)="savePolicy()" [disabled]="!policyForm.valid">
+          Lưu điều chỉnh
+        </button>
+      </div>
+    </form>
+
+  </nz-drawer>
+
+</nz-spin>

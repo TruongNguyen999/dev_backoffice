@@ -1,0 +1,129 @@
+<form [formGroup]='adjustmentForm' (ngSubmit)='onSubmit()'>
+  <nz-card>
+    <div class='content-container'>
+      <be-text-input
+        [label]="'order_no'"
+        formControlName='orderNo'
+      ></be-text-input>
+
+      <be-text-input
+        [label]="'name'"
+        formControlName='name'
+      ></be-text-input>
+
+      <be-site-hierarchy-filter
+        formControlName='site'
+        [multiple]='false'
+        label="{{ 'inventory.adjust_at' | transloco }}"
+      ></be-site-hierarchy-filter>
+    </div>
+  </nz-card>
+
+  <div class='d-flex flex-row justify-content-end' *ngIf='!order'>
+    <button
+      nz-button
+      nzType='primary'
+      type='submit'
+      [nzLoading]='isLoading'
+      [disabled]="adjustmentForm.invalid"
+    >
+      {{ 'create' | transloco }}
+    </button>
+  </div>
+
+  <nz-spin [nzSpinning]='isDownloadingTemplate' *ngIf='!!order'>
+    <nz-card class='margin-top'>
+      <div class='content-container'>
+        <div>{{'inventory.adjustment_order_download_template' | transloco}}</div>
+        <div>
+        <span class='be-text-primary'>
+          <i nz-icon nzType='download' nzTheme='outline'></i>
+        </span>
+          <a href='#' (click)='$event.preventDefault(); downloadTemplate()'>
+            {{ 'import.download_excel_action' | transloco }}
+          </a>
+        </div>
+
+        <div class='margin-top'>{{'inventory.adjustment_drag_and_drop' | transloco}}</div>
+        <nz-upload
+          [nzDisabled]='status === IMPORT_STATUS.VALIDATING ||
+            status === IMPORT_STATUS.PENDING ||
+            status === IMPORT_STATUS.LOADING'
+          nzType='drag'
+          [nzMultiple]='false'
+          [nzBeforeUpload]='onChangeFile'
+          [nzFileList]='[]'
+          accept='application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        >
+          <p class='ant-upload-drag-icon'>
+            <i nz-icon nzType='inbox'></i>
+          </p>
+          <p class='ant-upload-text'>{{'inventory.support_files' | transloco}}</p>
+          <br />
+          <p class='ant-upload-hint'>
+            {{'inventory.import_warning' | transloco}}
+          </p>
+          <p class='ant-upload-hint'>
+            - {{'inventory.first_import_warning_criteria' | transloco}}
+          </p>
+          <p class='ant-upload-hint'>
+            - {{'inventory.second_import_warning_criteria' | transloco}}
+          </p>
+        </nz-upload>
+
+        <div *ngIf='showProgress'>
+          <nz-progress [nzPercent]='percent' [nzStatus]='progressBarStatus'></nz-progress>
+
+          <ng-container *ngIf='completed && !hasError && !errorMsg'>
+            <nz-alert
+              nzType='success'
+              [nzMessage]="'upload_success' | transloco"
+            ></nz-alert>
+          </ng-container>
+
+          <ng-container *ngIf='completed && hasError'>
+            <nz-alert
+              nzType='error'
+              [nzMessage]="'import_error' | transloco"
+              [nzDescription]='errorDescriptionTemplate'
+            ></nz-alert>
+          </ng-container>
+
+          <ng-container *ngIf='completed && errorMsg'>
+            <nz-alert
+              nzType='error'
+              [nzMessage]='errorMsg'
+            ></nz-alert>
+          </ng-container>
+        </div>
+      </div>
+    </nz-card>
+  </nz-spin>
+
+  <div class='d-flex flex-row justify-content-end' *ngIf='!!order'>
+    <button
+      nz-button
+      nzType='primary'
+      (click)='onNext($event)'
+    >
+      {{ 'next' | transloco }}
+    </button>
+  </div>
+</form>
+
+
+<ng-template #errorDescriptionTemplate>
+  <div>
+    <span>{{ 'download' | transloco }}</span>
+    <a href='#' (click)='$event.preventDefault(); downloadErrorFile();'>
+      {{ 'error_file' | transloco }}
+    </a>
+  </div>
+  <div>
+    {{ 'import_error' | transloco }}: {{ error }}
+  </div>
+  <div>
+    {{ 'create_success' | transloco }}: {{ success }}
+  </div>
+</ng-template>
+

@@ -1,0 +1,65 @@
+@import "core";
+
+.title {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+  color: #1F1E4D
+}
+
+.commission-apply-types-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-gap: 6px;
+}
+
+.buttons {
+  display: flex;
+  margin-top: 15px;
+  justify-content: flex-end;
+
+  .submit-btn {
+    width: auto;
+    border: 0;
+    color: white;
+  }
+}
+
+.amount-input-container {
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  grid-gap: 16px;
+  flex: 1;
+}
+
+.row-flex {
+  display: flex;
+}
+
+.site-selector {
+  margin-bottom: 8px;
+}
+
+.product-commission-level-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-gap: 12px;
+}
+
+
+.icon-container {
+  background-color: rgba(252, 40, 122, 0.1);
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-left: 8px;
+}
+
+.add-icon,
+.remove-icon {
+  color: $primary-color;
+}

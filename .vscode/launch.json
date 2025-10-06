@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome", // Hoặc "edge" nếu dùng Microsoft Edge
+      "request": "launch",
+      "name": "Launch Chrome against localhost",
+      "url": "http://localhost:4200", // URL app Angular chạy
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true,
+      "trace": true,
+      "sourceMapPathOverrides": {
+        "webpack:///./*": "${webRoot}/*",
+        "webpack:///src/*": "${webRoot}/src/*"
+      }
+    }
+  ]
+}

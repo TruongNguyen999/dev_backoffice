@@ -1,0 +1,43 @@
+<nz-modal [(nzVisible)]="isVisible" nzTitle="{{'staff.create_account' | transloco}}" nzWidth="800"
+  (nzOnCancel)="handleCancel()" (nzAfterOpen)="onAfterOpen()">
+  <nz-spin [nzSpinning]="isLoading">
+    <form [formGroup]="createAccountForm" (ngSubmit)="onSubmit()" class="content-container">
+      <div class="row">
+        <div class="input-title">{{'staff.name' | transloco}}</div>
+        <input nz-input [value]="getFullName(selectedStaff)" disabled="true" />
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{'staff.role' | transloco}}</div>
+        <be-suggestion-filter beRole formControlName="roles" placeHolder="all"></be-suggestion-filter>
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{'staff.email' | transloco}}</div>
+        <be-text-input formControlName="email"></be-text-input>
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{'staff.password' | transloco}}</div>
+        <be-text-input type="password" formControlName="password"></be-text-input>
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{'staff.confirm_password' | transloco}}</div>
+        <div>
+          <be-text-input type="password" formControlName="confirmPassword"></be-text-input>
+          <div class="text-danger" *ngIf="createAccountForm.getError('passwordnotmatch')">
+            {{ 'errors.password_not_match' | transloco }}
+          </div>
+        </div>
+      </div>
+
+      <div *nzModalFooter>
+        <button nz-button nzType="default" [nzLoading]="isSubmitting" (click)="handleCancel()">{{'cancel' |
+          transloco}}</button>
+        <button nz-button nzType="primary" [nzLoading]="isSubmitting" (click)="onSubmit()">{{'staff.create_account' |
+          transloco}}</button>
+      </div>
+    </form>
+  </nz-spin>
+</nz-modal>

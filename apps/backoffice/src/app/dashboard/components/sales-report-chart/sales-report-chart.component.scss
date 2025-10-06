@@ -1,0 +1,140 @@
+@import 'core';
+
+.overall-header {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+}
+
+.overall-header-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .number {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+}
+
+.compare-item .compare-btn {
+  padding: 8px 10px;
+  border-radius: 20px;
+  background: $primary-color;
+  color: $white-color;
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+.compare-item .compare-btn:hover {
+  background-color: $hover-btn;
+  border-color: $hover-btn;
+}
+
+.filter-line {
+  display: grid;
+  grid-gap: 0.6rem;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+  margin-bottom: 0.6rem;
+}
+.filter-container {
+  display: grid;
+  grid-gap: 0.6rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 4fr 1fr;
+  grid-gap: 0.6rem;
+}
+.compare-container {
+  padding: 0rem 0.6rem 0.6rem 2.5rem;
+  display: inline-grid;
+}
+.compare-item {
+  padding: 5px;
+}
+.compare-item h3 {
+  font-size: 1.75rem;
+  color: $grey-color;
+  font-weight: bold;
+}
+.compare-item h4 {
+  font-size: 1rem;
+  color: $grey-color;
+  font-weight: normal;
+}
+
+.compare-item .text-purple {
+  color: $bo-purple-color;
+}
+.compare-item .compare-icon {
+  font-size: 1.5rem;
+  margin-left: -6px;
+}
+
+.employee-card-wrapper {
+  width: 100%;
+  max-width: 280px;
+  margin: 12px;
+}
+
+.employee-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  transition: transform 0.2s;
+  min-height: 100%;
+}
+
+.employee-card:hover {
+  transform: translateY(-4px);
+}
+
+.employee-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.employee-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.employee-name .name {
+  font-weight: 600;
+}
+
+.employee-revenue {
+  font-weight: bold;
+  color: #2a2a2a;
+}
+
+.product-line {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.employee-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: flex-start;
+  margin: 0 -8px; // loại bỏ padding dư nếu cần
+}
+
+.employee-card-wrapper {
+  flex: 1 1 280px; // mỗi card có min 280px, max tự mở rộng
+  max-width: 100%;
+  box-sizing: border-box;
+}

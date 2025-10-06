@@ -1,0 +1,17 @@
+<ng-container *ngFor="let item of bookingItems; index as i;">
+  <be-select-service-row
+    [index]="i" [item]="item"
+    [params]="{ product_id: item.product_id, site_id: site_id.value, start_date: start_date.value }"
+    [disabledRemoveService]="disabledRemoveService"
+    (removeRow)="onRemoveRow($event)"
+  ></be-select-service-row>
+</ng-container>
+<div class="form-row">
+  <div></div>
+  <button
+    nz-button nzType="primary"
+    nzShape="circle" (click)="$event.preventDefault(); onAddRow();"
+    [disabled]="bookingItems.length > 100"
+  ><i nz-icon nzType="plus" nzTheme="outline"></i></button>
+  <div></div>
+</div>

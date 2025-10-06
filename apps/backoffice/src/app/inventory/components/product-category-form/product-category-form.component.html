@@ -1,0 +1,40 @@
+<nz-modal [nzVisible]="isVisible" [nzTitle]="'product_categories.detail' | transloco" [nzOkText]="'update' | transloco" (nzOnOk)="onSubmit()"
+  (nzOnCancel)="handleCancel()" [nzOkLoading]="isLoading" [nzCancelLoading]="isLoading" (nzAfterClose)="onAfterClose.emit()" (nzAfterOpen)="onAfterOpen()">
+  <nz-spin [nzSpinning]="isLoading">
+    <div class="content-container" [formGroup]="formCategoryGroup">
+      <div class="row">
+        <div class="input-title">{{ 'product_categories.code' | transloco }}</div>
+        <input nz-input formControlName="code" [placeholder]="'product_categories.code' | transloco" />
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{ 'name' | transloco }}</div>
+        <input nz-input formControlName="name" [placeholder]="'name' | transloco" />
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{ 'product_categories.parent' | transloco }}</div>
+        <be-select-filter beCategories formControlName="parent_id" mode="single" placeHolder="product_categories_placeholder" class="w-100"></be-select-filter>
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{ 'available_at_sites' | transloco }}</div>
+        <be-site-hierarchy-filter formControlName="available_at_sites" placeHolder="all_sites" class="w-100"></be-site-hierarchy-filter>
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{ 'active' | transloco }}</div>
+        <nz-switch class="switch" formControlName="active"></nz-switch>
+      </div>
+    </div>
+
+    <div *nzModalFooter>
+      <button nz-button nzType="default" (click)="handleCancel()">
+        {{ 'cancel' | transloco }}
+      </button>
+      <button nz-button nzType="primary" [nzLoading]="isLoading" (click)="onSaveCategory()">
+        {{ 'update' | transloco }}
+      </button>
+    </div>
+  </nz-spin>
+</nz-modal>

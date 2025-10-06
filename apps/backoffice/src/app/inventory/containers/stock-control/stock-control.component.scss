@@ -1,0 +1,93 @@
+.top-buttons {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 15px;
+}
+
+.footer-buttons {
+  display: flex;
+  flex-direction: row-reverse;
+  margin-top: 15px;
+}
+
+button {
+  width: auto;
+  border: 0;
+  color: white;
+}
+
+.action-container {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  grid-column-gap: 10px;
+
+  .icon {
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .primary {
+    color: #FC287A;
+  }
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 120px;
+
+  &-completed {
+    background-color: #e6f9f0;
+    color: #27ae60;
+    border-color: #27ae60;
+  }
+
+  &-draft {
+    background-color: #f2f2f2;
+    color: #7f8c8d;
+    border-color: #bfbfbf;
+  }
+
+  &-cancelled {
+    background-color: #ffecec;
+    color: #e74c3c;
+    border-color: #e74c3c;
+  }
+
+  &-pending {
+    background-color: #fff3cd;
+    color: #f39c12;
+    border-color: #f39c12;
+  }
+
+  &-confirmed {
+    background-color: #e0f0ff;
+    color: #3498db;
+    border-color: #3498db;
+  }
+
+  &-returned {
+    background-color: #fce8e6;
+    color: #c0392b;
+    border-color: #c0392b;
+  }
+
+  &-in_progress {
+    background-color: #e6f0ff;
+    color: #2980b9;
+    border-color: #2980b9;
+  }
+
+  &-partially_fulfilled {
+    background-color: #f0fff4;
+    color: #2ecc71;
+    border-color: #2ecc71;
+  }
+}
+

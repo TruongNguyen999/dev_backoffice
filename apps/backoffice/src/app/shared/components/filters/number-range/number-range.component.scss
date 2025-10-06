@@ -1,0 +1,9 @@
+:host {
+  display: inline-block;
+}
+
+.number-range {
+  display: grid;
+  grid-template-columns: 1fr 10px 1fr;
+  grid-gap: 10px;
+}

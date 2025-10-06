@@ -1,0 +1,188 @@
+@mixin pseudo($display: block, $pos: absolute, $content: '') {
+  content: $content;
+  display: $display;
+  position: $pos;
+}
+
+/**
+ *
+ * div {
+ *   @include responsive-ratio(16,9);
+ * }
+ *
+ */
+@mixin responsive-ratio($x, $y, $pseudo: false) {
+  $padding: unquote(($y / $x) * 100 + '%');
+  @if $pseudo {
+    &::before {
+      @include pseudo($pos: relative);
+      width: 100%;
+      padding-top: $padding;
+    }
+  } @else {
+    padding-top: $padding;
+  }
+}
+
+/**
+ *
+ * input,
+ * textarea {
+ *     @include input-placeholder {
+ *        color: $grey;
+ *    }
+ * }
+ */
+@mixin input-placeholder {
+  &.placeholder {
+    @content;
+  }
+  &:-moz-placeholder {
+    @content;
+  }
+  &::-moz-placeholder {
+    @content;
+  }
+  &:-ms-input-placeholder {
+    @content;
+  }
+  &::-webkit-input-placeholder {
+    @content;
+  }
+}
+
+$handset-width: 599px;
+$tablet-width: 768px;
+$desktop-width: 1024px;
+
+@mixin handset {
+  @media (max-width: #{$handset-width}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: #{$tablet-width}) and (max-width: #{$desktop-width - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$desktop-width}) {
+    @content;
+  }
+}
+
+@mixin be-grid-table($cols, $template-columns, $header-height, $with-delete: true) {
+  $table-border: 1px solid $be-gray;
+  $template-columns: $template-columns;
+  $table-header-height: $header-height;
+
+  .table-header {
+    display: grid;
+    height: $table-header-height;
+    grid-template-columns: $template-columns;
+
+    .header-data {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid $be-gray;
+      font-weight: bold;
+    }
+  }
+
+  .table-body {
+    height: calc(100% - #{$table-header-height});
+    overflow: auto;
+  }
+
+  .table-row {
+    display: grid;
+    grid-template-columns: $template-columns;
+    grid-auto-rows: 40px;
+
+    &.active {
+      box-shadow: 0 0 0 2px $be-primary-color inset;
+      border-radius: 4px;
+
+      .highlight {
+        color: $be-primary-color;
+      }
+
+      .row-data {
+        border-bottom-color: transparent;
+
+        :nth-child(#{$cols}n) {
+          border-right: transparent;
+        }
+
+        &:nth-child(#{$cols}n + 1) {
+          border-left: transparent;
+        }
+      }
+    }
+
+    &.no-border {
+      .row-data {
+        border-bottom-color: transparent;
+      }
+    }
+
+    .row-data {
+      display: flex;
+      align-items: center;
+      padding: 0 5px;
+
+      border-right: $table-border;
+      border-bottom: $table-border;
+
+      &:nth-child(#{$cols}n + 1) {
+        border-left: $table-border;
+      }
+
+      &:nth-child(#{$cols}n) {
+        border-right: $table-border;
+      }
+
+      @if $with-delete {
+        &:nth-child(#{$cols}n - 1) {
+          border-right: none;
+        }
+      }
+
+      ion-icon[icon='close'] {
+        color: white;
+        background: $be-primary-color;
+        width: 25px;
+        height: 25px;
+        border-radius: 4px;
+      }
+    }
+  }
+}
+
+@mixin be-activable() {
+  transition: background 0.1s;
+  &:active {
+    background-color: #dddddd;
+    background-size: 100%;
+    transition: background 0s;
+  }
+}
+
+@mixin be-mat-tab-group() {
+  ::ng-deep mat-tab-group {
+
+    mat-ink-bar {
+      display: none;
+    }
+
+    .mat-tab-label {
+      text-transform: uppercase;
+      &.mat-tab-label-active {
+        color: $be-primary-color;
+      }
+    }
+  }
+}

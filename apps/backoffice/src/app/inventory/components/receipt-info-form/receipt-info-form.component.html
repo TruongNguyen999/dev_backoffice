@@ -1,0 +1,23 @@
+<nz-spin [nzSpinning]="loading">
+  <nz-card [nzTitle]="info_purchase | transloco" [formGroup]="orderInfoForm">
+    <div class="order-info">
+      <input type="hidden" formControlName="transaction_category" />
+      <input type="hidden" formControlName="transaction_type" />
+      <input type="hidden" formControlName="supplier_id" />
+      <input type="hidden" formControlName="warehouse_id" />
+      <input type="hidden" formControlName="to_warehouse_id" />
+
+      <be-text-input [label]="'inventory.purchase.code_purchase_receipts'" formControlName="reference_code"></be-text-input>
+      <be-date-picker [label]="'created'" formControlName="transaction_date" showTime="true"></be-date-picker>
+      <be-text-input [label]="'suppliers'" formControlName="supplier_name"></be-text-input>
+      <be-text-input [label]="'inventory.purchase.code_purchase_orders'" formControlName="parent_code"></be-text-input>
+      <be-text-input [label]="'notes'" formControlName="note"></be-text-input>
+      <be-text-input [label]="'warehouse'" formControlName="warehouse_name"></be-text-input>
+      <be-text-input [label]="'status'" formControlName="status_name"></be-text-input>
+      <be-currency-input [label]="'inventory.purchase.discount'" formControlName="discount_value"></be-currency-input>
+      <be-currency-input [label]="'inventory.purchase.import_cost'" formControlName="import_cost"></be-currency-input>
+      <be-currency-input [label]="'inventory.purchase.total'" formControlName="total"></be-currency-input>
+      <be-currency-input [label]="'inventory.purchase.other_costs'" formControlName="other_costs"></be-currency-input>
+    </div>
+  </nz-card>
+</nz-spin>

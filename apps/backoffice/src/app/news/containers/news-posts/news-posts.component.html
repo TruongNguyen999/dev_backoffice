@@ -1,0 +1,73 @@
+<div class="buttons">
+  <button nz-button nzType="primary" nzBlock type="submit" [routerLink]="['create']">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    {{ 'news.create_post' | transloco }}
+  </button>
+</div>
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            formControlName="search_text"
+            nz-input
+            [placeholder]="'crm_search_placeholder' | transloco"
+            type="text"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+
+    </div>
+
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-select-filter beNewsCategories formControlName="categories"
+                            label="news.category" placeHolder="all"></be-select-filter>
+          <be-date-range formControlName="dateRange" [label]="'period'"></be-date-range>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table>
+
+<ng-template #renderCellAction tableCellDef let-data let-row="row" let-col="col">
+  <div class="action-container">
+    <i nz-icon nzType="edit" nzTheme="outline" class="icon" [routerLink]="['create', row['id']]"></i>
+    <i nz-icon nzType="delete" nzTheme="outline" class="icon" (click)="onDeletePost(row['id'])"></i>
+  </div>
+</ng-template>
+
+<ng-template #renderCellImage tableCellDef let-data let-row="row" let-col="col">
+  <img *ngIf="row['image']" [src]="row['image']" alt="img" height="80" width="80">
+</ng-template>
+
+<ng-template #renderCellStatus tableCellDef let-data let-row="row" let-col="col">
+  <div class="status-container {{row['status']}}">
+    {{ row['status'] | titlecase  }}
+  </div>
+</ng-template>

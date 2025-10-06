@@ -1,0 +1,17 @@
+<table class="product-info-grid">
+
+  <tbody>
+  <tr>
+    <td>{{ 'product_name' | transloco }}</td>
+    <td>{{ product?.name }}</td>
+  </tr>
+  <tr>
+    <td>{{ 'sku_barcode' | transloco }}</td>
+    <td>{{ product?.barcode }}</td>
+  </tr>
+
+  <ng-content></ng-content>
+
+  </tbody>
+
+</table>

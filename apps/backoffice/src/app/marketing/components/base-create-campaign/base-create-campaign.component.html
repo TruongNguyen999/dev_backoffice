@@ -1,0 +1,71 @@
+<nz-spin [nzSpinning]="isLoading">
+  <form class="create-campaign" [formGroup]="formGroup">
+    <nz-steps [nzCurrent]="currentStep" nzProgressDot>
+      <nz-step [nzTitle]="'marketing.overview' | transloco"></nz-step>
+      <nz-step
+        *ngIf="type === CAMPAIGN_TYPES.MANUAL"
+        [nzTitle]="'marketing.target' | transloco"
+      ></nz-step>
+      <nz-step [nzTitle]="'marketing.preview_confirm' | transloco"></nz-step>
+    </nz-steps>
+
+    <br />
+    <div *ngIf="currentStep === CREATE_CAMPAIGN_STEPS.OVERVIEW">
+      <be-overview-create-campaign
+        [formGroup]="formGroup"
+      ></be-overview-create-campaign>
+    </div>
+    <div
+      [hidden]="
+        currentStep !== CREATE_CAMPAIGN_STEPS.TARGET ||
+        type === CAMPAIGN_TYPES.AUTO
+      "
+    >
+      <be-target-create-campaign
+        [formGroup]="formGroup"
+      ></be-target-create-campaign>
+    </div>
+    <!-- <div *ngIf="currentStep === CREATE_CAMPAIGN_STEPS.CHANNEL">
+    <be-channel-create-campaign [formGroup]="formGroup"></be-channel-create-campaign>
+  </div> -->
+    <div *ngIf="currentStep === CREATE_CAMPAIGN_STEPS.PREVIEW">
+      <be-preview-confirm-create-campaign
+        [formGroup]="formGroup"
+      ></be-preview-confirm-create-campaign>
+    </div>
+
+    <div class="actions">
+      <div>
+        <button
+          nz-button
+          nzShape="round"
+          (click)="$event.preventDefault(); onBack()"
+        >
+          {{ 'marketing.back' | transloco }}
+        </button>
+      </div>
+      <div class="actions-right">
+        <button
+          *ngIf="status.value === PROMOTION_STATUS.DRAFT"
+          nz-button
+          nzShape="round"
+          (click)="$event.preventDefault(); onSaveDraft()"
+        >
+          {{ 'marketing.save_draft' | transloco }}
+        </button>
+        <button
+          nz-button
+          nzType="primary"
+          nzShape="round"
+          (click)="$event.preventDefault(); onNext()"
+        >
+          {{
+            (currentStep !== CREATE_CAMPAIGN_STEPS.PREVIEW
+              ? 'marketing.next'
+              : 'marketing.save') | transloco
+          }}
+        </button>
+      </div>
+    </div>
+  </form>
+</nz-spin>

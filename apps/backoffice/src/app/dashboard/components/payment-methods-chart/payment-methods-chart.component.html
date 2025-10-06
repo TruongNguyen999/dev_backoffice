@@ -1,0 +1,19 @@
+<nz-spin [nzSpinning]="context.loading$ | async">
+  <nz-card
+      [nzTitle]="'payment_methods' | transloco"
+      [nzBordered]="true">
+
+    <div *ngIf="!context.noData; else empty">
+      <be-pie-chart
+          [name]="'revenue' | transloco"
+          [data]="pieData"
+          tooltipDataFormatter="decimal">
+      </be-pie-chart>
+    </div>
+
+  </nz-card>
+</nz-spin>
+
+<ng-template #empty>
+  <nz-empty></nz-empty>
+</ng-template>

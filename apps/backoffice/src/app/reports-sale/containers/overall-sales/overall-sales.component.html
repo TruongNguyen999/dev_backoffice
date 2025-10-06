@@ -1,0 +1,198 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container"></div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="siteGroup"></be-hierarchy-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-time-range [control]="timeRange"></be-time-range>
+          <div></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">{{ 'view' | transloco }}</button>
+      <be-export (excelExport)="onPressExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]="gridDataSet"
+    [isLoading]="isLoading"
+    #beGrid
+    [rowTotal]="rowTotal"
+    [pageIndex]="state.page"
+    [totalRows]="totalRows"
+    [reportId]="reportId"
+    [showIndex]="true"
+    [sortDirection]="state.sortDirection"
+    [sortField]="state.sortField"
+    (onPageIndexChange)="onPageChange($event)"
+    (onSortChange)="onSort($event)"
+  >
+    <be-col header="site_group" key="site_group_name" [sortable]="true"></be-col>
+    <be-col header="location" key="site_name" [sortable]="true"></be-col>
+    <be-col header="no_of_order" key="no_of_orders" [sortable]="true">
+      <ng-template beGridCellTemplate let-row let-col="col">
+        <a *ngIf="row['site_id']" [routerLink]="['/reports/sale/history']" [queryParams]="{
+          sites: row['site_id'],
+          from: state.from,
+          to: state.to,
+          from_time: state.fromTime,
+          to_time: state.toTime,
+          status: ORDER_STATUS_EXCLUDE_LAY_BY
+        }">
+          {{ row['no_of_orders']  }}
+        </a>
+      </ng-template>
+    </be-col>
+    <be-col header="total_revenue" key="revenue" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="percent_revenue" key="revenue_percent" [type]="REPORT_COLUMN_TYPES.PERCENT" [sortable]="true">
+    </be-col>
+    <be-col header="net" key="net" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="no_of_return_items" key="returned_quantity" [sortable]="true">
+      <ng-template beGridCellTemplate let-row let-col="col">
+        <a *ngIf="row['site_id']" [routerLink]="['/reports/sale/return-sales/', row['site_id']]"
+           [queryParams]="searchParams()">
+          {{ row['returned_quantity']  }}
+        </a>
+      </ng-template>
+    </be-col>
+    <be-col header="total_return" key="returned_revenue" [type]="REPORT_COLUMN_TYPES.NUMBER" [sortable]="true">
+    </be-col>
+    <be-col header="total_discount" key="discount" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="total_surcharge" key="surcharge" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="total_taxes" key="tax" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="total_coupon" key="discount_coupon" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="total_reward_discount" key="discount_reward" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="sold_products" key="sold_product_quantity" [sortable]="true">
+      <ng-template beGridCellTemplate let-row let-col="col">
+        <ng-container
+          [ngTemplateOutlet]="renderCellByType"
+          [ngTemplateOutletContext]="{
+            $implicit: row,
+            type: 'product',
+            key: col.key
+          }">
+        </ng-container>
+      </ng-template>
+    </be-col>
+    <be-col header="sold_products_revenue" key="sold_product_revenue" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="sold_services" key="sold_service_quantity" [sortable]="true">
+      <ng-template beGridCellTemplate let-row let-col="col">
+        <ng-container
+          [ngTemplateOutlet]="renderCellByType"
+          [ngTemplateOutletContext]="{
+            $implicit: row,
+            type: 'service',
+            key: col.key
+          }">
+        </ng-container>
+      </ng-template>
+    </be-col>
+    <be-col header="sold_services_revenue" key="sold_service_revenue" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="sold_package" key="sold_package_quantity" [sortable]="true">
+      <ng-template beGridCellTemplate let-row let-col="col">
+        <ng-container
+          [ngTemplateOutlet]="renderCellByType"
+          [ngTemplateOutletContext]="{
+            $implicit: row,
+            type: 'package',
+            key: col.key
+          }">
+        </ng-container>
+      </ng-template>
+    </be-col>
+    <be-col header="sold_package_revenue" key="sold_package_revenue" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="sold_option_groups" key="sold_option_group_quantity" [sortable]="true">
+      <ng-template beGridCellTemplate let-row let-col="col">
+        <ng-container
+          [ngTemplateOutlet]="renderCellByType"
+          [ngTemplateOutletContext]="{
+            $implicit: row,
+            type: 'option_group',
+            key: col.key
+          }">
+        </ng-container>
+      </ng-template>
+    </be-col>
+    <be-col header="sold_option_groups_revenue" key="sold_option_group_revenue" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="sold_giftcard" key="sold_giftcard_quantity" [sortable]="true">
+      <ng-template beGridCellTemplate let-row let-col="col">
+        <ng-container
+          [ngTemplateOutlet]="renderCellByType"
+          [ngTemplateOutletContext]="{
+            $implicit: row,
+            type: 'giftcard',
+            key: col.key
+          }">
+        </ng-container>
+      </ng-template>
+    </be-col>
+    <be-col header="sold_giftcard_revenue" key="sold_giftcard_revenue" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="sold_vouchers" key="sold_voucher_quantity" [sortable]="true">
+      <ng-template beGridCellTemplate let-row let-col="col">
+        <ng-container
+          [ngTemplateOutlet]="renderCellByType"
+          [ngTemplateOutletContext]="{
+            $implicit: row,
+            type: 'voucher',
+            key: col.key
+          }">
+        </ng-container>
+      </ng-template>
+    </be-col>
+    <be-col header="sold_vouchers_revenue" key="sold_voucher_revenue" [type]="REPORT_COLUMN_TYPES.CURRENCY" [sortable]="true">
+    </be-col>
+    <be-col header="sold_topup" key="sold_topup_quantity" [sortable]="true">
+      <ng-template beGridCellTemplate let-row let-col="col">
+        <ng-container
+          [ngTemplateOutlet]="renderCellByType"
+          [ngTemplateOutletContext]="{
+            $implicit: row,
+            type: 'topup',
+            key: col.key
+          }">
+        </ng-container>
+      </ng-template>
+    </be-col>
+    <be-col header="applied_reward" key="no_of_orders_applied_reward" [type]="REPORT_COLUMN_TYPES.NUMBER" [sortable]="true">
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>
+
+<ng-template #renderCellByType tableCellDef let-row let-type="type" let-key="key">
+  <a *ngIf="row['site_id']" [routerLink]="['/reports/sale/sales-by-location/site/', row['site_id'], type]"
+     [queryParams]="{
+        from: state.from,
+        to: state.to,
+        from_time: state.fromTime,
+        to_time: state.toTime
+     }">
+    {{ row[key] }}
+  </a>
+</ng-template>
+

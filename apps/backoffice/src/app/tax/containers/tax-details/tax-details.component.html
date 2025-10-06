@@ -1,0 +1,48 @@
+<nz-spin [nzSpinning]="isLoading">
+  <div class="tax-detail-container">
+    <nz-card [nzTitle]="'Danh mục hàng hóa trong kho ' + (taxName || taxId || 'Unknown [Chi nhánh]')" class="mb-3">
+      <div *ngIf="taxItems.length === 0" class="no-data-message">
+        No products available. Check console for details.
+      </div>
+      <nz-table #basicTable [nzData]="taxItems" [nzPageSize]="10" [nzShowPagination]="true" [nzFrontPagination]="false">
+        <thead>
+          <tr>
+            <th nzShowSort nzSortKey="stt">STT</th>
+            <th nzShowSort nzSortKey="code">Mã SP</th>
+            <th nzShowSort nzSortKey="name">Tên SP</th>
+            <th nzShowSort nzSortKey="quantity">Tồn kho</th>
+            <th nzShowSort nzSortKey="slDangDatNcc">SL đang đặt NCC</th>
+            <th nzShowSort nzSortKey="slDaDat">SL khách đặt</th>
+            <th nzShowSort nzSortKey="tonKhoToiThieu">Tồn kho tối thiểu</th>
+            <th nzShowSort nzSortKey="duyTriTon">Duy trì tồn</th>
+            <th nzShowSort nzSortKey="lotDate">Lot/Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of basicTable.data; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ item.code }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.slDangDatNcc }}</td>
+            <td>{{ item.slDaDat }}</td>
+            <td>{{ item.tonKhoToiThieu }}</td>
+            <td>{{ item.duyTriTon }}</td>
+            <td>{{ item.lotDate }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+      <div class="pagination-info" *ngIf="taxItems?.length">
+        {{ basicTable._startIndex + 1 | number:'1.0-0' }} - {{ basicTable._endIndex | number:'1.0-0' }} của {{ taxItems.length }} bản ghi
+      </div>
+    </nz-card>
+  </div>
+</nz-spin>
+
+<style>
+.no-data-message {
+  color: #999;
+  text-align: center;
+  padding: 20px;
+}
+</style>

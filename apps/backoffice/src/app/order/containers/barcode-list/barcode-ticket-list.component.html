@@ -1,0 +1,59 @@
+<div class="barcode">
+  <div class="header-row">
+    <h3>Danh sách in mã vạch</h3>
+  </div>
+  <br />
+  <div class="filter-row">
+    <div class="search-box">
+      <i nz-icon nzType="search"></i>
+      <input nz-input placeholder="Tìm kiếm theo ghi chú..." [(ngModel)]="searchKeyword" (ngModelChange)="onSearch()" />
+    </div>
+    <nz-select [(ngModel)]="selectedFilter" (ngModelChange)="onFilterChange()" style="width: 200px;">
+      <nz-option *ngFor="let filter of filterOptions" [nzValue]="filter.value" [nzLabel]="filter.label"></nz-option>
+    </nz-select>
+
+    <!-- Thời gian bắt đầu -->
+    <nz-date-picker [(ngModel)]="startDateValue" (ngModelChange)="onDateChange()"
+      [nzFormat]="'yyyy-MM-dd'"></nz-date-picker>
+
+    <!-- Thời gian kết thúc -->
+    <nz-date-picker [(ngModel)]="endDateValue" (ngModelChange)="onDateChange()"
+      [nzFormat]="'yyyy-MM-dd'"></nz-date-picker>
+    <nz-select class="filter-select" nzPlaceHolder="Trạng thái barcode" [(ngModel)]="selectedStatus"
+      (ngModelChange)="onFilterChange()">
+      <nz-option nzValue="active" nzLabel="Hoạt động"></nz-option>
+      <nz-option nzValue="inactive" nzLabel="Không hoạt động"></nz-option>
+    </nz-select>
+    <button nz-button nzType="default" class="clear-filter-btn" (click)="onClearFilters()">
+      <i nz-icon nzType="filter"></i> Xoá bộ lọc
+    </button>
+    <button nz-button nzType="primary" (click)="openCreateModal()">
+      + Thêm in barcode
+    </button>
+  </div>
+  <br />
+  <!-- Bảng dữ liệu -->
+  <nz-spin [nzSpinning]="isLoading">
+    <nz-table [nzData]="rows" [nzBordered]="true" [nzPageSize]="pageSize" [nzTotal]="total" [nzPageIndex]="pageIndex"
+      [nzShowPagination]="true" [nzFrontPagination]="false" (nzPageIndexChange)="onPageChange($event)">
+      <thead>
+        <tr>
+          <th>{{ 'stt' | transloco }}</th>
+          <th>Người lập</th>
+          <th>Ngày lập</th>
+          <th>Ghi chú</th>
+          <th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ticket of rows; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ ticket.created_by_employee_id }}</td>
+          <td>{{ ticket.createdAt | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ ticket.note }}</td>
+          <td>{{ ticket.status }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-spin>
+</div>

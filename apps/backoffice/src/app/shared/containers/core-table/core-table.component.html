@@ -1,0 +1,55 @@
+<ng-container *ngIf="wrapInCard; else noWrap">
+  <nz-card [nzBordered]="true">
+    <ng-container [ngTemplateOutlet]="table"></ng-container>
+  </nz-card>
+</ng-container>
+
+<ng-template #noWrap>
+  <ng-container [ngTemplateOutlet]="table"></ng-container>
+</ng-template>
+
+<ng-template #table>
+  <be-table-container
+    [titleTemplate]="titleTemplate"
+    [title]="title"
+    [allColumns]="allColumnsToBind"
+    [dynamicColumns]="dynamicColumns"
+    [rows]="rows"
+    [rowTotal]="rowTotal"
+    [totalText]="'total' | transloco"
+    [isLoading]="isLoading"
+    [isOptimisticUpdate]="isOptimisticUpdate"
+    [pageSizeOptions]="pageSizeOptions"
+    [pageSize]="pageSize"
+    [showCheckbox]="showCheckbox"
+    [labels]="labels"
+    [isBordered]="isBordered"
+    [page]="page"
+    [numberOfRows]="numberOfRows"
+    [size]="size"
+    [useFrontPagination]="useFrontPagination"
+    [isTreeData]="isTreeData"
+    [treeRows]="treeRows"
+    [isShowSizeChanger]="isShowSizeChanger"
+    [showIndex]="showIndex"
+    [indexHeaderTemplate]="indexHeaderTemplateToBind"
+    (selectAll)="selectAll.emit($event)"
+    (fetchData)="fetchData.emit($event)"
+    (columnsOrderChanged)="onColumnsOrderChanged($event)"
+    (resetColumnSettings)="onResetColumnSettings()"
+    (pageSizeChange)="pageSizeChange.emit($event)"
+    (checkedChange)="checkedChange.emit($event)"
+  ></be-table-container>
+</ng-template>
+
+<ng-template #defaultHeaderTmp>
+  {{ 'index_header' | transloco }}
+</ng-template>
+
+<ng-template #headerCheckboxTmp>
+  <label nz-checkbox 
+         [(ngModel)]="isHeaderChecked" 
+         [nzIndeterminate]="isHeaderIndeterminate"
+         (ngModelChange)="onHeaderCheckboxChange($event)">
+  </label>
+</ng-template>

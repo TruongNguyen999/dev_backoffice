@@ -1,0 +1,24 @@
+table.table.group-table {
+
+  thead tr th {
+    border-top: none;
+    border-bottom: none;
+  }
+
+  tbody tr.group-header {
+    td {
+      padding: 0.25rem 0.75rem;
+      border-top: none;
+      background-color: $be-light-grey;
+
+      text-transform: uppercase;
+      font-weight: bold;
+      font-size: 80%;
+    }
+  }
+
+  tbody tr.group-first-row td {
+    border-top: none;
+  }
+
+}

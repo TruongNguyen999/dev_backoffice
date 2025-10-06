@@ -1,0 +1,49 @@
+<div class="bkav-envoice-form-wrapper">
+  <div class="bkav-form" *ngFor="let item of rows">
+    <div class="form-group">
+      <label>Mã số thuế <span class="required">*</span></label>
+      <input
+        nz-input
+        [disabled]="true"
+        [(ngModel)]="item.taxCode"
+        placeholder="Nhập mã số thuế"
+      />
+    </div>
+    <div class="form-group">
+      <label>Cấu hình</label>
+      <nz-select [(ngModel)]="item.taxCode" placeholder="Chọn cấu hình">
+        <nz-option
+          [nzDisabled]="true"
+          [nzValue]="item.taxCode"
+          [nzLabel]="'bkav - ' + item.taxCode"
+        ></nz-option>
+      </nz-select>
+    </div>
+
+    <div class="form-group">
+      <label>Mẫu hóa đơn</label>
+      <nz-select [(ngModel)]="item.templateCode" placeholder="Chọn mẫu HĐ">
+        <nz-option
+          [nzDisabled]="true"
+          [nzValue]="item.templateCode"
+          [nzLabel]="item.templateCode"
+        ></nz-option>
+      </nz-select>
+    </div>
+
+    <div class="form-group">
+      <label>Ký hiệu hóa đơn</label>
+      <nz-select [(ngModel)]="item.serialNo" placeholder="Chọn ký hiệu">
+        <nz-option
+          [nzDisabled]="true"
+          [nzValue]="item.serialNo"
+          [nzLabel]="item.serialNo"
+        ></nz-option>
+      </nz-select>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button nz-button nzType="primary" (click)="onSave()">Lưu</button>
+  </div>
+</div>

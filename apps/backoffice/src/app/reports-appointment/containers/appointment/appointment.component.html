@@ -1,0 +1,68 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <nz-input-group [nzSuffix]="suffixIconSearch">
+            <input type="text" nz-input [formControl]="name" [placeholder]="
+            ['customer' | transloco, 'booking_no' | transloco].join(' / ')
+          " />
+          </nz-input-group>
+          <ng-template #suffixIconSearch>
+            <i nz-icon nzType="search"></i>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-date-range label="start_time" [formControl]="dateRange" [freeSelect]="true"></be-date-range>
+          <be-date-range label="created_at" [formControl]="createdAtRange" [freeSelect]="true"></be-date-range>
+        </div>
+        <div class="filters">
+          <be-product-category-suggestion [control]="categories"></be-product-category-suggestion>
+          <be-product-suggestion formControlName="products"></be-product-suggestion>
+          <be-suggestion-filter beTags [formControl]="tags" label="hash_tags" placeHolder="hash_tags_placeholder">
+          </be-suggestion-filter>
+        </div>
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="sites"></be-hierarchy-filter>
+          <be-booking-status-filter [control]="status"></be-booking-status-filter>
+          <be-customer-group-suggestion [control]="groups"></be-customer-group-suggestion>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-nested-table 
+  [parentColumns]="parentColumns" 
+  [childrenColumns]="childrenColumns" 
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [numberOfRows]="numberOfRows" 
+  [isLoading]="isLoading" 
+  [reportId]="reportId"  
+  (fetchData)="fetchData($event)">
+</be-core-nested-table>
+
+<ng-template #renderCellStatus tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ ('booking.status.' + data) | transloco }}
+  </ng-container>
+</ng-template>
+
+<ng-template #customerTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['customer_id']" [routerLink]="['/customers/d/', row['customer_id']]">
+    {{ row['customer_name'] }}
+  </a>
+</ng-template>

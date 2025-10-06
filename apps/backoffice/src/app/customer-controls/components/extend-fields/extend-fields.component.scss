@@ -1,0 +1,19 @@
+.form-title {
+  background: rgba(221, 221, 221, 0.3);
+  padding: 0 24px;
+  height: 32px;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.customer-form-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 15px;
+  margin-bottom: 15px;
+  padding: 0 24px;
+}

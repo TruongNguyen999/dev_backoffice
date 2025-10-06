@@ -1,0 +1,8 @@
+<be-cashbook-form
+  saveButton="update"
+  [disabled]="isFormDisabled"
+  [cashbook]="cashbook"
+  [isSaving]="isUpdating"
+  (save)="onSaveClick($event)"
+  (cancel)="onCancelClick()"
+></be-cashbook-form>

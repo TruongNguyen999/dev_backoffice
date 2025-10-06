@@ -1,0 +1,67 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="sites"></be-hierarchy-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card *ngIf="refData">
+  <div>
+    <strong>{{ 'total' | transloco }}: </strong>
+    {{ refData._amount | i18nCurrency }}
+  </div>
+  <br />
+  <div class="summary-info">
+    <div *ngFor="let item of this.summaryLine">
+      <strong>{{item.name}}: </strong>
+      {{ item.amount | i18nCurrency }}
+    </div>
+  </div>
+</nz-card>
+<br />
+
+<be-core-table
+  [allColumns]="allColumns"
+  [dynamicColumns]="dynamicColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="null"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="fetchData($event)"
+></be-core-table>
+
+<ng-template #locationTmp tableCellDef let-data let-row="row" let-col="col">
+  <a
+    *ngIf="row['_site_id']"
+    [routerLink]="'/reports/payments/history'"
+    [queryParams]="{ sites: row['_site_id'], from: this.rangeParams[0], to: this.rangeParams[1] }"
+  >
+    {{ row['_site_name'] }}
+  </a>
+</ng-template>
+
+<ng-template #methodTmp tableCellDef let-data let-row="row" let-col="col">
+  <a
+    *ngIf="col?.meta?.isDynamic"
+    [routerLink]="'/reports/payments/history'"
+    [queryParams]="{ sites: row['_site_id'], payment_methods : col['key'], from: getDateRange()[0], to: getDateRange()[1] }"
+  >
+    {{ row[col['key']] | i18nCurrency }}
+  </a>
+</ng-template>

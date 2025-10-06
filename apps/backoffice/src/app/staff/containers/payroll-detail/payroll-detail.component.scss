@@ -1,0 +1,46 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 20px;
+}
+
+.payroll-footer {
+  padding: 12px 20px;
+  background: rgba(221, 221, 221, 0.3);
+  margin-top: 16px;
+
+  .secondary-text {
+    font-weight: 500;
+    line-height: 19px;
+
+    color: #1F1E4D;
+  }
+
+  .primary-text {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 21px;
+
+    color: #FC287A;
+  }
+}
+
+.total-container {
+  border-top: 1px solid #DDDDDD;
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+.commission-report-container {
+  margin-top: 16px;
+}
+
+.commission-name {
+  background: #1792CC;
+  padding: 10px 16px;
+  font-weight: 500;
+  line-height: 19px;
+  margin-top: 6px;
+
+  color: #fff;
+}

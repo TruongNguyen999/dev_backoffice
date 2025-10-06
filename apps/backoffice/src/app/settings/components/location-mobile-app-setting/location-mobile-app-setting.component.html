@@ -1,0 +1,41 @@
+<form [formGroup]="formGroup" class="container" (ngSubmit)="onSubmit()">
+  <nz-card [nzTitle]="'location.setting_banner' | transloco">
+    <div class="content-container">
+      <div class="row no-margin-top">
+        <div>
+          {{'location.banner' | transloco}}
+        </div>
+        <nz-spin [nzSpinning]="isUploading">
+          <nz-upload [nzBeforeUpload]="beforeUploadBanner" [nzShowUploadList]="false" nzFileType="image/png,image/jpeg,image/jpg,image/webp">
+            <button nz-button type="button">
+              <i nz-icon nzType="upload"></i>
+              <span>{{"online_booking.click_to_upload" | transloco}}</span>
+            </button>
+          </nz-upload>
+          <div class="best-resolution">{{"location.best_banner_resolution" | transloco}}</div>
+        </nz-spin>
+      </div>
+
+      <div class="row">
+        <div></div>
+        <div class="banner-container">
+          <div *ngFor="let banner of banners.controls; index as i">
+            <div>
+              <img alt="example" [src]="banner.value" [height]="200*9/16" width="200" />
+            </div>
+            <div class="banner-footer">
+              <i nz-icon nzType="delete" nzTheme="outline" (click)="onDeleteBanner(i)"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nz-card>
+
+  <div class="actions">
+    <button nz-button nzShape="round" nzType="primary" routerLink="/settings/location" [nzLoading]="isSubmitting">{{ 'cancel' | transloco }}</button>
+    <button nz-button nzShape="round" nzType="primary" class="save-btn" type="submit" [nzLoading]="isSubmitting">
+      {{ 'online_booking.save_changes' | transloco }}
+    </button>
+  </div>
+</form>

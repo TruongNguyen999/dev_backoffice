@@ -1,0 +1,60 @@
+<div class="row align-items-center mb-3">
+  <!-- Bên trái: Tiêu đề -->
+  <div class="col-12 col-md-12">
+    <h5 class="mb-0">{{ 'inventory.order.summary_order_product' | transloco }}: {{ product_name }}</h5>
+  </div>
+</div>
+
+<nz-card class="mb-3">
+  <be-flat-table-v2 [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" [pageIndex]="page" [pageSize]="limit" [reportId]="reportId"
+    [showIndex]="true" (onPageIndexChange)="onPageChange($event)">
+    <be-col header="order_no" key="order_code">
+      <ng-template beGridCellTemplate let-row>
+        {{ row['order_code'] }}
+      </ng-template>
+    </be-col>
+    <be-col header="suppliers" key="supplier_name">
+      <ng-template beGridCellTemplate let-row>
+        {{ row['supplier_name'] }}
+      </ng-template>
+    </be-col>
+    <be-col header="online_orders.order_status" key="status">
+      <ng-template beGridCellTemplate let-row>
+        <span [ngClass]="getStatusClass(row.status)">
+          {{ getStatusName(row.status) | transloco }}
+        </span>
+      </ng-template>
+    </be-col>
+
+    <be-col header="inventory.order.summary_total_dat" key="quantity_ordered">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.quantity_ordered | i18nDecimal}}
+      </ng-template>
+    </be-col>
+    <be-col header="inventory.order.summary_total_danhap" key="quantity_received" style="width: 150px">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.quantity_received | i18nDecimal}}
+      </ng-template>
+    </be-col>
+    <be-col header="inventory.order.summary_total_chonhap" key="quantity_waiting" style="width: 150px">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.quantity_waiting | i18nDecimal}}
+      </ng-template>
+    </be-col>
+    <be-col header="inventory.order.summary_total_chuanhap" key="quantity_not_received" style="width: 150px">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.quantity_not_received | i18nDecimal}}
+      </ng-template>
+    </be-col>
+    <be-col header="inventory.order.ngay_nhan_hang_du_kien" key="last_received_date" style="width: 150px">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.last_received_date | i18nDate}}
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>
+
+
+<button nz-button nzType="primary" type="button" nzBlock (click)="backOrderSummary()">
+  {{ 'back' | transloco }}
+</button>

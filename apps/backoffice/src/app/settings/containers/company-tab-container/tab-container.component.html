@@ -1,0 +1,17 @@
+<nz-tabset [nzSelectedIndex]="tabIndex">
+  <nz-tab [nzTitle]="'online_booking' | transloco">
+    <be-online-booking></be-online-booking>
+  </nz-tab>
+
+  <nz-tab [nzTitle]="'mobile_app' | transloco">
+    <be-mobile-app></be-mobile-app>
+  </nz-tab>
+
+  <nz-tab [nzTitle]="'connect_3rdparty' | transloco">
+    <be-connect-third-party></be-connect-third-party>
+  </nz-tab>
+
+  <nz-tab [nzTitle]="'reports' | transloco">
+    <be-report-settings></be-report-settings>
+  </nz-tab>
+</nz-tabset>

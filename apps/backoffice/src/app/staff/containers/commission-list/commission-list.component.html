@@ -1,0 +1,32 @@
+<nz-card>
+  <div class="buttons,create-view">
+    <button nz-button nzType="primary" routerLink="/staff/commission/create">
+      <i nz-icon nzType="plus" nzTheme="outline"></i>
+      Add new
+    </button>
+  </div>
+  <be-flat-table-v2 [dataSet]="this.reportResult ? this.reportResult.rows : []" [isLoading]="isLoading"
+    [totalRows]="this.reportResult ? this.reportResult.meta.no_of_rows : 0" #beGrid [withConfigColumns]="false"
+    [reportId]="reportId" [pageIndex]="state.page" [showIndex]="true" (onPageIndexChange)="onPageChange($event)">
+    <be-col header="commission.plan_name" key="plan_name">
+    </be-col>
+    <be-col header="commission.apply_on" key="apply_on">
+    </be-col>
+    <be-col header="commission.number_of_staff" key="number_of_staff">
+      <ng-template beGridCellTemplate let-item>
+        <ng-container>
+          <span class="col-number">{{item.number_of_staff}}</span>
+        </ng-container>
+      </ng-template>
+    </be-col>
+    <be-col header="action" key="action">
+      <ng-template beGridCellTemplate let-row>
+        <ng-container>
+          <!-- this function is not implemented yet. so just comment this line -->
+          <!-- <button class="assign-staff" nz-button nzShape="round">Assign staffs</button> -->
+          <button class="view" nz-button nzShape="round" [routerLink]="['detail', row.id]">View</button>
+        </ng-container>
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

@@ -1,0 +1,41 @@
+.template-wrap {
+  width: 100%;
+  font-size: 10px;
+  .icons {
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: auto 1fr auto;
+    grid-gap: 5px;
+    .icon-left {
+      text-align: left;
+    }
+    .icon-right {
+      text-align: right;
+    }
+  }
+  .tags {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.quick-info-template {
+  .subject {
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr 1fr;
+    .booking_no {
+      text-align: left;
+    }
+    .customer_name {
+      text-align: right;
+      font-weight: bold;
+    }
+  }
+  .actions {
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr;
+  }
+}

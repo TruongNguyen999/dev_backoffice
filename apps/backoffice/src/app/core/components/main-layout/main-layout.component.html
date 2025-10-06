@@ -1,0 +1,138 @@
+<nz-layout class="app-layout">
+  <nz-sider
+    class="menu-sidebar purple-bg"
+    nzCollapsible
+    nzWidth="17rem"
+    nzBreakpoint="md"
+    nzTheme="light"
+    [(nzCollapsed)]="isCollapsed"
+    [nzTrigger]="null"
+  >
+    <div class="logo margin-logo">
+      <ng-container
+        [ngTemplateOutlet]="isCollapsed ? finVietSmall : finVietLogoFull"
+      ></ng-container>
+    </div>
+    <be-side-nav [menus]="menus" [isCollapsed]="isCollapsed" *ngIf="isLoading"></be-side-nav>
+  </nz-sider>
+
+  <nz-layout class="overflow-hidden lightgrey-bg">
+    <nz-header>
+      <div class="app-header">
+        <div class="left">
+          <span
+            class="text-purple header-trigger"
+            (click)="isCollapsed = !isCollapsed"
+          >
+            <i
+              class="trigger"
+              nz-icon
+              [nzType]="isCollapsed ? 'menu' : 'menu'"
+            ></i>
+          </span>
+          <div class="breadcrumb-wrapper">
+            <nz-breadcrumb>
+              <nz-breadcrumb-item *ngIf="!crumb || crumb.label !== 'home'">
+                <a routerLink="/">{{ 'home' | transloco }}</a>
+              </nz-breadcrumb-item>
+              <nz-breadcrumb-item *ngFor="let crumb of breadcrumb">
+                <a *ngIf="crumb.link" [routerLink]="crumb.link">
+                  {{ crumb.label | transloco }}
+                </a>
+                <span *ngIf="!crumb.link">{{ crumb.label | transloco }}</span>
+              </nz-breadcrumb-item>
+            </nz-breadcrumb>
+          </div>
+        </div>
+
+        <div
+          *ngIf="context.user$ | async as user"
+          class="user"
+          nz-popover
+          nzPopoverTrigger="click"
+          nzPlacement="bottomRight"
+          [nzPopoverContent]="profileTemplate"
+        >
+          <div
+            class="profile-picture"
+            [ngStyle]="getProfileImage(user.photo)"
+          ></div>
+          <span class="header-item">
+            {{ user.name }}
+          </span>
+          <span class="splash">|</span>
+        </div>
+
+        <div
+          class="language cursor-pointer d-flex align-items-center"
+          #languagePopover
+          nz-popover
+          nzPopoverTrigger="click"
+          nzPopoverPlacement="bottomRight"
+          [nzPopoverContent]="languageListTemplate"
+        >
+          <span class="header-item">
+            {{ languageNames[currentLang] }}
+          </span>
+          <!-- <i nz-icon nzType="down"></i> -->
+        </div>
+      </div>
+    </nz-header>
+    <nz-content class="overflow-auto">
+      <div class="inner-content">
+        <router-outlet></router-outlet>
+        <div class="content-padding"></div>
+      </div>
+    </nz-content>
+  </nz-layout>
+</nz-layout>
+
+<ng-template #profileTemplate>
+  <a class="unset-color" routerLink="/account_information">
+    <div class="profile-popup-item">
+      <i class="pr-1" nz-icon nzType="user"></i>
+      <span>{{ 'account_information' | transloco }}</span>
+    </div>
+  </a>
+  <!-- <a class="unset-color" routerLink="/user-profile">
+    <div class="profile-popup-item">
+      <i class="pr-1" nz-icon nzType="profile"></i>
+      <span>{{ 'profile' | transloco }}</span>
+    </div>
+  </a> -->
+  <a class="unset-color" (click)="changePassword()">
+    <div class="profile-popup-item">
+      <i class="pr-1" nz-icon nzType="key"></i>
+      <span>{{ 'change_password' | transloco }}</span>
+    </div>
+  </a>
+  <a class="unset-color" (click)="signOut()">
+    <div class="profile-popup-item text-danger">
+      <i class="pr-1" nz-icon nzType="logout"></i>
+      <span>{{ 'logout' | transloco }}</span>
+    </div>
+  </a>
+</ng-template>
+
+<ng-template #languageListTemplate>
+  <div
+    class="language-name cursor-pointer"
+    *ngFor="let keyValue of languageNames | keyvalue"
+    [class.active]="keyValue.key === currentLang"
+    (click)="changeLanguage($any(keyValue.key))"
+  >
+    {{ keyValue.value }}
+  </div>
+</ng-template>
+
+<ng-template #finVietLogoFull>
+  <div class="small">
+    <img src="assets/img/finviet_logo_small.png" alt="Finviet Logo" />
+  </div>
+</ng-template>
+
+<ng-template #finVietSmall>
+  <div>
+    <img src="assets/img/finviet_logo_small.png" alt="Finviet Logo" />
+  </div>
+</ng-template>

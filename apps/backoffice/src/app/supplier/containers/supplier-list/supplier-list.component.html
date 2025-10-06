@@ -1,0 +1,87 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="container-fluid filter-container">
+        <div class="row g-3">
+          <div class="col-md-6 filter-container p-0">
+            <nz-input-group [nzSuffix]="suffixIconSearch">
+              <input type="text" nz-input formControlName="searchText"
+                [placeholder]="'Tên/Mã nhà cung cấp' | transloco" />
+            </nz-input-group>
+            <ng-template #suffixIconSearch>
+              <i nz-icon nzType="search"></i>
+            </ng-template>
+          </div>
+          <div class="col-md-3">
+            <be-site-hierarchy-filter formControlName="sites" class="w-100"></be-site-hierarchy-filter>
+          </div>
+          <div class="col-md-3 p-0">
+            <be-select-filter beActiveStatus formControlName="active" mode="single" placeHolder="all_status"
+              class="w-100"></be-select-filter>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'search' | transloco }}
+      </button>
+      <button nz-button nzType="primary" nzBlock type="button" (click)="openCreateOrEditModal()">
+        + Thêm mới
+      </button>
+      <button nz-button nzType="primary" nzBlock type="submit">
+        Xuất dữ liệu
+      </button>
+    </div>
+  </form>
+</nz-card>
+<nz-card>
+  <be-flat-table-v2 [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" #beGrid
+    [pageIndex]="state.page" [reportId]="reportId" [showIndex]="true" (onPageIndexChange)="onPageChange($event)">
+    <be-col header="Mã NCC" key="code">
+      <ng-template beGridCellTemplate let-row>
+        <a href="javascript:void(0)" (click)="onSupplierDetail(row)">
+          {{ row.code }}
+        </a>
+      </ng-template>
+    </be-col>
+    <be-col header="Tên NCC" key="name"></be-col>
+    <be-col header="Email" key="email"></be-col>
+    <be-col header="Số đơn hàng" key="total_orders">
+      <ng-template beGridCellTemplate let-row>
+        {{ formatNumber(row.total_orders || 0) }}
+      </ng-template>
+    </be-col>
+    <be-col header="Thành tiền mua hàng" key="total_purchase_value">
+      <ng-template beGridCellTemplate let-row>
+        {{ formatNumber(row.total_purchase_value || 0) }}
+      </ng-template>
+    </be-col>
+    <be-col header="Công nợ" key="total_debt">
+      <ng-template beGridCellTemplate let-row>
+        {{ formatNumber(row.total_debt || 0) }}
+      </ng-template>
+    </be-col>
+    <be-col header="Số điện thoại" key="phone"></be-col>
+    <be-col header="Địa chỉ" key="address"></be-col>
+    <be-col header="Hoạt động" key="active">
+      <ng-template beGridCellTemplate let-row>
+        <nz-switch [ngModel]="row.active" (ngModelChange)="onSupplierActiveChange(row, $event)">
+        </nz-switch>
+      </ng-template>
+    </be-col>
+    <be-col header="Đặt hàng" key="actions">
+      <ng-template beGridCellTemplate let-row>
+        <ng-container>
+          <button nz-button nzType="primary" nzSize="small" nzShape="circle" (click)="onRestoreOrder(row)">
+            <i nz-icon nzType="shopping-cart"></i>
+          </button>
+
+          <button nz-button nzType="primary" nzSize="small" nzShape="circle" (click)="removeSupplier($event)">
+            <i nz-icon nzType="delete"></i>
+          </button>
+        </ng-container>
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

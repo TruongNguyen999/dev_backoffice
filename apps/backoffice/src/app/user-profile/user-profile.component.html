@@ -1,0 +1,220 @@
+<div class="breadcrumb-container">
+  <nz-breadcrumb>
+    <nz-breadcrumb-item>
+      <i nz-icon nzType="home" nzTheme="outline"></i>
+    </nz-breadcrumb-item>
+    <nz-breadcrumb-item>
+      <a>{{ 'user_profile_page_title' | transloco }}</a>
+    </nz-breadcrumb-item>
+  </nz-breadcrumb>
+</div>
+<div class="filter-line">
+  <div class="filter-container">
+    <div class="filter-grid">
+      <h2 class="page-title">{{ 'user_profile_page_title' | transloco }}</h2>
+    </div>
+  </div>
+</div>
+<nz-spin [nzSpinning]="loading">
+  <nz-card>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters-special">
+          <div class="user-container bg-grey">
+            <div class="avatar-container">
+              <img *ngIf="!showDefaultAvatar" class="avatar" [src]=" userLogin.photo_url" alt="User's Avatar" />
+              <img *ngIf="showDefaultAvatar" class="avatar" [src]="defaultAvatar" alt="User's Avatar" />
+            </div>
+            <div class="contact-container">
+              <h3>Contact</h3>
+              <ul class="contact">
+                <li>
+                  <i class="contact-icon" nz-icon nzType="user"
+                    nzTheme="outline"></i><span>{{ userLogin.display_name }}</span>
+                </li>
+                <li>
+                  <i class="contact-icon" nz-icon nzType="phone"
+                    nzTheme="outline"></i><span>{{ userLogin.mobile_phone }}</span>
+                </li>
+                <li>
+                  <i class="contact-icon" nz-icon nzType="mail" nzTheme="outline"></i><span>{{ userLogin.email }}</span>
+                </li>
+                <li>
+                  <i class="contact-icon" nz-icon nzType="environment"
+                    nzTheme="outline"></i><span>{{ userLogin.street_address }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="user-container">
+            <div class="user-tag-container bo-overflow">
+              <!-- form control -->
+              <form novalidate (ngSubmit)="onSubmit()" [formGroup]="rfUserProfile"
+                class="row justify-content-md-center">
+                <div class="col-md-12">
+                  <div class="form-group row user-tag-part">
+                    <h3 class="part-title">
+                      <i nz-icon nzType="idcard" nzTheme="outline"></i>{{ 'basic_information' | transloco }}
+                    </h3>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'last_name' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="last-name-input" formControlName="last_name">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'mid_name' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="mid-name-input" formControlName="mid_name">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'first_name' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="first-name-input" formControlName="first_name">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'display_name' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="-input" formControlName="display_name">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'email_address' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input readonly class="form-control" type="text" id="email-input" formControlName="email">
+                    </div>
+                  </div>
+                  <div class="form-group row user-tag-part">
+                    <h3 class="part-title">
+                      <i nz-icon nzType="phone" nzTheme="outline"></i>{{ 'contact-information' | transloco }}
+                    </h3>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'mobile_phone' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="mobile-phone-input" formControlName="mobile_phone">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'home_phone' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="home-phone-input" formControlName="home_phone">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'work_phone' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input
+                        nz-input
+                        class="form-control"
+                        type="text"
+                        id="workphone-input"
+                        formControlName="work_phone"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'first_address' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="street-address-input" formControlName="street_address">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'second_address' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="address-line2-input" formControlName="address_line2">
+                    </div>
+                  </div>
+                  <div class="form-group row user-tag-part">
+                    <h3 class="part-title">
+                      <i nz-icon nzType="user-add" nzTheme="outline"></i>{{ 'more_information' | transloco }}
+                    </h3>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'locality' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="suburb-input" formControlName="suburb">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'city' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="city-input" formControlName="city">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'state' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="state-input" formControlName="state">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'postcode' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="postcode-input" formControlName="postcode">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'pin_required' | transloco }}
+                    </label>
+                    <div class="col-10">
+                        <nz-switch id="pin-required-input" formControlName="pin_required"></nz-switch>
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="example-text-input" class="col-2 col-form-label">
+                      {{ 'access_pin' | transloco }}
+                    </label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="pos-pin-input" formControlName="pos_pin">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <div class="col-10 offset-2">
+                      <button nz-button class="save-btn" nzType="primary" type="submit">{{ 'save' | transloco }}</button>
+                      <button nz-button nzType="default" type="button" (click)="resetForm()">{{ 'reset' | transloco }}</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+              <!-- end form control -->
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nz-card>
+</nz-spin>

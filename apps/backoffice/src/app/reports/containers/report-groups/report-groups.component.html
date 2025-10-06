@@ -1,0 +1,228 @@
+<div class="report-groups-grid">
+  <!-- <div class="report-group">
+    <nz-card nzBordered [nzTitle]="'sale' | transloco" [nzLoading]="isLoading">
+      <div>
+       
+        <a routerLink="/reports/sale/sales-by-location">
+          {{ 'sales_by_location' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/sale/sales-by-product-type">
+          {{ 'sales_by_product_type' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/sale/voided-sales">
+          {{ 'voided_sales' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="addons.package">
+        <a routerLink="/reports/sale/package-usage">
+          {{ 'package_usage_history_by_sale_date' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="addons.package">
+        <a routerLink="/reports/sale/package-redeem-history">
+          {{ 'package_usage_history_by_used_date' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="addons.onaccount || addons.layby">
+        <a routerLink="/reports/sale/onhold-sales">
+          {{ 'reports_onhold_sales' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/sale/by-customer">
+          {{ 'sales-by-customer' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/sale/history">
+          {{ 'sales-history' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/sale/by-adjustment-program">
+          {{ 'sales_by_adjustment_program' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/sale/by-interval">
+          {{ 'sales_by_interval' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/sale/by-category">
+          {{ 'sales_by_category' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/sale/sales-by-staff">
+          {{ 'sales_by_staff' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/sale/service-by-staff">
+          {{ 'service_by_staff' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/sale/service-by-customer">
+          {{ 'service_by_customer' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+    
+    <nz-card nzBordered [nzTitle]="'payments' | transloco" [nzLoading]="isLoading">
+      <div>
+        <a routerLink="/reports/payments/overall">
+          {{ 'payments-overall' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/payments/history">
+          {{ 'payments-history' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+  </div> -->
+
+  <div class="report-group">
+
+    <!-- <nz-card *ngIf="addons.giftcard || addons.voucher" nzBordered [nzTitle]="'gift_cards_and_loyalty' | transloco" [nzLoading]="isLoading">
+      <div *ngIf="addons.giftcard">
+        <a routerLink="/reports/gift-card/gc-history">
+          {{ 'gift_card_history' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="addons.giftcard">
+        <a routerLink="/reports/gift-card/my-gift-card-at-my-store">
+          {{ 'my-gift-card-at-my-store' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="addons.giftcard">
+        <a routerLink="/reports/gift-card/my-gift-card-at-other-stores-overall">
+          {{ 'my-gift-card-at-other-stores-overall' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="addons.giftcard">
+        <a routerLink="/reports/gift-card/other-gift-card-at-my-store-overall">
+          {{ 'other-gift-card-at-my-store-overall' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="addons.giftcard">
+        <a routerLink="/reports/gift-card/my-gift-card-at-other-stores-detail">
+          {{ 'my-gift-card-at-other-stores-detail' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="addons.giftcard">
+        <a routerLink="/reports/gift-card/other-gift-card-at-my-store-detail">
+          {{ 'other-gift-card-at-my-store-detail' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="addons.voucher">
+        <a routerLink="/reports/vouchers">
+          {{ 'voucher_history' | transloco }}
+        </a>
+      </div>
+    </nz-card> -->
+
+    <!-- <nz-card nzBordered [nzTitle]="'finance' | transloco" [nzLoading]="isLoading">
+      <div>
+        <a routerLink="/reports/cash-movement">
+          {{ 'cash_movement.report' | transloco }}
+        </a>
+      </div>
+    </nz-card> -->
+
+    <nz-card nzBordered [nzTitle]="'inventory' | transloco" [nzLoading]="isLoading">
+      <!-- <div>
+
+        <a routerLink="/reports/inventory/inventory-report">
+          {{ 'inventory_report' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/inventory/usage-report-by-product">
+          {{ 'usage_report_by_product' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/inventory/usage-report-by-ingredient">
+          {{ 'usage_report_by_ingredient' | transloco }}
+        </a>
+      </div> -->
+      <div>
+        <a routerLink="/reports/inventory/inventory-stock-report">
+          {{ 'inventory_stock_report' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports-end-day">
+          {{ 'detailed_import_export_report' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/inventory/detailed-import-export">
+          {{ 'detailed_import_export_report' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/inventory/import-export-stock">
+          {{ 'import_export_stock_report' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/inventory/export-by-date">
+          {{ 'export_by_date_report' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/inventory/warehouse-transfer-report-by-date">
+          {{ 'reports_inventory.warehouse_transfer_report_by_date' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/inventory/detailed-import-export-by-transaction">
+          {{ 'reports_inventory.detailed_import_export_by_transaction_report' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/inventory/inventory-adjustment-difference">
+          {{ 'reports_inventory.inventory_adjustment_difference_report' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+  </div>
+
+  <!-- <div class="report-group">
+    <nz-card nzBordered [nzTitle]="'other' | transloco" [nzLoading]="isLoading">
+      <div *ngIf="addons.booking">
+        <a routerLink="/reports/appointment/reports">
+          {{ 'appointment_report' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/staff-activities">
+          {{ 'staff_activities' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/reports/customer-care-activities">
+          {{ 'customer_care_activities.title' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink='/reports/orders/online'>
+          {{ 'online_orders.title' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink='/reports/api-logs'>
+          {{ 'api_logs.title' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+  </div> -->
+</div>

@@ -1,0 +1,230 @@
+<div class="grid-container">
+  <nz-card class="mb-3 be-card">
+    <div class="card-body-container">
+      <form [formGroup]="productGroupForm" (ngSubmit)="onSubmit()">
+        <div class="breadcrumb-header">
+          <span class="breadcrumb-back" (click)="onBack()">
+            <i nz-icon nzType="arrow-left"></i>
+            {{ 'industry_product_group.list' | transloco }}
+          </span>
+          <div class="header-actions">
+            <button
+              nz-button
+              nzType="primary"
+              type="submit"
+              [nzLoading]="isLoading"
+            >
+              {{ 'save' | transloco }}
+            </button>
+          </div>
+        </div>
+        <div class="grid-main-line">
+          <!-- Thông tin chung -->
+          <div class="left-section">
+            <h6 class="section-title mb-3">
+              {{ 'industry_product_group.general_info' | transloco }}
+            </h6>
+
+            <!-- Mã nhóm hàng -->
+            <div class="form-group mb-3">
+              <label class="form-label required">
+                {{ 'industry_product_group.code' | transloco }}
+              </label>
+              <input
+                nz-input
+                formControlName="code"
+                [placeholder]="'industry_product_group.code' | transloco"
+                [class.error]="
+                  codeControl && codeControl.invalid && codeControl.touched
+                "
+              />
+              <div
+                *ngIf="
+                  codeControl && codeControl.invalid && codeControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="codeControl.hasError('required')"
+                  >Mã nhóm hàng là bắt buộc</span
+                >
+              </div>
+            </div>
+
+            <!-- Tên nhóm hàng -->
+            <div class="form-group mb-3">
+              <label class="form-label required">
+                {{ 'industry_product_group.name' | transloco }}
+              </label>
+              <input
+                nz-input
+                formControlName="name"
+                [placeholder]="'industry_product_group.name' | transloco"
+                [class.error]="
+                  nameControl && nameControl.invalid && nameControl.touched
+                "
+              />
+              <div
+                *ngIf="
+                  nameControl && nameControl.invalid && nameControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="nameControl.hasError('required')"
+                  >Tên nhóm hàng là bắt buộc</span
+                >
+              </div>
+            </div>
+
+            <!-- Lĩnh vực kinh doanh -->
+            <div class="form-group mb-3">
+              <label class="form-label required">
+                {{ 'industry_product_group.business_field' | transloco }}
+              </label>
+              <nz-select
+                formControlName="business_field"
+                [nzPlaceHolder]="
+                  'industry_product_group.select_business_field' | transloco
+                "
+                class="w-100"
+                nzAllowClear
+                nzShowSearch
+                [class.error]="
+                  businessFieldControl &&
+                  businessFieldControl.invalid &&
+                  businessFieldControl.touched
+                "
+              >
+                <nz-option
+                  *ngFor="let option of businessFieldOptions"
+                  [nzValue]="option.key"
+                  [nzLabel]="option.label"
+                >
+                </nz-option>
+              </nz-select>
+              <div
+                *ngIf="
+                  businessFieldControl &&
+                  businessFieldControl.invalid &&
+                  businessFieldControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="businessFieldControl.hasError('required')"
+                  >Lĩnh vực kinh doanh là bắt buộc</span
+                >
+              </div>
+            </div>
+
+            <!-- Tên nhóm hàng cha -->
+            <div class="form-group mb-3">
+              <label class="form-label">
+                {{ 'industry_product_group.parent' | transloco }}
+              </label>
+              <nz-select
+                formControlName="parent_id"
+                [nzPlaceHolder]="
+                  'industry_product_group.select_parent' | transloco
+                "
+                class="w-100"
+                nzAllowClear
+                nzShowSearch
+                [nzFilterOption]="nzFilterOption"
+              >
+                <nz-option
+                  *ngFor="let option of parentGroupOptions"
+                  [nzValue]="option.key"
+                  [nzLabel]="option.name"
+                >
+                </nz-option>
+              </nz-select>
+            </div>
+
+            <!-- Hình ảnh -->
+            <div class="form-group mb-3">
+              <label class="form-label">
+                {{ 'image' | transloco }}
+              </label>
+              <div class="upload-container">
+                <!-- Preview images -->
+                <div
+                  class="upload-scroll-wrapper"
+                  *ngIf="imagePreviews.length > 0"
+                >
+                  <div
+                    class="preview-image-wrapper"
+                    *ngFor="let preview of imagePreviews; let i = index"
+                  >
+                    <img
+                      [src]="preview | fullImageUrl"
+                      class="preview-image"
+                      (click)="openPreview(preview)"
+                      alt="Preview"
+                    />
+                    <button
+                      class="delete-btn"
+                      (click)="removeImage(i)"
+                      type="button"
+                    >
+                      <i nz-icon nzType="close"></i>
+                    </button>
+                  </div>
+
+                  <!-- Nút upload -->
+                  <nz-upload
+                    [nzBeforeUpload]="beforeUploadImage"
+                    [nzShowUploadList]="false"
+                    [nzMultiple]="true"
+                    nzListType="picture-card"
+                    nzFileType="image/png,image/jpeg,image/jpg,image/webp"
+                    class="upload-box"
+                    *ngIf="imagePreviews.length < maxFiles"
+                  >
+                    <i nz-icon nzType="plus"></i>
+                    <div class="ant-upload-text">Upload</div>
+                  </nz-upload>
+                </div>
+
+                <!-- Upload area khi chưa có ảnh -->
+                <div *ngIf="imagePreviews.length === 0" class="upload-area">
+                  <nz-upload
+                    nzType="drag"
+                    [nzBeforeUpload]="beforeUploadImage"
+                    [nzShowUploadList]="false"
+                    [nzMultiple]="true"
+                    [nzAccept]="'image/*'"
+                    class="upload-drag-area"
+                  >
+                    <p class="ant-upload-drag-icon">
+                      <i nz-icon nzType="inbox"></i>
+                    </p>
+                    <p class="ant-upload-text">
+                      {{ 'click_or_drag_image' | transloco }}
+                    </p>
+                    <p class="ant-upload-hint">
+                      {{ 'image_support_hint' | transloco }} (Tối đa
+                      {{ maxFiles }} ảnh, mỗi ảnh ≤ 5MB)
+                    </p>
+                  </nz-upload>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </nz-card>
+
+  <!-- Image Preview Modal -->
+  <nz-modal
+    [(nzVisible)]="previewVisible"
+    (nzOnCancel)="previewVisible = false"
+    [nzFooter]="null"
+    nzWidth="800px"
+  >
+    <img
+      [src]="previewImage | fullImageUrl"
+      style="width: 100%; height: auto;"
+      alt="Preview"
+    />
+  </nz-modal>
+</div>

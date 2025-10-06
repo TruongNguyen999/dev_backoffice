@@ -1,0 +1,69 @@
+<nz-spin [nzSpinning]="isLoading">
+  <form [formGroup]="activityForm" (ngSubmit)="onSubmit()">
+    <div style="font-size: 1.2rem"><strong>{{ 'crm.log_activity' | transloco }}</strong></div>
+    <br />
+    <div class="log-activity-form-row">
+      <div class="log-activity-form-label">{{ 'crm.log_activity.activity' | transloco }}</div>
+      <div><be-select-filter beCrmActivities formControlName="type" mode="single" placeHolder="crm.log_activity.activity"></be-select-filter></div>
+      <div>
+        <div *ngIf="type.value === ACTIVITY_TYPES.CALL" class="log-activity-form-type-call">
+          <be-select-filter beCrmActivityDurations formControlName="duration" mode="single" placeHolder="select_duration" [allowClear]="false"></be-select-filter>
+          <be-select-filter beCrmActivityOutComes formControlName="call_out" mode="single" placeHolder="select_an_outcome" [allowClear]="false"></be-select-filter>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="type.value === ACTIVITY_TYPES.SOCIAL" class="log-activity-form-row">
+      <div class="log-activity-form-label">{{ 'crm.log_activity.channel' | transloco }}</div>
+      <be-suggestion-filter beCrmChannels formControlName="channel" mode="single" placeHolder="crm.log_activity.channel" [pendingValue]="pendingValueChannel"></be-suggestion-filter>
+      <div><button nz-button nzType="primary" nzShape="circle" (click)="$event.preventDefault(); this.visibleAddChannel = true;"><i nz-icon nzType="plus" nzTheme="outline"></i></button></div>
+    </div>
+    <div class="log-activity-form-row">
+      <div class="log-activity-form-label">{{ 'crm.log_activity.time' | transloco }}</div>
+      <div><be-date-time formControlName="actual_date_time" [label]="null"></be-date-time></div>
+      <div></div>
+    </div>
+    <div class="log-activity-form-row">
+      <div class="log-activity-form-label">
+        <div style="display: inline-block">
+          {{ 'crm.log_activity.title' | transloco }}
+          <span *ngIf="title.touched && title.getError('required')" class="text-danger">*</span>
+        </div>
+      </div>
+      <div>
+        <input type="text" nz-input formControlName="title" [placeholder]="'crm.log_activity.title' | transloco"/>
+      </div>
+      <div></div>
+    </div>
+    <div class="log-activity-form-row">
+      <div style="font-weight: bold">{{ 'crm.log_activity.discussion' | transloco }}</div>
+      <div><textarea rows="4" type="text" nz-input formControlName="discussion" [placeholder]="'crm.log_activity.discussion' | transloco"></textarea></div>
+      <div></div>
+    </div>
+    <div class="log-activity-form-row">
+      <div class="log-activity-form-label">{{ 'crm.log_activity.next_action' | transloco }}</div>
+      <be-suggestion-filter beCrmNextActions formControlName="next_action" mode="single" placeHolder="crm.log_activity.next_action" [pendingValue]="pendingValueNextAction"></be-suggestion-filter>
+      <div><button nz-button nzType="primary" nzShape="circle" (click)="$event.preventDefault(); this.visibleAddNextAction = true;"><i nz-icon nzType="plus" nzTheme="outline"></i></button></div>
+    </div>
+    <div class="log-activity-form-row">
+      <div></div>
+      <div class="log-activity-form-actions">
+        <button nz-button nzShape="round" (click)="$event.preventDefault(); onCancel();">{{ 'cancel' | transloco }}</button>
+        <button nz-button nzType="primary" nzShape="round" type="submit">{{ 'save' | transloco }}</button>
+      </div>
+      <div></div>
+    </div>
+  </form>
+</nz-spin>
+
+<be-crm-create-next-action
+  [visible]="visibleAddNextAction"
+  (cancel)="this.visibleAddNextAction = false;"
+  (ok)="onDoneNextAction($event)"
+></be-crm-create-next-action>
+
+<be-crm-create-channel
+  [visible]="visibleAddChannel"
+  (cancel)="this.visibleAddChannel = false;"
+  (ok)="onDoneChannel($event)"
+></be-crm-create-channel>
+

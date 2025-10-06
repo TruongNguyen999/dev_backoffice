@@ -1,0 +1,6 @@
+.package-item {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: auto 1fr auto;
+  grid-gap: 15px;
+}

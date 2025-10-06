@@ -1,0 +1,68 @@
+<div class="brand-table">
+  <div class="filters">
+    <input nz-input placeholder="Tìm kiếm (tên thương hiệu,số điện thoại, người đại diện...)"
+      [(ngModel)]="searchKeyword" class="search-input" (ngModelChange)="onSearch()" />
+
+    <nz-select nzPlaceHolder="Lọc theo doanh nghiệp" [(ngModel)]="selectedBusiness" (ngModelChange)="onFilterChange()"
+      nzAllowClear class="business-select">
+      <nz-option *ngFor="let business of businessList" [nzValue]="business.id" [nzLabel]="business.name"></nz-option>
+    </nz-select>
+
+    <nz-select nzPlaceHolder="Lọc theo trạng thái" [(ngModel)]="selectedStatus" (ngModelChange)="onFilterChange()"
+      nzAllowClear class="status-select">
+      <nz-option *ngFor="let status of StatusList" [nzValue]="status.value" [nzLabel]="status.name"></nz-option>
+    </nz-select>
+  </div>
+
+  <div class="table-container">
+    <nz-spin [nzSpinning]="isLoading">
+      <nz-table [nzData]="rows" [nzBordered]="true" [nzPageSize]="pageSize" [nzTotal]="total" [nzPageIndex]="pageIndex"
+        [nzShowPagination]="true" [nzFrontPagination]="false" [nzPageSizeOptions]="[10, 20, 50, 100]"
+        (nzPageIndexChange)="onPageChange($event)" (nzPageSizeChange)="onPageSizeChange($event)">
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Tên thương hiệu</th>
+            <th>Địa chỉ</th>
+            <th>Tên doanh nghiệp</th>
+            <th>Số điện thoại</th>
+            <th>Tên miền phụ</th>
+            <th>Người đại diện</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of rows; let i = index">
+            <td>{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+            <td class="site-name">
+              <a href="/site-group/detail/{{ item.id }}">{{ item.name }}</a>
+            </td>
+            <td class="business-name">{{ item.address }}</td>
+            <td class="address">{{ item.businessName }}</td>
+            <td class="phone">{{ item.phone }}</td>
+            <td class="subdomain">
+              <a>{{ item.subDomain }}</a>
+            </td>
+            <td class="representative">{{ item.representative }}</td>
+            <td class="status">
+              <span [ngClass]="{
+                  'status-active': item.status === 'active',
+                  'status-inactive': item.status === 'inactive',
+                  'status-pending': item.status === 'pending',
+                  'status-suspended': item.status === 'suspended'
+                }">
+                {{ formatStatus(item.status) }}
+              </span>
+            </td>
+            <td class="actions">
+              <i class="cursor-pointer" nz-icon [nzType]="item.active ? 'lock' : 'unlock'" [class.active]="item.active"
+                (click)="updateStatus(item)">
+              </i>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-spin>
+  </div>
+</div>

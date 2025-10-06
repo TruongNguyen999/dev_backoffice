@@ -1,0 +1,5 @@
+<div [formGroup]="formGroup" class="expiry-on-container">
+  <div class="justify-center"><nz-switch formControlName="expiry_on_enabled"></nz-switch></div>
+  <span class="justify-center">{{ 'marketing.expiry_on' | transloco }}</span>
+  <be-date-picker *ngIf="expiry_on_enabled.value" formControlName="expiry_on" [freeSelect]="true"></be-date-picker>
+</div>

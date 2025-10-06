@@ -1,0 +1,17 @@
+.reports-control-header {
+  margin-bottom: 16px;
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+.report-filter {
+  margin-bottom: 16px;
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    align-items: center;
+  }
+}

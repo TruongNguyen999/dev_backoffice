@@ -1,0 +1,33 @@
+.site-create-container {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .nz-form-item {
+    margin-bottom: 16px;
+  }
+
+  .nz-form-label {
+    text-align: right;
+  }
+
+  .filter-select {
+    width: 100%;
+  }
+
+  .nz-form-control {
+    display: flex;
+    align-items: center;
+  }
+
+  button {
+    margin-right: 8px;
+  }
+}

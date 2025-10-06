@@ -1,0 +1,6 @@
+.table-title {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 80px 250px;
+  grid-gap: 15px;
+}

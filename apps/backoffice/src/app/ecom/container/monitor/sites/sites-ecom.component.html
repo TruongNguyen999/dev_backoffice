@@ -1,0 +1,128 @@
+<div class="product-ecom">
+  <h2>Theo dõi đồng bộ chi nhánh ECOM</h2>
+
+  <!-- <nz-card nzTitle="Thông tin công ty" [nzBordered]="false" class="company-info-card">
+    <nz-table [nzData]="companyInfo ? [companyInfo] : []" [nzBordered]="true" [nzShowPagination]="false"
+      [nzLoading]="loading">
+      <thead>
+        <tr>
+          <th>ID công ty</th>
+          <th>ID ECOM</th>
+          <th>Tên công ty</th>
+          <th>Địa chỉ</th>
+          <th>Số điện thoại</th>
+          <th>Email</th>
+          <th>Trạng thái trên ECOM</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let company of companyInfo ? [companyInfo] : []">
+          <td>
+            {{ company.company_id }}
+            <button nz-button nzType="text" nz-tooltip nzTooltipTitle="Sao chép ID công ty"
+              (click)="copyToClipboard(companyInfo.company_id, 'ID công ty')">
+              <i nz-icon nzType="copy"></i>
+            </button>
+          </td>
+          <td>{{ company.ecom_id }}</td>
+          <td>{{ company.name }}</td>
+          <td>{{ company.address }}</td>
+          <td>{{ company.contact_phone }}</td>
+          <td>{{ company.contact_email }}</td>
+          <td>
+            <span [ngClass]="{
+                'tag-success': company.posStatus === 'Đã đồng bộ',
+                'tag-warning': company.posStatus.startsWith('Chưa đồng bộ')
+              }">
+              {{ company.posStatus }}
+            </span>
+          </td>
+          <td class="action-buttons">
+            <button nz-button nzType="text" nz-tooltip nzTooltipTitle="Chỉnh sửa đồng bộ ECOM"
+              (click)="onEditCompany(company)">
+              <i nz-icon nzType="edit"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card> -->
+  <!-- <br /> -->
+  <div class="filter-box">
+    <div class="search-box">
+      <i nz-icon nzType="search"></i>
+      <input nz-input [(ngModel)]="searchKeyword" (ngModelChange)="onSearch()"
+        placeholder="Tìm theo tên chi nhánh..." />
+    </div>
+  </div>
+
+  <nz-card nzTitle="Danh sách chi nhánh đồng bộ" [nzBordered]="false">
+    <nz-table [nzData]="rows" [nzBordered]="true" [nzPageSize]="pageSize" [nzTotal]="total" [nzPageIndex]="pageIndex"
+      [nzShowPagination]="true" [nzFrontPagination]="false" (nzPageIndexChange)="onPageChange($event)"
+      [nzLoading]="loading">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>ID chi nhánh</th>
+          <th>ID ecom</th>
+          <th>Tên chi nhánh</th>
+          <th>Người đại diện</th>
+          <th>Trạng thái trên ECO POS</th>
+          <th>Trạng thái trên ECOM</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let site of rows; let i = index">
+          <td>{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td>
+            {{ site.site_id }}
+            <button nz-button nzType="text" nz-tooltip nzTooltipTitle="Sao chép ID công ty"
+              (click)="copyToClipboard(site.site_id, 'ID công ty')">
+              <i nz-icon nzType="copy"></i>
+            </button>
+          </td>
+          <td>{{ site.id_ecom }}</td>
+          <td>{{ site.name }}</td>
+          <td>{{ site.employee }}</td>
+          <td>
+            <span [ngClass]="
+                site.status === 'Không hoạt động' ? 'tag-error' : 'tag-success'
+              ">
+              {{ site.status }}
+            </span>
+          </td>
+          <td>
+            <span [ngClass]="{
+                'tag-success': site.posStatus === 'Đã đồng bộ',
+                'tag-warning': site.posStatus.startsWith('Chưa đồng bộ')
+              }">
+              {{ site.posStatus }}
+            </span>
+          </td>
+          <td class="action-buttons">
+            <button nz-button nzType="text" nz-tooltip nzTooltipTitle="Chỉnh sửa đồng bộ ECOM" (click)="onEdit(site)">
+              <i nz-icon nzType="edit"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+  <nz-modal [(nzVisible)]="isCompanyModalVisible" nzTitle="Chỉnh sửa ID ECOM công ty" (nzOnCancel)="handleModalCancel()"
+    (nzOnOk)="handleCompanyModalOk()">
+    <form [formGroup]="editFormOfCompany">
+      <label>ID ECOM:</label>
+      <input nz-input formControlName="ecom_id" type="number" placeholder="Nhập ID ECOM mới" />
+    </form>
+  </nz-modal>
+
+  <nz-modal [(nzVisible)]="isSiteModalVisible" nzTitle="Chỉnh sửa ID ECOM chi nhánh" (nzOnCancel)="handleModalCancel()"
+    (nzOnOk)="handleSiteModalOk()">
+    <form [formGroup]="editFormOfSites">
+      <label>ID ECOM:</label>
+      <input nz-input formControlName="id_ecom" placeholder="Nhập ID ECOM mới" />
+    </form>
+  </nz-modal>
+</div>

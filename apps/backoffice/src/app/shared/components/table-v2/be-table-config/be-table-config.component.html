@@ -1,0 +1,9 @@
+<nz-modal [(nzVisible)]="isVisible" [nzTitle]="'table_config' | transloco" [nzFooter]="modalFooter" (nzOnCancel)="onClose.emit()">
+  <bo-dual-box [leftOptions]="hidedColBox" [rightOptions]="visibleColBox" #dualBox></bo-dual-box>
+</nz-modal>
+
+<ng-template #modalFooter>
+  <button nz-button nzType="default" (click)="onClose.emit()">{{'cancel' | transloco}}</button>
+  <button nz-button nzType="sub-danger" (click)="openResetConfirmDialog()">{{'reset' | transloco}}</button>
+  <button nz-button nzType="primary" (click)="onSubmitConfig()">OK</button>
+</ng-template>

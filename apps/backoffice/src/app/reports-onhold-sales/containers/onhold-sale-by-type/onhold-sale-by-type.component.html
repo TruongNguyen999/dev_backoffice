@@ -1,0 +1,38 @@
+<div class="be-filters">
+  <div class="filter-line">
+    <div>
+      <button nz-button nzType="primary" (click)="goBack()"><i nz-icon nzType="left"></i>{{ 'back' | transloco }}</button>
+    </div>
+    <div class="form-actions">
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </div>
+</div>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isTreeData]="true"
+  [treeRows]="rows"
+  [rowTotal]="rowTotal"
+  [isLoading]="isLoading"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [isShowSizeChanger]="false"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+  (pageSizeChange)="onPageSizeChange($event)"
+></be-core-table>
+
+<ng-template #renderCellSaleTime tableCellDef let-data let-row="row" let-col="col">
+  <span *ngIf="!row['__is_parent__']">
+    {{ row[col['propName']]  |  i18nDate:'pp' }}
+  </span>
+</ng-template>
+
+<ng-template #saleNoTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['_id']" [routerLink]="[SaleDetailUrl, row['_id']]">
+    {{ row['_sale_no'] }}
+  </a>
+</ng-template>

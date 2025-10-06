@@ -1,0 +1,44 @@
+<nz-modal
+  [nzVisible]="isVisible"
+  [nzTitle]="(isEdit ? 'integration.edit_product' :'inventory.add_new_product') | transloco"
+  [nzOkText]="(isEdit ? 'update' :'add') | transloco"
+  (nzOnOk)="onSubmit()"
+  (nzOnCancel)="onCancel.emit()"
+  [nzOkLoading]="isLoading"
+  [nzCancelLoading]="isLoading"
+  (nzAfterClose)="onAfterClose.emit()"
+>
+  <div [formGroup]="editProductPriceForm">
+    <div class="form-row">
+      <div>{{'products' | transloco}}</div>
+      <div class="margin-bottom">
+        <be-suggestion-filter
+          mode='single'
+          beProducts4Sale formControlName='product_id'
+          placeHolder='products_placeholder'
+        ></be-suggestion-filter>
+        <!-- <be-product-select
+          beProducts4Sale
+          formControlName="product_id"
+          placeHolder="products_placeholder"
+        ></be-product-select> -->
+      </div>
+    </div>
+    <!-- <div class='form-row'>
+      <div>{{'price_list.price_before_tax' | transloco}}</div>
+      <be-number-input formControlName="price_before_tax"></be-number-input>
+    </div>
+    <div class='form-row'>
+      <div>{{'price_list.tax_value' | transloco}}</div>
+      <be-number-input formControlName="tax_value"></be-number-input>
+    </div> -->
+    <div class="form-row">
+      <div>{{'price' | transloco}}</div>
+      <be-currency-input formControlName="price"></be-currency-input>
+    </div>
+    <div class="form-row">
+      <div>{{'notes' | transloco}}</div>
+      <be-text-area formControlName="notes" label="notes"></be-text-area>
+    </div>
+  </div>
+</nz-modal>

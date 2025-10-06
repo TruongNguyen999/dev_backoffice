@@ -1,0 +1,144 @@
+<ng-container [formGroup]="formGroup">
+  <nz-card class="mb-3 be-card" [nzTitle]="'marketing.campaign' | transloco">
+    <div class="form-row" *ngIf="type.value === CAMPAIGN_TYPES.AUTO">
+      <div class="title-center">{{ 'customer_group' | transloco }}</div>
+      <be-select-filter
+        [label]="null"
+        beCustomerGroups
+        formControlName="groups"
+        mode="multiple"
+        placeHolder="all_groups"
+      ></be-select-filter>
+      <div></div>
+    </div>
+    <div class="form-row">
+      <div class="title-center">{{ 'marketing.name' | transloco }}</div>
+      <div>
+        <input
+          nz-input
+          formControlName="name"
+          [placeholder]="'marketing.name' | transloco"
+        />
+        <div
+          *ngIf="name.touched && name.getError('required')"
+          class="text-danger"
+        >
+          {{ 'errors.required' | transloco }}
+        </div>
+      </div>
+      <be-expiry-on
+        *ngIf="type.value === CAMPAIGN_TYPES.MANUAL"
+        [formGroup]="formGroup"
+      ></be-expiry-on>
+      <be-expiry-after
+        *ngIf="type.value === CAMPAIGN_TYPES.AUTO"
+        [formGroup]="formGroup"
+      ></be-expiry-after>
+    </div>
+    <div class="form-row">
+      <div class="title-center">{{ 'marketing.location' | transloco }}</div>
+      <be-hierarchy-filter
+        formControlName="discount_for_sites"
+        [label]="null"
+      ></be-hierarchy-filter>
+      <div></div>
+    </div>
+    <div class="form-row">
+      <div class="title-center">
+        {{ 'marketing.campaign_type' | transloco }}
+      </div>
+      <div>
+        <be-select-filter
+          beCampaignTypes
+          formControlName="campaign_type"
+          [label]="null"
+          mode="single"
+          placeHolder="marketing.campaign_type"
+          [allowClear]="false"
+        ></be-select-filter>
+
+        <nz-alert
+          class="mt-1"
+          *ngIf="
+            !!campaign_type.value &&
+            campaign_type.value !== MARKETING_CAMPAIGN_TYPES.CUSTOM
+          "
+          nzType="warning"
+          [nzMessage]="'marketing.warning_campaign_type' | transloco"
+        ></nz-alert>
+      </div>
+      <div></div>
+    </div>
+    <div
+      *ngIf="campaign_type.value === MARKETING_CAMPAIGN_TYPES.SERVICE"
+      class="form-row"
+    >
+      <div class="title-center">{{ 'service' | transloco }}</div>
+      <be-suggestion-filter
+        beProducts
+        formControlName="product_id"
+        [label]="null"
+        mode="single"
+        placeHolder="schedule.detail.select_services"
+        [pendingValue]="pendingValue"
+      ></be-suggestion-filter>
+    </div>
+    <div
+      *ngIf="
+        [
+          MARKETING_CAMPAIGN_TYPES.DISCOUNT,
+          MARKETING_CAMPAIGN_TYPES.VOUCHER
+        ].includes(campaign_type.value)
+      "
+      class="form-row"
+    >
+      <div class="title-center">{{ 'marketing.discount' | transloco }}</div>
+      <nz-input-number
+        formControlName="discount_value"
+        nzMin="0"
+        [nzMax]="
+          campaign_type.value === MARKETING_CAMPAIGN_TYPES.DISCOUNT &&
+          discount_type.value === DISCOUNT_TYPES.PERCENT
+            ? 100
+            : undefined
+        "
+      ></nz-input-number>
+      <be-discount-types
+        *ngIf="campaign_type.value === MARKETING_CAMPAIGN_TYPES.DISCOUNT"
+        formControlName="discount_type"
+      ></be-discount-types>
+    </div>
+  </nz-card>
+  <ng-container *ngIf="type.value === CAMPAIGN_TYPES.AUTO">
+    <br />
+    <nz-card class="mb-3 be-card" [nzTitle]="'marketing.trigger' | transloco">
+      <div class="form-row">
+        <div class="title-center">{{ 'marketing.trigger_on' | transloco }}</div>
+        <div>
+          <be-select-filter
+            beTriggerOptions
+            formControlName="trigger_for"
+            placeHolder="marketing.trigger_on"
+            [label]="null"
+            mode="single"
+            [allowClear]="false"
+          ></be-select-filter>
+          <nz-alert
+            class="mt-1"
+            *ngIf="trigger_for.value === TRIGGER_OPTIONS.BIRTHDAY"
+            nzType="warning"
+            [nzMessage]="'marketing.warning_trigger' | transloco"
+          ></nz-alert>
+        </div>
+        <be-automation-expiry-on
+          [formGroup]="formGroup"
+        ></be-automation-expiry-on>
+      </div>
+    </nz-card>
+  </ng-container>
+
+  <br />
+  <be-channel-create-campaign
+    [formGroup]="formGroup"
+  ></be-channel-create-campaign>
+</ng-container>

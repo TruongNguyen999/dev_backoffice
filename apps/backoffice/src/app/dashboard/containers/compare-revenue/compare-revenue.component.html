@@ -1,0 +1,28 @@
+<div [formGroup]="formGroup">
+  <div class="filters">
+    <be-site-filter [control]="formGroup.get('site')"></be-site-filter>
+  </div>
+
+  <nz-spin [nzSpinning]="isLoading">
+    <nz-card
+        [nzTitle]="'compare_revenue_by_period' | transloco"
+    >
+      <div class="range-select">
+        <nz-select [formControl]="formGroup.get('option')">
+          <nz-option
+              *ngFor="let option of options"
+              [nzLabel]="option.label | transloco"
+              [nzValue]="option">
+          </nz-option>
+        </nz-select>
+      </div>
+      <div>
+        <be-highcharts
+            *ngIf="chartOptions"
+            [options]="chartOptions"
+        ></be-highcharts>
+      </div>
+    </nz-card>
+  </nz-spin>
+
+</div>

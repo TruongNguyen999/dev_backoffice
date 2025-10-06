@@ -1,0 +1,247 @@
+<div class="register-create-container">
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <button nz-button nzType="text" class="back-button" (click)="goBack()">
+          <i nz-icon nzType="left" nzTheme="outline"></i>
+        </button>
+        <h2 class="page-title">
+          {{ currentPage.contents }}
+        </h2>
+      </div>
+      <div class="header-actions">
+        <button *ngIf="currentPage.btnDelete" nz-button nzType="primary" [nzLoading]="isLoading" (click)="onDelete()">
+          Xóa
+        </button>
+        <button *ngIf="currentPage.btnCancel" nz-button nzType="primary" [nzLoading]="isLoading">
+          Hủy
+        </button>
+        <button *ngIf="currentPage.btnEdit" nz-button nzType="primary" [nzLoading]="isLoading" (click)="onSubmit()">
+          Chỉnh sửa
+        </button>
+        <button *ngIf="currentPage.btnSave" nz-button nzType="primary" [nzLoading]="isLoading">
+          Lưu thông tin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Form -->
+  <form [formGroup]="form" class="register-create-form">
+
+    <!-- Form info -->
+    <h3 class="form-title">Thông tin chung</h3>
+    <div class="form-container mb-5">
+      <div class="form-row align-items-start">
+
+        <!-- Form left-->
+        <div class="form-column">
+
+          <!-- Form label readonly-->
+          <div class="form-group mb-3">
+            <label class="form-label">Mã màn hình phụ</label>
+            <input nz-input class="form-control" type="text" placeholder="CFD-N577NMKJ">
+          </div>
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Trạng thái hoạt động
+            </label>
+            <nz-switch></nz-switch>
+          </div>
+          <div class="form-group">
+            <label class="form-label">
+              Chi nhánh áp dụng
+            </label>
+            <div class="filter-item">
+              <!-- <be-site-filter formControlName="sites"  [hasLabel]="false" [multiple]="true"></be-site-filter> -->
+              <be-site-filter [control]="form.get('sites')" [hasLabel]="false" [multiple]="true"></be-site-filter>
+            </div>
+            <!-- <be-suggestion-filter mode="multiple" formControlName="employees"
+              placeHolder="Chọn chi nhánh"></be-suggestion-filter> -->
+
+              <!-- <div class="filter-line">
+                <div class="filter-container">
+                  <div class="filters">
+                    <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+                    <be-suggestion-filter beRole formControlName="roles" label="'staff.role'"
+                      placeHolder="all"></be-suggestion-filter>
+                    <be-select-filter beActiveStatus formControlName="active" mode="single" label="status"
+                      placeHolder="all_status"></be-select-filter>
+                  </div>
+                </div>
+              </div> -->
+          </div>
+        </div>
+
+        <!-- Form right -->
+        <div class="form-column">
+
+          <!-- Form label readonly-->
+          <div class="form-group mb-3">
+            <label class="form-label required">
+              Tên màn hình phụ
+            </label>
+            <input nz-input class="form-control" type="text"  placeholder="Quét QR tải App Eco giảm 20% trên tổng đơn">
+          </div>
+        </div>
+      </div>
+      <!-- Two Column Layout -->
+    </div>
+
+    <!-- Form setting -->
+    <h3 class="form-title">Cài đặt hiển thị</h3>
+    <div class="form-container">
+        <div class="form-row align-items-start">
+          <!-- Form left-->
+          <div class="form-column">
+
+            <!-- Form label -->
+            <div class="form-group mb-3">
+              <label class="form-label warning">
+                Màn hình chờ 
+              </label>
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">
+                Thời gian hoạt ảnh
+              </label>
+              <div class="row mb-3">
+                <label nz-tooltip [nzTooltipTitle]="tooltipnzTitleTime" class="col-2 d-flex justify-content-start align-items-center">
+                  <input type="radio" class="w-auto mr-1" name="option" value="3000" (change)="onSpeedChange($event)" checked>
+                  3 giây
+                </label>
+                <label nz-tooltip [nzTooltipTitle]="tooltipnzTitleTime" class="col-2 d-flex justify-content-start align-items-center">
+                  <input type="radio" class="w-auto mr-1" name="option" value="5000" (change)="onSpeedChange($event)">
+                  5 giây
+                </label>
+                <label nz-tooltip [nzTooltipTitle]="tooltipnzTitleTime" class="col-2 d-flex justify-content-start align-items-center">
+                  <input type="radio" class="w-auto mr-1" name="option" value="8000" (change)="onSpeedChange($event)">
+                  8 giây
+                </label>
+                 <ng-template #tooltipnzTitleTime>
+                    <span>• Bạn có thể tải lên tối đa 9 ảnh, dung lượng dung lượng tối đa 10 MB cho mỗi ảnh.</span><br/>
+                    <span>• Hỗ trợ tệp: GIF, PNG, JPG, JPEG.</span><br/>
+                    <span>• Kích thước đề xuất: 1280x730 pixel, tỉ lệ ảnh: 16:9. Nhấn chọn để xem trước hoạt ảnh.</span>
+                  </ng-template>
+              </div>
+              <div class="upload-wrapper">
+                <!-- Preview -->
+                <div class="preview-row">
+                  <div class="preview-box" *ngFor="let url of previews; let i = index">
+                    <img [src]="url" alt="preview" />
+                    <button type="button" class="remove-btn" (click)="removeFile(i)">✕</button>
+                  </div>
+                  <!-- Nút chọn thêm hình chỉ hiển thị khi chưa đủ 9 -->
+                  <label *ngIf="canAddMore()" class="upload-box">
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*"
+                      hidden
+                      (change)="onFilesSelected($event)"
+                    />
+                    <div class="upload-content">
+                      <i class="folder-icon" style="font-size: 32px;">📁</i>
+                      <span>Thêm hình ảnh</span>
+                      <small>{{ files.length }}/{{ maxFiles }}</small>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form right -->
+          <div class="form-column">
+
+            <!-- Form label -->
+            <div class="form-group mb-3">
+              <label class="form-label">
+                Màn hình minh họa hoạt ảnh hiển thị
+                <span class="sub-label">
+                  Màn hình phụ hiển thị khi không có hóa đơn. Nhấn qua trái/phải để xem các ảnh khác.
+                </span>
+              </label>
+            </div>
+            <div class="carousel-container">
+              <div class="carousel-slide" [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
+                <ng-container *ngIf="previews.length > 0; else defaultImage">
+                  <img *ngFor="let img of previews" [src]="img" />
+                </ng-container>
+
+                <ng-template #defaultImage>
+                  <img src="https://www.propertyfinder.ae/blog/wp-content/uploads/2024/09/All-About-IMG-Worlds-of-Adventure1.jpg" alt="Default image" />
+                </ng-template>
+              </div>
+              <button class="prev" (click)="prev()">&#10094;</button>
+              <button class="next" (click)="next()">&#10095;</button>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <!-- Brand -->
+    <div class="form-container">
+      <div class="form-row align-items-start">
+
+        <!-- Form left -->
+        <div class="form-column">
+          <!-- Form label -->
+          <div class="form-group mb-3">
+            <label class="form-label warning" nz-tooltip [nzTooltipTitle]="nzTitleLogo">
+              Logo thương hiệu
+            </label>
+            <ng-template #nzTitleLogo>
+              <span>• Bạn có thể tải lên tối đa 1 ảnh, dung lượng dung lượng tối đa 10 MB.</span><br/>
+              <span>• Hỗ trợ tệp: GIF, PNG, JPG, JPEG.</span><br/>
+              <span>• Nhấn chọn để xem trước hoạt ảnh.</span>
+            </ng-template>
+            
+          </div>
+          <div class="form-group mb-3" >
+            <div class="single-uploader">
+                <!-- Nút chọn thêm hình chỉ hiển thị khi chưa đủ 9 -->
+                <label *ngIf="!file" class="upload-btn">
+                  <input type="file" hidden accept="image/*" (change)="onFileSelected($event)" />
+                  <div class="upload-box">
+                    <i class="folder-icon">📁</i>
+                    <span>Thêm hình ảnh</span>
+                    <small>0/1</small>
+                  </div>
+                </label>
+
+                <!-- preview + delete -->
+                <div *ngIf="file" class="preview-box">
+                  <img [src]="preview" alt="preview" />
+                  <button class="remove-btn" (click)="removeFileOnly()">✖</button>
+                </div>
+              </div>
+            <!-- <img class="brand-image" src="https://www.propertyfinder.ae/blog/wp-content/uploads/2024/09/All-About-IMG-Worlds-of-Adventure1.jpg" alt=""> -->
+          </div>
+        </div>
+
+        <!-- Form right -->
+        <div class="form-column">
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Minh họa màn hình thanh toán hóa đơn
+            </label>
+          </div>
+          <div class="form-group row">
+            <div class="col-4">
+              <div class="right-preview">
+                <img class="brand-image custom-h border" [src]="preview || 'https://www.propertyfinder.ae/blog/wp-content/uploads/2024/09/All-About-IMG-Worlds-of-Adventure1.jpg'" alt="display" />
+              </div>
+              <img class="brand-image custom-h border" src="https://www.propertyfinder.ae/blog/wp-content/uploads/2024/09/All-About-IMG-Worlds-of-Adventure1.jpg" alt="">
+            </div>
+            <div class="col-8">
+              <img class="brand-image custom-h" src="https://www.propertyfinder.ae/blog/wp-content/uploads/2024/09/All-About-IMG-Worlds-of-Adventure1.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+

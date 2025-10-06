@@ -1,0 +1,53 @@
+<div class="top-buttons">
+  <button nz-button nzType="primary" nzBlock [routerLink]="['create']">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    {{ 'integration.create_menu' | transloco }}
+  </button>
+</div>
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-text-input
+            placeHolder="integration.menu_name"
+            formControlName="searchText"
+          ></be-text-input>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+    </div>
+  </form>
+</nz-card>
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]="gridDataSet"
+    [isLoading]="isLoading"
+    [totalRows]="totalRows"
+    [pageIndex]="state.page"
+    [reportId]="reportId"
+    [showIndex]="true"
+    (onPageIndexChange)="onPageChange($event)"
+  >
+    <be-col header="name" key="name">
+      <ng-template beGridCellTemplate let-row>
+        <a [routerLink]="['edit', row.id]">{{ row.name }}</a>
+      </ng-template>
+    </be-col>
+    <be-col header="available_at_sites" key="site"> </be-col>
+    <be-col header="action" key="">
+      <ng-template beGridCellTemplate let-row>
+        <div class="action-container">
+          <a [routerLink]="['clone', row.id]">{{ 'clone' | transloco }}</a>
+
+          <a (click)="onDelete(row.id)" *ngIf="row.status === 'draft'">{{ 'delete' | transloco }}</a>
+        </div>
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

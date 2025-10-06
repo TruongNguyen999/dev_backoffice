@@ -1,0 +1,34 @@
+<nz-card>
+  <ng-content select="[data-table-pre]"></ng-content>
+  <be-core-table
+    [title]="title"
+    [wrapInCard]="false"
+    [allColumns]="allColumns"
+    [dynamicColumns]="dynamicColumns"
+    [reportId]="reportId"
+    [isLoading]="isLoading"
+    [rows]="stockItems"
+    [numberOfRows]="stockItems.length"
+    [pageSize]="5"
+    [page]="page"
+    [useFrontPagination]="true"
+    (fetchData)="page = $event.page"
+  ></be-core-table>
+</nz-card>
+
+<ng-template #productImageTpl tableCellDef let-data let-row="row" let-col="col">
+  <div class="product-img">
+    <img [src]="data" alt="" />
+  </div>
+</ng-template>
+
+<ng-template #actionsTpl tableCellDef let-data let-row="row" let-col="col">
+  <ng-container
+    [ngTemplateOutlet]="tplDirective?.templateRef"
+    [ngTemplateOutletContext]="{
+      data: data,
+      row: row,
+      col: col
+    }"
+  ></ng-container>
+</ng-template>

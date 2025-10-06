@@ -1,0 +1,82 @@
+<div class="customer-type-create-container">
+  <form [formGroup]="customerTypeForm" (ngSubmit)="onSubmit()">
+    <input type="hidden" formControlName="id" />
+    <nz-row nzGutter="16">
+      <!-- Mã khách hàng -->
+      <nz-col nzSpan="24">
+        <nz-form-item>
+          <nz-form-label [nzFor]="'code'" nzRequired>Mã</nz-form-label>
+          <nz-form-control nzErrorTip="Mã phân loại là bắt buộc">
+            <input
+              nz-input
+              id="code"
+              formControlName="code"
+              placeholder="Nhập mã phân loại"
+            />
+          </nz-form-control>
+        </nz-form-item>
+      </nz-col>
+
+      <!-- Tên khách hàng -->
+      <nz-col nzSpan="24">
+        <nz-form-item>
+          <nz-form-label [nzFor]="'name'" nzRequired>Tên</nz-form-label>
+          <nz-form-control nzErrorTip="Tên phân loại là bắt buộc">
+            <input
+              nz-input
+              id="name"
+              formControlName="name"
+              placeholder="Nhập tên phân loại"
+            />
+          </nz-form-control>
+        </nz-form-item>
+      </nz-col>
+
+      <!-- Ghi chú -->
+      <nz-col nzSpan="24">
+        <nz-form-item>
+          <nz-form-label [nzFor]="'note'">Ghi chú</nz-form-label>
+          <nz-form-control>
+            <textarea
+              nz-input
+              id="note"
+              formControlName="note"
+              rows="3"
+              placeholder="Nhập ghi chú (tùy chọn)"
+            ></textarea>
+          </nz-form-control>
+        </nz-form-item>
+      </nz-col>
+
+      <!-- Hình ảnh đại diện -->
+      <nz-upload
+        [nzAction]="'#'"
+        [nzListType]="'picture-card'"
+        [(nzFileList)]="fileList"
+        (nzChange)="onFileChange($event)"
+        [nzShowButton]="true"
+        [nzBeforeUpload]="beforeUpload"
+      >
+        <button nz-button type="button">
+          <i nz-icon nzType="upload"></i> Chọn hình ảnh
+        </button>
+      </nz-upload>
+
+      <br />
+      <!-- Nút Lưu và Bỏ qua -->
+      <nz-col nzSpan="24" class="button-container">
+        <!-- <button nz-button nzType="default" (click)="closeModal()" type="button">
+          Bỏ qua
+        </button> -->
+        <button
+          nz-button
+          nzType="primary"
+          [disabled]="customerTypeForm.invalid"
+          type="submit"
+        >
+          Lưu
+        </button>
+      </nz-col>
+    </nz-row>
+  </form>
+</div>

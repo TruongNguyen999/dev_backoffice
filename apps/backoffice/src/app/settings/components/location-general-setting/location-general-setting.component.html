@@ -1,0 +1,61 @@
+<form [formGroup]="locationForm" class="container" (ngSubmit)="onSubmit()">
+  <nz-card [nzTitle]="'location.logo' | transloco">
+    <nz-spin [nzSpinning]="isUploading">
+      <div class="logo-container">
+        <img [src]="logoControl.value || '/assets/img/portrait_placeholder.png'" class="logo">
+        <nz-upload [nzBeforeUpload]="beforeUploadLogo" [nzShowUploadList]="false" nzFileType="image/png,image/jpeg,image/jpg,image/webp">
+          <button nz-button type="button" class="upload-btn">
+            <i nz-icon nzType="upload"></i>
+            <span>{{"online_booking.click_to_upload" | transloco}}</span>
+          </button>
+        </nz-upload>
+      </div>
+      <div class="logo-description">
+        {{'location.logo_description' | transloco}}
+      </div>
+    </nz-spin>
+  </nz-card>
+  <nz-card [nzTitle]="'location.overview' | transloco">
+    <div class="overview-container">
+      <div class="row no-margin-top">
+        <div>{{'location.site_groups' | transloco}}</div>
+        <nz-select nzAllowClear [nzPlaceHolder]="'location.site_groups' | transloco" formControlName="site_group_id">
+          <nz-option *ngFor="let option of siteGroupsOptions" [nzLabel]="option.name" [nzValue]="option.id">
+          </nz-option>
+        </nz-select>
+      </div>
+
+      <div class="row">
+        <div>{{'location.name' | transloco}}</div>
+        <input nz-input placeholder="{{'optional' | transloco}}" formControlName="name" />
+      </div>
+
+      <div class="row">
+        <div>{{'location.address' | transloco}}</div>
+        <textarea rows="4" placeholder="{{'optional' | transloco}}" nz-input formControlName="address"></textarea>
+      </div>
+
+      <div class="row">
+        <div>{{'location.phone' | transloco}}</div>
+        <input nz-input placeholder="{{'optional' | transloco}}" formControlName="phone" />
+      </div>
+
+      <div class="row">
+        <div>{{'location.fax' | transloco}}</div>
+        <input nz-input placeholder="{{'optional' | transloco}}" formControlName="fax" />
+      </div>
+
+      <div class="row">
+        <div>{{'location.email' | transloco}}</div>
+        <input nz-input placeholder="{{'optional' | transloco}}" formControlName="email" />
+      </div>
+    </div>
+  </nz-card>
+
+  <div class="actions">
+    <button nz-button nzShape="round" nzType="primary" routerLink="/settings/location" [nzLoading]="isSubmitting">{{ 'cancel' | transloco }}</button>
+    <button nz-button nzShape="round" nzType="primary" class="save-btn" type="submit" [nzLoading]="isSubmitting">
+      {{ 'online_booking.save_changes' | transloco }}
+    </button>
+  </div>
+</form>

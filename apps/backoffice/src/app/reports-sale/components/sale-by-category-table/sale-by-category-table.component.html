@@ -1,0 +1,50 @@
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]="rows"
+    [isLoading]="isLoading"
+    [rowTotal]="rowTotal"
+    [pageIndex]="page"
+    [reportId]="reportId"
+    [showIndex]="true"
+    [sortField]="sortField"
+    [sortDirection]="sortDirection"
+    (onPageIndexChange)="onPageChange($event)"
+    (onSortChange)="onSort.emit($event)"
+  >
+    <be-col header="category" key="name" [sortable]="true">
+      <ng-template beGridCellTemplate let-row>
+        <ng-container *ngIf="row">
+          <a
+            *ngIf="row['id']"
+            [routerLink]="['/reports/sale/by-category', row['id']]"
+            [queryParams]="{
+              sites: queryParams?.sites,
+              from: queryParams?.from,
+              to: queryParams?.to
+            }"
+          >
+            {{ row.name }}
+          </a>
+        </ng-container>
+      </ng-template>
+    </be-col>
+    <be-col header="net" key="net" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="discount_amount" key="discount" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="coupon" key="discount_coupon" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="reward_discount" key="discount_reward" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="revenue" key="revenue" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="percent_revenue" key="revenue_percent" [sortable]="true" [type]="REPORT_COLUMN_TYPES.PERCENT">
+    </be-col>
+    <be-col header="quantity" key="quantity" [sortable]="true" [type]="REPORT_COLUMN_TYPES.NUMBER">
+    </be-col>
+    <be-col header="surcharge" key="surcharge" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="tax" key="tax" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

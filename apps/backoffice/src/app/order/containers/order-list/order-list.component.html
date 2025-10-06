@@ -1,0 +1,111 @@
+<!--suppressWarnings-->
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="container-fluid filter-container">
+        <div class="row g-3">
+          <div class="col-md-12 filter-container">
+            <nz-input-group [nzSuffix]="suffixIconSearch">
+              <input type="text" nz-input formControlName="searchText" [placeholder]="'Tên/Mã đơn hàng' | transloco" />
+            </nz-input-group>
+            <ng-template #suffixIconSearch>
+              <i nz-icon nzType="search"></i>
+            </ng-template>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <be-site-hierarchy-filter formControlName="sites" [label]="'site_group' | transloco"
+              class="w-100"></be-site-hierarchy-filter>
+          </div>
+          <div class="col-md-3">
+            <be-suggestion-filter mode="multiple" beEmployees formControlName="employees" label="Thu ngân"
+              placeHolder="all_staff"></be-suggestion-filter>
+          </div>
+          <div class="col-md-3">
+            <be-suggestion-filter beCustomers formControlName="customers" label="Khách hàng"
+              placeHolder="all"></be-suggestion-filter>
+          </div>
+          <div class="col-md-3">
+            <be-select-filter beActiveStatus formControlName="active" mode="single" label="status"
+              placeHolder="all_status" class="w-100"></be-select-filter>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'search' | transloco }}
+      </button>
+    </div>
+  </form>
+</nz-card>
+<nz-card>
+  <be-flat-table-v2 [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" #beGrid
+    [pageIndex]="state.page" [reportId]="reportId" [showIndex]="true" (onPageIndexChange)="onPageChange($event)">
+    <be-col header="Khách hàng" key="customer">
+      <ng-template beGridCellTemplate let-row>
+        {{
+        ((row.customer?.first_name || '') +
+        ' ' +
+        (row.customer?.mid_name || '') +
+        ' ' +
+        (row.customer?.last_name || '')).trim() || 'khách vãng lai'
+        }}
+      </ng-template>
+    </be-col>
+    <be-col header="Mã đơn" key="order_no"></be-col>
+    <be-col header="Thu ngân" key="created_by_employee">
+      <ng-template beGridCellTemplate let-row>
+        {{
+        ((row.created_by_employee?.first_name || '') +
+        ' ' +
+        (row.created_by_employee?.mid_name || '') +
+        ' ' +
+        (row.created_by_employee?.last_name || '')).trim() || 'Không xác định'
+        }}
+      </ng-template>
+    </be-col>
+    <be-col header="Ngày tạo" key="sale_date">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.sale_date | date:'short' }}
+      </ng-template>
+    </be-col>
+    <be-col header="Trạng thái đơn" key="status">
+      <ng-template beGridCellTemplate let-row>
+        <span [ngClass]="getStatusClass(row.status)">
+          {{ getStatusLabel(row.status) }}
+        </span>
+      </ng-template>
+    </be-col>
+    <be-col header="HĐĐT" key="type">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.issue_invoice_result == null ? "HĐĐT chưa xuất" : (row.issue_invoice_result.success == true ? "Đã xuất" :
+        "Xuất lỗi") }}
+      </ng-template>
+    </be-col>
+    <be-col header="Tổng tiền" key="total">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.total | number }}
+      </ng-template>
+    </be-col>
+    <be-col header="Hành động" key="actions">
+      <ng-template beGridCellTemplate let-row>
+        <ng-container *ngIf="row.status === 'completed' && row.order_kind !== 'return'; else emptyIcon">
+          <i nz-icon nzTooltipTitle="In hóa đơn" nz-tooltip nzType="printer" nzTheme="outline" class="cursor-pointer mr-3" (click)="onPrinter(row)"></i>
+        </ng-container>
+        <ng-template #emptyIcon>
+          <span style="margin-right: 30px;"></span>
+        </ng-template>
+        <ng-container *ngIf="row.status === 'completed' && row.issue_invoice_result?.success !== true">
+          <i nz-icon nzTooltipTitle="Hủy đơn hàng" nz-tooltip nzType="delete" nzTheme="outline" class="cursor-pointer" (click)="onCancelOrder(row)"></i>
+        </ng-container>
+        <!-- <ng-container *ngIf="row.status === 'cancelled'">
+          <button nz-button nzType="primary" nzSize="small" (click)="onRestoreOrder(row)">
+            Phục hồi đơn hàng
+          </button>
+        </ng-container> -->
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

@@ -1,0 +1,40 @@
+<div class="d-flex flex-column">
+  <span>{{ label | transloco: labelParams }}</span>
+
+  <nz-select
+    [formControl]="control"
+    [nzPlaceHolder]="'products_placeholder' | transloco"
+    nzAllowClear
+    nzShowSearch
+    [nzServerSearch]="true"
+    [compareWith]="compareWith"
+    [nzMode]="multiple ? 'multiple' : 'default'"
+    (nzOnSearch)="onSearch($event)"
+    (nzScrollToBottom)="onScrollToBottom()"
+  >
+    <!-- Hiển thị giá trị đã chọn khi chọn một sản phẩm -->
+    <nz-option
+      *ngIf="!multiple && !listHasControlValue && control.value"
+      [nzValue]="control.value"
+      [nzLabel]="control.value.label"
+    ></nz-option>
+    
+    <!-- Hiển thị giá trị đã chọn khi chọn nhiều sản phẩm -->
+    <ng-container *ngIf="multiple && !listHasControlValue && control.value && control.value.length">
+      <nz-option
+        *ngFor="let item of control.value"
+        [nzValue]="item"
+        [nzLabel]="item.label"
+      ></nz-option>
+    </ng-container>
+    <nz-option
+      *ngFor="let option of optionList"
+      [nzValue]="option"
+      [nzLabel]="option.label">
+    </nz-option>
+  </nz-select>
+
+  <div *ngIf="control.touched && control.getError('required')" class="text-danger">
+    {{ 'errors.required' | transloco }}
+  </div>
+</div>

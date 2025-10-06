@@ -1,0 +1,9 @@
+<strong class="txt-form-warning-title text-base">Danh sách trùng lặp</strong>
+<p class="txt-form-warning-header">Danh sách này đang trùng mã ở bên <strong>"Đã hậu kiểm"</strong>: </p>
+    <ng-container *ngIf="types=='product'; else noProduct">
+        <p *ngFor="let item of codes" class="txt-form-warning-code">• SKU: <strong>{{ item.sku }}</strong> - Mã vạch: <strong>{{ item.barcode }}</strong></p>
+    </ng-container>
+   <ng-template #noProduct>
+        <p *ngFor="let item of codes" class="txt-form-warning-code">• Mã nhóm hàng: <strong>{{ item.code }}</strong></p>
+    </ng-template>
+<span class="txt-form-warning-footer">Vui lòng kiểm tra lại danh sách trên trước khi phê duyệt lại.</span>

@@ -1,0 +1,33 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter
+            formControlName="sites"
+            [label]="'site'"
+          ></be-hierarchy-filter>
+          <be-suggestion-filter beEmployees formControlName="employees" [label]="'employees'" placeHolder="all"></be-suggestion-filter>
+          <be-date-range formControlName="dateRange" [label]="'period'"></be-date-range>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-nested-table
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [parentColumns]="parentColumns"
+  [childrenColumns]="childrenColumns"
+  [rows]="rows"
+  [numberOfRows]="numberOfRows"
+  (fetchData)="gotoPage($event.page)"
+></be-core-nested-table>

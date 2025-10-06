@@ -1,0 +1,163 @@
+<nz-spin [nzSpinning]="isLoading">
+  <nz-card>
+    <ejs-schedule
+      #scheduleCmp
+      height='550px'
+      class='schedule-dashboard'
+      [selectedDate]="selectedDate"
+      (navigating)="onNavigatingSchedule($event)"
+      (eventRendered)="onEventRenderSchedule($event)"
+      (popupOpen)="onPopUpOpenSchedule($event)"
+      (created)="onCreatedSchedule()"
+      [eventSettings]="eventSettings"
+      [workHours]="{ highlight: false }"
+      [rowAutoHeight]="true"
+    >
+      <e-resources>
+        <e-resource
+          name="Employee"
+          [dataSource]="employeeResources"
+          [allowMultiple]="false"
+          field="_employee_id"
+          textField="Text"
+          idField="Id"
+          groupIDField="GroupId"
+        ></e-resource>
+      </e-resources>
+      <e-views>
+        <e-view option="Day" [group]="group">
+          <ng-template #eventTemplate let-data>
+            <div *ngIf="data.IsBlock" class="template-wrap" >
+              <div>
+                <strong>{{ 'blocked_time' | transloco }}</strong>
+              </div>
+              <div>
+                {{ data.start_date | i18nDate: 'H:mm' }} - {{ data.end_date | i18nDate: 'H:mm' }}
+              </div>
+            </div>
+            <div *ngIf="!data.IsBlock" class="template-wrap" [style.color]="data.Color">
+              <div class="icons">
+                <div class="icon-left">
+                  <i nz-icon [nzType]="'bo:source_' + data.source"></i>
+                </div>
+                <div>
+                  <strong>{{ data.customer_name }}</strong>
+                </div>
+                <div class="icon-right">
+                  <i *ngIf="false" nz-icon nzType="bo:paid_booking"></i>
+                </div>
+              </div>
+              <div class="tags">
+                <strong>
+                  <ng-container *ngFor="let tag of data.tag_names">
+                    {{ '#' + tag }}
+                  </ng-container>
+                </strong>
+              </div>
+              <div>
+                {{ data.name }}
+              </div>
+              <div>
+                {{ data.start_date | i18nDate: 'H:mm' }} - {{ data.end_date | i18nDate: 'H:mm' }}
+              </div>
+              <div>
+                {{ data.employee_name }}
+              </div>
+            </div>
+          </ng-template>
+        </e-view>
+        <e-view option="Week">
+          <ng-template #eventTemplate let-data>
+            <div *ngIf="data.IsBlock" class="template-wrap" >
+              <div>
+                <strong>{{ 'blocked_time' | transloco }}</strong>
+              </div>
+              <div>
+                {{ data.start_date | i18nDate: 'H:mm' }} - {{ data.end_date | i18nDate: 'H:mm' }}
+              </div>
+            </div>
+            <div *ngIf="!data.IsBlock" class="template-wrap" [style.color]="data.Color">
+              <div class="icons">
+                <div class="icon-left">
+                  <i nz-icon [nzType]="'bo:source_' + data.source"></i>
+                </div>
+                <div>
+                  <strong>{{ data.customer_name }}</strong>
+                </div>
+                <div class="icon-right">
+                  <i *ngIf="false" nz-icon nzType="bo:paid_booking"></i>
+                </div>
+              </div>
+              <div class="tags">
+                <strong>
+                  <ng-container *ngFor="let tag of data.tag_names">
+                    {{ '#' + tag }}
+                  </ng-container>
+                </strong>
+              </div>
+              <div>
+                {{ data.name }}
+              </div>
+              <div>
+                {{ data.start_date | i18nDate: 'H:mm' }} - {{ data.end_date | i18nDate: 'H:mm' }}
+              </div>
+              <div>
+                {{ data.employee_name }}
+              </div>
+            </div>
+          </ng-template>
+        </e-view>
+      </e-views>
+
+      <ng-template #quickInfoTemplatesHeader let-data>
+        <div *ngIf="data.elementType == 'cell' || data.elementType == 'event'">
+          <div class="e-popup-header">
+            <div class="e-header-icon-wrapper">
+              <button type="button" class="e-close e-close-icon e-icons" title="Close" (click)="scheduleCmp.quickPopup.quickPopupHide();"></button>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-template #quickInfoTemplatesContent let-data>
+        <div *ngIf="data.elementType == 'event'" class="quick-info-template">
+          <div class="subject">
+            <div class="booking_no">
+              <strong><a target="_blank" [routerLink]="['/schedule/detail', data.booking_id]">{{ '#' + data.booking_no }}</a></strong>
+            </div>
+            <div class="customer_name">{{ data.customer_name }}</div>
+          </div>
+          <div>{{ ('booking.' + (data.status || BOOKING_STATUS.UNSCHEDULED)) | transloco }}</div>
+          <div>{{ data.start_date | i18nDate: 'PPPP (H:mm)' }}</div>
+          <br/>
+          <div class="actions">
+            <a
+              *ngIf="(
+                [BOOKING_STATUS.PENDING, BOOKING_STATUS.NO_SHOW, BOOKING_STATUS.UNSCHEDULED].indexOf(data.status || BOOKING_STATUS.UNSCHEDULED) !== -1
+                && data.customer_name
+              )"
+              (click)="onSetAccepted(data.booking_id)"
+            >{{ 'schedule.actions.accept' | transloco }}</a>
+            <a
+              *ngIf="[BOOKING_STATUS.PENDING, BOOKING_STATUS.ACCEPTED].indexOf(data.status || BOOKING_STATUS.UNSCHEDULED) !== -1"
+              (click)="onSetNoShow(data.booking_id)"
+            >{{ 'schedule.actions.no_show' | transloco }}</a>
+          </div>
+        </div>
+        <div *ngIf="data.elementType == 'cell' && !!availableToBook">
+          <a
+            target="_blank"
+            [routerLink]="'/schedule/create'"
+            [queryParams]="{
+              site_id: siteId,
+              start_date: data.StartTime.getTime()
+            }"
+          >{{ 'schedule.add_new_appointment' | transloco }}</a>
+        </div>
+      </ng-template>
+
+      <ng-template #quickInfoTemplatesFooter let-data>
+      </ng-template>
+    </ejs-schedule>
+  </nz-card>
+</nz-spin>

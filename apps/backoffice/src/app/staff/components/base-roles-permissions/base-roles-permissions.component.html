@@ -1,0 +1,23 @@
+<nz-spin [nzSpinning]="isLoading">
+  <div>
+    <nz-card [nzTitle]="'staff.permissions' | transloco" class="mb-3 be-card" *ngIf="roleId">
+      <be-core-table
+        [allColumns]="allColumns"
+        [reportId]="'role_permissions'"
+        [isLoading]="isLoading"
+        [rows]="role_permissions"
+        [useFrontPagination]="true"
+        [numberOfRows]="numberOfRows"
+        [page]="page"
+        [pageSize]="pageSize"
+      ></be-core-table>
+      <ng-template #renderCellAction tableCellDef let-data let-row="row" let-col="col">
+        <div>
+          <div class="action" (click)="removePermission(row)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </div>
+        </div>
+      </ng-template>
+    </nz-card>
+  </div>
+</nz-spin>

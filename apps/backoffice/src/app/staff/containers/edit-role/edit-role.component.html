@@ -1,0 +1,178 @@
+<div class="header-actions mb-3 row">
+  <h3 class="col-3 text-left"> {{ currentPage.contents }} </h3>
+  <div class="col-9 d-flex justify-content-end">
+    <button *ngIf="currentPage.btnCancel" nz-button nzType="primary" [nzLoading]="isLoading" (click)="onRedirectRoles()">
+      {{ 'button.cancel' | transloco }}
+    </button>
+    <button *ngIf="currentPage.btnEdit" nz-button nzType="primary" [nzLoading]="isLoading" (click)="onRedirect()">
+      {{ 'button.edit' | transloco }}
+    </button>
+    <button *ngIf="currentPage.btnSave" nz-button nzType="primary" [nzLoading]="isLoading" (click)="onSubmit()" >
+      {{ 'button.save' | transloco }}
+    </button>
+  </div>
+</div>
+
+<form [formGroup]="filterForm">
+  <nz-card class="mb-3 be-card">
+    <h4 class="mt-0">{{ 'role.info' | transloco }}</h4>
+
+    <div class="form-group mb-3">
+      <label class="form-label" for="moduleCode">{{ 'role.code' | transloco }}</label>
+      <input [disabled]="checkboxesDisabled" formControlName="moduleCode" autocomplete="off" id="moduleCode"
+        class="txt-form" type="text" [placeholder]="'role.code.placeholder' | transloco" />
+    </div>
+
+    <div class="form-group mb-3">
+      <label class="form-label required" for="name">{{ 'role.name' | transloco }}</label>
+      <input autocomplete="off" id="name" class="txt-form" type="text" formControlName="name"
+        [placeholder]="'role.name.placeholder' | transloco"
+        [ngClass]="{'is-invalid': filterForm.get('name')?.invalid && filterForm.get('name')?.touched}"
+      />
+      <div class="error-message" *ngIf="filterForm.get('name')?.touched && filterForm.get('name')?.hasError('required')">
+       Tên vai trò là bắt buộc
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="description">{{ 'role.description' | transloco }}</label>
+      <input [disabled]="checkboxesDisabled" autocomplete="off" formControlName="description" id="description"
+        class="txt-form" type="text" [placeholder]="'role.description.placeholder' | transloco" />
+    </div>
+
+    <div>
+      <label>{{ 'role_status' | transloco }}</label>
+      <nz-select class="w-100" formControlName="active" nzPlaceHolder="{{ 'role_status' | transloco }}" nzAllowClear>
+        <nz-option *ngFor="let option of activeOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+      </nz-select>
+    </div>
+  </nz-card>
+</form>
+
+<nz-card class="mb-3 be-card">
+  <div class="form-container">
+    <h4 class="mt-0">{{ 'role.permission' | transloco }}</h4>
+
+    <!--Filter -->
+    <div class="mb-4">
+      <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onFilter()">
+        <div class="filter-line d-flex gap-3">
+          <div class="filter-container">
+            <nz-input-group [nzSuffix]="suffixIconSearch">
+              <input formControlName="search" nz-input [placeholder]="'filter.search.placeholder' | transloco" type="text" />
+            </nz-input-group>
+            <ng-template #suffixIconSearch>
+              <i nz-icon nzType="search"></i>
+            </ng-template>
+          </div>
+
+          <div class="form-actions">
+            <button nz-button nzType="primary" nzBlock type="submit" style="margin: 0; padding: 0;">
+              {{ 'button.search' | transloco }}
+            </button>
+          </div>
+
+          <div class="filter-container mw-300">
+            <nz-select class="min-width-150" formControlName="isCheck" nzPlaceHolder="{{'status_display' | transloco}}" nzAllowClear>
+              <nz-option *ngFor="let option of checkedOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+            </nz-select>
+          </div>
+          
+        </div>
+      </form>
+    </div>
+
+    <!-- Active Filters Bar -->
+    <div class="mb-4 action-filter-control">
+      <div class="active-filters-bar"  *ngIf="isSubmit">
+          <span class="filter-label">Lọc:</span>
+          <div class="filter-tags">
+            <div class="filter-tag" *ngIf="searchText">
+              <span class="tag-text">{{ 'filter_keyword' | transloco }}: {{ searchText }}</span>
+              <button class="remove-tag-btn" (click)="removeSearchFilter()">
+                <i class="remove-icon">×</i>
+              </button>
+            </div>
+            <div class="filter-tag" *ngIf="statusSelect !== null">
+              <span class="tag-text">
+                {{ 'status' | transloco }}: {{ statusSelect ? 'Có quyền truy cập' : 'Không có quyền truy cập' }}
+              </span>
+              <button class="remove-tag-btn" (click)="removeSingleStatus()">
+                <i class="remove-icon">×</i>
+              </button>
+            </div>
+            <button class="reset-all-btn" *ngIf="searchText && statusSelect !== null" (click)="resetAllFilters()">
+              {{ 'reset' | transloco }}
+            </button>
+          </div>
+      </div>
+    </div>
+
+    <!-- Permission tree -->
+    <div class="mb-4">
+      <ul class="tree">
+        <ng-container *ngFor="let node of treeData">
+          <li>
+            <div class="tree-item" (click)="toggleTree(node)" [class.clickable]="node.type !== 'SUB_MODULE'">
+              <span class="arrow" *ngIf="node.type !== 'SUB_MODULE'" [class.open]="node.expanded"></span>
+              <input *ngIf="node.type !== 'SUB_MODULE' && node.type !== 'PLATFORM'" nz-tooltip
+                [nzTooltipTitle]="node.isCheck ? ('status.active' | transloco) : ('status.inactive' | transloco)"
+                type="checkbox" [disabled]="checkboxesDisabled" [(ngModel)]="node.isCheck" (click)="$event.stopPropagation()"
+                (ngModelChange)="onUnCheckPropdowtree(node)" />
+              <span class="label font-weight-bold">{{ node.name }}</span>
+            </div>
+
+            <ul *ngIf="node.children && node.expanded">
+              <ng-container *ngTemplateOutlet="recursiveList; context:{ $implicit: node.children, parent: node }"></ng-container>
+            </ul>
+          </li>
+        </ng-container>
+      </ul>
+
+      <!-- Template recursive function -->
+      <ng-template #recursiveList let-nodes let-parent="parent">
+        <ng-container *ngFor="let child of nodes">
+          <li>
+            <div class="tree-item" (click)="toggleTree(child)" [class.clickable]="child.type !== 'SUB_MODULE'">
+              <span *ngIf="child.type !== 'SUB_MODULE'" class="arrow" [class.open]="child.expanded"></span>
+              <input *ngIf="child.type !== 'SUB_MODULE'" nz-tooltip 
+              [nzTooltipTitle]="child.isCheck ? ('status.active' | transloco) : ('status.inactive' | transloco)"
+                type="checkbox" [disabled]="checkboxesDisabled" [(ngModel)]="child.isCheck"
+                (click)="$event.stopPropagation()"
+                (ngModelChange)="onUnCheckPropdowtree(child, parent)" />
+              <span class="label" (click)="child.type === 'SUB_MODULE' && openMenu(child)">{{ child.name }}</span>
+              <span *ngIf="child.type === 'SUB_MODULE'" class="label text-right" (click)="openMenu(child)">
+                <i nz-icon nzType="right"></i>
+              </span>
+            </div>
+
+            <ul *ngIf="child.children && child.expanded">
+              <ng-container *ngTemplateOutlet="recursiveList; context:{ $implicit: child.children, parent: child }"></ng-container>
+            </ul>
+          </li>
+        </ng-container>
+      </ng-template>
+    </div>
+  </div>
+</nz-card>
+
+<!-- Side Menu -->
+<div class="side-menu" [class.open]="isMenuOpen">
+  <div class="menu-header">
+    <span (click)="closeMenu()">✖</span>
+    <h4 class="menu-title">{{ permissionTitle }}</h4>
+  </div>
+
+  <div class="menu-items">
+    <div class="menu-item">
+      <input type="checkbox" [(ngModel)]="allChecked" (change)="toggleAll()" [disabled]="checkboxesDisabled"/>
+      <span>{{ 'all' | transloco }}</span>
+    </div>
+    <div class="menu-item" *ngFor="let item of dataPermission">
+      <input type="checkbox" [(ngModel)]="item.is_check" (change)="onPermissionChange(item)" [disabled]="checkboxesDisabled"/>
+      <span>{{ item.description }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" *ngIf="isMenuOpen" (click)="closeMenu()"></div>

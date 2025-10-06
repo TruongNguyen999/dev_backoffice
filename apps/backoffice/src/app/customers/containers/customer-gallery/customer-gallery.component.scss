@@ -1,0 +1,19 @@
+@import 'core';
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-gap: 1rem 1rem;
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+
+  .name {
+    font-weight: bold;
+    text-align: center;
+    padding-top: 0.5rem;
+  }
+}

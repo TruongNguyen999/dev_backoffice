@@ -1,0 +1,97 @@
+<div class="product-ecom">
+  <h2>Đồng bộ phiếu trả hàng</h2>
+
+  <div class="statistic-row">
+    <div class="stat-box">
+      <div class="stat-number">{{ totalOrders }}</div>
+      <div class="stat-label">Tổng số phiếu</div>
+    </div>
+    <div class="stat-box success">
+      <div class="stat-number">{{ totalSynced }}</div>
+      <div class="stat-label">Đồng bộ thành công</div>
+    </div>
+    <div class="stat-box fail">
+      <div class="stat-number">{{ totalFailed }}</div>
+      <div class="stat-label">Đồng bộ thất bại</div>
+    </div>
+    <div class="stat-box processing">
+      <div class="stat-number">{{ totalProcessing }}</div>
+      <div class="stat-label">Đang xử lý</div>
+    </div>
+  </div>
+  <div class="filter-box">
+    <div class="search-box">
+      <i nz-icon nzType="search"></i>
+      <input nz-input [(ngModel)]="searchKeyword" (ngModelChange)="onSearch()"
+        placeholder="Tìm theo mã và tên sản phẩm..." />
+    </div>
+
+    <nz-select [(ngModel)]="selectedSiteId" nzPlaceHolder="Chọn chi nhánh" class="filter-select"
+      (ngModelChange)="onSiteChange()">
+      <nz-option *ngFor="let br of siteList" [nzValue]="br.id" [nzLabel]="'Chi nhánh: ' + br.name"></nz-option>
+    </nz-select>
+  </div>
+
+  <nz-card nzTitle="Danh sách đơn hàng đồng bộ" [nzBordered]="false">
+    <nz-table [nzData]="rows" [nzBordered]="true" [nzPageSize]="pageSize" [nzTotal]="total" [nzPageIndex]="pageIndex"
+      [nzShowPagination]="true" [nzFrontPagination]="false" (nzPageIndexChange)="onPageChange($event)">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Mã Đơn Hàng</th>
+          <th>Nhân viên</th>
+          <th>Cửa hàng</th>
+          <th>Giá trị</th>
+          <th>Ngày tạo</th>
+          <th>Trạng thái trên ECO POS</th>
+          <th>Trạng thái trên ECOM</th>
+          <th>Thời gian đồng bộ</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of rows; let i = index">
+          <td>{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td>{{ order.code }}</td>
+          <td>{{ order.employee }}</td>
+          <td>{{ order.sites }}</td>
+          <td>{{ order.total }}</td>
+          <td>{{ order.date }}</td>
+          <td>
+            <span [ngClass]="
+                order.status === 'Tạm dừng'
+                  ? 'tag-error'
+                  : order.status === 'Bản nháp'
+                  ? 'tag-warning'
+                  : 'tag-success'
+              ">
+              {{ order.status }}
+            </span>
+          </td>
+          <td>
+            <span [ngClass]="{
+                'tag-success': order.posStatus === 'Đã đồng bộ',
+                'tag-warning': order.posStatus.startsWith('Chưa đồng bộ'),
+                'tag-error ': order.posStatus.startsWith('Đồng bộ thất bại')
+              }">
+              {{ order.posStatus }}
+            </span>
+          </td>
+          <td>{{ order.syncAt }}</td>
+          <td class="action-buttons">
+            <button nz-button nzType="text" nz-tooltip nzTooltipTitle="Xem thông tin" (click)="onView(order)">
+              <i nz-icon nzType="eye"></i>
+            </button>
+            <button *ngIf="
+                order.status === 'Đã hoàn tất' &&
+                (order.posStatus === 'Chưa đồng bộ' ||
+                  order.posStatus === 'Đồng bộ thất bại')
+              " nz-button nzType="text" nz-tooltip nzTooltipTitle="Đồng bộ" (click)="syncReturnToEcom(order.id)">
+              <i nz-icon nzType="sync"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+</div>

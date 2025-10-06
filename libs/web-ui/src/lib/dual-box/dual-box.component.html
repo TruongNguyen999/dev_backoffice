@@ -1,0 +1,59 @@
+<div class="db-container">
+  <div class="db-col db-left">
+    <div class="db-box-heading" *ngIf="leftOptions?.label">{{ leftOptions.label }}</div>
+    <div class="db-box"
+         cdkDropList #leftList="cdkDropList"
+         [cdkDropListData]="leftBoxes" [cdkDropListConnectedTo]="[rightList]"
+         (cdkDropListDropped)="drop($event)"
+    >
+      <ng-container *ngIf="leftBoxes && leftBoxes.length > 0">
+        <div class="db-box-item"
+                 *ngFor="let item of leftBoxes; index as i"
+                 cdkDrag [cdkDragDisabled]="item.disabled"
+                 [class.active]="selectedLeftIndexes[i]"
+                 (click)="toggleSelectLeftPanel(item, i)">
+          <div class="db-box-item db-box-placeholder" *cdkDragPlaceholder></div>
+          <div class="disable-select">
+            {{ item.label }} <i *ngIf="item.disabled || item.locked" nz-icon nzType="lock" nzTheme="outline"></i>
+          </div>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+  <div class="db-col db-center">
+    <div class="db-actions">
+      <button
+        nz-button nzType="default"
+        [disabled]="selectedLeftIndexes?.length <= 0"
+        class="db-btn" (click)="leftToRight()"> &gt;
+      </button>
+      <button
+        nz-button nzType="default"
+        [disabled]="selectedRightIndexes?.length <= 0"
+        class="db-btn" (click)="rightToLeft()"> &lt;
+      </button>
+    </div>
+  </div>
+  <div class="db-col db-right">
+    <div class="db-box-heading" *ngIf="rightOptions?.label">{{ rightOptions.label }}</div>
+    <div class="db-box"
+         cdkDropList #rightList="cdkDropList"
+         [cdkDropListData]="rightBoxes" [cdkDropListConnectedTo]="[leftList]"
+         (cdkDropListDropped)="drop($event)"
+    >
+      <ng-container *ngIf="rightBoxes && rightBoxes.length > 0">
+        <div class="db-box-item"
+          *ngFor="let item of rightBoxes; index as i"
+          cdkDrag [cdkDragDisabled]="item.disabled"
+          [class.active]="selectedRightIndexes[i]"
+          (click)="toggleSelectRightPanel(item, i)">
+          <div class="db-box-item db-box-placeholder" *cdkDragPlaceholder></div>
+          <div class="disable-select">
+            {{ item.label }} <i *ngIf="item.disabled || item.locked" nz-icon nzType="lock" nzTheme="outline"></i>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

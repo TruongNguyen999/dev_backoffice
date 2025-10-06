@@ -1,0 +1,18 @@
+<form [formGroup]="roleForm" class="form-container" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="name">Tên vai trò</label>
+    <input id="name" type="text" formControlName="name" placeholder="Nhập tên vai trò" />
+    <div *ngIf="roleForm.get('name')?.invalid && roleForm.get('name')?.touched" class="error">
+      Tên vai trò là bắt buộc
+    </div>
+  </div>
+  <div>
+    <label for="description">Mô tả</label>
+    <input id="description" type="text" formControlName="description" placeholder="Nhập mô tả vai trò" />
+  </div>
+
+  <!-- Submit Button -->
+  <div #submitSection>
+    <button type="submit" [disabled]="!roleForm.valid || isLoading">Lưu vai trò</button>
+  </div>
+</form>

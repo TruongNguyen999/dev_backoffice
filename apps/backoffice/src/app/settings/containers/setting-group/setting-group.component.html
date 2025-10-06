@@ -1,0 +1,27 @@
+<div class="report-groups-grid">
+  <div class="report-group">
+    <nz-card
+      nzBordered
+      [nzTitle]="'settings' | transloco">
+      <div>
+        <a routerLink="/settings/company">
+          {{ 'settings.company' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/settings/site-groups">
+          {{ 'settings.site_group' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/settings/location">
+          {{ 'settings.location' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+  </div>
+  <div class="report-group">
+  </div>
+  <div class="report-group">
+  </div>
+</div>

@@ -1,0 +1,78 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input formControlName="search_text" nz-input [placeholder]="'crm_search_placeholder' | transloco"
+            type="text" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-site-hierarchy-filter formControlName="sites" label="{{ 'site_group' | transloco }}">
+          </be-site-hierarchy-filter>
+          <be-suggestion-filter beCommissions [formControl]="filterForm.get('commission_packages')"
+            label="{{ 'staff.commission-package' | transloco}}">
+          </be-suggestion-filter>
+          <be-select-filter beActiveStatus formControlName="active" mode="single" label="status"
+                            placeHolder="all_status"></be-select-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onPressExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]="this.reportResult ? this.reportResult.rows : []"
+    [isLoading]="isLoading"
+    [totalRows]="this.reportResult ? this.reportResult.meta.no_of_rows : 0"
+    #beGrid
+    [pageIndex]="state.page"
+    [reportId]="reportId"
+    [showIndex]="true"
+    (onPageIndexChange)="onPageChange($event)"
+    (onSortChange)="onSortChange($event)">
+    <be-col header="staff.staff_code" key="code">
+      <ng-template beGridCellTemplate let-item>
+        <a *ngIf="item.code" (click)="onDetail(item)">{{item.code}}</a>
+      </ng-template>
+    </be-col>
+    <be-col header="staff.full_name" key="full_name">
+      <ng-template beGridCellTemplate let-item>
+        <a *ngIf="item.full_name" (click)="onDetail(item)">{{item.full_name}}</a>
+      </ng-template>
+    </be-col>
+    <be-col header="staff.job_title" key="job_title">
+    </be-col>
+    <be-col header="staff.base_salary" key="base_salary" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="staff.total_commission" key="total_commission_amount" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="total" key="total" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="staff.working_status" key="working_status">
+      <ng-template beGridCellTemplate let-row>
+        <div>
+          {{ row['working_status'] | transloco  }}
+        </div>
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>
+
+<div>
+  <be-payroll-detail [isVisible]="isVisibleDetail" [selectedPayroll]="selectedRow" (onCancel)="onExitDetail()" [selectedPeriod]="dateRange.value"></be-payroll-detail>
+</div>

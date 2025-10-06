@@ -1,0 +1,14 @@
+<span>{{ label | transloco }}</span>
+
+<nz-select [nzMode]="selectMode" [formControl]="control" [nzPlaceHolder]="placeHolder | transloco" nzAllowClear
+  nzShowSearch [nzServerSearch]="true" (nzOnSearch)="onSearch($event)" (nzOnChange)="onSelectItem($event)">
+  <nz-option *ngFor="let o of optionList" [nzValue]="returnMode === 'object' ? o : o.id" nzCustomContent>
+    <div style="display: flex; justify-content: space-between;">
+      <span>{{ o.name }}</span>
+      <span>{{ 'Tồn kho: ' + o.stock_quantity }}</span>
+    </div>
+  </nz-option>
+  <nz-option *ngIf="displayTips" nzDisabled nzCustomContent>
+    {{ 'products_search_tips' | transloco }}
+  </nz-option>
+</nz-select>

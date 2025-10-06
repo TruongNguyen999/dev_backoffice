@@ -1,0 +1,23 @@
+<div>
+
+</div>
+
+<be-core-nested-table
+  [parentColumns]="allColumns"
+  [childrenColumns]="childColumns"
+  [rows]="rows"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [numberOfRows]="numberOfRows"
+  [useFrontPagination]="false"
+></be-core-nested-table>
+
+<ng-template #dateTimeTpl tableCellDef let-data>
+  <span>{{ data | i18nDate:'PPpp' }}</span>
+</ng-template>
+
+<ng-template #renderCellSaleNo tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['order_id']" [routerLink]="['/reports/sale/sales-by-location/sale-detail', row['order_id']]">
+    {{ row['sale_no'] }}
+  </a>
+</ng-template>

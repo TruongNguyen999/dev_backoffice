@@ -1,0 +1,78 @@
+.report-container {
+  padding: 16px;
+  background-color: #fff;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.report-header {
+  margin-bottom: 24px;
+}
+
+.report-title {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 0;
+}
+
+.filter-section {
+  margin-bottom: 24px;
+}
+
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.filter-column {
+  flex: 1 1 200px;
+}
+
+.filter-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-label {
+  font-weight: 500;
+}
+
+.filter-control {
+  width: 100%;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.action-buttons {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+}
+
+.product-and-actions {
+  flex: 1 1 300px;
+}
+
+/* Table styles */
+.quantity-cell {
+  display: block;
+  text-align: right;
+}
+
+.summary-value {
+  font-weight: bold;
+}
+
+/* Make sure the date picker and selects are full width */
+::ng-deep .filter-control .ant-picker {
+  width: 100%;
+}
+
+::ng-deep .filter-control .ant-select {
+  width: 100%;
+}

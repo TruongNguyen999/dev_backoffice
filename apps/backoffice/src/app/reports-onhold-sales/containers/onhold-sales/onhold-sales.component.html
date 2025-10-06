@@ -1,0 +1,44 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="siteGroup"></be-hierarchy-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">{{ 'view' | transloco }}</button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [customRenders]="customRenders"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [isOptimisticUpdate]="isOptimisticUpdate"
+></be-core-table>
+
+<ng-template #noOfLayby let-data let-row="row" let-col="col">
+  <a *ngIf="row['_site_id']" [routerLink]="['/reports/sale/onhold-sales/site', row['_site_id'], 'layby']" [queryParams]="onholdQueries">
+    {{ row[col.key] | i18nDecimal }}
+  </a>
+  <span *ngIf="!row['_site_id']">
+    {{ row[col.key] | i18nDecimal }}
+  </span>
+</ng-template>
+
+<ng-template #noOfOnAccount let-data let-row="row" let-col="col">
+  <a *ngIf="row['_site_id']" [routerLink]="['/reports/sale/onhold-sales/site', row['_site_id'], 'onaccount']" [queryParams]="onholdQueries">
+    {{ row[col.key] | i18nDecimal }}
+  </a>
+  <span *ngIf="!row['_site_id']">
+    {{ row[col.key] | i18nDecimal }}
+  </span>
+</ng-template>

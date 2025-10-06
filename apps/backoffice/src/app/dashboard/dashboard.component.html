@@ -1,0 +1,29 @@
+<div class="breadcrumb-container">
+  <nz-breadcrumb>
+    <nz-breadcrumb-item>
+      <i nz-icon nzType="home" nzTheme="outline"></i>
+    </nz-breadcrumb-item>
+    <nz-breadcrumb-item>
+      <a>{{ 'dashboard_page_title' | transloco }}</a>
+    </nz-breadcrumb-item>
+  </nz-breadcrumb>
+</div>
+<div class="filter-line">
+  <div class="filter-container">
+    <div class="filters2">
+      <h2 class="page-title">{{ 'dashboard_page_title' | transloco }}</h2>
+      <div class="filters" [formGroup]="formGroup.get('filters')">
+        <be-hierarchy-filter
+          [formControl]="formGroup.get('filters.site')"
+          label=""
+        ></be-hierarchy-filter>
+        <be-date-range
+          [formControl]="formGroup.get('filters.dateRange')"
+          [hasLabel]="false"
+        ></be-date-range>
+      </div>
+    </div>
+  </div>
+</div>
+
+<be-widgets-grid class="mt-3" [formGroup]="formGroup"></be-widgets-grid>

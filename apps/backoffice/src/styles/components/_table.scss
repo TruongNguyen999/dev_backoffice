@@ -1,0 +1,56 @@
+.bo-row-total {
+  th {
+    padding: 12px 8px;
+  }
+}
+
+.bo-row-total-label {
+  text-align: right;
+  width: 1%;
+  white-space: nowrap;
+}
+
+.bo-table-scroll-x {
+  .ant-table-body {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+
+.be-core-table, .be-core-nested-table {
+  display: block;
+
+  .ant-table-body {
+    font-size: 90%;
+  }
+
+
+  .ant-table-body .ant-table-thead {
+    tr th {
+      color: $gray-color;
+      background-color: unset;
+      white-space: nowrap;
+    }
+  }
+
+  .ant-table-body .ant-table-tbody {
+    tr td {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+  }
+
+  .ant-table-placeholder {
+    border-bottom: unset;
+  }
+
+  .cell {
+
+    &.text-ellipsis {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+}

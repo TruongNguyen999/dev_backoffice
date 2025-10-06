@@ -1,0 +1,26 @@
+<div>
+
+</div>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [numberOfRows]="numberOfRows"
+  [useFrontPagination]="false"
+></be-core-table>
+
+<ng-template #dateTpl tableCellDef let-data>
+  <span>{{ data | i18nDate:'PP' }}</span>
+</ng-template>
+
+<ng-template #timeTpl tableCellDef let-data>
+  <span>{{ data | i18nDate:'pp' }}</span>
+</ng-template>
+
+<ng-template #renderCellSaleNo tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['orderId']" [routerLink]="['/reports/sale/sales-by-location/sale-detail', row['orderId']]">
+    {{ row['saleNo'] }}
+  </a>
+</ng-template>

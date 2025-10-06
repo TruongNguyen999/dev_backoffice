@@ -1,0 +1,197 @@
+<form [formGroup]="reminderForm" class="container" (ngSubmit)="onSubmit()">
+  <nz-card  [nzTitle]="reminderTitleTml">
+    <div class="form-container block">
+      <div class="form-row">
+        <div>{{"schedule.is_remind" | transloco}}</div>
+        <nz-switch formControlName="enable" nzCheckedChildren="On" nzUnCheckedChildren="Off"></nz-switch>
+      </div>
+      <div class="form-row" *ngIf="isRemindEnable.value">
+        <div>{{"name" | transloco}}</div>
+        <input nz-input formControlName="name" [placeholder]="'name' | transloco">
+      </div>
+      <div class="form-row" *ngIf="isRemindEnable.value">
+        <div>{{"site" | transloco}}</div>
+        <be-site-hierarchy-filter formControlName="sites"></be-site-hierarchy-filter>
+      </div>
+      <div class="form-row" *ngIf="isRemindEnable.value">
+        <div class="align-top">{{"schedule.reminder_time" | transloco}}</div>
+        <be-form-repeater [formArray]="times" [defaultValue]="defaultTimeShiftValue">
+          <ng-template beRepeaterContentTemplate let-control>
+            <div class="reminder-time-container">
+              <be-number-input [formControl]="control.get('time')"></be-number-input>
+              <be-select-filter beTimeUnit mode="single" [formControl]="control.get('unit')"></be-select-filter>
+            </div>
+          </ng-template>
+        </be-form-repeater>
+      </div>
+    </div>
+  </nz-card>
+
+  <nz-card class="margin-top" [nzTitle]="channelTitleTmpl" *ngIf="isRemindEnable.value">
+    <div *ngIf="channel.value === CHANNELS.EMAIL">
+      <ng-container [ngTemplateOutlet]="emailChannelTml"></ng-container>
+    </div>
+    <div *ngIf="channel.value === CHANNELS.IN_APP">
+      <ng-container [ngTemplateOutlet]="inAppChannelTml"></ng-container>
+    </div>
+    <div *ngIf="channel.value === CHANNELS.SMS">
+      <ng-container [ngTemplateOutlet]="smsChannelTml"></ng-container>
+    </div>
+  </nz-card>
+
+  <button
+    nz-button
+    nzType="primary"
+    nzBlock
+    nzShape="round"
+    class="save-btn"
+    [nzLoading]="isSubmitting"
+  >
+    {{ 'save' | transloco }}
+  </button>
+
+</form>
+
+<ng-template #channelTitleTmpl>
+  <div class="form-row" [formGroup]="reminderForm">
+    <div class="title">
+      {{'schedule.channel' | transloco}}
+    </div>
+    <nz-radio-group formControlName="channel" class="d-flex ant-row-flex-space-between">
+      <label nz-radio [nzValue]="CHANNELS.IN_APP">{{ 'in_app' | transloco }}</label>
+      <label nz-radio [nzValue]="CHANNELS.EMAIL">{{ 'email' | transloco }}</label>
+      <label nz-radio [nzValue]="CHANNELS.SMS">{{ 'sms' | transloco }}</label>
+    </nz-radio-group>
+  </div>
+</ng-template>
+
+<ng-template #reminderTitleTml>
+  <div class="form-row" [formGroup]="reminderForm">
+    <div class="title">
+      {{'schedule.reminder_create' | transloco}}
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #emptySpin>
+</ng-template>
+
+<ng-template #emailChannelTml>
+  <div [formGroup]="reminderForm" class="form-container block">
+    <div class="form-row">
+      <div>{{'enable' | transloco}}</div>
+      <nz-switch formControlName="emailEnabled" nzCheckedChildren="On" nzUnCheckedChildren="Off"></nz-switch>
+    </div>
+    <nz-spin [nzSpinning]="!emailEnabled.value" [nzIndicator]="emptySpin">
+      <div class="form-row">
+        <div>
+          <strong>{{ 'email_subject' | transloco }}</strong>
+          <div>({{ 'maximum_100_letters' | transloco }})</div>
+        </div>
+        <div>
+          <input nz-input formControlName="emailSubject" [placeholder]="'email_subject' | transloco">
+          <span *ngIf="emailSubject.getError('maxlength')"
+                class="text-danger">{{ 'maximum_100_letters' | transloco }}</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="align-top">
+          <strong>{{ 'email_content' | transloco }}</strong>
+          <div>({{ 'maximum_3000_characters' | transloco }})</div>
+        </div>
+        <div>
+          <editor
+            [init]="editorConfig"
+            formControlName="emailContent"
+            #emailEditor
+          >
+          </editor>
+          <span *ngIf="emailContent.getError('maxlength')"
+                class="text-danger">{{ 'maximum_3000_characters' | transloco }}</span>
+          <div>
+             <span class="key-support-container">
+             {{'marketing.keys_support' | transloco}}:
+              <nz-tag *ngFor="let key of keysSupport" (click)="onEmailChannelKeyPress(key, emailEditor)" class="editable-tag tag-container">
+                {{key}}
+              </nz-tag>
+           </span>
+          </div>
+        </div>
+      </div>
+    </nz-spin>
+  </div>
+</ng-template>
+
+<ng-template #inAppChannelTml>
+  <div [formGroup]="reminderForm" class="form-container block">
+    <div class="form-row">
+      <div>{{'enable' | transloco}}</div>
+      <nz-switch formControlName="inAppEnable" nzCheckedChildren="On" nzUnCheckedChildren="Off"></nz-switch>
+    </div>
+    <nz-spin [nzSpinning]="!inAppEnable.value" [nzIndicator]="emptySpin">
+      <div class="form-row">
+        <div>
+          <strong>{{ 'inapp_message_title' | transloco }}</strong>
+          <div>({{ 'maximum_100_letters' | transloco }})</div>
+        </div>
+        <div>
+          <input nz-input formControlName="inAppMessageTitle" [placeholder]="'email_subject' | transloco">
+          <span *ngIf="inAppMessageTitle.getError('maxlength')"
+                class="text-danger">{{ 'maximum_100_letters' | transloco }}</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="align-top">
+          <strong>{{ 'inapp_message_content' | transloco }}</strong>
+          <div>({{ 'maximum_100_letters' | transloco }})</div>
+        </div>
+        <div>
+          <textarea rows="4" nz-input #inAppMessageTextInput formControlName="inAppMessageContent"
+                    [placeholder]="'inapp_message_content' | transloco"></textarea>
+          <span *ngIf="inAppMessageContent.getError('maxlength')"
+                class="text-danger">{{ 'maximum_100_letters' | transloco }}</span>
+          <div>
+            <span class="key-support-container">
+             {{'marketing.keys_support' | transloco}}:
+              <nz-tag *ngFor="let key of keysSupport" (click)="onInAppChannelKeyPress(key, inAppMessageTextInput.selectionStart)" class="editable-tag tag-container">
+                {{key}}
+              </nz-tag>
+           </span>
+
+          </div>
+
+        </div>
+      </div>
+    </nz-spin>
+  </div>
+</ng-template>
+
+<ng-template #smsChannelTml>
+  <div [formGroup]="reminderForm" class="form-container block">
+    <div class="form-row">
+      <div>{{'enable' | transloco}}</div>
+      <nz-switch formControlName="smsEnable" nzCheckedChildren="On" nzUnCheckedChildren="Off"></nz-switch>
+    </div>
+    <nz-spin [nzSpinning]="!smsEnable.value" [nzIndicator]="emptySpin">
+      <div class="form-row">
+        <div>
+          <strong>{{ 'sms_content' | transloco }}</strong>
+          <div>({{ 'maximum_80_characters' | transloco }})</div>
+        </div>
+        <div>
+          <textarea rows="4" nz-input formControlName="smsContent" [placeholder]="'sms_content' | transloco" #smsContentTextInput></textarea>
+          <span *ngIf="smsContent.getError('maxlength')"
+                class="text-danger">{{ 'maximum_100_letters' | transloco }}</span>
+          <div>
+             <span class="key-support-container">
+             {{'marketing.keys_support' | transloco}}:
+              <nz-tag *ngFor="let key of keysSupport" (click)="onSmsChannelKeyPress(key, smsContentTextInput.selectionStart)" class="editable-tag tag-container">
+                {{key}}
+              </nz-tag>
+           </span>
+          </div>
+        </div>
+      </div>
+    </nz-spin>
+  </div>
+</ng-template>

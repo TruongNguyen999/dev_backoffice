@@ -1,0 +1,110 @@
+<nz-spin [nzSpinning]="isLoading">
+  <div class="site-create-container" [formGroup]="formGroup">
+    <div class="right-panel">
+      <nz-card [nzTitle]="'Tổng quan'" class="mb-3 be-card">
+        <div class="form-group">
+          <div class="form-row">
+            <label>{{'staff.employee' | transloco}} <span class="text-danger">*</span></label>
+            <nz-select formControlName="employee_id" nzPlaceHolder="Chọn nhân viên" class="filter-select">
+              <nz-option *ngFor="let emp of employeeList" [nzValue]="emp.id" [nzLabel]="emp.name"></nz-option>
+            </nz-select>
+            <div class="text-danger" *ngIf="employee_id.touched && employee_id.errors?.required">
+              {{ 'errors.required' | transloco }}
+            </div>
+          </div>
+
+          <nz-card [nzTitle]="'Phân quyền theo chi nhánh'" class="mb-3 be-card">
+            <div formArrayName="branches">
+              <div class="row align-items-end" *ngFor="let branch of branches.controls; let i = index"
+                [formGroupName]="i">
+                <div class="col-md-6">
+                  <div class="form-row">
+                    <label>Chọn chi nhánh <span class="text-danger">*</span></label>
+                    <nz-select formControlName="site_ids" nzMode="multiple" nzPlaceHolder="Chọn chi nhánh"
+                      class="filter-select">
+                      <nz-option *ngFor="let br of getAvailableBranches(i)" [nzValue]="br.id" [nzLabel]="br.name"></nz-option>
+                    </nz-select>
+                    <!-- <div class="text-danger"
+                      *ngIf="branch.get('site_ids').touched && branch.get('site_ids').errors?.required">
+                      {{ 'errors.required' | transloco }}
+                    </div> -->
+                  </div>
+                </div>
+                <div class="col-md-5">
+                  <div class="form-row">
+                    <label>Chọn vai trò <span class="text-danger">*</span></label>
+                    <nz-select formControlName="role" nzMode="default" [nzPlaceHolder]="'Chọn vai trò'">
+                      <nz-option *ngFor="let item of dataRoles" [nzValue]="item.id" [nzLabel]="item.name"></nz-option>
+                    </nz-select>
+                    <div class="text-danger" *ngIf="branch.get('role').touched && branch.get('role').errors?.required">
+                      {{ 'errors.required' | transloco }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-1 d-flex align-items-center justify-content-center">
+                  <button nz-button nzType="text" (click)="removeBranch(i)"
+                    style="background-color: white;margin-bottom: 15px;border-color: red; color: black;">
+                    Xóa hàng
+                  </button>
+                </div>
+              </div>
+              <!-- end row items -->
+
+              <div class="d-flex justify-content-end mt-2">
+                <button nz-button nzType="default" style="max-width: 200px;" (click)="addBranch()">
+                  Thêm chi nhánh
+                </button>
+              </div>
+            </div>
+          </nz-card>
+
+          <div class="form-row">
+            <label>{{'staff.email' | transloco}} <span class="text-danger">*</span></label>
+            <input nz-input formControlName="email" placeholder="Email address" />
+            <div class="text-danger" *ngIf="email.touched && email.errors?.required">
+              {{ 'errors.required' | transloco }}
+            </div>
+            <div class="text-danger" *ngIf="email.touched && email.errors?.email">
+              {{ 'errors.invalid_email' | transloco }}
+            </div>
+          </div>
+
+          <div class="form-row" *ngIf="!formGroup.get('id')?.value">
+            <label>{{'staff.password' | transloco}} <span class="text-danger">*</span></label>
+            <input nz-input type="password" formControlName="password" placeholder="Password" />
+            <div class="text-danger" *ngIf="password.touched && password.errors?.required">
+              {{ 'errors.required' | transloco }}
+            </div>
+            <div class="text-danger" *ngIf="password.touched && password.errors?.minlength">
+              {{ 'errors.min_length_password' | transloco }}
+            </div>
+          </div>
+
+          <div class="form-row" *ngIf="!formGroup.get('id')?.value">
+            <label>{{'staff.confirm_password' | transloco}} <span class="text-danger">*</span></label>
+            <input nz-input type="password" formControlName="confirmPassword" placeholder="Confirm Password" />
+            <div class="text-danger" *ngIf="formGroup.getError('passwordnotmatch') && confirmPassword.touched">
+              {{ 'errors.password_not_match' | transloco }}
+            </div>
+            <div class="text-danger" *ngIf="confirmPassword.touched && confirmPassword.errors?.required">
+              {{ 'errors.required' | transloco }}
+            </div>
+          </div>
+        </div>
+      </nz-card>
+
+      <div class="actions">
+        <button nz-button nzShape="round" nzType="primary" (click)="onSave()" [nzLoading]="isLoading">
+          {{ formGroup.get('id')?.value ? 'Cập nhật' : 'Tạo mới' }}
+        </button>
+        <button nz-button nzShape="round" (click)="onCancel()">
+          Hủy
+        </button>
+        <button *ngIf="formGroup.get('id')?.value" nz-button nzShape="round" nzType="danger" nz-popconfirm
+          [nzPopconfirmTitle]="'Bạn có chắc chắn muốn xóa?'" (nzOnConfirm)="onDelete()" [nzLoading]="isLoading">
+          Xóa
+        </button>
+      </div>
+    </div>
+  </div>
+</nz-spin>

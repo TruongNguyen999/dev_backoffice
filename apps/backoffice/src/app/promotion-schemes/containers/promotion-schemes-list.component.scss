@@ -1,0 +1,60 @@
+.payment-method-list {
+  padding: 24px;
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: center;
+
+    input[nz-input] {
+      width: 200px;
+    }
+
+    nz-select {
+      min-width: 180px;
+    }
+  }
+
+  .logo-img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .tag-default {
+    background-color: #e6f7ff;
+    color: #1677ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  .tag-integrated {
+    background-color: #f0faff;
+    color: #1890ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  .status-active {
+    color: #52c41a;
+    font-weight: 500;
+  }
+
+  .status-inactive {
+    background-color: #fff1f0;
+    color: #f5222d;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+}

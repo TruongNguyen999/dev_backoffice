@@ -1,0 +1,86 @@
+<!-- <div class="row align-items-center mb-3">
+  <div class="col-12 col-md-12">
+    <h5 class="mb-0">{{ 'price_list' | transloco }}</h5>
+  </div>
+</div> -->
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="container-fluid filter-container">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <be-text-input placeHolder="price_list.search_text" formControlName="searchText"></be-text-input>
+          </div>
+          <div class="col-md-4">
+            <be-select-filter beActiveStatus formControlName="status" mode="single" placeHolder="all_status"></be-select-filter>
+          </div>
+          <div class="col-md-4">
+            <be-select-filter beActiveStatus formControlName="type" mode="single" placeHolder="price_list.all_type">
+              <option></option>
+            </be-select-filter>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <div class="col-12 col-md-1 d-flex justify-content-md-end">
+        <button nz-button nzType="primary" type="submit" nzBlock>
+          {{ 'search' | transloco }}
+        </button>
+        <button nz-button nzType="primary" nzBlock [routerLink]="['/inventory/price-list/create']">
+          <i nz-icon nzType="plus" nzTheme="outline"></i>
+          {{ 'create' | transloco }}
+        </button>
+      </div>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2 [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" [pageIndex]="state.page" [reportId]="reportId" [showIndex]="true"
+    (onPageIndexChange)="onPageChange($event)">
+    <be-col header="price_list.code" key="code">
+      <ng-template beGridCellTemplate let-row>
+        <a [routerLink]="['/inventory/price-list/edit', row.id]">{{
+          row.code
+          }}</a>
+      </ng-template>
+    </be-col>
+    <be-col header="price_list.name" key="name">
+      <ng-template beGridCellTemplate let-row>
+        <a [routerLink]="['/inventory/price-list/edit', row.id]">{{
+          row.name
+          }}</a>
+      </ng-template>
+    </be-col>
+    <be-col header="price_list.time_active" key="startdate">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.start_date | date: 'dd/MM/yyyy' }} -
+        {{ row.end_date | date: 'dd/MM/yyyy' }}
+      </ng-template>
+    </be-col>
+    <be-col header="price_list.status" key="status">
+      <ng-template beGridCellTemplate let-row>
+        <span [ngClass]="getStatusClass(row.status)" class="status-pill">
+          {{ row.active ? 'active' : ('inactive' | transloco) }}
+        </span>
+      </ng-template>
+    </be-col>
+
+    <be-col header="price_list.type" key="type"> </be-col>
+    <be-col header="price_list.count_product" key="count_product"> </be-col>
+    <be-col header="" key="">
+      <ng-template beGridCellTemplate let-row>
+        <div class="action-container">
+          <a [routerLink]="['/inventory/price-list/clone', row.id]">{{
+            'clone' | transloco
+            }}</a>
+
+          <a nz-popconfirm [nzPopconfirmTitle]="'price_list.confirm_delete' | transloco" (nzOnConfirm)="onDelete(row.id)">{{ 'delete' | transloco }}</a>
+        </div>
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

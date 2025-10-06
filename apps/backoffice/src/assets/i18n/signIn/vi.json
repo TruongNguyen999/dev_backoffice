@@ -1,0 +1,12 @@
+{
+  "login": "Đăng nhập",
+  "email": "Email",
+  "password": "Mật khẩu",
+  "placeholder.email": "Nhập email của bạn",
+  "placeholder.password": "Nhập mật khẩu của bạn",
+  "cannot_login": "Không thể đăng nhập!",
+  "auth/wrong-password": "Sai mật khẩu.",
+  "required.email": "Xin hãy nhập email của bạn!",
+  "invalid.email": "Đầu vào email không hợp lệ!",
+  "required.password": "Xin hãy nhập mật khẩu của bạn!"
+}

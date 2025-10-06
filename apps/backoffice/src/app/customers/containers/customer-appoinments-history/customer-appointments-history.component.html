@@ -1,0 +1,23 @@
+
+<div>
+  <be-core-table
+    [allColumns]="allColumns"
+    [reportId]="reportId"
+    [isLoading]="isLoading"
+    [rows]="rows"
+    [numberOfRows]="numberOfRows"
+    [useFrontPagination]="false"
+  ></be-core-table>
+</div>
+
+<ng-template #statusTpl tableCellDef let-data>
+  <span>{{ 'booking.status.' + data | transloco }}</span>
+</ng-template>
+
+<ng-template #dateTpl tableCellDef let-data>
+  <span>{{ data |  i18nDate:'PP' }}</span>
+</ng-template>
+
+<ng-template #timeTpl tableCellDef let-data>
+  <span>{{ data |  i18nDate:'pp' }}</span>
+</ng-template>

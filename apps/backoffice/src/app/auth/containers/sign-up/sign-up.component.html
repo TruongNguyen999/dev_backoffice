@@ -1,0 +1,99 @@
+<div class="signup-wrapper">
+  <div class="left-section">
+    <img src="assets/img/loginbg.png" alt="Background" class="promo-image" />
+
+    <div class="overlay-content">
+      <blockquote *ngIf="currentSlide === 0">
+        “Every contact we have with a customer influences whether or not they’ll
+        come back. We have to be great every time or we’ll lose them.”
+      </blockquote>
+      <blockquote *ngIf="currentSlide === 1">
+        “Delivering great service builds loyalty. One great interaction can
+        change everything.”
+      </blockquote>
+      <blockquote *ngIf="currentSlide === 2">
+        “Customer experience is the next competitive battleground. Win it with
+        consistency.”
+      </blockquote>
+
+      <div class="indicator">
+        <span
+          *ngFor="let i of [0, 1, 2]"
+          [class.active]="currentSlide === i"
+          (click)="setSlide(i)"
+        ></span>
+      </div>
+
+      <p class="powered">
+        <img src="assets/img/slogan.png" alt="Finviet" />
+      </p>
+    </div>
+  </div>
+  <div class="right-section">
+    <h2>Đăng Ký Dùng Thử</h2>
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <label>Số điện thoại *</label>
+      <input
+        formControlName="phone"
+        type="text"
+        placeholder="Ví dụ: 0939373789"
+      />
+
+      <label>Email *</label>
+      <input
+        formControlName="email"
+        type="email"
+        placeholder="Ví dụ: diachiemail@gmail.com"
+      />
+
+      <label>Tên cửa hàng *</label>
+      <input
+        formControlName="storeName"
+        type="text"
+        placeholder="Ví dụ: tiệm trà và bánh Chú ba"
+      />
+
+      <label>Địa chỉ *</label>
+      <input
+        formControlName="address"
+        type="text"
+        placeholder="Ví dụ: 32 Nguyễn Trãi, Phường 1, TP Cao Lãnh, ..."
+      />
+
+      <label>Tên miền phụ *</label>
+      <div class="subdomain-group">
+        <span>https://ecopos.finviet.com.vn/</span>
+        <input
+          formControlName="subdomain"
+          type="text"
+          placeholder="tientrava..."
+        />
+      </div>
+
+      <label>Lĩnh vực kinh doanh *</label>
+      <select formControlName="industry">
+        <option value="">Chọn ngành</option>
+        <option value="fnb">FnB</option>
+        <option value="retail">Bán lẻ</option>
+      </select>
+
+      <label>Loại hình doanh nghiệp *</label>
+      <select formControlName="businessType">
+        <option value="">Chọn loại</option>
+        <option value="single">Cửa hàng đơn</option>
+        <option value="chain">Chuỗi nhà hàng</option>
+      </select>
+
+      <label class="checkbox">
+        <input type="checkbox" formControlName="agree" />
+        Tôi đồng ý với <a href="#">điều khoản và điều kiện</a>
+      </label>
+
+      <button type="submit" [disabled]="signupForm.invalid">Đăng ký</button>
+    </form>
+    <br />
+    <a routerLink="/auth/sign-in" class="back-link">
+      ← Quay lại đăng nhập
+    </a>
+  </div>
+</div>

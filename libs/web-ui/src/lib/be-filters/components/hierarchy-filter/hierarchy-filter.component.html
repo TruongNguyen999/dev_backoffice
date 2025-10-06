@@ -1,0 +1,21 @@
+<div class="d-flex flex-column">
+  <span *ngIf="!!label">{{ label }}</span>
+  <nz-tree-select
+    [formControl]="control"
+    [nzCheckable]="multiple"
+    [nzNodes]="data | treeNodes: key:displayName:children:excludedValues"
+    [nzAllowClear]="clearable"
+    [nzPlaceHolder]="placeholder"
+    nzShowSearsch
+    [nzDropdownStyle]="{
+      maxHeight: '450px'
+    }"
+    #treeSelect
+  >
+  </nz-tree-select>
+  <ng-container *ngIf="control.touched">
+    <div *ngFor="let errorKey of errorKeys" class="text-danger">
+      {{ 'errors.' + errorKey | transloco }}
+    </div>
+  </ng-container>
+</div>

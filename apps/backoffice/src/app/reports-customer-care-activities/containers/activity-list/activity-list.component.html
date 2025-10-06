@@ -1,0 +1,80 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            type="text"
+            nz-input
+            formControlName="searchText"
+            [placeholder]="'customer_care_activities.customer_name_and_code' | transloco"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+      <div class="filter-container">
+
+        <div class="filters">
+          <be-site-hierarchy-filter
+            formControlName="sites"
+            label="{{ 'site_group' | transloco }}"
+          ></be-site-hierarchy-filter>
+          <be-select-filter beCrmActivities formControlName="types" mode="single" label="crm.log_activity.activity"
+                            placeHolder="crm.log_activity.activity"></be-select-filter>
+          <be-select-filter *ngIf="types.value === ACTIVITY_TYPES.CALL" beCrmActivityOutComes formControlName="outcomes"
+                            placeHolder="select_an_outcome" label="outcome" [allowClear]="false"></be-select-filter>
+
+        </div>
+        <div class="filters">
+          <be-suggestion-filter beCrmNextActions formControlName="nextActions"
+                                label="crm.log_activity.next_action"
+                                placeHolder="crm.log_activity.next_action"></be-suggestion-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock>
+        {{ 'view' | transloco }}
+      </button>
+      <be-export
+        (excelExport)="onPressExport()"
+        [isLoading]="isExporting"
+      ></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" #beGrid
+    [pageIndex]="state.page"
+    [reportId]="reportId"
+    (onPageIndexChange)="onPageChange($event)">
+    <be-col header="date_time" key="actual_date_time" [type]="REPORT_COLUMN_TYPES.DATETIME">
+    </be-col>
+    <be-col header="created_by" key="employee_name">
+    </be-col>
+    <be-col header="customer_name" key="customer_name">
+    </be-col>
+    <be-col header="customer_code" key="customer_code">
+    </be-col>
+    <be-col header="customer_phone" key="customer_phone">
+    </be-col>
+    <be-col header="type" key="type"></be-col>
+    <be-col header="title" key="title">
+    </be-col>
+    <be-col
+      header="customer_care_activities.discussion"
+      key="discussion"
+    >
+    </be-col>
+    <be-col
+      header="customer_care_activities.next_action"
+      key="next_action_name"
+    >
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

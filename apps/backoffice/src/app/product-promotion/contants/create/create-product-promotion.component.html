@@ -1,0 +1,250 @@
+<div class="promotion-group-wrapper" [formGroup]="form">
+  <!-- === Header === -->
+  <div class="page-header">
+    <h2>Tạo nhóm hàng khuyến mãi</h2>
+    <div class="actions">
+      <button
+        nz-button
+        nzType="primary"
+        [nzLoading]="saving"
+        (click)="onSave()"
+        [disabled]="form.invalid"
+      >
+        <i nz-icon nzType="save"></i>
+        Lưu
+      </button>
+    </div>
+  </div>
+
+  <nz-card nzTitle="Thông tin chi tiết" nzBordered>
+    <div class="form-grid">
+      <nz-form-item>
+        <nz-form-label [nzRequired]="true" nzFor="code">Mã nhóm</nz-form-label>
+        <nz-form-control nzErrorTip="Mã nhóm là bắt buộc">
+          <input
+            nz-input
+            id="code"
+            formControlName="code"
+            placeholder="Nhập mã nhóm"
+          />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzRequired]="true" nzFor="name">Tên nhóm</nz-form-label>
+        <nz-form-control nzErrorTip="Tên nhóm là bắt buộc">
+          <input
+            nz-input
+            id="name"
+            formControlName="name"
+            placeholder="Nhập tên nhóm"
+          />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzRequired]="true" nzFor="applyType"
+          >Khuyến mãi theo</nz-form-label
+        >
+        <nz-form-control nzErrorTip="Khuyến mãi theo là bắt buộc">
+          <nz-select
+            id="applyType"
+            formControlName="apply_by_type"
+            nzPlaceHolder="Chọn loại áp dụng"
+            style="width: 100%;"
+          >
+            <nz-option nzLabel="Mã chính" nzValue="main_code"></nz-option>
+            <nz-option nzLabel="Đơn hàng" nzValue="order"></nz-option>
+            <nz-option
+              nzLabel="Nhóm sản phẩm"
+              nzValue="product_group"
+            ></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label nzFor="note">Ghi chú</nz-form-label>
+        <nz-form-control>
+          <textarea
+            nz-input
+            id="notes"
+            formControlName="notes"
+            placeholder="Thêm ghi chú"
+            style="width: 100%;"
+          ></textarea>
+        </nz-form-control>
+      </nz-form-item>
+      <div class="date-time-row">
+        <nz-form-label nzFor="note">Thời gian bắt đầu</nz-form-label>
+        <nz-date-picker
+          formControlName="start_date"
+          placeholder="DD/MM/YYYY"
+        ></nz-date-picker>
+      </div>
+      <div class="date-time-row">
+        <nz-form-label nzFor="note">Thời gian kết thúc</nz-form-label>
+        <nz-date-picker
+          formControlName="end_date"
+          placeholder="DD/MM/YYYY"
+        ></nz-date-picker>
+      </div>
+      <br />
+      <div class="form-section" *ngIf="id">
+        <label class="switch-label">
+          <nz-switch formControlName="status"></nz-switch>
+          <span>Còn hiệu lực</span>
+        </label>
+      </div>
+    </div>
+  </nz-card>
+
+  <!-- === Product Table === -->
+  <nz-card nzTitle="Danh sách hàng khuyến mãi" nzBordered class="mt-4">
+    <div class="table-actions">
+      <button nz-button nzType="dashed" (click)="openAddProductModal()">
+        <i nz-icon nzType="plus"></i>
+        Thêm hàng hóa
+      </button>
+      <nz-modal
+        [(nzVisible)]="isAddProductModalVisible"
+        nzTitle="Chọn sản phẩm"
+        [nzFooter]="modalFooter"
+        (nzOnCancel)="isAddProductModalVisible = false"
+      >
+        <div class="search-box">
+          <input
+            nz-input
+            [(ngModel)]="searchKeyword"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="onSearch()"
+            placeholder="Tìm kiếm mã & tên..."
+          />
+        </div>
+        <nz-table
+          [nzData]="rows"
+          [nzBordered]="true"
+          [nzPageSize]="pageSize"
+          [nzTotal]="total"
+          [nzPageIndex]="pageIndex"
+          [nzShowPagination]="true"
+          [nzFrontPagination]="false"
+          (nzPageIndexChange)="onPageChange($event)"
+          [nzScroll]="{ y: '400px' }"
+        >
+          <thead>
+            <tr>
+              <th>Mã sản phẩm</th>
+              <th>Tên sản phẩm</th>
+              <th>Đơn vị</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of rows">
+              <td>{{ p.code }}</td>
+              <td>{{ p.name }}</td>
+              <td>{{ p.unit }}</td>
+              <td>
+                <button nz-button nzType="link" (click)="addProductToList(p)">
+                  Thêm
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+        <ng-template #modalFooter>
+          <button
+            nz-button
+            nzType="default"
+            (click)="isAddProductModalVisible = false"
+          >
+            Hoàn tất
+          </button>
+        </ng-template>
+      </nz-modal>
+
+      <button nz-button nzType="default" (click)="triggerFileInput()">
+        <i nz-icon nzType="upload"></i>
+        Import giá
+      </button>
+      <input
+        type="file"
+        #fileInput
+        accept=".xlsx, .xls"
+        (change)="onFileSelected($event)"
+        style="display: none"
+      />
+    </div>
+
+    <nz-table
+      *ngIf="products.length > 0"
+      [nzData]="products"
+      nzBordered
+      nzSize="small"
+      [nzScroll]="{ y: '200px' }"
+      [nzShowPagination]="false"
+      [nzFooter]="tableFooter"
+    >
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Hàng hóa</th>
+          <th>Đơn vị</th>
+          <th>SL giới hạn</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.unit }}</td>
+          <td>
+            <input
+              nz-input
+              type="number"
+              min="1"
+              [(ngModel)]="p.quantity"
+              [ngModelOptions]="{ standalone: true }"
+              style="width: 80px"
+            />
+          </td>
+          <td>
+            <button
+              nz-button
+              nzType="text"
+              nzTooltipTitle="Xóa"
+              (click)="removeProduct(i)"
+              nzDanger
+            >
+              <i nz-icon nzType="delete"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+
+    <ng-template #tableFooter>
+      <div
+        style="display: flex; justify-content: flex-end; padding-right: 16px;"
+      >
+        <strong>Tổng:</strong>
+        <span style="margin-left: 8px;">
+          {{ products.length }} hàng hóa, {{ totalQuantity }} số lượng giới hạn
+        </span>
+      </div>
+    </ng-template>
+
+    <!-- Trạng thái danh sách trống -->
+    <div *ngIf="products.length === 0" class="no-product-placeholder">
+      <div style="text-align: center; padding: 24px; color: #999;">
+        <i
+          nz-icon
+          nzType="inbox"
+          style="font-size: 36px; display: block; margin-bottom: 8px;"
+        ></i>
+        <div>Danh sách sản phẩm trống</div>
+      </div>
+    </div>
+  </nz-card>
+</div>

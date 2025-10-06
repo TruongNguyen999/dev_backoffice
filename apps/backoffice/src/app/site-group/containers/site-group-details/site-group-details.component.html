@@ -1,0 +1,138 @@
+<h4 class="mb-3">Xem chi tiết thương hiệu</h4>
+<nz-spin [nzSpinning]="isLoading">
+  <div class="brand-create-container" [formGroup]="formGroup">
+    <div class="form-content">
+      <div class="row split">
+        <div class="col-md-6 section">
+          <h2>Thông tin chung</h2>
+          <div class="form-group">
+            <div class="form-group">
+              <label>Mã thương hiệu <span class="required">*</span></label>
+              <input formControlName="code" nz-input placeholder="Mã thương hiệu" type="text" [disabled]="true" />
+            </div>
+
+            <div class="form-group">
+              <label>Tên thương hiệu <span class="required">*</span></label>
+              <input formControlName="name" nz-input placeholder="Tên thương hiệu" type="text" [disabled]="true" />
+            </div>
+
+            <div class="form-row split">
+              <div class="col">
+                <label>Lĩnh vực kinh doanh <span class="required">*</span></label>
+                <nz-select formControlName="businessType" [nzPlaceHolder]="'Lĩnh vực kinh doanh'" [nzDisabled]="true">
+                  <nz-option *ngFor="let option of businessFieldOptions" [nzValue]="option.value"
+                    [nzLabel]="option.label"></nz-option>
+                </nz-select>
+              </div>
+              <div class="col">
+                <label>Trạng thái hoạt động <span class="required">*</span></label>
+                <nz-select formControlName="active" [nzPlaceHolder]="'Trạng thái hoạt động'" [nzDisabled]="true">
+                  <nz-option *ngFor="let status of statusOptions" [nzValue]="status.value"
+                    [nzLabel]="status.label"></nz-option>
+                </nz-select>
+              </div>
+            </div>
+
+            <div class="form-row split">
+              <div class="col">
+                <label>Tên miền phụ <span class="required">*</span></label>
+                <input formControlName="subdomain" nz-input placeholder="tho-phat" type="text" [disabled]="true" />
+              </div>
+              <div class="col">
+                <label>Website</label>
+                <input formControlName="website" nz-input placeholder="https://thophat.com/" type="text"
+                  [disabled]="true" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Logo công ty</label>
+              <div class="upload-section">
+                <div *ngIf="logoPreview" class="preview-container mt-3">
+                  <img [src]="logoPreview | fullImageUrl" class="preview-image" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 section">
+          <h2>Thông tin liên hệ</h2>
+          <div class="form-group">
+            <div class="form-group">
+              <label>Người đại diện <span class="required">*</span></label>
+              <nz-select formControlName="representative" [nzPlaceHolder]="'Nguyễn Văn An'" [nzDisabled]="true">
+                <nz-option *ngFor="let emp of employeeList" [nzValue]="emp.id" [nzLabel]="emp.name"></nz-option>
+              </nz-select>
+            </div>
+
+            <div class="form-group">
+              <label>Mã số thuế</label>
+              <input formControlName="taxNumber" nz-input placeholder="0312345687" type="text" [disabled]="true" />
+            </div>
+
+            <div class="form-group">
+              <label>Số điện thoại <span class="required">*</span></label>
+              <input formControlName="phone" nz-input placeholder="0912345678" type="text" [disabled]="true" />
+            </div>
+
+            <div class="form-group">
+              <label>Địa chỉ <span class="required">*</span></label>
+              <input formControlName="address" nz-input placeholder="Nguyễn Tri Phương, Phường An Đông, Thành phố Huế"
+                type="text" [disabled]="true" />
+            </div>
+
+            <div class="form-group">
+              <label>Thời gian làm việc</label>
+              <nz-time-picker formControlName="startTime" [nzFormat]="'HH:mm'" [nzPlaceHolder]="'08:00'"
+                [disabled]="true"></nz-time-picker>
+              <span class="time-separator">-</span>
+              <nz-time-picker formControlName="endTime" [nzFormat]="'HH:mm'" [nzPlaceHolder]="'17:00'"
+                [disabled]="true"></nz-time-picker>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-12 section my-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <h4>Thông tin pháp lý</h4>
+    </div>
+  </div>
+
+  <div class="col-md-12 section rounded">
+    <div class="filters" style="width: 100%;display: flex;align-items: center;gap: 10px;">
+      <input nz-input [(ngModel)]="searchQuery" (ngModelChange)="filterPolicies()"
+        placeholder="Tìm kiếm theo tên chính sách, ngày tạo" class="search-input"
+        [ngModelOptions]="{standalone: true}" />
+      <nz-select [(ngModel)]="selectedStatus" (ngModelChange)="filterPolicies()" nzPlaceHolder="Lọc theo trạng thái"
+        nzAllowClear class="status-select" style="width: 200px;" [ngModelOptions]="{standalone: true}">
+        <nz-option *ngFor="let status of StatusList" [nzValue]="status.value" [nzLabel]="status.name"></nz-option>
+      </nz-select>
+    </div>
+
+    <nz-table #policyTable [nzData]="policies" [nzShowPagination]="false" class="policy-table">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Tên chính sách</th>
+          <th>Ngày tạo</th>
+          <th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let policy of policyTable.data; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ policy.name }}</td>
+          <td>{{ policy.createdDate | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <nz-tag [nzColor]="policy.status ? 'blue' : 'red'">
+              {{ policy.status ? 'Đang áp dụng' : 'Ngừng áp dụng' }}
+            </nz-tag>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</nz-spin>

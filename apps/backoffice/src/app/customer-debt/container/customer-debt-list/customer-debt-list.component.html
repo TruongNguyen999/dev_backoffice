@@ -1,0 +1,64 @@
+<!-- customer-debt.component.html -->
+<div class="customer-debt-container">
+  <h2>Công nợ khách hàng</h2>
+  <!-- Bộ lọc -->
+  <div class="filters">
+    <div class="search-box">
+      <i nz-icon nzType="search"></i>
+      <input nz-input [(ngModel)]="searchKeyword" (ngModelChange)="onSearch()" placeholder="Tìm theo tên..." />
+    </div>
+    <nz-select [(ngModel)]="selectedFilter" (ngModelChange)="onFilterChange()" style="width: 200px;">
+      <nz-option *ngFor="let filter of filterOptions" [nzValue]="filter.value" [nzLabel]="filter.label"></nz-option>
+    </nz-select>
+
+    <nz-date-picker [(ngModel)]="startDateValue" (ngModelChange)="onDateChange()"
+      [nzFormat]="'yyyy-MM-dd'"></nz-date-picker>
+    <nz-date-picker [(ngModel)]="endDateValue" (ngModelChange)="onDateChange()"
+      [nzFormat]="'yyyy-MM-dd'"></nz-date-picker>
+
+    <nz-select [(ngModel)]="selectedBranchId" [nzPlaceHolder]="'chon_chi_nhanh' | transloco" class="filter-select"
+      (ngModelChange)="onFilterChange()">
+      <nz-option *ngFor="let br of branchList" [nzValue]="br.id" [nzLabel]="br.name"></nz-option>
+    </nz-select>
+
+    <button nz-button nzType="default" class="clear-filter-btn" (click)="exportReport()">
+      <i nz-icon nzType="download"></i> Xuất báo cáo
+    </button>
+  </div>
+
+  <!-- Bảng công nợ -->
+  <nz-table class="order-table" [nzData]="rows" [nzBordered]="true" [nzPageSize]="pageSize" [nzTotal]="total"
+    [nzPageIndex]="pageIndex" [nzShowPagination]="true" [nzFrontPagination]="false"
+    (nzPageIndexChange)="onPageChange($event)">
+    <thead>
+      <tr>
+        <th>STT</th>
+        <th>Mã phiếu</th>
+        <th>Tên đơn vị</th>
+        <th>Mã đối tác</th>
+        <th>Tên đối tác</th>
+        <th>Địa chỉ</th>
+        <th>Điện thoại</th>
+        <th>Loại</th>
+        <th>Giá trị</th>
+        <th>Dư nợ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of rows; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ item.code }}</td>
+        <td>{{ item.branch }}</td>
+        <td>{{ item.customerCode }}</td>
+        <td>
+          <a (click)="viewDetail(item)">{{ item.customerName }}</a>
+        </td>
+        <td>{{ item.address }}</td>
+        <td>{{ item.phone }}</td>
+        <td>{{ item.status }}</td>
+        <td>{{ item.total | number }}</td>
+        <td>{{ item.paidAmount | number }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>

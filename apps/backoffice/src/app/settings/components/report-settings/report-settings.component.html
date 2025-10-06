@@ -1,0 +1,31 @@
+<div class="container">
+  <nz-card>
+    <div class="form-container">
+      <form [formGroup]="reportSettingForm" (ngSubmit)="onSubmit()">
+
+        <div class="block no-border">
+          <div class="row title">{{'sales_by_location' | transloco}}</div>
+          <div class="row">
+            <div>{{"sales_by_location.view_as_hierarchy" | transloco}}</div>
+            <nz-switch nzCheckedChildren="On" nzUnCheckedChildren="Off" formControlName="showAsHierarchy"></nz-switch>
+          </div>
+        </div>
+
+
+        <button
+          nz-button
+          nzType="primary"
+          nzBlock
+          nzShape="round"
+          class="save-btn"
+          type="submit"
+          [nzLoading]="isSubmitting"
+        >
+          {{ 'online_booking.save_changes' | transloco }}
+        </button>
+      </form>
+    </div>
+  </nz-card>
+</div>
+
+

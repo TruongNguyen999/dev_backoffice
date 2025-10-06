@@ -1,0 +1,36 @@
+$cash-book-green: #5cb85c;
+$cash-book-red: #D9534F;
+
+.buttons {
+  display: flex;
+  flex-direction: row-reverse;
+  margin-bottom: 15px;
+
+  .receipt-voucher {
+    background-color: $cash-book-green;
+  }
+
+  .payment-voucher {
+    background-color: $cash-book-red;
+  }
+
+  button {
+    width: 150px;
+    margin-left: 10px;
+    border: 0;
+    color: white;
+  }
+}
+
+.summary-cash-book {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+  text-align: center;
+  .cash-in {
+    color: $cash-book-green;
+  }
+  .cash-out {
+    color: $cash-book-red;
+  }
+}

@@ -1,0 +1,13 @@
+<div class="d-flex flex-column">
+  <nz-input-group [nzSuffix]="suffixIconSearch">
+    <input
+      [formControl]="control"
+      nz-input
+      [placeholder]="placeHolder | transloco"
+      type="text"
+    />
+  </nz-input-group>
+  <ng-template #suffixIconSearch>
+    <i nz-icon nzType="search"></i>
+  </ng-template>
+</div>

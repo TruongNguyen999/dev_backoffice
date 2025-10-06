@@ -1,0 +1,20 @@
+<div class="d-flex flex-column">
+  <span *ngIf="!!label">{{ label | transloco }}</span>
+  <nz-tree-select
+    [formControl]="control"
+    [nzNodes]="optionsToBind$ | async"
+    nzAsyncData
+    [nzCheckable]="multiple"
+    nzShowSearch
+    nzAllowClear
+    [nzDropdownStyle]="{
+      maxHeight: '450px'
+    }"
+    [nzPlaceHolder]="placeHolder | transloco"
+    (nzCleared)="cleared.emit()"
+  >
+  </nz-tree-select>
+  <div *ngIf="control.touched && control.getError('required')" class="text-danger">
+    {{ 'errors.required' | transloco }}
+  </div>
+</div>

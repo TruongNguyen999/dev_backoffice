@@ -1,0 +1,91 @@
+{
+  "error": 0,
+  "msg": "",
+  "data": {
+    "TransferWarehouses": [
+      {
+        "code": "TW-N577NMKJ",
+        "name": "Chuyển hàng khuyến mãi",
+        "from_warehouse": "HĐ Thủ Đức",
+        "to_warehouse": "Vinamilk Đà Lạt",
+        "status": "Nháp",
+        "created_at": "29-08-2024 22:01:10",
+        "employee_name": "Hoàng Trần",
+        "updated_by": "Thắng Vũ",
+        "updated_at": "29-08-2024 22:01:10"
+      },
+      {
+        "code": "TW-N577NMKJ",
+        "name": "Chuyển hàng khuyến mãi",
+        "from_warehouse": "HĐ Thủ Đức",
+        "to_warehouse": "Vinamilk Đà Lạt",
+        "status": "Nháp",
+        "created_at": "29-08-2024 22:01:10",
+        "employee_name": "Hoàng Trần",
+        "updated_by": "Thắng Vũ",
+        "updated_at": "29-08-2024 22:01:10"
+      },
+      {
+        "code": "TW-N577NMKJ",
+        "name": "Chuyển hàng khuyến mãi",
+        "from_warehouse": "HĐ Thủ Đức",
+        "to_warehouse": "Vinamilk Đà Lạt",
+        "status": "Nháp",
+        "created_at": "29-08-2024 22:01:10",
+        "employee_name": "Hoàng Trần",
+        "updated_by": "Thắng Vũ",
+        "updated_at": "29-08-2024 22:01:10"
+      },
+      {
+        "code": "TW-N577NMKJ",
+        "name": "Chuyển hàng khuyến mãi",
+        "from_warehouse": "HĐ Thủ Đức",
+        "to_warehouse": "Vinamilk Đà Lạt",
+        "status": "Nháp",
+        "created_at": "29-08-2024 22:01:10",
+        "employee_name": "Hoàng Trần",
+        "updated_by": "Thắng Vũ",
+        "updated_at": "29-08-2024 22:01:10"
+      },
+      {
+        "code": "TW-N577NMKJ",
+        "name": "Chuyển hàng khuyến mãi",
+        "from_warehouse": "HĐ Thủ Đức",
+        "to_warehouse": "Vinamilk Đà Lạt",
+        "status": "Nháp",
+        "created_at": "29-08-2024 22:01:10",
+        "employee_name": "Hoàng Trần",
+        "updated_by": "Thắng Vũ",
+        "updated_at": "29-08-2024 22:01:10"
+      },
+      {
+        "code": "TW-N577NMKJ",
+        "name": "Chuyển hàng khuyến mãi",
+        "from_warehouse": "HĐ Thủ Đức",
+        "to_warehouse": "Vinamilk Đà Lạt",
+        "status": "Đã duyệt",
+        "created_at": "29-08-2024 22:01:10",
+        "employee_name": "Hoàng Trần",
+        "updated_by": "Thắng Vũ",
+        "updated_at": "29-08-2024 22:01:10"
+      },
+      {
+        "code": "TW-N577NMKJ",
+        "name": "Chuyển hàng khuyến mãi",
+        "from_warehouse": "HĐ Thủ Đức",
+        "to_warehouse": "Vinamilk Đà Lạt",
+        "status": "Đã hủy",
+        "created_at": "29-08-2024 22:01:10",
+        "employee_name": "Hoàng Trần",
+        "updated_by": "Thắng Vũ",
+        "updated_at": "29-08-2024 22:01:10"
+      }
+    ],
+    "meta": {
+      "total": 15,
+      "page": 1,
+      "limit": 100,
+      "totalPages": 1
+    }
+  }
+}

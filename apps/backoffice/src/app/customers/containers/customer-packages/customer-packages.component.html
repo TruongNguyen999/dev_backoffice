@@ -1,0 +1,23 @@
+<nz-card>
+  <nz-spin [nzSpinning]="isLoading">
+    <ng-container *ngIf="packages.length; else noPackages">
+      <ng-container *ngFor="let group of groupedPackages">
+        <div class="group-name my-2">
+          {{ group.name | transloco }}
+        </div>
+        <div class="item-grid" *ngIf="group.packages && group.packages.length">
+          <be-package-details
+            tabindex="0"
+            class="package-details"
+            *ngFor="let pkg of group.packages"
+            [pkg]="pkg">
+          </be-package-details>
+        </div>
+      </ng-container>
+    </ng-container>
+  </nz-spin>
+</nz-card>
+
+<ng-template #noPackages>
+  {{ 'no_packages' | transloco }}
+</ng-template>

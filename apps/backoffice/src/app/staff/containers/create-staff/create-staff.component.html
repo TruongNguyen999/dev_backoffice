@@ -1,0 +1,24 @@
+<form class="form-container" [formGroup]="createStaffForm" (ngSubmit)="onCreate()">
+
+  <nz-card class="general-container">
+    <be-general-form [createStaffForm]="createStaffForm"></be-general-form>
+  </nz-card>
+
+  <nz-card class="setting-container">
+    <be-setting-form [createStaffForm]="createStaffForm"></be-setting-form>
+  </nz-card>
+
+  <!-- <nz-card class="select-commisstion">
+    <be-select-commision [createStaffForm]="createStaffForm"></be-select-commision>
+  </nz-card> -->
+
+  <nz-card class="hidden-card"></nz-card>
+  <div class="buttons">
+    <button nz-button nzType="default" nzShape="round" type="button" (click)="onCancel()">
+      {{ 'cancel' | transloco }}
+    </button>
+    <button nz-button nzType="primary" type="submit" nzShape="round" class="submit-btn" [nzLoading]="isLoading">
+      {{ 'save' | transloco }}
+    </button>
+  </div>
+</form>

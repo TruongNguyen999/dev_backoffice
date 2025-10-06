@@ -1,0 +1,103 @@
+<div class="cash-movement">
+  <h2>Quản lý Sổ Quỹ</h2>
+
+  <div class="filters">
+    <div class="search-box">
+      <i nz-icon nzType="search"></i>
+      <input
+        nz-input
+        [(ngModel)]="searchKeyword"
+        (ngModelChange)="onSearch()"
+        placeholder="Tìm theo tên..."
+      />
+    </div>
+    <nz-select
+      class="filter-select"
+      nzPlaceHolder="Thời gian"
+      [(ngModel)]="selectedTime"
+      (ngModelChange)="onFilterChange()"
+    >
+      <nz-option nzValue="this_year" nzLabel="Năm nay"></nz-option>
+      <nz-option nzValue="this_month" nzLabel="Tháng này"></nz-option>
+      <nz-option nzValue="7_days" nzLabel="Tuần này"></nz-option>
+      <nz-option nzValue="yesterday" nzLabel="Hôm qua"></nz-option>
+      <nz-option nzValue="today" nzLabel="Hôm nay"></nz-option>
+    </nz-select>
+
+    <nz-date-picker
+      [(ngModel)]="startDateValue"
+      (ngModelChange)="onDateChange()"
+      [nzFormat]="'yyyy-MM-dd'"
+    ></nz-date-picker>
+    <nz-date-picker
+      [(ngModel)]="endDateValue"
+      (ngModelChange)="onDateChange()"
+      [nzFormat]="'yyyy-MM-dd'"
+    ></nz-date-picker>
+
+    <button
+      nz-button
+      nzType="default"
+      class="clear-filter-btn"
+      (click)="exportReport()"
+    >
+      <i nz-icon nzType="download"></i> Xuất báo cáo
+    </button>
+  </div>
+
+  <nz-spin [nzSpinning]="isLoading">
+    <nz-table
+      [nzData]="rows"
+      [nzBordered]="true"
+      [nzPageSize]="pageSize"
+      [nzTotal]="total"
+      [nzPageIndex]="pageIndex"
+      [nzShowPagination]="true"
+      [nzFrontPagination]="false"
+      (nzPageIndexChange)="onPageChange($event)"
+    >
+      <thead>
+        <tr>
+          <th>Tên cửa hàng</th>
+          <th>Trạng thái</th>
+          <th>Tồn đầu kỳ</th>
+          <th>Tổng Thu</th>
+          <th>Tổng Chi</th>
+          <th>Tồn cuối kỳ</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of rows">
+          <td>{{ item.siteName }}</td>
+          <td>
+            <span
+              class="status-badge"
+              [ngClass]="{
+                active: item.status === 'Đang hoạt động',
+                inactive: item.status === 'Không hoạt động'
+              }"
+            >
+              {{ item.status }}
+            </span>
+          </td>
+          <td>{{ item.openingBalance | currency: 'VND':'symbol' }}</td>
+          <td>{{ item.totalIncome | currency: 'VND':'symbol' }}</td>
+          <td>{{ item.totalExpense | currency: 'VND':'symbol' }}</td>
+          <td>{{ item.closingBalance | currency: 'VND':'symbol' }}</td>
+          <td class="action-buttons">
+            <button
+              nz-button
+              nzType="text"
+              nz-tooltip
+              nzTooltipTitle="Xem chi tiết"
+              (click)="onView(item)"
+            >
+              <i nz-icon nzType="eye"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-spin>
+</div>

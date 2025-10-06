@@ -1,0 +1,66 @@
+<div class="payment-method-create-wrapper">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <!-- Tên phương thức -->
+    <label class="form-label">Tên</label>
+    <input
+      nz-input
+      placeholder="Nhập tên phương thức thanh toán"
+      formControlName="name"
+    />
+
+    <!-- Chọn chi nhánh áp dụng -->
+    <label class="form-label">Áp dụng cho chi nhánh</label>
+    <nz-select
+      formControlName="applicable_sites"
+      nzMode="multiple"
+      nzPlaceHolder="Chọn chi nhánh"
+      style="width: 100%"
+    >
+      <nz-option
+        *ngFor="let site of siteList"
+        [nzValue]="site.id"
+        [nzLabel]="site.name"
+      ></nz-option>
+    </nz-select>
+
+    <!-- Chọn loại phương thức -->
+    <label class="form-label">Loại</label>
+    <nz-select
+      formControlName="type"
+      nzPlaceHolder="Chọn loại phương thức"
+      style="width: 100%"
+    >
+      <nz-option nzValue="system" nzLabel="Hệ thống"></nz-option>
+      <nz-option nzValue="integrated" nzLabel="Tích hợp"></nz-option>
+      <nz-option nzValue="custom" nzLabel="Tuỳ biến"></nz-option>
+      <nz-option nzValue="electronic" nzLabel="Điện tử"></nz-option>
+    </nz-select>
+
+    <!-- Cho phép thanh toán tại POS -->
+    <div class="switch-row">
+      <span>Cho phép thanh toán tại POS</span>
+      <nz-switch formControlName="allow_on_pos"></nz-switch>
+    </div>
+
+    <!-- Ghi nhận thanh toán đơn giao hàng -->
+    <div class="switch-row">
+      <span>Dùng ghi nhận thanh toán đơn giao hàng</span>
+      <nz-switch formControlName="use_as_record_payment"></nz-switch>
+    </div>
+
+    <!-- Ghi chú -->
+    <label class="form-label">Ghi chú</label>
+    <textarea
+      nz-input
+      rows="3"
+      placeholder="Nhập ghi chú"
+      formControlName="notes"
+    ></textarea>
+
+    <!-- Action buttons -->
+    <div class="action-buttons">
+      <button nz-button nzType="default" (click)="onCancel()">Bỏ qua</button>
+      <button nz-button nzType="primary" [disabled]="form.invalid">Lưu</button>
+    </div>
+  </form>
+</div>

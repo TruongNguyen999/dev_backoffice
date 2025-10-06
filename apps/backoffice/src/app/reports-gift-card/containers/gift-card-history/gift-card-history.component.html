@@ -1,0 +1,84 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            type="text"
+            nz-input
+            [formControl]="code"
+            [placeholder]="
+            ['serial_number' | transloco].join(' / ')
+          "
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="siteGroup"></be-hierarchy-filter>
+          <be-select-filter beGcIssuer [formControl]="issuers" [label]="'issuer'" [placeHolder]="'issuer_placeholder'"></be-select-filter>
+<!--          <be-employee-suggestion [control]="employees"></be-employee-suggestion>-->
+          <be-date-range [label]="'expired_date'" [formControl]="dateRange" [freeSelect]="true"></be-date-range>
+          <be-suggestion-filter
+            beCustomers
+            [formControl]="customers"
+            label="customer"
+            placeHolder="customer_placeholder"
+          ></be-suggestion-filter>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export
+        (excelExport)="onExcelExport()"
+        [isLoading]="isExporting"
+      ></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <div class="summary-line">
+    <div></div>
+    <div style="text-align: right">
+      <strong>{{ 'total_amount' | transloco }}</strong>
+    </div>
+  </div>
+  <div class="summary-line" *ngFor="let item of summaryColumns">
+    <div>{{ item.header | transloco }}</div>
+    <div style="text-align: right">{{ rowTotal[item.name] | i18nCurrency }}</div>
+  </div>
+</nz-card>
+<br />
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="null"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="fetchData($event)"
+></be-core-table>
+
+<ng-template #codeTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['id']" [routerLink]="['/reports/gift-card/gc-history/', row['id']]">
+    {{ row['code'] }}
+  </a>
+</ng-template>
+
+<ng-template #idCus tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['customer_name']" [routerLink]="['/customers/d/', row['customer_id']]" target="_blank">
+    {{ row['customer_name'] }}
+  </a>
+</ng-template>

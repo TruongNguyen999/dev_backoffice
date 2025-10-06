@@ -1,0 +1,36 @@
+.buttons {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 15px;
+
+  button {
+    width: 150px;
+    border: 0;
+    color: white;
+    text-align-all: center;
+  }
+}
+
+.option-group-name-container {
+  padding-left: 60px;
+}
+
+
+.modifier-name-container {
+  padding-left: 90px;
+}
+
+.editable-cell {
+  position: relative;
+}
+
+.editable-cell-value-wrap {
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.editable-row:hover .editable-cell-value-wrap {
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 4px 11px;
+}

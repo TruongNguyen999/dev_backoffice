@@ -1,0 +1,40 @@
+<div class="button-setting-container">
+  <div>
+    <div class="sub-title title-container">{{'online_booking.choose_color' | transloco}}</div>
+    <div class="color-container ">
+      <div
+        *ngFor="let color of colors"
+        class="color-square-container {{color == selectedColor && 'active-color'}}"
+        [ngStyle]="{background: color}"
+        (click)="selectColor(color)"
+      >
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="sub-title title-container">{{'online_booking.button_text' | transloco}}</div>
+    <input nz-input [(ngModel)]="buttonText" (ngModelChange)="onButtonTextChange.emit($event)"/>
+  </div>
+  <div>
+    <div class="sub-title title-container">{{'online_booking.button_preview' | transloco}}</div>
+    <div>
+      <div [innerHTML]="buttonCodePreview | safeHtml"></div>
+    </div>
+  </div>
+</div>
+
+<div class="content-container">
+  <div class="sub-title title-container">{{'online_booking.code_for_web' | transloco}}</div>
+  <textarea rows="8" nz-input [(ngModel)]="buttonCodePreview" [disabled]="true"></textarea>
+</div>
+
+<button
+  nz-button
+  nzType="primary"
+  nzBlock
+  nzShape="round"
+  class="copy-button"
+  (click)="$event.preventDefault(); onCopyEmbeddedCode.emit(buttonCodePreview);"
+>
+  {{ 'online_booking.copy_embedded_code' | transloco }}
+</button>

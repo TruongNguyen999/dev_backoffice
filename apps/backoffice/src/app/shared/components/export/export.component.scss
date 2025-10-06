@@ -1,0 +1,10 @@
+.pop-item {
+  padding: 10px 0;
+  cursor: pointer;
+  i {
+    padding-right: 10px;
+  }
+  &-danger {
+    color: red;
+  }
+}

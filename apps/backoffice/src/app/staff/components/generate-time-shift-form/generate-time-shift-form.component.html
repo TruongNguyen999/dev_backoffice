@@ -1,0 +1,38 @@
+<nz-modal [(nzVisible)]="isVisible" [formGroup]="formControl" [nzTitle]="modalTitle" (nzOnCancel)="onCancel.emit()"
+          (nzOnOk)="onSubmit()"
+          nzWidth="700">
+  <ng-template #modalTitle>
+    <div>{{"staff.edit_working_time" | transloco}} - {{selectedCell.employeeName}}</div>
+    <div class="date">{{selectedCell.date | formatDate: 'EEE, dd MMM yyyy '}}</div>
+  </ng-template>
+  <nz-spin [nzSpinning]="isLoading">
+    <div class="content-container">
+      <div class="row">
+        <div class="input-title">{{"staff.shifts" | transloco}}</div>
+        <be-form-repeater [formArray]="timeShifts" [defaultValue]="defaultTimeShiftValue" [maxLength]="2">
+          <ng-template beRepeaterContentTemplate let-control>
+            <div class="time-shift-container">
+              <nz-time-picker [formControl]="control.get('startAt')" class="w-100" nzFormat="HH:mm"></nz-time-picker>
+              <nz-time-picker [formControl]="control.get('endAt')" class="w-100" nzFormat="HH:mm"></nz-time-picker>
+            </div>
+          </ng-template>
+        </be-form-repeater>
+      </div>
+
+      <div class="row center">
+        <div class="input-title">{{'staff.allow_duplicate' | transloco}}</div>
+        <label nz-checkbox formControlName="allowDuplicate"></label>
+      </div>
+
+      <div class="row center" *ngIf="allowDuplicate.value">
+        <div class="input-title">{{"staff.end_repeat" | transloco}}</div>
+        <be-date-picker formControlName="endDate" freeSelect="true" [showClearButton]="false"></be-date-picker>
+      </div>
+
+      <div class="row center no-margin" *ngIf="allowDuplicate.value">
+        <div></div>
+        <div class="warning">{{"staff.warning_duplicate" | transloco}}</div>
+      </div>
+    </div>
+  </nz-spin>
+</nz-modal>

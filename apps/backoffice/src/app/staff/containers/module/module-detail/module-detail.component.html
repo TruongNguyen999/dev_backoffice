@@ -1,0 +1,130 @@
+<div class="module-detail-header">
+    <div>
+        <h2>{{ moduleData?.name }}</h2>
+        <p>Cấu hình quyền cho module: <b>{{ moduleName }}</b></p>
+    </div>
+    <button nz-button nzType="primary" [nzLoading]="isLoading" [disabled]="!selectedPermissions.size"
+        (click)="saveConfiguration()">
+        <i nz-icon nzType="save"></i>
+        Lưu cấu hình
+    </button>
+</div>
+
+<nz-card class="mb-3 be-card">
+    <form class="be-filters d-flex justify-content-between align-items-center" [formGroup]="filterForm"
+        (ngSubmit)="onSubmit()">
+        <div class="filter-line d-flex gap-3">
+            <div class="filter-container">
+                <nz-input-group [nzSuffix]="suffixIconSearch">
+                    <input formControlName="search" nz-input
+                        placeholder="Nhập tên quyền, Mô tả, Controller Name, Action Name hoặc Endpoint" type="text" />
+                </nz-input-group>
+                <ng-template #suffixIconSearch>
+                    <i nz-icon nzType="search"></i>
+                </ng-template>
+            </div>
+
+            <div class="filter-container" style="max-width: 200px;">
+                <nz-select class="min-width-150" formControlName="method" nzPlaceHolder="Method" nzAllowClear>
+                    <nz-option *ngFor="let option of methods" [nzValue]="option.value" [nzLabel]="option.label">
+                    </nz-option>
+                </nz-select>
+            </div>
+            <!-- <div class="filter-container" style="max-width: 200px;">
+                <nz-select class="min-width-150" formControlName="active" nzPlaceHolder="Trạng thái" nzAllowClear>
+                    <nz-option nzValue="0" nzLabel="Tất cả">
+                    </nz-option>
+                    <nz-option nzValue="1" nzLabel="Đang sử dụng">
+                    </nz-option>
+                    <nz-option nzValue="2" nzLabel="Chưa sử dụng">
+                    </nz-option>
+                </nz-select>
+            </div> -->
+
+            <!-- <div class="filter-container">
+                <nz-select class="min-width-150" formControlName="platform" nzPlaceHolder="Nền tảng" nzAllowClear>
+                    <nz-option *ngFor="let option of platformOptions" [nzValue]="option.value" [nzLabel]="option.label">
+                    </nz-option>
+                </nz-select>
+            </div> -->
+
+            <!-- <div class="filter-container">
+                <nz-select class="min-width-150" formControlName="moduleCode" nzPlaceHolder="module" nzAllowClear>
+                    <nz-option *ngFor="let option of moduleOptions" [nzValue]="option.value" [nzLabel]="option.label">
+                    </nz-option>
+                </nz-select>
+            </div>
+
+            <div class="filter-container">
+                <nz-select class="min-width-150" formControlName="status" nzPlaceHolder="Trạng thái" nzAllowClear>
+                    <nz-option *ngFor="let option of statusOptions" [nzValue]="option.value" [nzLabel]="option.label">
+                    </nz-option>
+                </nz-select>
+            </div> -->
+            <div class="form-actions">
+                <button nz-button nzType="primary" nzBlock type="submit" style="margin: 0; padding: 0;">Tìm
+                    kiếm</button>
+            </div>
+        </div>
+    </form>
+</nz-card>
+
+<nz-card class="mb-3 be-card" *ngIf="existingPermissions?.length">
+    <b>Quyền đã chọn:</b>
+    <div class="permission-tags">
+        <nz-tag *ngFor="let permission of existingPermissions" nzMode="closeable"
+            (nzOnClose)="removePermission(permission.id)">
+            {{ permission.description }}
+        </nz-tag>
+    </div>
+</nz-card>
+
+<!-- <be-core-table [allColumns]="allColumns" [reportId]="reportId" [isLoading]="isLoading" [rows]="rows"
+    [useFrontPagination]="false" [numberOfRows]="numberOfRows" [pageSize]="pageSize" [page]="page" [showCheckbox]="true"
+    (fetchData)="gotoPage($event.page)" (selectAll)="onAllChecked($event)"
+    (checkedChange)="onItemCheckedChange($event.index, $event.checked)">
+</be-core-table> -->
+<!-- Replace be-core-table with nz-table -->
+<nz-table #basicTable [nzData]="rows" [nzLoading]="isLoading" [nzTotal]="numberOfRows" [nzPageIndex]="page"
+    [nzPageSize]="pageSize" [nzShowSizeChanger]="false" [nzFrontPagination]="false"
+    (nzPageIndexChange)="gotoPage($event)" class="permission-table">
+    <thead>
+        <tr>
+            <th nzWidth="50px" class="text-center">
+                <label nz-checkbox [(ngModel)]="isAllChecked" [nzIndeterminate]="isIndeterminate"
+                    (ngModelChange)="onAllChecked($event)">
+                </label>
+            </th>
+            <th nzWidth="60px">STT</th>
+            <th>Tên quyền</th>
+            <th>Mô tả</th>
+            <th>Controller</th>
+            <th>Action</th>
+            <th nzWidth="100px">Method</th>
+            <th>Endpoint</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let data of basicTable.data; let i = index">
+            <td class="text-center">
+                <label nz-checkbox [ngModel]="data.isSelected" (ngModelChange)="onItemCheckedChange(i, $event)">
+                </label>
+            </td>
+            <td>{{i + 1 + ((page - 1) * pageSize)}}</td>
+            <td>{{data.name}}</td>
+            <td>{{data.description}}</td>
+            <td>{{data.controller_name}}</td>
+            <td>{{data.action_name}}</td>
+            <td>{{data.method}}</td>
+            <td>{{data.endpoint}}</td>
+        </tr>
+    </tbody>
+</nz-table>
+
+<ng-template #renderHeaderCheckbox let-column="column">
+    <div class="checkbox-cell text-center">
+        <label nz-checkbox [(ngModel)]="isAllChecked" [nzIndeterminate]="isIndeterminate"
+            (ngModelChange)="onAllChecked($event)">
+        </label>
+    </div>
+</ng-template>

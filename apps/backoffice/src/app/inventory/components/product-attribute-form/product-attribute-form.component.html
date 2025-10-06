@@ -1,0 +1,44 @@
+<nz-modal
+  [nzVisible]="isVisible"
+  [nzTitle]="'product.attribute' | transloco"
+  [nzOkText]="'update' | transloco"
+  (nzOnOk)="onSubmit()"
+  (nzOnCancel)="onCancel.emit()"
+  [nzOkLoading]="isLoading"
+  [nzCancelLoading]="isLoading"
+  (nzAfterClose)="onAfterClose.emit()"
+  (nzAfterOpen)="onAfterOpen()"
+>
+  <nz-spin [nzSpinning]="isLoading">
+    <div class="content-container" [formGroup]="formAttributeGroup">
+      <div class="row">
+        <div class="input-title">{{ 'name' | transloco }}</div>
+        <input nz-input formControlName="name" [placeholder]="'name' | transloco"/>
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{ 'value' | transloco }}</div>
+        <textarea rows="4" nz-input formControlName="values" [placeholder]="'value' | transloco"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{ 'active' | transloco }}</div>
+        <nz-switch class="switch" formControlName="filter_on_pos"></nz-switch>
+      </div>
+    </div>
+
+    <div *nzModalFooter>
+      <button nz-button nzType="default" (click)="handleCancel()">
+        {{ 'cancel' | transloco }}
+      </button>
+      <button
+        nz-button
+        nzType="primary"
+        [nzLoading]="isLoading"
+        (click)="onSaveAttribute()"
+      >
+        {{ 'update' | transloco }}
+      </button>
+    </div>
+  </nz-spin>
+</nz-modal>

@@ -1,0 +1,112 @@
+<be-order-info-form [orderInfoForm]="stockOrderForm" [loading]="isLoading"></be-order-info-form>
+
+<be-stock-items-table
+  [stockItems]="stockItems"
+  [additionalColumns]="(order?.status === STOCK_ORDER_STATUS.CLOSED) ? columns : []"
+>
+  <be-stock-item-select
+    *ngIf="isDraft"
+    class="mb-3"
+    data-table-pre
+    [label]="'inventory.search_products'"
+    [resetOnSelect]="true"
+    (itemSelected)="openAddItemDialog($event.itemId)"
+  ></be-stock-item-select>
+
+  <ng-template beActionColumn let-row="row">
+    <div class="d-flex flex-row justify-content-around" *ngIf="isDraft">
+      <a (click)="openEditItemDialog({ stockItem: row })">
+        <i nz-icon nzType="edit" nzTheme="outline"></i>
+      </a>
+      <a (click)="openDeleteItemDialog({ stockItem: row })">
+        <i nz-icon nzType="delete" nzTheme="outline"></i>
+      </a>
+    </div>
+  </ng-template>
+</be-stock-items-table>
+
+<div *ngIf="isDraft && (isOwner || isAdmin)" class="d-flex flex-row justify-content-end">
+  <button
+    *ngIf="_canDoAtToSite"
+    nz-popconfirm
+    [nzPopconfirmTitle]="'inventory.stock_order.alert.delete' | transloco"
+    (nzOnConfirm)="deleteOrder()"
+    class="mr-3"
+    nz-button
+    nzType="secondary"
+    [disabled]="sending || deleting"
+  >
+    {{ 'inventory.delete' | transloco }}
+  </button>
+
+  <button
+    *ngIf="_canDoAtToSite"
+    nz-button
+    nzType="primary"
+    [disabled]="sending || stockOrderForm.invalid || (stockItems.length === 0)"
+    (click)="sendOrder()"
+  >
+    {{ 'inventory.send' | transloco }}
+  </button>
+</div>
+
+<div *ngIf="order?.status === STOCK_ORDER_STATUS.SENT" class="d-flex flex-row justify-content-end">
+  <button
+    *ngIf="_canDoAtToSite"
+    nz-popconfirm
+    [nzPopconfirmTitle]="'inventory.stock_order.alert.cancel' | transloco"
+    (nzOnConfirm)="cancelOrder()"
+    class="mr-3"
+    nz-button
+    nzType="secondary"
+    [disabled]="delivering || canceling"
+  >
+    {{ 'cancel' | transloco }}
+  </button>
+
+  <button
+    *ngIf="_canDoAtToSite"
+    nz-button
+    nzType="primary"
+    [disabled]="delivering"
+    (click)="deliverOrder()"
+  >
+    {{ 'delivered' | transloco }}
+  </button>
+</div>
+
+<nz-modal
+  [nzVisible]="visibleAddItem"
+  [nzTitle]="'inventory.add_new_product' | transloco"
+  [nzOkText]="'add' | transloco"
+  (nzOnOk)="onOkAddItemDialog()"
+  (nzOnCancel)="this.visibleAddItem = false;"
+  [nzOkLoading]="!!!currentProduct.name"
+  [nzCancelLoading]="!!!currentProduct.name"
+>
+  <be-add-item-dialog #addItemDialogComponent [product]="currentProduct"></be-add-item-dialog>
+</nz-modal>
+
+<nz-modal
+  [nzVisible]="visibleEditItem"
+  [nzTitle]="'inventory.edit_new_product' | transloco"
+  [nzOkText]="'save' | transloco"
+  (nzOnOk)="onOkEditItemDialog()"
+  (nzOnCancel)="this.visibleEditItem = false;"
+  [nzOkLoading]="!!!currentProduct.name"
+  [nzCancelLoading]="!!!currentProduct.name"
+>
+  <be-edit-item-dialog #editItemDialogComponent [product]="currentProduct"></be-edit-item-dialog>
+</nz-modal>
+
+<nz-modal
+  [nzVisible]="visibleDeleteItem"
+  [nzTitle]="'inventory.delete_product' | transloco"
+  [nzOkText]="'yes' | transloco"
+  [nzCancelText]="'no' | transloco"
+  nzOkType="danger"
+  (nzOnCancel)="this.visibleDeleteItem = false;"
+  (nzOnOk)="onOkDeleteItemDialog()"
+>
+  <p>{{ 'inventory.delete_product' | transloco }} ?</p>
+</nz-modal>

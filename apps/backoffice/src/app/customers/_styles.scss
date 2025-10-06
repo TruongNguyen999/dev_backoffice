@@ -1,0 +1,15 @@
+
+$be-light-grey: #f6f6f6;
+@mixin table-with-group-header() {
+  th, td {
+    padding: 0.25rem 0.5rem;
+  }
+
+  th[colspan].group-header {
+    background-color: $be-light-grey;
+  }
+
+  tbody tr td {
+    vertical-align: middle;
+  }
+}

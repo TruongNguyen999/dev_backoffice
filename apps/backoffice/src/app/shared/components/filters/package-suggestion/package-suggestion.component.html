@@ -1,0 +1,17 @@
+<span>{{ label | transloco }}</span>
+
+<nz-select
+  nzMode="default"
+  [formControl]="control"
+  [nzPlaceHolder]="'package_placeholder' | transloco"
+  nzAllowClear
+  nzShowSearch
+  [nzServerSearch]="true"
+  (nzOnSearch)="onSearch($event)"
+>
+  <nz-option
+    *ngFor="let o of options"
+    [nzValue]="o.id"
+    [nzLabel]="o.name"
+  ></nz-option>
+</nz-select>

@@ -1,0 +1,12 @@
+{
+  "login": "Login",
+  "email": "Email",
+  "password": "Password",
+  "placeholder.email": "Enter your email address",
+  "placeholder.password": "Enter your password",
+  "cannot_login": "Cannot login!",
+  "auth/wrong-password": "Wrong password.",
+  "required": "Please input your email!",
+  "invalid.email": "The input is not valid E-mail!",
+  "required.password": "Please input your password!"
+}

@@ -1,0 +1,185 @@
+<div class="filters">
+   
+<!-- <form [formGroup]="filterForm" (ngSubmit)="onSubmit()"> -->
+   
+  <nz-select [(ngModel)]="selectedFilter" (ngModelChange)="onFilterChange()" style="width: 200px;">
+    <nz-option *ngFor="let filter of filterOptions" [nzValue]="filter.value" [nzLabel]="filter.label"></nz-option>
+  </nz-select>
+
+  <!-- Thời gian bắt đầu -->
+  <nz-date-picker [(ngModel)]="startDateValue" (ngModelChange)="onDateChange()"
+    [nzFormat]="'yyyy-MM-dd'"></nz-date-picker>
+
+  <!-- Thời gian kết thúc -->
+  <nz-date-picker [(ngModel)]="endDateValue" (ngModelChange)="onDateChange()"
+    [nzFormat]="'yyyy-MM-dd'"></nz-date-picker>
+
+  <nz-select style="width: 200px" [(ngModel)]="selectedEmployeeId" nzPlaceHolder="Chọn nhân viên"
+    (ngModelChange)="onEmployeeChange()">
+    <nz-option *ngFor="let employee of employeeList" [nzValue]="employee.id" [nzLabel]="employee.name"></nz-option>
+  </nz-select>
+
+  <be-site-filter style="width: 200px;" [control]="filterForm.get('sites')" [hasLabel]="false" [multiple]="true"></be-site-filter>
+
+      <!-- <div class="form-group">
+        <label>Thương hiệu</label>
+        <nz-select formControlName="siteGroupIdForm" [nzPlaceHolder]="'Thương hiệu'" (ngModelChange)="onSiteGroupChange()">
+          <nz-option *ngFor="let option of siteGroups" [nzValue]="option.id" [nzLabel]="option.name"></nz-option>
+        </nz-select>
+      </div>
+       -->
+  <!-- </form> -->
+ 
+</div>
+
+<div class="summary-card-wrapper">
+  <div class="summary-card-row">
+    <div *ngFor="let item of summaryCards" class="summary-card-col">
+      <nz-card>
+        <div class="summary-card">
+          <div class="label">{{ item.label }}</div>
+          <div class="value">{{ item.value | number }}</div>
+        </div>
+      </nz-card>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <div class="select-wrapper">
+      <nz-select [(ngModel)]="selectedReportType" style="width: 200px; margin-right: 10px;"
+        (ngModelChange)="onFilterChange()">
+        <nz-option *ngFor="let type of reportTypes" [nzValue]="type.value" [nzLabel]="type.label"></nz-option>
+      </nz-select>
+      <button nz-button nzType="primary" class="btn-primary" type="button"
+        (click)="onExcelExport()">
+        <i nz-icon nzType="file-excel"></i>
+        Xuất báo cáo
+      </button>
+    </div>
+    <br />
+    <nz-spin [nzSpinning]="isLoading">
+      <ng-container *ngIf="selectedReportType === 'order'">
+        <nz-table [nzData]="rows" [nzBordered]="true" [nzSize]="'middle'" [nzPageSize]="pageSize" [nzTotal]="total"
+          [nzPageIndex]="pageIndex" [nzShowPagination]="true" [nzFrontPagination]="false"
+          (nzPageIndexChange)="onPageChange($event)">
+          <thead>
+            <tr>
+              <th style="width: 180px;">Mã đơn hàng</th>
+              <th style="width: 150px;">Thời gian thanh toán</th>
+              <th style="width: 150px;">Tên khách hàng</th>
+              <th style="width: 150px;">Nhân viên bán hàng</th>
+              <th style="width: 150px;">Kênh bán hàng</th>
+              <th style="width: 150px;">Phương thức thanh toán</th>
+              <th style="width: 150px;">SKU</th>
+              <th style="width: 150px;">Tổng tiền hàng</th>
+              <th style="width: 150px;">Giảm giá</th>
+              <th style="width: 150px;">Phụ thu</th>
+              <th style="width: 150px;">Doanh thu</th>
+              <th style="width: 150px;">Doanh thu thuần</th>
+              <th style="width: 150px;">Tổng giá vốn</th>
+              <th style="width: 150px;">Lợi nhuận gộp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of rows">
+              <td>{{ row.order_no }}</td>
+              <td>{{ row.sale_date | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ row.customer_name }}</td>
+              <td>{{ row.employee_name }}</td>
+              <td>{{ row.sale_channel }}</td>
+              <td>{{ row.payment_name }}</td>
+              <td>{{ row.total_sku }}</td>
+              <td>{{ row.product_subtotal | number }}</td>
+              <td>{{ row.product_discount | number }}</td>
+              <td>{{ row.surcharge | number }}</td>
+              <td>{{ row.gross_revenue | number }}</td>
+              <td>{{ row.net_revenue | number }}</td>
+              <td>{{ row.total_cost | number }}</td>
+              <td>{{ row.gross_profit | number }}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </ng-container>
+      <ng-container *ngIf="selectedReportType === 'product'">
+        <nz-table [nzData]="rows" [nzBordered]="true" [nzSize]="'middle'">
+          <thead>
+            <tr>
+              <th>Mã sản phẩm</th>
+              <th>Tên sản phẩm</th>
+              <th>Số lượng bán</th>
+              <th>Doanh thu thuần</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of rows">
+              <td>{{ row.code }}</td>
+              <td>{{ row.name }}</td>
+              <td>{{ row.total_orders }}</td>
+              <td>{{ row.total_amount | number }}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </ng-container>
+      <ng-container *ngIf="selectedReportType === 'payment_method'">
+        <nz-table [nzData]="rows" [nzBordered]="true" [nzSize]="'middle'">
+          <thead>
+            <tr>
+              <th>Mã phương thức thanh toán</th>
+              <th>Tên phương thức thanh toán</th>
+              <th>Số đơn hàng</th>
+              <th>Doanh thu thuần</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of rows">
+              <td>{{ row.code }}</td>
+              <td>{{ row.method_name }}</td>
+              <td>{{ row.total_orders | number }}</td>
+              <td>{{ row.total_amount | number }}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </ng-container>
+      <ng-container *ngIf="selectedReportType === 'employee'">
+        <nz-table [nzData]="rows" [nzBordered]="true" [nzSize]="'middle'">
+          <thead>
+            <tr>
+              <th>Mã nhân viên</th>
+              <th>Tên nhân viên</th>
+              <th>Số hóa đơn</th>
+              <th>Tổng doanh thu thuần</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of rows">
+              <td>{{ row.code }}</td>
+              <td>{{ row.name }}</td>
+              <td>{{ row.total_orders }}</td>
+              <td>{{ row.net_revenue | number }}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </ng-container>
+      <ng-container *ngIf="selectedReportType === 'sales_channel'">
+        <nz-table [nzData]="rows" [nzBordered]="true" [nzSize]="'middle'">
+          <thead>
+            <tr>
+              <th>Mã kênh bán</th>
+              <th>Tên kênh bán</th>
+              <th>Số hóa đơn</th>
+              <th>Tổng doanh thu thuần</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of rows">
+              <td>{{ row.sale_channel_code }}</td>
+              <td>{{ row.sale_channel }}</td>
+              <td>{{ row.total_orders }}</td>
+              <td>{{ row.net_revenue | number }}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </ng-container>
+    </nz-spin>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="sites"></be-hierarchy-filter>
+          <be-suggestion-filter beAdjustments [formControl]="adjustments" label="adjustment_program" placeHolder="search_for_adjustment_program"></be-suggestion-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table>
+
+<ng-template #noOfOrderTmp tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a
+      *ngIf="row['_id']"
+      [routerLink]="['/reports/sale/history']"
+      [queryParams]="{
+      sites: queryParams.sites,
+      adjustments: row['_id'],
+      from: queryParams.from,
+      to: queryParams.to,
+      status: ORDER_STATUS_EXCLUDE_LAY_BY
+    }"
+    >
+      {{ data }}
+    </a>
+    <span *ngIf="!row['_id']">
+      {{ data }}
+    </span>
+  </ng-container>
+</ng-template>

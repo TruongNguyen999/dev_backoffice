@@ -1,0 +1,80 @@
+<div class="bo-table-header">
+  <div class="bo-table-configuration" *ngIf="withConfigColumns">
+    <button nz-button nzType="default" class="bo-table-configuration-button" (click)="openColumnsSetting()">
+      <i nz-icon nzType="setting" nzTheme="outline"></i>
+    </button>
+  </div>
+</div>
+
+<be-grid
+  [dataSet]="dataSet"
+  [isLoading]="isLoading"
+  [totalRows]="totalRows"
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [clientPagination]="clientPagination"
+  [gridSize]="gridSize"
+  (onPageIndexChange)="onPageIndexChange.emit($event)"
+  (onSortChange)="onSortChange.emit($event)"
+  [bordered]="false"
+  [sortDirection]="sortDirection"
+  [sortField]="sortField"
+>
+  <be-col *ngIf="showCheckbox" header="">
+    <ng-template beGridHeaderTemplate>
+      <label 
+        nz-checkbox 
+        [ngModel]="isAllSelected" 
+        [nzIndeterminate]="isIndeterminate"
+        (ngModelChange)="handleSelectAll($event)">
+      </label>
+    </ng-template>
+    <ng-template beGridCellTemplate let-row>
+      <ng-container *ngIf="!row['__isTotalRow']">
+        <label nz-checkbox [(ngModel)]="row.selected" (ngModelChange)="handleRowSelectionChange(row)"></label>
+      </ng-container>
+    </ng-template>
+  </be-col>
+
+  <be-col *ngIf="showIndex" [header]="'index_header' | transloco">
+    <ng-template beGridCellTemplate let-row let-rowIndex="rowIndex">
+      <ng-container *ngIf="!row['__isTotalRow']">
+        {{(rowIndex + 1) + (((pageIndex - 1) || 0) * pageSize)}}
+      </ng-container>
+    </ng-template>
+  </be-col>
+
+  <be-col
+    *ngFor="let col of displayColumns"
+    [header]="col.header | transloco"
+    [type]="col.type"
+    [key]="col.key"
+    [tplHeader]="col.tplHeader"
+    [tplCell]="col.tplCell"
+    [sortable]="col.sortable"
+    [align]="col.align"
+  >
+    <ng-container *ngIf="col.tplCell">
+      <ng-template beGridCellTemplate let-row>
+<!--        <ng-container *ngIf="!col.tplCell && !row['__isTotalRow']">-->
+<!--          <span>{{row[col.key]}}</span>-->
+<!--        </ng-container>-->
+        <ng-container *ngIf="row['__isTotalRow']">
+          <span [class.bold]="row['__isTotalRow']">{{row[col.key]}}</span>
+        </ng-container>
+        <ng-container *ngIf="col.tplCell && !row['__isTotalRow']" [ngTemplateOutlet]="col.tplCell.templateRef"
+                      [ngTemplateOutletContext]="{$implicit: row, col: col}">
+        </ng-container>
+      </ng-template>
+    </ng-container>
+  </be-col>
+</be-grid>
+
+<be-table-config-v2
+  [reportId]="reportId"
+  [isVisible]="isVisibleColumnSetting"
+  [columns]="columns"
+  (onClose)="closeColumnsSetting()"
+  (onDisplayColumnsChanged)="onDisplayColumnsChanged($event)"
+>
+</be-table-config-v2>

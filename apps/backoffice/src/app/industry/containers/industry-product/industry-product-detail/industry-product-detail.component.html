@@ -1,0 +1,254 @@
+<div class="detail-container">
+  <!-- Loading Spinner -->
+  <nz-spin [nzSpinning]="isLoading">
+    <!-- Breadcrumb Header -->
+    <div class="breadcrumb-header">
+      <span class="breadcrumb-back" (click)="onBack()">
+        <i nz-icon nzType="arrow-left"></i>
+        {{ 'industry_product.detail' | transloco }}
+      </span>
+      <div class="header-actions">
+        <button
+          *ngIf="canEditItem()"
+          nz-button
+          nzType="default"
+          (click)="onEdit()"
+          [nzLoading]="isLoading"
+        >
+          {{ 'edit' | transloco }}
+        </button>
+
+        <!-- Nút chấp nhận - chỉ hiển thị khi chưa được chấp nhận -->
+        <button
+          *ngIf="!isInspected()"
+          nz-button
+          nzType="primary"
+          nz-popconfirm
+          [nzPopconfirmTitle]="
+            'industry_product.confirm_inspect_message' | transloco
+          "
+          (nzOnConfirm)="onConfirmInspect()"
+          [nzLoading]="isLoading"
+          style="background-color: #52c41a; border-color: #52c41a;"
+        >
+          <i nz-icon nzType="check"></i>
+          {{ 'industry_product.confirm_inspect' | transloco }}
+        </button>
+
+        <!-- Nút hủy chấp nhận - chỉ hiển thị khi đã được chấp nhận -->
+        <button
+          *ngIf="isInspected()"
+          nz-button
+          [nzType]="'primary'"
+          nz-popconfirm
+          [nzPopconfirmTitle]="
+            'industry_product.cancel_inspect_message' | transloco
+          "
+          (nzOnConfirm)="onCancelInspect()"
+          [nzLoading]="isLoading"
+          style="background-color: #faad14; border-color: #faad14;"
+        >
+          <i nz-icon nzType="redo"></i>
+          {{ 'industry_product.cancel_inspect' | transloco }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="detail-content" *ngIf="productData">
+      <!-- Left Column - General Information -->
+      <div class="info-section left-section">
+        <h6 class="section-title">
+          {{ 'industry_product.general_info' | transloco }}
+        </h6>
+
+        <!-- SKU hàng hóa -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product.sku' | transloco }}
+            <span class="required">*</span>
+          </label>
+          <div class="info-input">
+            {{ safeGet(productData, 'sku', '') }}
+          </div>
+        </div>
+
+        <!-- Tên hàng hóa -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product.name' | transloco }}
+            <span class="required">*</span>
+          </label>
+          <div class="info-input">
+            {{ safeGet(productData, 'name', '') }}
+          </div>
+        </div>
+
+        <!-- Mã vạch -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product.barcode' | transloco }}
+          </label>
+          <div class="info-input">
+            {{ safeGet(productData, 'barcode', '') }}
+          </div>
+        </div>
+
+        <!-- Nhóm hàng -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product.product_group' | transloco }}
+          </label>
+          <div class="info-input">
+            {{ safeGet(productData, 'group_name', '') }}
+          </div>
+        </div>
+
+        <!-- Đơn vị tính -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product.unit_basic' | transloco }}
+          </label>
+          <div class="info-input">
+            {{ safeGet(productData, 'unit', '') }}
+          </div>
+        </div>
+
+        <!-- VAT -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product.vat' | transloco }}
+          </label>
+          <div class="info-input">{{ safeGet(productData, 'vat', '0') }}%</div>
+        </div>
+
+        <!-- Nguồn dữ liệu -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product.data_source' | transloco }}
+          </label>
+          <div class="info-input">
+            {{ safeGet(productData, 'data_source') }}
+          </div>
+        </div>
+
+        <!-- Hình ảnh -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'image' | transloco }}
+          </label>
+          <div class="image-container">
+            <div class="image-preview" *ngIf="hasImages()">
+              <img
+                [src]="getImages()[0] | fullImageUrl"
+                class="detail-image"
+                (click)="openPreview(getImages()[0])"
+                (error)="handleImageError($event)"
+                alt="Product Image"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Edit/Update Information -->
+      <div class="info-section right-section">
+        <h6 class="section-title">
+          {{ 'industry_product.update_info' | transloco }}
+        </h6>
+
+        <!-- Thời gian tạo -->
+        <div class="info-item half-width">
+          <label class="info-label">
+            {{ 'industry_product.created_at' | transloco }}
+          </label>
+          <div class="info-date">
+            <span>{{
+              getFormattedDateTime(productData.created_at) ||
+                '20:20 - 20/12/2022'
+            }}</span>
+            <i nz-icon nzType="calendar" class="date-icon"></i>
+          </div>
+        </div>
+
+        <!-- Thời gian cập nhật -->
+        <div class="info-item half-width">
+          <label class="info-label">
+            {{ 'industry_product.updated_at' | transloco }}
+          </label>
+          <div class="info-date">
+            <span>{{
+              getFormattedDateTime(productData.modified_at) ||
+                '20:20 - 20/12/2022'
+            }}</span>
+            <i nz-icon nzType="calendar" class="date-icon"></i>
+          </div>
+        </div>
+
+        <!-- Trạng thái -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'status' | transloco }}
+          </label>
+          <div class="status-container">
+            <span [ngClass]="'status-tag status-' + productData.status">
+              {{ getStatusLabel(productData.status) }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Lịch sử chỉnh sửa -->
+        <div class="info-item full-width" *ngIf="getChangeHistory().length > 0">
+          <label class="info-label">
+            {{ 'industry_product.edit_history' | transloco }}
+          </label>
+          <div class="change-history-container">
+            <div class="history-item" *ngFor="let historyItem of getChangeHistory()">
+              <div class="history-header">
+                <span class="user-email">{{ historyItem.created_by }}</span>
+                <span class="action-text">{{ getActionDescription(historyItem.action) }}</span>
+                <span class="separator">•</span>
+                <span class="history-time">{{ getFormattedDateTime(historyItem.created_at) }}</span>
+              </div>
+              
+              <div class="history-table" *ngIf="historyItem.details && historyItem.details.length > 0">
+                <table>
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>{{ 'industry_product.history.old_value' | transloco }}</th>
+                      <th>{{ 'industry_product.history.new_value' | transloco }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let detail of historyItem.details">
+                      <td>{{ getFieldLabel(detail.value_name) }}</td>
+                      <td>{{ detail.old_display_value || detail.old_value || '' }}</td>
+                      <td>{{ detail.new_display_value || detail.new_value || '' }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nz-spin>
+
+  <!-- Image Preview Modal -->
+  <nz-modal
+    [(nzVisible)]="previewVisible"
+    (nzOnCancel)="previewVisible = false"
+    [nzFooter]="null"
+    nzWidth="800px"
+  >
+    <div class="preview-container">
+      <img
+        [src]="previewImage | fullImageUrl"
+        class="preview-full-image"
+        [alt]="'Preview Image'"
+      />
+    </div>
+  </nz-modal>
+</div>

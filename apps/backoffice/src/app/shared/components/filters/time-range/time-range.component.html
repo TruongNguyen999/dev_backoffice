@@ -1,0 +1,20 @@
+<div class="d-flex flex-column">
+  <span>{{ label | transloco }}</span>
+  <div class="time-range">
+    <nz-time-picker
+      [nzPlaceHolder]="'select_time' | transloco"
+      [nzFormat]="'HH:mm'"
+      class="w-100"
+      [formControl]="fromControl"
+    ></nz-time-picker>
+    <span class="d-inline-flex align-items-center">
+      ~
+    </span>
+    <nz-time-picker
+      [nzPlaceHolder]="'select_time' | transloco"
+      [nzFormat]="'HH:mm'"
+      class="w-100"
+      [formControl]="toControl"
+    ></nz-time-picker>
+  </div>
+</div>

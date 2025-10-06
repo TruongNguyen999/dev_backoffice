@@ -1,0 +1,10 @@
+.form-actions {
+  display: flex;
+  flex-direction: row-reverse;
+  ::ng-deep .ant-btn-block {
+    width: auto;
+  }
+  button {
+    margin-left: 15px;
+  }
+}

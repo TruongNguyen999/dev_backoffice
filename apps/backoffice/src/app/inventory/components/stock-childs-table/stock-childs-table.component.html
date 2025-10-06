@@ -1,0 +1,32 @@
+<nz-card>
+  <ng-content select="[data-table-pre]"></ng-content>
+  <be-core-table
+    [title]="title"
+    [wrapInCard]="false"
+    [allColumns]="allColumns"
+    [reportId]="reportId"
+    [isLoading]="isLoading"
+    [rows]="stockChilds"
+    [numberOfRows]="stockChilds.length"
+    [pageSize]="5"
+    [page]="page"
+    [useFrontPagination]="true"
+    (fetchData)="page = $event.page"
+  ></be-core-table>
+</nz-card>
+
+<ng-template #renderLinkDetail tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a [routerLink]="getLinkDetail(row)">
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellStatus tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <span [ngClass]="getStatusClass(data)">
+      {{ getStatusName(data) | transloco }}
+    </span>
+  </ng-container>
+</ng-template>

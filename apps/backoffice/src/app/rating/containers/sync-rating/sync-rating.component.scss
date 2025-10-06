@@ -1,0 +1,42 @@
+.sign-in-btn {
+  background: #3570F4;
+  border-radius: 10px;
+  padding: 10px;
+  color: white;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  width: 394px;
+  align-self: center;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sign-in-btn:hover{
+  opacity: 0.8;
+}
+
+.google-logo-container {
+  background-color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 3px;
+  display: flex;
+  object-fit: contain;
+}
+
+.google-logo{
+  width: 30px;
+  height: 30px;
+  margin: auto;
+}
+
+.sign-in-text-container{
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  display: flex;
+  flex: 1;
+}

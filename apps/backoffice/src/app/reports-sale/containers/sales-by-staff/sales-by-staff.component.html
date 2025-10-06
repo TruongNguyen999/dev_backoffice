@@ -1,0 +1,55 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="sites"></be-hierarchy-filter>
+          <be-suggestion-filter beEmployees formControlName="employees" label="staff" placeHolder="all_staff" [extraParams]="sites.value ? { sites: sites.value } : {}"></be-suggestion-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table>
+
+<ng-template #saleNoTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['order_id']" [routerLink]="[SaleDetailUrl, row['order_id']]">
+    {{ row['sale_no'] }}
+  </a>
+</ng-template>
+
+<ng-template #typeTmp tableCellDef let-data let-row="row" let-col="col">
+  {{ row['type'] | transloco }}
+</ng-template>
+
+<ng-template #packageTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['package_name']" [routerLink]="[PackageDetailUrl, row['package_id']]">
+    {{ row['package_name'] }}
+  </a>
+</ng-template>
+
+<ng-template #quantityTmp tableCellDef let-data let-row="row" let-col="col">
+  <a [routerLink]="[SalesPerStaffDetailUrl]" [queryParams]="getDetailQueryParams(row)">
+    {{ row['sold_quantity'] }}
+  </a>
+</ng-template>
+

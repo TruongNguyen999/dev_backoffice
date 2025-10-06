@@ -1,0 +1,41 @@
+@import "core";
+
+.controls-container{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 10px;
+}
+
+.control-item-container {
+    display: flex;
+
+    .control-item {
+        flex: 1;
+        margin-right: 8px;
+    }
+}
+
+.icon-container {
+    background-color: rgba(252, 40, 122, 0.1);
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.remove-icon-placeholder {
+    width: 30px;
+    height: 30px;
+}
+
+.add-icon,
+.remove-icon {
+    color: $primary-color;
+}
+
+.add-btn-container{
+    margin-top: 8px;
+}

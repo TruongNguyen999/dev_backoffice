@@ -1,0 +1,88 @@
+<nz-spin [nzSpinning]="isLoading">
+<form [formGroup]="formGroup">
+  <nz-card
+    class="mb-3 be-card"
+    [nzTitle]="'schedule.detail.customer' | transloco"
+  >
+    <be-select-booking-customer
+      [formGroup]="formGroup"
+      [booking]="booking"
+    ></be-select-booking-customer>
+  </nz-card>
+
+  <nz-card
+    class="mb-3 be-card"
+    [nzTitle]="selectServiceTitleTmp"
+  >
+    <be-select-booking-services
+      *ngIf="flow.value === BOOKING_FLOWS.SERVICES"
+      [formGroup]="formGroup"
+      [bookingItems]="bookingItems"
+      [disabledRemoveService]="disabledRemoveService"
+    ></be-select-booking-services>
+    <be-select-booking-services-from-package
+      *ngIf="flow.value === BOOKING_FLOWS.FROM_PACKAGE"
+      [formGroup]="formGroup"
+      [bookingItems]="bookingItems"
+      [disabledRemoveService]="disabledRemoveService"
+    ></be-select-booking-services-from-package>
+  </nz-card>
+
+  <nz-card
+    class="mb-3 be-card"
+    [nzTitle]="'schedule.detail.detail' | transloco"
+  >
+    <be-booking-detail-info
+      [formGroup]="formGroup"
+      [booking]="booking"
+    ></be-booking-detail-info>
+  </nz-card>
+  <div class="form-actions">
+    <button
+      nz-button
+      nzType="primary"
+      nzBlock
+      nzShape="round"
+      [nzLoading]="saving"
+      (click)="$event.preventDefault(); onSubmit();"
+    >
+      {{ 'save' | transloco }}
+    </button>
+    <button
+      *ngIf="booking && booking.id"
+      nz-button
+      nzType="default"
+      nzBlock
+      nzShape="round"
+      nz-popconfirm
+      (click)="$event.preventDefault(); onCreateNewAppointment();"
+    >
+      {{ 'schedule.add_new_appointment' | transloco }}
+    </button>
+    <button
+      *ngIf="canDelete"
+      nz-button
+      nzType="default"
+      nzBlock
+      nzShape="round"
+      nz-popconfirm
+      [nzPopconfirmTitle]="'booking.delete_confirm' | transloco"
+      (nzOnConfirm)="onDelete()"
+      [nzLoading]="deleting"
+    >
+      {{ 'delete' | transloco }}
+    </button>
+  </div>
+
+  <ng-template #selectServiceTitleTmp>
+    <div class="form-row">
+      <span>{{ 'schedule.detail.select_services' | transloco }}</span>
+      <nz-radio-group formControlName="flow" >
+        <label nz-radio [nzValue]="BOOKING_FLOWS.FROM_PACKAGE">{{'from_customers_package' | transloco}}</label>
+        <label nz-radio [nzValue]="BOOKING_FLOWS.SERVICES">{{'products_and_services' | transloco}}</label>
+      </nz-radio-group>
+      <div></div>
+    </div>
+  </ng-template>
+</form>
+</nz-spin>

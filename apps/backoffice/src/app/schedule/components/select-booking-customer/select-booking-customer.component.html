@@ -1,0 +1,13 @@
+<ng-container [formGroup]="formGroup">
+  <div class="form-row">
+    <div class="title-center">{{ 'customer' | transloco }}</div>
+    <be-suggestion-filter beCustomers formControlName="customer_id" [label]="null" mode="single" [pendingValue]="pendingValue" placeHolder="customer"></be-suggestion-filter>
+    <button nz-button nzType="primary" nzShape="circle" (click)="$event.preventDefault(); this.visibleCustomerModal = true;"><i nz-icon nzType="plus" nzTheme="outline"></i></button>
+  </div>
+</ng-container>
+
+<be-customer-form
+  [visible]="visibleCustomerModal"
+  (beOnClose)="this.visibleCustomerModal = false"
+  (beOnOk)="onOkCreateCustomer($event)"
+></be-customer-form>

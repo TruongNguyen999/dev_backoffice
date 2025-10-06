@@ -1,0 +1,26 @@
+<ng-container *ngIf="menus && menus.length">
+  <ng-container *ngFor="let item of menus">
+    <ng-container *ngIf="!item.hide">
+      <li
+        *ngIf="item.children && item.children.length > 0"
+        nz-submenu
+        [nzTitle]="item.name | transloco"
+        [nzIcon]="item.icon"
+        [routerLink]="item.routerLink"
+        [ngClass]="getClassNames(level, item.className)"
+      >
+        <ul be-side-nav-nested [menus]="item.children" [level]="level + 1"></ul>
+      </li>
+
+      <li
+        *ngIf="!item.children || item.children.length === 0"
+        nz-menu-item
+        [routerLink]="item.routerLink"
+        [ngClass]="getClassNames(level, item.className)"
+      >
+        <i nz-icon *ngIf="item.icon" [nzType]="item.icon"></i>
+        <span>{{ item.name | transloco }}</span>
+      </li>
+    </ng-container>
+  </ng-container>
+</ng-container>

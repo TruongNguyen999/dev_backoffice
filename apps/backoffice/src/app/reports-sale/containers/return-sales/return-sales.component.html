@@ -1,0 +1,37 @@
+<div class="be-filters">
+  <div class="filter-line">
+    <div>
+      <button nz-button nzType="primary" (click)="goBack()">
+        <i nz-icon nzType="left"></i>{{ 'back' | transloco }}
+      </button>
+    </div>
+    <div class="form-actions">
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </div>
+</div>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [isLoading]="isLoading"
+  [numberOfRows]="numberOfRows"
+  [useFrontPagination]="false"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="fetchData($event.page)"
+></be-core-table>
+
+<ng-template #saleNoTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['_order_id']" [routerLink]="[SaleDetailUrl, row['_order_id']]">
+    {{ row['_sale_no'] }}
+  </a>
+</ng-template>
+
+<ng-template #customerTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['_customer_id']" [routerLink]="['/customers/d/', row['_customer_id']]">
+    {{ row['_customer_name'] }}
+  </a>
+</ng-template>

@@ -1,0 +1,44 @@
+<span>{{ label | transloco }}</span>
+
+<section class="d-flex justify-content-between" [formGroup]="formGroup">
+
+  <div class="d-inline-flex w-100">
+    <ng-container
+        [ngTemplateOutlet]="template"
+        [ngTemplateOutletContext]="{ fcNameDay: 'startDay', fcNameMonth: 'startMonth' }">
+    </ng-container>
+  </div>
+
+  <div class="d-flex align-items-center mx-2">~</div>
+
+  <div class="d-inline-flex w-100">
+    <ng-container
+        [ngTemplateOutlet]="template"
+        [ngTemplateOutletContext]="{ fcNameDay: 'endDay', fcNameMonth: 'endMonth' }">
+    </ng-container>
+  </div>
+
+  <ng-template #template let-fcNameDay="fcNameDay" let-fcNameMonth="fcNameMonth">
+    <nz-select
+        class="mr-2"
+        nzAllowClear
+        nzPlaceHolder="DD"
+        [formControlName]="fcNameDay">
+      <nz-option
+          *ngFor="let day of days"
+          [nzValue]="day" [nzLabel]="$any(day)"
+      ></nz-option>
+    </nz-select>
+
+    <nz-select
+        nzAllowClear
+        nzPlaceHolder="MM"
+        [formControlName]="fcNameMonth">
+      <nz-option
+          *ngFor="let month of months"
+          [nzValue]="month" [nzLabel]="$any(month)"
+      ></nz-option>
+    </nz-select>
+  </ng-template>
+
+</section>

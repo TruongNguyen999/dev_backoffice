@@ -1,0 +1,7 @@
+@import "base-system";
+
+.form-row {
+  ::ng-deep .ant-input-number {
+    width: 100%;
+  }
+}

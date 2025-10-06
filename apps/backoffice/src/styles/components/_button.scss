@@ -1,0 +1,27 @@
+@import 'core';
+$btn-sub-danger-hover-color: lighten($btn-sub-danger-color, 5);
+.ant-btn-sub-danger {
+  color: $white-color;
+  background-color: $btn-sub-danger-color;
+  border-color: $btn-sub-danger-color;
+  &:hover {
+    color: $white-color;
+    background-color: $btn-sub-danger-hover-color;
+    border-color: $btn-sub-danger-hover-color;
+  }
+}
+.ant-btn, .ant-btn:hover, .ant-btn:focus{
+  background-color: #0070CE;
+  border-color: #0070CE;
+  width: auto;
+  margin-left: 0.6rem;
+  color: white;
+}
+
+.ant-btn-primary, .ant-btn-primary:hover, .ant-btn-primary:focus{
+  background-color: #0070CE;
+  border-color: #0070CE;
+  width: auto;
+  margin-left: 0.6rem;
+  color: white;
+}

@@ -1,0 +1,21 @@
+<nz-card class="container" (click)="onDetail()">
+  <div class="site-container">
+    <img [src]="logoUrl" class="logo"/>
+
+    <div class="name-container">
+      <div class="title">{{name}}</div>
+      <div>{{address}}</div>
+    </div>
+
+    <div class="rating-container">
+      <div>
+        <nz-rate [ngModel]="averageRating" nzDisabled nzAllowHalf></nz-rate>
+        <div>
+          ({{totalRating}} reviews)
+        </div>
+      </div>
+      <span class="rate">{{averageRating | number:'1.1-1'}}</span>
+    </div>
+
+  </div>
+</nz-card>

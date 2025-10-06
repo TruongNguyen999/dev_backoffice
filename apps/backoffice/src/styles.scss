@@ -1,0 +1,96 @@
+/* You can add global styles to this file, and also import other style files */
+@import "base-system";
+
+:root{
+  --font-size-desktop-large: 24px;
+  --font-size-desktop-small: 16px;
+}
+
+.ant-menu-submenu>.ant-menu {
+    background-color: #0958D9;
+
+    li {
+        color: white;
+    }
+}
+
+/* Áp dụng cho tất cả submenu arrow trong ứng dụng */
+.ant-menu-submenu-arrow::before,
+.ant-menu-submenu-arrow::after {
+    background: white !important;
+}
+
+/* Hoặc chỉ áp dụng cho menu với class .be-menu */
+.be-menu .ant-menu-submenu-arrow::before,
+.be-menu .ant-menu-submenu-arrow::after {
+    background: white !important;
+}
+
+.ant-menu-submenu-selected {
+    color: white !important;
+}
+
+.ant-menu-item:hover,
+.ant-menu-item-active,
+.ant-menu:not(.ant-menu-inline) .ant-menu-submenu-open,
+.ant-menu-submenu-active,
+.ant-menu-submenu-title:hover {
+    color: white !important;
+    background-color: #1668DC;
+    border-radius: 8px;
+}
+
+// ẩn scrollbar của html
+html {
+    overflow: auto;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+/* Chrome, Edge, Safari */
+html::-webkit-scrollbar {
+    display: none;
+}
+
+//fix width table
+.card-table--width .ant-table-thead > tr > th,
+.card-table--width .ant-table-tbody > tr > td {
+  min-width: 200px;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-table--width .ant-table-thead > tr > th:first-child,
+.card-table--width .ant-table-tbody > tr > td:first-child {
+  min-width: 50px; 
+  max-width: 50px;
+}
+
+.card-table--width .ant-table-thead > tr > th:nth-child(2),
+.card-table--width .ant-table-tbody > tr > td:nth-child(2) {
+  min-width: 250px; 
+  max-width: 250px;
+}
+.card-table--width--2 {
+  .ant-table-thead > tr > th:nth-child(2),
+  .ant-table-tbody > tr > td:nth-child(2) {
+    min-width: 50px; 
+    max-width: 50px;
+  }
+}
+.page-filter-action {
+  background-color: #fff;
+    padding: 16px;
+    padding-top: 24px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 16px;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.is-invalid {
+  border: 1px solid red;
+}

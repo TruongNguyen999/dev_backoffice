@@ -1,0 +1,62 @@
+<be-nested-table-v2
+  *ngIf="calculationMethod === COMMISSION_CALCULATION_METHOD.TIERED"
+  [dataSet]="paginatedData"
+  [isLoading]="false"
+  [pageIndex]="pageIndex$ | async"
+  [pageSize]="pageSize"
+  [reportId]="'commission-service'"
+  [showIndex]="false"
+  [totalRows]="dataSet.length"
+  [withConfigColumns]="false"
+  (onPageIndexChange)="pageIndex$.next($event)"
+  childrenKey="items"
+>
+
+  <be-col beParentCol header="name" key="name">
+  </be-col>
+  <be-col beParentCol header="staff.received_amount" key="paid" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+  </be-col>
+  <be-col beParentCol header="staff.total_commission" key="total_amount" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+  </be-col>
+
+  <be-col beChildCol header="staff.commission_rate" key="">
+    <ng-template beGridCellTemplate let-row>
+      {{row.target_amount_from | i18nCurrency}} < {{'staff.received_amount' | transloco}}
+      < {{row.target_amount_to | i18nCurrency}}
+    </ng-template>
+  </be-col>
+  <be-col beChildCol header="staff.commission_rate" key="commission_amount" [type]="REPORT_COLUMN_TYPES.PERCENT">
+  </be-col>
+  <be-col beChildCol header="staff.total_commission" key="amount" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+  </be-col>
+</be-nested-table-v2>
+
+
+<be-flat-table-v2
+  *ngIf="calculationMethod !== COMMISSION_CALCULATION_METHOD.TIERED"
+  [dataSet]="paginatedData"
+  [isLoading]="false"
+  [pageIndex]="pageIndex$ | async"
+  [pageSize]="pageSize"
+  [reportId]="'commission-service'"
+  [showIndex]="false"
+  [totalRows]="dataSet.length"
+  [withConfigColumns]="false"
+  (onPageIndexChange)="pageIndex$.next($event)"
+  childrenKey="items"
+>
+
+  <be-col header="name" key="name">
+  </be-col>
+  <be-col header="staff.received_amount" key="paid" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+  </be-col>
+
+  <be-col header="staff.commission_rate" key="commission_amount" [type]="REPORT_COLUMN_TYPES.PERCENT">
+    <ng-template beGridCellTemplate let-row>
+      {{calculationBy == COMMISSION_CALCULATED_BY.AMOUNT ? (row.items[0]['commission_amount'] | i18nCurrency) : (row.items[0]['commission_amount'] + '%')}}
+    </ng-template>
+  </be-col>
+  <be-col header="staff.total_commission" key="total_amount" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+  </be-col>
+</be-flat-table-v2>
+

@@ -1,0 +1,91 @@
+<div class="monitor-ecom">
+  <h2>POS → ECOM Sync Monitor</h2>
+
+  <div class="stat-box">
+    <div class="stat-card">
+      <div class="stat-title">Đơn hàng đã đồng bộ (Hôm nay)</div>
+      <div class="stat-value">520</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Đơn trả & Hoàn tiền chờ đồng bộ</div>
+      <div class="stat-value">12</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Lỗi đồng bộ (24h qua)</div>
+      <div class="stat-value">3</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Cửa hàng đã mapping</div>
+      <div class="stat-value">5/7</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <nz-select [(ngModel)]="filters.type" nzPlaceHolder="Loại đơn">
+      <nz-option nzValue="" nzLabel="Tất cả"></nz-option>
+      <nz-option nzValue="Sale" nzLabel="Sale"></nz-option>
+      <nz-option nzValue="Return" nzLabel="Return"></nz-option>
+      <nz-option nzValue="Refund" nzLabel="Refund"></nz-option>
+    </nz-select>
+
+    <nz-select [(ngModel)]="filters.status" nzPlaceHolder="Trạng thái đồng bộ">
+      <nz-option nzValue="" nzLabel="Tất cả"></nz-option>
+      <nz-option
+        nzValue="Đồng bộ thành công"
+        nzLabel="Đồng bộ thành công"
+      ></nz-option>
+      <nz-option nzValue="Đang chờ" nzLabel="Đang chờ"></nz-option>
+      <nz-option nzValue="Thất bại" nzLabel="Thất bại"></nz-option>
+    </nz-select>
+
+    <nz-range-picker [(ngModel)]="filters.dateRange"></nz-range-picker>
+
+    <button nz-button (click)="reset()">Làm mới</button>
+    <button nz-button nzType="default">Cấu hình Mapping</button>
+  </div>
+
+  <nz-table
+    [nzData]="filteredOrders"
+    [nzBordered]="true"
+    [nzSize]="'middle'"
+    [nzShowPagination]="false"
+  >
+    <thead>
+      <tr>
+        <th>Mã đơn</th>
+        <th>Loại</th>
+        <th>Trạng thái POS</th>
+        <th>Trạng thái đồng bộ</th>
+        <th>Thời gian cập nhật</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of filteredOrders">
+        <td>{{ order.code }}</td>
+        <td>{{ order.type }}</td>
+        <td>{{ order.posStatus }}</td>
+        <td>
+          <span
+            [ngClass]="{
+              'status-success': order.syncStatus === 'Đồng bộ thành công',
+              'status-failed': order.syncStatus === 'Thất bại',
+              'status-waiting': order.syncStatus === 'Đang chờ'
+            }"
+          >
+            {{ order.syncStatus }}
+          </span>
+        </td>
+        <td>{{ order.updatedAt }}</td>
+        <td><a href="#">Xem chi tiết</a></td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <nz-card class="mapping-info">
+    <div class="mapping-status">
+      Đã mapping {{ mappedStores }}/{{ totalStores }} cửa hàng ECO POS với ECOM.
+    </div>
+    <button nz-button nzType="primary">Thiết lập Mapping</button>
+  </nz-card>
+</div>

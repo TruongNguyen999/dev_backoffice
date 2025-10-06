@@ -1,0 +1,26 @@
+<div class="buttons">
+  <button nz-button nzType="primary" nzBlock type="submit" [routerLink]="['create']">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    {{ 'news.create_category' | transloco }}
+  </button>
+</div>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [numberOfRows]="numberOfRows"
+  [page]="page"
+  [pageSize]="pageSize"
+  [showIndex]="false"
+  (fetchData)="getReport($event.page)"
+></be-core-table>
+
+<ng-template #renderCellAction tableCellDef let-data let-row="row" let-col="col">
+  <div class="action-container">
+    <i nz-icon nzType="edit" nzTheme="outline" class="icon" [routerLink]="['create', row['id']]"></i>
+    <i nz-icon nzType="delete" nzTheme="outline" class="icon" (click)="onDeletePost(row['id'])"></i>
+  </div>
+</ng-template>

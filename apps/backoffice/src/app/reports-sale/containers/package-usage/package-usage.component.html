@@ -1,0 +1,50 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="sites"></be-hierarchy-filter>
+          <be-package-suggestion [control]="products"></be-package-suggestion>
+          <be-package-status [control]="status"></be-package-status>
+          <be-suggestion-filter beCustomers [formControl]="customers" label="customer" placeHolder="customer_placeholder"></be-suggestion-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="null"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table>
+
+<ng-template #redeemedTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['_id']" [routerLink]="['/reports/sale/package-usage/', row['_id']]">
+    {{ row['_redeemed'] }}/{{ row['_quantity'] || PackageItemUnlimitedQtyStr}}
+  </a>
+</ng-template>
+
+<ng-template #saleNoTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['_order_id']" [routerLink]="[SaleDetailUrl, row['_order_id']]">
+    {{ row['_sale_no'] }}
+  </a>
+</ng-template>
+
+<ng-template #statusTmp tableCellDef let-data let-row="row" let-col="col">
+  {{ (row['_status']) | transloco }}
+</ng-template>

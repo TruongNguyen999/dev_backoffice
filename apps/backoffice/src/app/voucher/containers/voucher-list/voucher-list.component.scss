@@ -1,0 +1,145 @@
+.voucher-list-wrapper {
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 8px;
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.voucher-header {
+  margin-bottom: 16px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+.voucher-filter-form {
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+
+  .voucher-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+
+    // Mỗi item chiếm 1/4 chiều ngang
+    nz-select,
+    input[nz-input] {
+      flex: 0 0 25%;
+      max-width: 25%;
+      min-width: 180px;
+    }
+
+    .voucher-filter-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+
+      button {
+        white-space: nowrap;
+      }
+    }
+  }
+
+  @media (max-width: 992px) {
+    .voucher-form-row {
+      flex-wrap: wrap;
+
+      nz-select,
+      input[nz-input] {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      .voucher-filter-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 12px;
+      }
+    }
+  }
+}
+
+
+
+.voucher-batch-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0;
+  padding: 12px;
+  background: #f5f5f5;
+  border-radius: 6px;
+
+  button {
+    margin-left: 8px;
+  }
+}
+
+nz-tag {
+  opacity: 1 !important;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 0 10px;
+  border-radius: 4px;
+
+  &[nzcolor='success'] {
+    background: #f6ffed;
+    color: #52c41a;
+    border-color: #b7eb8f;
+  }
+
+  &[nzcolor='warning'] {
+    background: #fffbe6;
+    color: #faad14;
+    border-color: #ffe58f;
+  }
+
+  &[nzcolor='error'] {
+    background: #fff1f0;
+    color: #ff4d4f;
+    border-color: #ffa39e;
+  }
+
+  &[nzcolor='default'] {
+    background: #fafafa;
+    color: #595959;
+    border-color: #d9d9d9;
+  }
+}
+
+.status-tag {
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background-color: transparent !important;
+  border: none;
+
+  &.active {
+    color: #15803D; // xanh đậm
+  }
+
+  &.expired {
+    color: #374151; // xám đậm
+  }
+
+  &.cancelled {
+    color: #B91C1C; // đỏ
+  }
+
+  &.new {
+    color: #A16207; // vàng nâu
+  }
+}
+
+
+.pagination-container {
+  margin-top: 20px;
+  text-align: center;
+}

@@ -1,0 +1,43 @@
+<nz-modal [(nzVisible)]="isVisible" nzTitle="{{'staff.edit_account' | transloco}}" nzWidth="800" (nzOnCancel)="handleCancel()" (nzAfterOpen)="onAfterOpen()">
+  <nz-spin [nzSpinning]="isLoading">
+    <form [formGroup]="accountForm">
+      <div class="content-container">
+        <div class="row">
+          <div class="input-title">{{'staff.name' | transloco}}</div>
+          <input nz-input formControlName="fullName" disabled="true"/>
+          <div *ngIf="accountForm.get('fullName')?.invalid && accountForm.get('fullName')?.touched" class="error">
+            {{'staff.name_required' | transloco}}
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-title">{{'staff.email' | transloco}}</div>
+          <input nz-input formControlName="email" disabled="true"/>
+          <div *ngIf="accountForm.get('email')?.invalid && accountForm.get('email')?.touched" class="error">
+            {{'staff.email_invalid' | transloco}}
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-title">{{'staff.roles' | transloco}}</div>
+          <nz-select formControlName="roleIds" nzMode="multiple" nzPlaceHolder="{{'staff.select_roles' | transloco}}">
+            <nz-option *ngFor="let role of availableRoles" [nzLabel]="role.name" [nzValue]="role.id"></nz-option>
+          </nz-select>
+          <!-- <div *ngIf="accountForm.get('roleIds')?.invalid && accountForm.get('roleIds')?.touched" class="error">
+            {{'staff.roles_required' | transloco}}
+          </div> -->
+        </div>
+      </div>
+    </form>
+
+    <div *nzModalFooter>
+      <button nz-button nzType="default" (click)="handleCancel()">{{'cancel' | transloco}}</button>
+      <button nz-button nzType="primary" [nzLoading]="isLoading" (click)="onUpdateInfo()">{{'staff.update_info' | transloco}}</button>
+      <!-- <button nz-button nzType="primary" [nzLoading]="isLoading" (click)="onResetPassword()">{{'staff.reset_password' | transloco}}</button> -->
+      <!-- <ng-container *ngIf="accountInfo">
+        <button nz-button nzType="primary" *ngIf="accountInfo.data?.active" [nzLoading]="isLoading" (click)="onChangeAccountStatus(false)">{{'staff.disable_account' | transloco}}</button>
+        <button nz-button nzType="primary" *ngIf="!accountInfo.data?.active" [nzLoading]="isLoading" (click)="onChangeAccountStatus(true)">{{'staff.activate_account' | transloco}}</button>
+      </ng-container> -->
+    </div>
+  </nz-spin>
+</nz-modal>

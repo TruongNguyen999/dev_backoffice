@@ -1,0 +1,62 @@
+<!-- <div class="row align-items-center mb-3">
+  <div class="col-12 col-md-12">
+    <h5 class="mb-0">{{ 'inventory.order.summary_order' | transloco }}</h5>
+  </div>
+</div> -->
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="row align-items-end">
+      <!-- Ô nhập liệu -->
+      <div class="col-12 col-md-11 mb-2 mb-md-0">
+        <be-text-input placeHolder="default_search_tips" formControlName="search"></be-text-input>
+      </div>
+      <!-- Nút xem -->
+      <div class="col-12 col-md-1 d-flex justify-content-md-end">
+        <button nz-button nzType="primary" type="submit" nzBlock>
+          {{ 'search' | transloco }}
+        </button>
+      </div>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2 [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" [pageIndex]="state.page" [pageSize]="state.limit"
+    [reportId]="reportId" [showIndex]="true" (onPageIndexChange)="onPageChange($event)">
+    <be-col header="product_code" key="product_code">
+      <ng-template beGridCellTemplate let-row>
+        <a *ngIf="row['product_variant_id']" (click)="goToProduct(row)">
+          {{ row['product_code'] }}
+        </a>
+      </ng-template>
+    </be-col>
+    <be-col header="product_name" key="product_name">
+      <ng-template beGridCellTemplate let-row>
+        <a *ngIf="row['product_variant_id']" (click)="goToProduct(row)">
+          {{ row['product_name'] }}
+        </a>
+      </ng-template>
+    </be-col>
+    <be-col header="inventory.order.summary_total_dat" key="ordered_quantity">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.ordered_quantity | i18nDecimal}}
+      </ng-template>
+    </be-col>
+    <be-col header="inventory.order.summary_total_danhap" key="imported_quantity" style="width: 150px">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.imported_quantity | i18nDecimal}}
+      </ng-template>
+    </be-col>
+    <be-col header="inventory.order.summary_total_chonhap" key="waiting_quantity" style="width: 150px">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.waiting_quantity | i18nDecimal}}
+      </ng-template>
+    </be-col>
+    <be-col header="inventory.order.summary_total_chuanhap" key="not_yet_imported_quantity" style="width: 150px">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.not_yet_imported_quantity | i18nDecimal}}
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

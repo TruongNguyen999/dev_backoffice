@@ -1,0 +1,79 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input type="text" nz-input formControlName="searchText" [placeholder]="'cash_movement.search' | transloco"/>
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="sites"></be-hierarchy-filter>
+          <be-suggestion-filter beEmployees formControlName="employees" label="employee"
+                                placeHolder="employees_placeholder"
+                                [extraParams]="sites.value ? { sites: sites.value } : {}">
+          </be-suggestion-filter>
+          <be-select-filter beCashMovementTypes formControlName="types" label="cash_movement.types"
+                            placeHolder="all_types"></be-select-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock>
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onPressExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card class="mb-3 be-card">
+  <div class="row">
+    <div class="total-container">
+      <i nz-icon nzType="plus" nzTheme="outline" class="icon in"></i>
+      <span class="amount">{{ this.reportResult?.meta?.agg?.amount_in | i18nCurrency }}</span>
+    </div>
+    <div class="total-container">
+      <i nz-icon nzType="minus" nzTheme="outline" class="icon out"></i>
+      <span class="amount">{{ this.reportResult?.meta?.agg?.amount_out | i18nCurrency }}</span>
+    </div>
+  </div>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2 [dataSet]="this.reportResult ? this.reportResult.rows : []" [isLoading]="isLoading"
+                    [totalRows]="this.reportResult ? this.reportResult.meta.no_of_rows : 0" #beGrid
+                    [reportId]="reportId" [pageIndex]="state.page" [showIndex]="true"
+                    (onPageIndexChange)="onPageChange($event)">
+    <be-col header="cash_movement.location" key="site_name">
+    </be-col>
+    <be-col header="cash_movement.created_at" key="created_at" [type]="REPORT_COLUMN_TYPES.DATETIME">
+    </be-col>
+    <be-col header="cash_movement.created_by" key="created_by">
+    </be-col>
+    <be-col header="cash_movement.last_modified_date" key="modified_at" [type]="REPORT_COLUMN_TYPES.DATETIME">
+    </be-col>
+    <be-col header="cash_movement.last_modified_by" key="modified_by">
+    </be-col>
+    <be-col header="cash_movement.amount" key="amount" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="cash_movement.notes" key="notes">
+    </be-col>
+    <be-col header="type" key="type">
+      <ng-template beGridCellTemplate let-row>
+        {{'cash_movement.type_' + row.type | transloco}}
+      </ng-template>
+    </be-col>
+    <be-col header="cash_movement.status" key="status">
+      <ng-template beGridCellTemplate let-row>
+        {{'cash_movement.status_' + row.status | transloco}}
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

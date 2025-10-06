@@ -1,0 +1,200 @@
+@import 'core';
+
+// Define fallback colors if not in core
+$bo-purple-color: #722ed1 !default; // Vibrant purple
+$gray-color: #8c8c8c !default; // Muted gray
+$light-grey-color: #f5f5f5 !default; // Light gray background
+$secondary-color: #1890ff !default; // Soft blue for secondary actions (inspired by Ant Design)
+
+// General layout styles
+.filters {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.75rem;
+}
+
+.filters-special {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.75rem;
+}
+
+.breadcrumb-container {
+  margin-bottom: 1.5rem;
+  .ant-breadcrumb {
+    font-size: 0.875rem;
+    color: $gray-color;
+    a {
+      color: $bo-purple-color;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: $bo-purple-color;
+  margin: 0;
+}
+
+.filter-line {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.75rem;
+}
+
+.filter-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.75rem;
+}
+
+.filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.user-container {
+  padding: 1rem;
+  color: $gray-color;
+  width: 100%;
+}
+
+.user-tag-container {
+  padding: 1rem 1.5rem;
+  width: 100%;
+  .form-group {
+    margin-bottom: 1rem;
+    .col-form-label {
+      text-align: right;
+      padding-right: 1rem;
+      font-weight: 500;
+      color: $bo-purple-color;
+      line-height: 32px; /* Match nz-input height */
+    }
+    .col-10 {
+      display: flex;
+      align-items: center;
+    }
+    .form-control {
+      width: 100%;
+      &.ant-input,
+      &.ant-select {
+        border-radius: 4px;
+        &:disabled {
+          background-color: $light-grey-color;
+          color: $gray-color;
+        }
+      }
+    }
+  }
+  .name-input-container {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    width: 100%;
+    .ant-input {
+      flex: 1;
+      min-width: 120px;
+    }
+  }
+  .justify-content-end {
+    margin-top: 1.5rem;
+    .col-10 {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: flex-end;
+    }
+    button {
+      transition: all 0.3s ease;
+      &.ant-btn-default.cancel-btn {
+        border-color: lighten($gray-color, 20%); // Lighter gray for softer look
+        color: lighten($gray-color, 10%);
+        background-color: #ffffff;
+        &:hover {
+          border-color: $bo-purple-color;
+          color: $bo-purple-color;
+          background-color: lighten($bo-purple-color, 45%); // Subtle purple tint
+        }
+      }
+      &.ant-btn-default.change-password-btn {
+        border-color: $secondary-color;
+        color: $secondary-color;
+        background-color: #ffffff;
+        &:hover {
+          border-color: darken($secondary-color, 10%);
+          color: darken($secondary-color, 10%);
+          background-color: lighten($secondary-color, 45%); // Subtle blue tint
+        }
+      }
+      &.ant-btn-primary.submit-btn {
+        background-color: $bo-purple-color;
+        border-color: $bo-purple-color;
+        color: #ffffff;
+        &:hover {
+          background-color: darken($bo-purple-color, 15%); // Slightly darker for contrast
+          border-color: darken($bo-purple-color, 15%);
+        }
+        &:active {
+          background-color: darken($bo-purple-color, 20%);
+          border-color: darken($bo-purple-color, 20%);
+        }
+      }
+    }
+  }
+}
+
+.bo-overflow {
+  overflow: auto;
+  max-height: calc(100vh - 250px);
+}
+
+@media only screen and (max-width: $bo-small-laptop-screen) {
+  .page-title {
+    font-size: 1.5rem;
+  }
+  .bo-overflow {
+    max-height: calc(100vh - 210px);
+  }
+  .user-tag-container {
+    .form-group {
+      .col-form-label {
+        text-align: left;
+        padding-bottom: 0.5rem;
+        padding-right: 0;
+      }
+      .col-2 {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+      .col-10 {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: $bo-mobile-screen) {
+  .bo-overflow {
+    overflow: unset;
+    max-height: unset;
+  }
+  .user-tag-container {
+    padding: 1rem;
+    .name-input-container {
+      flex-direction: column;
+      .ant-input {
+        min-width: 100%;
+      }
+    }
+  }
+}

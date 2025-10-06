@@ -1,0 +1,829 @@
+.register-information-list-container {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  position: relative;
+
+  // Page Header
+  .page-header {
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+      .header-left {
+        .page-title {
+          margin: 0;
+          font-size: 24px;
+          font-weight: 500;
+          color: #262626;
+        }
+      }
+      
+      .header-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        
+        button[nz-button][nzType="primary"] {
+          padding: 6px 16px !important;
+          height: 32px !important;
+          background: #1890ff !important;
+          border-color: #1890ff !important;
+          border-radius: 6px !important;
+          font-size: 14px !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          
+          &:hover {
+            background: #40a9ff !important;
+            border-color: #40a9ff !important;
+          }
+          
+          i {
+            margin-right: 6px !important;
+          }
+        }
+      }
+    }
+  }
+
+  // Search Section
+  .search-section {
+    margin-bottom: 16px;
+    
+    .search-container {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      max-width: 800px;
+      
+      .search-input {
+        flex: 3;
+        min-width: 50%;
+        max-width: 60%;
+        
+        ::ng-deep .ant-input {
+          padding: 8px 12px;
+          border-radius: 6px;
+          border: 1px solid #d9d9d9;
+          font-size: 14px;
+          
+          &::placeholder {
+            color: #bfbfbf;
+          }
+          
+          &:focus {
+            border-color: #40a9ff;
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+          }
+        }
+        
+        ::ng-deep .ant-input-suffix {
+          color: #8c8c8c;
+        }
+      }
+      
+      .filter-select {
+        .status-select,
+        .business-field-select {
+          width: 200px;
+          
+          ::ng-deep .ant-select-selector {
+            padding: 8px 12px !important;
+            border-radius: 6px !important;
+            border: 1px solid #d9d9d9 !important;
+            font-size: 14px !important;
+            height: auto !important;
+            min-height: 32px !important;
+          }
+          
+          ::ng-deep .ant-select-selection-placeholder {
+            color: #bfbfbf !important;
+            font-size: 14px !important;
+          }
+          
+          &.ant-select-focused {
+            ::ng-deep .ant-select-selector {
+              border-color: #40a9ff !important;
+              box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2) !important;
+            }
+          }
+        }
+      }
+
+      .advanced-filter-btn {
+        padding: 8px 16px !important;
+        height: 32px !important;
+        background: #f5f5f5 !important;
+        border: 1px solid #d9d9d9 !important;
+        border-radius: 6px !important;
+        font-size: 14px !important;
+        color: #595959 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+
+        &:hover {
+          background: #e6f7ff !important;
+          border-color: #91d5ff !important;
+          color: #1890ff !important;
+        }
+
+        i {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  // Active Filters Bar
+  .active-filters-bar {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .filter-label {
+      font-size: 14px;
+      font-weight: 400;
+      color: #000624;
+    }
+
+    .filter-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+
+      .filter-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #D6E6FE;
+        padding: 3px 12px;
+        border-radius: 9999px;
+
+        .tag-text {
+          font-size: 14px;
+          font-weight: 400;
+          color: #000624;
+        }
+
+        .remove-tag-btn {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 0;
+          width: 18px;
+          height: 18px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          transition: background-color 0.2s;
+
+          &:hover {
+            background: rgba(0, 6, 36, 0.1);
+          }
+
+          .remove-icon {
+            font-size: 16px;
+            font-weight: bold;
+            color: #000624;
+            line-height: 1;
+            width: 6px;
+            height: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+      }
+
+      .reset-all-btn {
+        background: transparent;
+        border: 1px solid #D6E6FE;
+        color: #116DFF;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 3px 12px;
+        border-radius: 9999px;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+          background: #D6E6FE;
+        }
+      }
+    }
+  }
+
+  nz-card {
+    border-radius: 8px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+
+    .ant-card-body {
+      padding: 0;
+    }
+  }
+
+  // Status styling
+  .status-tag {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+
+    &.status-active {
+      color: #389e0d;
+      background-color: #f6ffed;
+      border: 1px solid #b7eb8f;
+    }
+
+    &.status-inactive {
+      color: #cf1322;
+      background-color: #fff1f0;
+      border: 1px solid #ffa39e;
+    }
+  }
+
+  // Table actions styling
+  .table-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      transition: all 0.3s;
+      cursor: pointer;
+
+      i {
+        font-size: 14px;
+      }
+
+      &:hover {
+        background-color: #f5f5f5;
+      }
+
+      &:first-child {
+        color: #1890ff;
+
+        &:hover {
+          color: #40a9ff;
+          background-color: #e6f7ff;
+        }
+      }
+
+      &:not(:first-child) {
+        &:hover {
+          background-color: rgba(0, 0, 0, 0.04);
+        }
+      }
+    }
+  }
+}
+
+// Global overrides for be-flat-table-v2
+::ng-deep {
+  .be-flat-table-v2 {
+    .ant-table {
+      font-size: 14px;
+    }
+
+    .ant-table-thead > tr > th {
+      background-color: #fafafa;
+      border-bottom: 1px solid #f0f0f0;
+      padding: 12px 16px;
+      font-weight: 500;
+      color: #262626;
+    }
+
+    .ant-table-tbody > tr > td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background-color: #fafafa;
+    }
+
+    .ant-pagination {
+      margin: 16px 0;
+      text-align: right;
+    }
+  }
+}
+
+// Custom Dialog Styles
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.dialog-box {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  width: 400px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+
+  .dialog-overlay.active & {
+    transform: scale(1);
+  }
+
+  &.reset-password-dialog {
+    width: 420px;
+  }
+
+  &.success-dialog {
+    width: 450px;
+  }
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 16px;
+  border-bottom: none;
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  .close-button {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 4px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s;
+
+    &:hover {
+      color: #666;
+      background: #f5f5f5;
+    }
+
+    i {
+      font-size: 16px;
+    }
+  }
+}
+
+.dialog-body {
+  padding: 8px 24px 24px;
+
+  .form-group {
+    margin-bottom: 20px;
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #1a1a1a;
+      font-size: 14px;
+    }
+
+    .input-wrapper {
+      position: relative;
+
+      .password-input {
+        width: 100%;
+        padding: 12px 44px 12px 16px;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.2s;
+        box-sizing: border-box;
+        background: #fff;
+
+        &:focus {
+          outline: none;
+          border-color: #1890ff;
+          box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+        }
+
+        &::placeholder {
+          color: #bbb;
+          font-family: inherit;
+        }
+      }
+
+      .toggle-password-btn {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #1890ff;
+        cursor: pointer;
+        padding: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        transition: all 0.2s;
+
+        &:hover {
+          color: #40a9ff;
+          background: rgba(24, 144, 255, 0.1);
+        }
+
+        i {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+
+  .error-message {
+    color: #ff4d4f;
+    font-size: 12px;
+    margin-top: 6px;
+    margin-left: 2px;
+  }
+
+  .dialog-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+
+    &.single-row {
+      gap: 8px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 12px 24px;
+      border: 1.5px solid #d9d9d9;
+      border-radius: 8px;
+      background: #fff;
+      color: #595959;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        color: #1890ff;
+        border-color: #1890ff;
+      }
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 12px 24px;
+      border: 1.5px solid #1890ff;
+      border-radius: 8px;
+      background: #1890ff;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover:not(:disabled) {
+        background: #40a9ff;
+        border-color: #40a9ff;
+      }
+
+      &:disabled {
+        background: #f5f5f5;
+        color: #bfbfbf;
+        border-color: #d9d9d9;
+        cursor: not-allowed;
+      }
+    }
+
+    .btn-copy {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1.5px solid #e9ecef;
+      border-radius: 8px;
+      background: #f8f9fa;
+      color: #595959;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+
+      &:hover {
+        background: #e9ecef;
+        border-color: #d6d9dc;
+        color: #1890ff;
+      }
+
+      i {
+        font-size: 14px;
+      }
+    }
+  }
+
+  // Success dialog specific styles
+  .success-content {
+    text-align: center;
+    margin-bottom: 24px;
+
+    .success-icon {
+      margin: 0 auto 20px;
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #52c41a, #389e0d);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(82, 196, 26, 0.3);
+
+      .check-icon {
+        font-size: 28px;
+        color: white;
+        font-weight: bold;
+      }
+    }
+
+    h4 {
+      margin: 0 0 12px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    p {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+
+  .password-display {
+    margin-bottom: 32px;
+
+    .password-field {
+      background: #f8f9fa;
+      border: 1.5px solid #e9ecef;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 20px;
+
+      .password-text {
+        font-size: 14px;
+        color: #333;
+        letter-spacing: 1px;
+        flex: 1;
+      }
+
+      .toggle-password-btn {
+        background: none;
+        border: none;
+        color: #1890ff;
+        cursor: pointer;
+        padding: 4px;
+        margin-left: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        transition: all 0.2s;
+
+        &:hover {
+          color: #40a9ff;
+          background: rgba(24, 144, 255, 0.1);
+        }
+
+        i {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes check-circle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check-mark {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+// Subscription type hyperlink styling
+.subscription-type-link {
+  color: #1890ff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #40a9ff;
+    text-decoration: underline;
+  }
+
+  &:active {
+    color: #096dd9;
+  }
+}
+
+// Email link styling
+.email-link {
+  color: #1890ff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #40a9ff;
+    text-decoration: underline;
+  }
+
+  &:active {
+    color: #096dd9;
+  }
+}
+
+// Advanced Filter Modal
+.advanced-filter-modal-content {
+  .filter-row {
+    margin-bottom: 20px;
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #262626;
+      font-size: 14px;
+    }
+
+    input[nz-input] {
+      width: 100%;
+      height: 40px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #d9d9d9;
+      font-size: 14px;
+
+      &:focus {
+        border-color: #40a9ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+      }
+
+      &::placeholder {
+        color: #bfbfbf;
+      }
+    }
+
+    nz-select {
+      width: 100%;
+
+      ::ng-deep .ant-select-selector {
+        height: 40px !important;
+        padding: 8px 12px !important;
+        border-radius: 6px !important;
+        border: 1px solid #d9d9d9 !important;
+        font-size: 14px !important;
+      }
+
+      ::ng-deep .ant-select-selection-placeholder {
+        color: #bfbfbf !important;
+        font-size: 14px !important;
+      }
+
+      &.ant-select-focused {
+        ::ng-deep .ant-select-selector {
+          border-color: #40a9ff !important;
+          box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2) !important;
+        }
+      }
+    }
+
+    ::ng-deep .ant-picker {
+      width: 100% !important;
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid #d9d9d9;
+
+      &:hover, &.ant-picker-focused {
+        border-color: #40a9ff;
+      }
+
+      .ant-picker-input {
+        width: 100% !important;
+      }
+    }
+
+    nz-range-picker {
+      width: 100% !important;
+      display: block !important;
+
+      ::ng-deep .ant-picker {
+        width: 100% !important;
+      }
+
+      ::ng-deep .ant-picker-range {
+        width: 100% !important;
+      }
+
+      ::ng-deep .ant-picker-range-wrapper {
+        width: 100% !important;
+      }
+
+      ::ng-deep .ant-picker-input {
+        width: 100% !important;
+      }
+    }
+  }
+
+  .filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+
+    button {
+      padding: 8px 16px !important;
+      height: 36px !important;
+      border-radius: 6px !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+    }
+  }
+}
+
+.ant-calendar-picker {
+  width: 100% !important; /* đảm bảo picker full width */
+}
+
+nz-picker {
+  display: block !important;
+  width: 100% !important;
+}
+
+// Thêm support cho nz-date-picker và nz-range-picker
+nz-date-picker, nz-range-picker {
+  display: block !important;
+  width: 100% !important;
+  
+  ::ng-deep .ant-picker,
+  ::ng-deep .ant-calendar-picker {
+    width: 100% !important;
+  }
+}
+

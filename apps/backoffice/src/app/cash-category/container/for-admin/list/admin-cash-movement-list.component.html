@@ -1,0 +1,131 @@
+<div class="cash-movement-container">
+  <div class="header-row">
+    <h3>
+      Quản lý Sổ Quỹ
+      <span *ngIf="siteName" style="font-weight: normal">{{ siteName }}</span>
+    </h3>
+    <div class="action-buttons">
+      <button nz-button nzType="default" class="btn-green" (click)="openCreateModal('thu')">
+        + Tạo phiếu thu
+      </button>
+      <button nz-button nzType="default" class="btn-red" (click)="openCreateModal('chi')">
+        - Tạo phiếu chi
+      </button>
+      <nz-dropdown>
+        <button nz-button nzType="primary" nz-dropdown>
+          <i nz-icon nzType="download"></i> Xuất dữ liệu
+          <i nz-icon nzType="down"></i>
+        </button>
+        <ul nz-menu>
+          <li nz-menu-item (click)="exportToExcel()">Xuất Excel</li>
+          <li nz-menu-item (click)="exportToCSV()">Xuất CSV</li>
+        </ul>
+      </nz-dropdown>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <div class="filter-left">
+      <div class="search-box">
+        <i nz-icon nzType="search"></i>
+        <input nz-input [(ngModel)]="searchKeyword" (ngModelChange)="onSearch()" placeholder="Tìm theo mã phiếu..." />
+      </div>
+
+      <nz-select class="filter-select" nzPlaceHolder="Thời gian" [(ngModel)]="selectedTime"
+        (ngModelChange)="onFilterChange()">
+        <nz-option nzValue="this_year" nzLabel="Năm nay"></nz-option>
+        <nz-option nzValue="this_month" nzLabel="Tháng này"></nz-option>
+        <nz-option nzValue="7_days" nzLabel="Tuần này"></nz-option>
+        <nz-option nzValue="yesterday" nzLabel="Hôm qua"></nz-option>
+        <nz-option nzValue="today" nzLabel="Hôm nay"></nz-option>
+      </nz-select>
+      <nz-date-picker [(ngModel)]="startDateValue" (ngModelChange)="onDateChange()"
+        [nzFormat]="'yyyy-MM-dd'"></nz-date-picker>
+      <nz-date-picker [(ngModel)]="endDateValue" (ngModelChange)="onDateChange()"
+        [nzFormat]="'yyyy-MM-dd'"></nz-date-picker>
+      <nz-select class="filter-select" nzPlaceHolder="Loại phiếu" [(ngModel)]="selectedTicket"
+        (ngModelChange)="onFilterChange()">
+        <nz-option nzValue="all" nzLabel="Tất cả phiếu "></nz-option>
+        <nz-option nzValue="in" nzLabel="Phiếu thu"></nz-option>
+        <nz-option nzValue="out" nzLabel="Phiếu chi"></nz-option>
+      </nz-select>
+      <nz-select style="width: 200px" [(ngModel)]="selectedEmployeeId" nzPlaceHolder="Chọn nhân viên"
+        (ngModelChange)="onEmployeeChange()">
+        <nz-option *ngFor="let employee of employeeList" [nzValue]="employee.id" [nzLabel]="employee.name"></nz-option>
+      </nz-select>
+      <nz-select style="width: 250px" nzPlaceHolder="Lý do thu chi" [(ngModel)]="selectedReason"
+        (ngModelChange)="onFilterChange()">
+        <nz-option nzValue="all" nzLabel="Tất cả lý do "></nz-option>
+        <nz-option nzValue="refund_to_customer" nzLabel="Hoàn tiền cho khách hàng"></nz-option>
+        <nz-option nzValue="sale_income" nzLabel="Thu nhập bán hàng"></nz-option>
+        <nz-option nzValue="other_income" nzLabel="Thu nhập khác"></nz-option>
+        <nz-option nzValue="deposit" nzLabel="Nạp tiền vào quỹ"></nz-option>
+        <nz-option nzValue="withdrawal" nzLabel="Rút tiền khỏi quỹ"></nz-option>
+        <nz-option nzValue="pay_supplier" nzLabel="Trả tiền nhà cung cấp"></nz-option>
+        <nz-option nzValue="receive_from_owner" nzLabel="Nhận tiền từ chủ cửa hàng"></nz-option>
+        <nz-option nzValue="give_to_owner" nzLabel="Chi tiền cho chủ cửa hàng"></nz-option>
+        <nz-option nzValue="cash_adjustment" nzLabel="Điều chỉnh quỹ tiền mặt"></nz-option>
+        <nz-option nzValue="opening_balance" nzLabel="Số dư đầu kỳ"></nz-option>
+        <nz-option nzValue="closing_balance" nzLabel="Số dư cuối kỳ"></nz-option>
+        <nz-option nzValue="transfer_in" nzLabel="Nhận tiền chuyển từ nơi khác"></nz-option>
+        <nz-option nzValue="transfer_out" nzLabel="Chuyển tiền đến nơi khác"></nz-option>
+        <nz-option nzValue="expense" nzLabel="Chi phí hoạt động"></nz-option>
+        <nz-option nzValue="other_expense" nzLabel="Chi phí khác"></nz-option>
+      </nz-select>
+    </div>
+  </div>
+  <br />
+  <div class="summary-card-row" *ngIf="reports">
+    <nz-card class="summary-card">
+      <div class="label">Tổng thu</div>
+      <div class="value">{{ reports.totalIncome | number }}đ</div>
+    </nz-card>
+    <nz-card class="summary-card">
+      <div class="label">Tổng Chi</div>
+      <div class="value">{{ reports.totalExpense | number }}đ</div>
+    </nz-card>
+    <nz-card class="summary-card">
+      <div class="label">Tồn đầu kỳ</div>
+      <div class="value">{{ reports.openingBalance | number }}đ</div>
+    </nz-card>
+    <nz-card class="summary-card">
+      <div class="label">Tồn cuối kỳ</div>
+      <div class="value">{{ reports.closingBalance | number }}đ</div>
+    </nz-card>
+  </div>
+
+  <nz-spin [nzSpinning]="isLoading"><nz-table class="transaction-table" [nzData]="rows" [nzBordered]="true"
+      [nzPageSize]="pageSize" [nzTotal]="total" [nzPageIndex]="pageIndex" [nzShowPagination]="true"
+      [nzFrontPagination]="false" (nzPageIndexChange)="onPageChange($event)">
+      <thead>
+        <tr>
+          <th>Mã phiếu</th>
+          <th>Thời gian tạo</th>
+          <th>Loại phiếu</th>
+          <th>Lý do</th>
+          <th>Số tiền</th>
+          <th>Nhân viên</th>
+          <th>Trạng thái</th>
+          <th>Nguồn</th>
+          <th>Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let transaction of rows">
+          <td>{{ transaction.code }}</td>
+          <td>{{ transaction.dateTime | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ transaction.type }}</td>
+          <td>{{ transaction.reason }}</td>
+          <td>{{ transaction.amount | number }} VNĐ</td>
+          <td>{{ transaction.staff }}</td>
+          <td (click)="onStatusClick(transaction)" style="cursor: pointer">
+            <span [ngClass]="getStatusClass(transaction.status)">
+              {{ getStatusLabel(transaction.status) }}
+            </span>
+          </td>
+          <td>{{ transaction.source }}</td>
+          <td>{{ transaction.notes }}</td>
+        </tr>
+      </tbody>
+    </nz-table></nz-spin>
+</div>

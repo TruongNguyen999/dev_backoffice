@@ -1,0 +1,25 @@
+<nz-modal
+  [(nzVisible)]="visible"
+  (nzOnCancel)="this.onCancel()"
+  (nzOnOk)="this.onOk()"
+  [nzOkText]="'create' | transloco"
+  [nzTitle]="'crm.log_activity.next_action' | transloco"
+  [nzOkLoading]="isLoading"
+  [nzCancelLoading]="isLoading"
+>
+  <form [formGroup]="nextActionForm">
+    <div class="form-row">
+      <div class="title">{{ 'name' | transloco }}</div>
+      <div>
+        <input type="text" nz-input formControlName="name" [placeholder]="'name' | transloco"/>
+        <div *ngIf="name.touched && name.getError('required')" class="text-danger">
+          {{ 'errors.required' | transloco }}
+        </div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="title">{{ 'notes' | transloco }}</div>
+      <input type="text" nz-input formControlName="notes" [placeholder]="'notes' | transloco"/>
+    </div>
+  </form>
+</nz-modal>

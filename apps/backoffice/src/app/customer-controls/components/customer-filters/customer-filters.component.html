@@ -1,0 +1,55 @@
+<form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+  <div class="filter-line">
+    <div class="filter-container">
+      <nz-input-group [nzSuffix]="suffixIconSearch">
+        <input
+          formControlName="searchTerm"
+          nz-input
+          [placeholder]="'crm_search_placeholder' | transloco"
+          type="text"
+        />
+      </nz-input-group>
+      <ng-template #suffixIconSearch>
+        <i nz-icon nzType="search"></i>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="filter-line">
+    <nz-collapse [nzBordered]="false">
+      <nz-collapse-panel [nzHeader]="'advanced' | transloco">
+        <div class="filter-container mx-1 mb-1">
+          <div class="filters">
+            <be-date-range label="created_at" formControlName="createdRange"></be-date-range>
+            <be-date-range label="last_visit" formControlName="lastVisitRange"></be-date-range>
+            <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+            <be-date-range label="last_booking" formControlName="lastBookingRange"></be-date-range>
+            <be-day-month-range label="birthday2" [control]="filterForm.get('birthdayRange')"></be-day-month-range>
+            <be-number-range label="age" formControlName="ageRange"></be-number-range>
+            <be-number-range label="number_of_sales" formControlName="numberOfSalesRange"></be-number-range>
+            <be-number-range label="sale_amount" formControlName="saleAmountRange"></be-number-range>
+            <be-number-range label="loyalty_points" formControlName="loyaltyPointRange"></be-number-range>
+            <be-suggestion-filter beTags formControlName="tags" label="hash_tags" placeHolder="hash_tags_placeholder" ></be-suggestion-filter>
+            <be-select-filter beBooleans formControlName="active" label="active" mode="default" placeHolder="all"></be-select-filter>
+            <be-select-filter beBooleans formControlName="is_beconnect_user" label="is_beconnect_user" mode="default" placeHolder="all"></be-select-filter>
+            <be-select-filter beBooleans formControlName="marketing_allowed" label="marketing_allowed" mode="default" placeHolder="all"></be-select-filter>
+            <be-select-filter label="customer_groups" beCustomerGroups formControlName="groups" mode="multiple" placeHolder="all_groups"></be-select-filter>
+            <be-select-filter label="customer_sources" beCustomerSources formControlName="sources" mode="multiple" placeHolder="all_sources"></be-select-filter>
+            <be-text-input label="address" formControlName="area" placeHolder="address_placeholder"></be-text-input>
+            <be-select-filter label="gender" beGender formControlName="genders" mode="multiple" placeHolder="all"></be-select-filter>
+            <be-hierarchy-filter formControlName="booked_locations" label="booked_locations"></be-hierarchy-filter>
+          </div>
+        </div>
+      </nz-collapse-panel>
+    </nz-collapse>
+  </div>
+
+  <div class="form-actions">
+    <button nz-button nzType="primary" nzBlock type="submit">
+      {{ 'view' | transloco }}
+    </button>
+    <ng-container *ngIf="!!actionTemplate">
+      <ng-container *ngTemplateOutlet="actionTemplate"></ng-container>
+    </ng-container>
+  </div>
+</form>

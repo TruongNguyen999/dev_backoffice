@@ -1,0 +1,637 @@
+// Global override for nz-form-label colon removal
+:host ::ng-deep .ant-form-item-label > label::after {
+  content: none !important;
+}
+
+.register-create-container {
+  min-height: 100vh;
+
+  // Page Header
+  .page-header {
+    background-color: transparent;
+    margin-bottom: 24px;
+
+    .header-content {
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .back-button {
+          height: 40px !important;
+          background-color: transparent !important;
+          border-color: transparent !important;
+          width: 40px !important;
+          cursor: pointer !important;
+                    
+          i[nz-icon] {
+            margin: 0 !important;
+            font-size: 20px !important;
+            line-height: 1 !important;
+            color: #155EEF;
+          }
+        }
+
+        .page-title {
+          margin: 0;
+          font-size: 20px;
+          font-weight: 600;
+          color: #262626;
+        }
+      }
+
+      .header-actions {
+        button {
+          padding: 0px 16px;
+          font-weight: 700;
+          font-size: 14px;
+          border-radius: 6px;
+          background-color: #155EEF;
+
+          &[disabled] {
+            background-color: #d9d9d9 !important;
+            border-color: #d9d9d9 !important;
+            color: rgba(0, 0, 0, 0.25) !important;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+  }
+
+  // Main Form
+  .register-create-form {
+    .form-title {
+      padding-left: 24px;
+      margin-bottom: 14px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #262626;
+    }
+    .form-container {
+      width: 100%;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border-color: #efeff0;
+      padding: 16px 24px 24px;
+      margin-bottom: 20px;
+
+      // Two Column Layout
+      .form-row {
+        display: flex;
+        gap: 48px;
+        // margin-bottom: 48px;
+
+        .form-column {
+          flex: 1;
+
+          .section-title {
+            margin-bottom: 24px;
+
+            h3 {
+              margin: 0;
+              font-size: 20px;
+              font-weight: 700;
+              color: #000624;
+              padding-bottom: 12px;
+              border-bottom: 1px solid #efeff0;
+            }
+          }
+
+          // Form group styles (industry-product-group pattern)
+          .form-group {
+            margin-bottom: 0px;
+
+            .custom-gap--img{
+              gap: 8px;
+
+              img {
+                border-radius: 10px;
+              }
+            }
+
+            .brand-image {
+              width: 100%;
+              flex-shrink: 0;
+              border-radius: 10px;
+              max-height: 500px;
+              &.custom-h{
+                max-height: 250px;
+                margin-bottom: 10px;
+              }
+              &.border {
+                border: 2px dashed #000bfc96 !important;
+                position: relative;
+                padding: 1px;
+              }
+            }
+
+            .form-label {
+              font-weight: 600;
+              font-size: 16px;
+              color: #000000e0;
+              display: block;
+              margin-bottom: 8px;
+
+              .sub-label {
+                display: block;
+                margin-top: 10px;
+                font-size: 14px;
+                font-weight: 400;
+              }
+
+              &.required::after {
+                content: ' *';
+                color: #ff4d4f;
+                font-weight: bold;
+              }
+
+              &.warning{
+                width: fit-content;
+              }
+
+              &.warning::after {
+                content: "!";
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+
+                width: 20px;
+                height: 20px;
+                margin-left: 6px;
+
+                border-radius: 50%;          
+                background-color: #cbcbcb;  
+                color: #fff;                
+                font-weight: bold;
+                font-size: 14px;
+                line-height: 1;              
+                vertical-align: middle;  
+              }
+             
+                              
+            }
+
+            input,
+            nz-select,
+            textarea,
+            nz-date-picker,
+            nz-input-number {
+              border-radius: 6px;
+              width: 100%;
+
+              &:focus,
+              &:hover {
+                border-color: #1890ff;
+                box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+              }
+
+              &.error {
+                border-color: #ff4d4f;
+                box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.1);
+              }
+            }
+
+            // Force DatePicker to full width
+            nz-date-picker {
+              ::ng-deep {
+                .ant-picker {
+                  width: 100% !important;
+                }
+              }
+            }
+
+            textarea {
+              resize: vertical;
+              min-height: 80px;
+            }
+
+            .error-message {
+              color: #ff4d4f;
+              font-size: 14px;
+              margin-top: 4px;
+              line-height: 1.4;
+            }
+
+            /* image-uploader.component.scss */
+            .upload-wrapper {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 12px;
+
+              .upload-box {
+                width: 200px;
+                height: 200px;
+                border: 2px dashed #bbb;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: border-color 0.3s;
+                text-align: center;
+
+                &:hover {
+                  border-color: #1890ff;
+                }
+
+                .upload-content {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  font-size: 14px;
+                  color: #666;
+
+                  span {
+                    margin-top: 6px;
+                  }
+
+                  small {
+                    margin-top: 4px;
+                    color: #999;
+                  }
+                }
+              }
+
+              .preview-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+
+                .preview-box {
+                  position: relative;
+                  width: 200px;
+                  height: 200px;
+                  border-radius: 8px;
+                  overflow: hidden;
+                  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+                  cursor: pointer;
+                  transition: transform 0.2s;
+
+                  &:hover {
+                    transform: scale(1.02);
+
+                    .remove-btn {
+                      opacity: 1;
+                      pointer-events: auto;
+                    }
+                  }
+
+                  img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                  }
+
+                  .remove-btn {
+                    position: absolute;
+                    top: 6px;
+                    right: 6px;
+                    background: rgba(0, 0, 0, 0.6);
+                    border: none;
+                    color: #fff;
+                    border-radius: 50%;
+                    width: 28px;
+                    height: 28px;
+                    font-size: 16px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    opacity: 0;
+                    pointer-events: none;
+                    transition: opacity 0.3s ease;
+                  }
+                }
+              }
+            }
+
+            .single-uploader {
+              display: flex;
+              gap: 20px;
+              align-items: flex-start;
+
+              .upload-btn {
+                cursor: pointer;
+
+                .upload-box {
+                  width: 200px;
+                  height: 200px;
+                  border: 2px dashed #bbb;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 6px;
+                  border-radius: 8px;
+                  transition: border-color 0.3s, background 0.3s;
+
+                  .folder-icon {
+                    font-size: 28px;
+                  }
+
+                  &:hover {
+                    border-color: #4096ff;
+                    background: #f0f8ff;
+                  }
+                }
+              }
+
+              .preview-box {
+                position: relative;
+                width: 100%;
+                height: 100%;
+
+                img {
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  border-radius: 8px;
+                  border: 1px solid #ddd;
+                }
+
+                .remove-btn {
+                  position: absolute;
+                  top: 6px;
+                  right: 6px;
+                  background: rgba(0, 0, 0, 0.6);
+                  color: #fff;
+                  border: none;
+                  border-radius: 50%;
+                  width: 28px;
+                  height: 28px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  cursor: pointer;
+                  opacity: 0;
+                  transition: opacity 0.3s;
+                }
+
+                &:hover .remove-btn {
+                  opacity: 1;
+                }
+              }
+
+              .right-preview {
+                width: 200px;
+                height: 200px;
+
+                img {
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  border-radius: 8px;
+                  border: 1px solid #ddd;
+                }
+              }
+            }
+          }
+
+          nz-form-item {
+            margin-bottom: 24px;
+
+            nz-form-label {
+              font-weight: 600;
+              font-size: 16px;
+              color: #000000e0;
+
+              // Remove nz-zorro default colon
+              &::after {
+                content: none !important;
+              }
+
+              .required-asterisk {
+                color: #ff4d4f;
+                font-weight: bold;
+                margin-left: 4px;
+              }
+            }
+
+            nz-form-control {
+              input,
+              nz-select,
+              textarea {
+                border-radius: 6px;
+
+                &:focus,
+                &:hover {
+                  border-color: #1890ff;
+                  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+                }
+              }
+
+              textarea {
+                resize: vertical;
+                min-height: 80px;
+              }
+            }
+          }
+
+          .subdomain-prefix {
+            color: #8c8c8c;
+            font-size: 14px;
+          }
+
+          // Service section within left column
+          .service-section {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #efeff0;
+
+            .section-title {
+              margin-bottom: 20px;
+
+              h3 {
+                margin: 0;
+                font-size: 20px;
+                font-weight: 700;
+                color: #000624;
+                padding-bottom: 12px;
+                border-bottom: 1px solid #efeff0;
+              }
+            }
+
+            // Row 3: Quantity fields side by side
+            .quantity-row {
+              display: flex;
+              gap: 16px;
+
+              .quantity-field {
+                flex: 1;
+                margin-bottom: 0;
+
+                .form-label {
+                  font-weight: 600;
+                  font-size: 16px;
+                  color: #000000e0;
+                  display: block;
+                  margin-bottom: 8px;
+                }
+
+                .full-width-number {
+                  width: 100%;
+                }
+
+                .error-message {
+                  color: #ff4d4f;
+                  font-size: 14px;
+                  margin-top: 4px;
+                  line-height: 1.4;
+                }
+              }
+            }
+
+            .full-width-picker {
+              width: 100% !important;
+              
+              ::ng-deep {
+                .ant-picker {
+                  width: 100% !important;
+                }
+              }
+            }
+          }
+
+          // Phone-email row in right column
+          .phone-email-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+
+            .contact-field {
+              flex: 1;
+              margin-bottom: 0;
+
+              .form-label {
+                font-weight: 600;
+                font-size: 16px;
+                color: #000000e0;
+                display: block;
+                margin-bottom: 8px;
+
+                &.required::after {
+                  content: ' *';
+                  color: #ff4d4f;
+                  font-weight: bold;
+                }
+              }
+
+              input {
+                border-radius: 6px;
+
+                &:focus,
+                &:hover {
+                  border-color: #1890ff;
+                  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+                }
+
+                &.error {
+                  border-color: #ff4d4f;
+                  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.1);
+                }
+              }
+
+              .error-message {
+                color: #ff4d4f;
+                font-size: 14px;
+                margin-top: 4px;
+                line-height: 1.4;
+              }
+            }
+          }
+
+          .introducer-display {
+            display: none;
+          }
+        }
+      }
+
+    }
+  }
+
+  // Password toggle styling
+  i[nz-icon] {
+    color: #8c8c8c;
+    cursor: pointer;
+
+    &:hover {
+      color: #1890ff;
+    }
+  }
+
+  // Readonly/disabled field styling
+  input[readonly],
+  textarea[readonly] {
+    background-color: #f5f5f5 !important;
+    color: #8c8c8c !important;
+    cursor: not-allowed !important;
+    border-color: #d9d9d9 !important;
+
+    &:hover,
+    &:focus {
+      border-color: #d9d9d9 !important;
+      box-shadow: none !important;
+    }
+  }
+
+  // Disabled select styling
+  ::ng-deep {
+    .ant-select-disabled {
+      .ant-select-selector {
+        background-color: #f5f5f5 !important;
+        color: #8c8c8c !important;
+        cursor: not-allowed !important;
+        border-color: #d9d9d9 !important;
+      }
+
+      .ant-select-arrow {
+        color: #bfbfbf !important;
+      }
+    }
+  }
+
+}
+
+
+/* carousel.component */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  .carousel-slide {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    flex-shrink: 0;
+    border-radius: 10px;
+    max-height: 500px;
+  }
+
+  button.prev,
+  button.next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+
+  button.prev { left: 10px; }
+  button.next { right: 10px; }
+}

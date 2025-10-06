@@ -1,0 +1,29 @@
+<div class="bo-table-header">
+  <div>
+    <strong *ngIf="!!title">{{ title }}</strong>
+    <ng-container *ngIf="!!titleTemplate" [ngTemplateOutlet]="titleTemplate"></ng-container>
+  </div>
+  <div class="bo-table-configuration" *ngIf="withConfigColumns">
+    <button nz-button nzType="default" class="bo-table-configuration-button" (click)="openColumnsSetting()">
+      <i nz-icon nzType="setting" nzTheme="outline"></i>
+    </button>
+  </div>
+</div>
+
+<be-tree-table *ngIf="isTreeData; else flatTable" [rows]="treeRows" [columns]="columns" [isLoading]="isLoading"
+  [isBordered]="isBordered" [page]="page" [numberOfRows]="numberOfRows" [size]="size" [rowTotal]="rowTotal"
+  [totalText]="totalText" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+  [useFrontPagination]="useFrontPagination" [isShowSizeChanger]="isShowSizeChanger" [dynamicColumns]="dynamicColumns"
+  (selectAll)="selectAll.emit($event)" (fetchData)="fetchData.emit($event)"
+  (pageSizeChange)="pageSizeChange.emit($event)">
+</be-tree-table>
+
+<ng-template #flatTable>
+  <be-flat-table [rows]="rows" [columns]="columns" [isLoading]="isLoading" [isBordered]="isBordered" [page]="page"
+    [numberOfRows]="numberOfRows" [size]="size" [showCheckbox]="showCheckbox" [rowTotal]="rowTotal"
+    [totalText]="totalText" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+    [useFrontPagination]="useFrontPagination" [isShowSizeChanger]="isShowSizeChanger" [dynamicColumns]="dynamicColumns"
+    [showIndex]="showIndex" [indexHeaderTemplate]="indexHeaderTemplate" (selectAll)="selectAll.emit($event)"
+    (checkedChange)="checkedChange.emit($event)" (fetchData)="fetchData.emit($event)"
+    (pageSizeChange)="pageSizeChange.emit($event)"></be-flat-table>
+</ng-template>

@@ -1,0 +1,43 @@
+@import 'core';
+
+:host ::ng-deep {
+  .ant-collapse {
+    background-color: transparent;
+  }
+
+  .ant-collapse-borderless {
+    > .ant-collapse-item {
+      border-bottom: unset;
+
+      > .ant-collapse-header {
+        padding: 0.75rem 0;
+        display: flex;
+        align-items: flex-end;
+
+        .ant-collapse-arrow {
+          position: unset;
+          padding-right: 0.5rem;
+        }
+      }
+
+      > .ant-collapse-content {
+        > .ant-collapse-content-box {
+          padding: unset;
+        }
+      }
+    }
+  }
+}
+
+.buttons {
+  display: flex;
+  margin-bottom: 15px;
+
+  button {
+    width: auto;
+    margin-right: 10px;
+    border: 0;
+    color: white;
+  }
+}
+

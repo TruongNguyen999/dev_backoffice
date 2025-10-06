@@ -1,0 +1,5 @@
+<div class="cursor-pointer d-flex align-items-center">
+  <button nz-button nzBlock [nzLoading]="isLoading" [disabled]="disabled" (click)="onExcelExport($event)">
+    {{ label | transloco }}
+  </button>
+</div>

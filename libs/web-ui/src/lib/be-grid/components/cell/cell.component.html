@@ -1,0 +1,34 @@
+<span [ngSwitch]="beGridCell"
+      nz-tooltip
+      nzTooltipPlacement="topLeft">
+    <ng-container *ngSwitchCase="REPORT_COLUMN_TYPES.NUMBER">
+      {{ data | i18nDecimal }}
+    </ng-container>
+    <ng-container *ngSwitchCase="REPORT_COLUMN_TYPES.PERCENT">
+       {{ (data || 0) | i18nDecimal }}%
+    </ng-container>
+    <ng-container *ngSwitchCase="REPORT_COLUMN_TYPES.CURRENCY">
+       {{ data | i18nCurrency }}
+    </ng-container>
+    <ng-container *ngSwitchCase="REPORT_COLUMN_TYPES.DATE">
+       {{ data | i18nDate : 'PP' }}
+    </ng-container>
+    <ng-container *ngSwitchCase="REPORT_COLUMN_TYPES.DATETIME">
+       {{ data | i18nDate : 'PPpp' }}
+    </ng-container>
+    <ng-container *ngSwitchCase="REPORT_COLUMN_TYPES.TIME">
+       {{ data | i18nDate : 'pp' }}
+    </ng-container>
+     <ng-container *ngSwitchCase="REPORT_COLUMN_TYPES.ARRAY">
+      {{ data | array }}
+    </ng-container>
+    <ng-container *ngSwitchDefault>
+      <ng-container *ngTemplateOutlet="defaultTemplate; context: {
+        $implicit: data
+      }"></ng-container>
+    </ng-container>
+  </span>
+
+<ng-template #defaultTemplate let-data>
+  {{ data }}
+</ng-template>

@@ -1,0 +1,172 @@
+<div class="buttons">
+  <button
+    class="receipt-voucher"
+    nz-button
+    nzBlock
+    [routerLink]="['cashbook/create', VoucherTransType.Credit]"
+  >
+    <i nz-icon nzType="plus" nzTheme="outline"></i
+    >{{ 'receipt-cashbook' | transloco }}
+  </button>
+  <button
+    class="payment-voucher"
+    nz-button
+    nzBlock
+    [routerLink]="['cashbook/create', VoucherTransType.Debit]"
+  >
+    <i nz-icon nzType="minus" nzTheme="outline"></i
+    >{{ 'payment-cashbook' | transloco }}
+  </button>
+</div>
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            type="text"
+            nz-input
+            formControlName="name"
+            [placeholder]="['trans_no' | transloco].join(' / ')"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+          <!-- <be-suggestion-filter beEmployees formControlName="employees" label="employee" placeHolder="employees_placeholder" [extraParams]="sites.value ? { sites: sites.value } : {}"></be-suggestion-filter> -->
+          <be-select-filter
+            beCashBookTypes
+            formControlName="types"
+            label="cashbook.types"
+            placeHolder="all_types"
+          ></be-select-filter>
+          <!-- <be-payment-methods formControlName="payment_methods"></be-payment-methods> -->
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <!-- <be-export
+        (excelExport)="onExcelExport()"
+        [isLoading]="isExporting"
+      ></be-export>
+      <button nz-button nzType="default" nzBlock (click)="onExportPayment($event)" [nzLoading]="isPaymentExporting">
+        {{ 'export_payment' | transloco }}
+      </button>
+      <button nz-button nzType="default" nzBlock (click)="onExportDetailedPayment($event)" [nzLoading]="isDetailedPaymentExporting">
+        {{ 'export_detailed_payment' | transloco }}
+      </button> -->
+    </div>
+  </form>
+</nz-card>
+
+<nz-card class="mb-3 be-card" *ngIf="summary">
+  <div class="summary-cash-book">
+    <div>{{ 'opening_balance' | transloco }}</div>
+    <div></div>
+    <div>{{ 'total_cash_in' | transloco }}</div>
+    <div></div>
+    <div>{{ 'total_cash_out' | transloco }}</div>
+    <div></div>
+    <div>{{ 'closing_balance' | transloco }}</div>
+  </div>
+  <div class="summary-cash-book">
+    <div>{{ summary._opening_balance | i18nCurrency }}</div>
+    <div class="cash-in"><i nz-icon nzType="plus" nzTheme="outline"></i></div>
+    <div class="cash-in">{{ summary._totalcashin | i18nCurrency }}</div>
+    <div class="cash-out"><i nz-icon nzType="minus" nzTheme="outline"></i></div>
+    <div class="cash-out">{{ summary._totalcashout | i18nCurrency }}</div>
+    <div><i nz-icon nzType="pause" nzTheme="outline" [nzRotate]="90"></i></div>
+    <div>{{ summary._closing_balance | i18nCurrency }}</div>
+  </div>
+  <br />
+  <div>
+    <i>{{ 'notes' | transloco }}: {{ 'cash_book_notes' | transloco }}</i>
+  </div>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table>
+
+<ng-template
+  #renderCellSaleDate
+  tableCellDef
+  let-data
+  let-row="row"
+  let-col="col"
+>
+  <span *ngIf="row['_trans_date']">
+    {{ row['_trans_date'] | i18nDate: 'PP' }}
+  </span>
+</ng-template>
+
+<ng-template
+  #renderCellSaleTime
+  tableCellDef
+  let-data
+  let-row="row"
+  let-col="col"
+>
+  <span *ngIf="row['_trans_date']">
+    {{ row['_trans_date'] | i18nDate: 'pp' }}
+  </span>
+</ng-template>
+
+<ng-template #renderCellType tableCellDef let-data let-row="row" let-col="col">
+  <span *ngIf="row['type']">
+    {{ 'cashbook.type.' + row['type'] | transloco }}
+  </span>
+</ng-template>
+
+<ng-template
+  #renderCellStatus
+  tableCellDef
+  let-data
+  let-row="row"
+  let-col="col"
+>
+  <span *ngIf="row['status']">
+    {{ 'cashbook.status.' + row['status'] | transloco }}
+  </span>
+</ng-template>
+
+<ng-template
+  #renderActionsCell
+  tableCellDef
+  let-data
+  let-row="row"
+  let-col="col"
+>
+  <!-- <a *ngIf="row['type'] && row['type'] !== 'takings'" (click)="onPrintCashBook(row)">
+    <i nz-icon nzType="printer" nzTheme="outline"></i>
+  </a> -->
+  <a (click)="onEditCashBook(row)">
+    <i nz-icon nzType="edit" nzTheme="outline"></i> </a
+  ><a
+    nz-popconfirm
+    [nzPopconfirmTitle]="'cashbook.delete_confirm' | transloco"
+    (nzOnConfirm)="onDeleteCashBook(row['id'])"
+  >
+    <i nz-icon nzType="delete" nzTheme="outline"></i>
+  </a>
+</ng-template>

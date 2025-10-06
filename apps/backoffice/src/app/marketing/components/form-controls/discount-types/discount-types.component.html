@@ -1,0 +1,11 @@
+<div class="discount-types-container">
+  <input [formControl]="control" style="display: none;">
+  <button
+    [nzType]="control.value === DISCOUNT_TYPES.PERCENT ? 'primary' : 'dashed'" nz-button
+    (click)="$event.preventDefault(); onChange(DISCOUNT_TYPES.PERCENT)"
+  >%</button>
+  <button
+    [nzType]="control.value === DISCOUNT_TYPES.AMOUNT ? 'primary' : 'dashed'" nz-button
+    (click)="$event.preventDefault(); onChange(DISCOUNT_TYPES.AMOUNT)"
+  >$</button>
+</div>

@@ -1,0 +1,16 @@
+<nz-spin [nzSpinning]="loadingSpin">
+  <div class="payment-detail-container">
+    <nz-card class="payment-detail-item" *ngFor="let item of groupByMethodName">
+      <div>
+        <div class="payment-title payment-sub-item">
+          <div><strong>{{ 'payment_method' | transloco }}</strong>: {{ item.methodName }}</div>
+          <div><strong>{{ 'total_amount' | transloco }}</strong>: {{ item.total_amount | i18nCurrency  }}</div>
+        </div>
+        <div *ngFor="let sub_item of item.value" class="payment-sub-item">
+          <div><strong>{{ 'sale_date' | transloco }}</strong>: {{ sub_item.sale_date | i18nDate:'PPpp' }}</div>
+          <div><strong>{{ 'amount' | transloco }}</strong>: {{ sub_item.amount | i18nCurrency }}</div>
+        </div>
+      </div>
+    </nz-card>
+  </div>
+</nz-spin>

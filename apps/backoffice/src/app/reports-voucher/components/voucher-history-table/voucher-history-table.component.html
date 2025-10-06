@@ -1,0 +1,129 @@
+<be-core-table
+  *ngIf="type === VOUCHER_TYPES.DISCOUNT && status === VOUCHER_STATUS.ACTIVE"
+  [isLoading]="isLoading"
+  [allColumns]="allDiscountActiveColumns"
+  [reportId]="REPORT_IDS.VOUCHER_HISTORY_DISCOUNT_ACTIVE"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="goToPage($event)"
+></be-core-table>
+
+<be-core-table
+  *ngIf="type === VOUCHER_TYPES.SERVICE && status === VOUCHER_STATUS.ACTIVE"
+  [isLoading]="isLoading"
+  [allColumns]="allServiceActiveColumns"
+  [reportId]="REPORT_IDS.VOUCHER_HISTORY_SERVICE_ACTIVE"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="goToPage($event)"
+></be-core-table>
+
+<be-core-table
+  *ngIf="type === VOUCHER_TYPES.VOUCHER && status === VOUCHER_STATUS.ACTIVE"
+  [isLoading]="isLoading"
+  [allColumns]="allVoucherActiveColumns"
+  [reportId]="REPORT_IDS.VOUCHER_HISTORY_VOUCHER_ACTIVE"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="goToPage($event)"
+></be-core-table>
+
+<be-core-table
+  *ngIf="type === VOUCHER_TYPES.DISCOUNT && status === VOUCHER_STATUS.REDEEMED"
+  [isLoading]="isLoading"
+  [allColumns]="allDiscountRedeemedColumns"
+  [reportId]="REPORT_IDS.VOUCHER_HISTORY_DISCOUNT_REDEEMED"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="goToPage($event)"
+></be-core-table>
+
+<be-core-table
+  *ngIf="type === VOUCHER_TYPES.SERVICE && status === VOUCHER_STATUS.REDEEMED"
+  [isLoading]="isLoading"
+  [allColumns]="allServiceRedeemedColumns"
+  [reportId]="REPORT_IDS.VOUCHER_HISTORY_SERVICE_REDEEMED"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="goToPage($event)"
+></be-core-table>
+
+<be-core-table
+  *ngIf="type === VOUCHER_TYPES.VOUCHER && status === VOUCHER_STATUS.REDEEMED"
+  [isLoading]="isLoading"
+  [allColumns]="allVoucherRedeemedColumns"
+  [reportId]="REPORT_IDS.VOUCHER_HISTORY_VOUCHER_REDEEMED"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="goToPage($event)"
+></be-core-table>
+
+<ng-template #renderCellTranslate tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ data | transloco }}
+  </ng-container>
+</ng-template>
+
+<ng-template #discountTypeTmp tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ 'discount_type.' + data | transloco }}
+  </ng-container>
+</ng-template>
+
+<ng-template #orderDetailTmp tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a [routerLink]="['/reports/sale/sales-by-location/sale-detail', row['_created_by_order_id']]">
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>
+
+<ng-template #customerDetailTmp tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a [routerLink]="['/customers/d', row['_customer_id']]">
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>
+
+<ng-template #customerRedeemedDetailTmp tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a [routerLink]="['/customers/d', row['_redeemed_by_customer_id']]">
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>
+
+<ng-template #codeTmp tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a [routerLink]="[row['_id']]">
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>
+
+

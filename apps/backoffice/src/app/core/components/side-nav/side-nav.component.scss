@@ -1,0 +1,14 @@
+.nested-menu-item {
+  margin-bottom: 6px;
+}
+:host ::ng-deep .ant-menu-inline-collapsed > li {
+  text-align: center;
+
+  i {
+    margin-right: 0;
+  }
+
+  span {
+    display: none;
+  }
+}

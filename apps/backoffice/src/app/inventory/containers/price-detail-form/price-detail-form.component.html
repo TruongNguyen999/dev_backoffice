@@ -1,0 +1,244 @@
+<form [formGroup]="createPriceForm" class="container" (ngSubmit)="onSubmit()">
+  <div class="row mb-3">
+    <div class="col-12">
+      <h5 class="mb-0">{{ 'price_list.create_price_list' | transloco }}</h5>
+    </div>
+  </div>
+  <div class="row gy-4">
+    <div class="col-md-6 mb-3">
+      <nz-card [nzTitle]="'price_list.create_price_list.tabinfo' | transloco" class="h-100">
+        <p class="text-muted">
+          {{ 'price_list.create_price_list.tabinfo_desc' | transloco }}
+        </p>
+
+        <div class="mb-3">
+          <be-text-input formControlName="code" label="price_list.code"></be-text-input>
+        </div>
+
+        <div class="mb-3">
+          <be-text-input formControlName="name" label="price_list.name"></be-text-input>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">{{
+            'price_list.time_active' | transloco
+            }}</label>
+          <div class="row">
+            <div class="col-6">
+              <be-date-picker formControlName="start_date" [freeSelect]="true"></be-date-picker>
+            </div>
+            <div class="col-6">
+              <be-date-picker formControlName="end_date" [freeSelect]="true"></be-date-picker>
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">{{
+            'price_list.status' | transloco
+            }}</label>
+          <nz-select style="width: 100%" formControlName="active">
+            <nz-option [nzLabel]="'active' | transloco" [nzValue]="true"></nz-option>
+            <nz-option [nzLabel]="'inactive' | transloco" [nzValue]="false"></nz-option>
+          </nz-select>
+        </div>
+      </nz-card>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <nz-card [nzTitle]="'price_list.create_price_list.tabphamvi' | transloco" class="h-100">
+        <p class="text-muted">
+          {{ 'price_list.create_price_list.tabphamvi_desc' | transloco }}
+        </p>
+
+        <div class="mb-3">
+          <be-site-hierarchy-filter formControlName="avaiable_at_sites" label="price_list.create_price_list.tabphamvi_site" class="w-100"></be-site-hierarchy-filter>
+        </div>
+
+        <div class="mb-3">
+          <be-suggestion-filter beEmployees formControlName="avaiable_with_employees" label="price_list.create_price_list.tabphamvi_employee"
+            placeHolder="employees_placeholder"></be-suggestion-filter>
+        </div>
+        <div class="mb-3">
+          <be-select-filter beCustomerGroups formControlName="avaiable_with_customers" label="price_list.create_price_list.tabphamvi_customer_group"
+            placeHolder="customer_groups_placeholder"></be-select-filter>
+        </div>
+      </nz-card>
+    </div>
+
+    <div class="col-md-6 mb-3" style="display: none;">
+      <nz-card [nzTitle]="'price_list.create_price_list.tabcachtinhgia' | transloco" class="h-100">
+        <p class="text-muted">
+          {{ 'price_list.create_price_list.tabcachtinhgia_desc' | transloco }}
+        </p>
+
+        <div class="form-check mb-2" *ngFor="let option of priceMethods">
+          <input class="form-check-input" type="radio" name="priceMethod" [id]="option.value" [value]="option.value" formControlName="priceMethod" />
+          <label class="form-check-label" [for]="option.value">
+            {{ option.label }}
+          </label>
+          <div class="form-text">{{ option.desc }}</div>
+        </div>
+      </nz-card>
+    </div>
+
+    <div class="col-md-6 mb-3" style="display: none;">
+      <nz-card [nzTitle]="'price_list.create_price_list.tabquytacbanhang' | transloco" class="h-100">
+        <p class="text-muted">
+          {{ 'price_list.create_price_list.tabquytacbanhang_desc' | transloco }}
+        </p>
+
+        <div class="mb-3 d-flex justify-content-between align-items-center">
+          <label class="mb-0">{{
+            'price_list.create_price_list.apdunggiamgia' | transloco
+            }}</label>
+          <nz-switch formControlName="isDiscountEnabled"></nz-switch>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">{{
+            'price_list.create_price_list.giatridonhangtoithieu' | transloco
+            }}</label>
+
+          <be-currency-input [disabled]="!isDiscountEnabled" placeholder="price_list.create_price_list.giatridonhangtoithieu_placeholder"
+            formControlName="giatridonhangtoithieu"></be-currency-input>
+          <div class="form-text">
+            {{
+            'price_list.create_price_list.detronggiatritoithieu' | transloco
+            }}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">{{
+            'price_list.create_price_list.quytacbosung' | transloco
+            }}</label>
+          <be-currency-input [disabled]="!isDiscountEnabled" placeholder="price_list.create_price_list.quytacbosung_placeholder"
+            formControlName="quytacbosung"></be-currency-input>
+        </div>
+
+        <small class="text-muted">{{
+          'price_list.create_price_list.quytacbosungkhac' | transloco
+          }}</small>
+      </nz-card>
+    </div>
+  </div>
+
+  <nz-card>
+    <div>
+      <div>
+        <div class="section-container">
+          <div class="buttons">
+            <button nz-button nzType="primary" nzBlock type="button" (click)="onAddProduct()">
+              <i nz-icon nzType="plus" nzTheme="outline"></i>
+              {{ 'product' | transloco }}
+            </button>
+          </div>
+        </div>
+        <div class="section-container" style="width: 100%;">
+          <nz-table [nzData]="productsFormArray.value" [nzShowPagination]="false" nzSize="small" style="width: 100%;">
+            <thead>
+              <tr>
+                <th>{{ 'index_header' | transloco }}</th>
+                <th>{{ 'name' | transloco }}</th>
+                <th>{{ 'image' | transloco }}</th>
+                <th>{{ 'original_price' | transloco }}</th>
+                <th>{{ 'price' | transloco }}</th>
+                <th>{{ 'notes' | transloco }}</th>
+                <th>{{ 'action' | transloco }}</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <ng-container *ngFor="
+                  let productControl of productsFormArray.controls;
+                  let i = index
+                ">
+                <tr class="editable-row">
+                  <td>{{ i + 1 }}</td>
+                  <td>
+                    {{ productControl.get('name').value }}
+                  </td>
+                  <td>
+                    <img [lazyLoad]="productControl.get('image').value" [defaultImage]="'/assets/img/no-product-image.png'" alt="" height="80" width="80" />
+                  </td>
+                  <td>
+                    <div>
+                      {{
+                      productControl.get('originalPrice').value | i18nCurrency
+                      }}
+                    </div>
+                  </td>
+                  <td>
+                    <div class="editable-cell" *ngIf="
+                        !getIsEditing(
+                          productControl.get('product_id').value,
+                          'price'
+                        );
+                        else productPriceEditTpl
+                      ">
+                      <div class="editable-cell-value-wrap" (click)="
+                          startEdit(
+                            productControl.get('product_id').value,
+                            'price',
+                            $event
+                          )
+                        ">
+                        {{ productControl.get('price').value | i18nCurrency }}
+                      </div>
+                    </div>
+                    <ng-template #productPriceEditTpl>
+                      <be-currency-input [formControl]="productControl.get('price')"></be-currency-input>
+                    </ng-template>
+                  </td>
+                  <td>
+                    <div class="editable-cell" *ngIf="
+                        !getIsEditing(
+                          productControl.get('product_id').value,
+                          'notes'
+                        );
+                        else productPriceEditNotesTpl
+                      ">
+                      <div class="editable-cell-value-wrap" (click)="
+                          startEdit(
+                            productControl.get('product_id').value,
+                            'notes',
+                            $event
+                          )
+                        ">
+                        {{ productControl.get('notes').value }}
+                      </div>
+                    </div>
+                    <ng-template #productPriceEditNotesTpl>
+                      <be-text-area [formControl]="productControl.get('notes')"></be-text-area>
+                    </ng-template>
+                  </td>
+                  <td>
+                    <a (click)="onRemoveProduct(i)" class="ml-3">{{
+                      'delete' | transloco
+                      }}</a>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </nz-table>
+        </div>
+      </div>
+    </div>
+  </nz-card>
+
+  <div class="buttons">
+    <button nz-button nzType="default" nzShape="round" type="button" (click)="onCancel()">
+      {{ 'cancel' | transloco }}
+    </button>
+    <!-- <button nz-button nzType="primary" nzShape="round" type="button" class="submit-btn" (click)="onPreview()">
+      {{ 'preview' | transloco }}
+    </button> -->
+    <button nz-button nzType="primary" type="submit" nzShape="round" class="submit-btn">
+      {{ 'save' | transloco }}
+    </button>
+  </div>
+</form>
+
+<be-product-select-dialog [resetNewForm]="resetNewForm" [isVisible]="isProductSectionDialog" (onCancel)="this.isProductSectionDialog = false"
+  (onSave)="onSaveProduct($event)">
+</be-product-select-dialog>

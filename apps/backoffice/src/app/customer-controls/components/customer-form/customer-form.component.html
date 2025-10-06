@@ -1,0 +1,266 @@
+<nz-modal
+  [(nzVisible)]="visible"
+  (nzOnCancel)="onClose()"
+  [nzFooter]="null"
+  [nzTitle]="'customer' | transloco"
+  nzWidth="800"
+  class="customer-form"
+>
+  <nz-spin [nzSpinning]="isLoading">
+    <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+      <div class="customer-form-basic-info">
+        <div>
+          <div class="photo-wrapper">
+            <label for="photoInput" class="photo-label">
+              <img
+                *ngIf="photoPreviewUrl || formGroup.value.photo_url"
+                [src]="photoPreviewUrl || formGroup.value.photo_url"
+                alt="Photo"
+                class="photo-preview"
+              />
+              <i
+                *ngIf="!photoPreviewUrl && !formGroup.value.photo_url"
+                nz-icon
+                nzType="user"
+                class="default-photo-icon"
+              ></i>
+              <input
+                type="file"
+                accept="image/*"
+                id="photoInput"
+                (change)="onPhotoSelected($event)"
+                hidden
+              />
+            </label>
+          </div>
+
+          <div class="switch">
+            <label>{{ 'crm.loyalty_enabled' | transloco }}</label>
+            <be-switch-filter
+              style="text-align: right"
+              formControlName="loyalty_enabled"
+            ></be-switch-filter>
+          </div>
+        </div>
+        <div class="fields">
+          <div>
+            <label>{{ 'first_name' | transloco }}</label>
+            <input
+              type="text"
+              nz-input
+              formControlName="first_name"
+              [placeholder]="'first_name' | transloco"
+            />
+            <div
+              *ngIf="first_name.touched && first_name.getError('required')"
+              class="text-danger"
+            >
+              {{ 'errors.required' | transloco }}
+            </div>
+          </div>
+          <div>
+            <label>{{ 'mid_name' | transloco }}</label>
+            <input
+              type="text"
+              nz-input
+              formControlName="mid_name"
+              [placeholder]="'mid_name' | transloco"
+            />
+          </div>
+          <div>
+            <label>{{ 'last_name' | transloco }}</label>
+            <input
+              type="text"
+              nz-input
+              formControlName="last_name"
+              [placeholder]="'last_name' | transloco"
+            />
+            <div
+              *ngIf="last_name.touched && last_name.getError('required')"
+              class="text-danger"
+            >
+              {{ 'errors.required' | transloco }}
+            </div>
+          </div>
+          <be-date-picker
+            label="birthday"
+            formControlName="dob"
+            [disabledDateRange]="disabledDate"
+          ></be-date-picker>
+          <be-select-filter
+            label="gender"
+            beGender
+            formControlName="gender"
+            mode="single"
+            placeHolder="gender"
+          ></be-select-filter>
+          <div>
+            <label>{{ 'mobile_phone' | transloco }}</label>
+            <input
+              type="text"
+              nz-input
+              formControlName="mobile_phone"
+              [placeholder]="'mobile_phone' | transloco"
+            />
+          </div>
+          <div>
+            <label>{{ 'email' | transloco }}</label>
+            <input
+              type="text"
+              nz-input
+              formControlName="email"
+              [placeholder]="'email' | transloco"
+            />
+            <div
+              *ngIf="email.touched && email.getError('email')"
+              class="text-danger"
+            >
+              {{ 'errors.email' | transloco }}
+            </div>
+          </div>
+          <div>
+            <label>{{ 'company_name' | transloco }}</label>
+            <input
+              type="text"
+              nz-input
+              formControlName="company_name"
+              [placeholder]="'company_name' | transloco"
+            />
+          </div>
+          <be-select-filter
+            label="customer_groups"
+            beCustomerGroupsV2
+            formControlName="group_id"
+            mode="single"
+            placeHolder="customer_groups"
+          ></be-select-filter>
+        </div>
+      </div>
+      <div class="form-title">{{ 'address' | transloco }}</div>
+      <div class="customer-form-row">
+        <div>
+          <label>{{ 'suburb' | transloco }}</label>
+          <input
+            type="text"
+            nz-input
+            formControlName="suburb"
+            [placeholder]="'suburb' | transloco"
+          />
+        </div>
+        <div>
+          <label>{{ 'city' | transloco }}</label>
+          <input
+            type="text"
+            nz-input
+            formControlName="city"
+            [placeholder]="'city' | transloco"
+          />
+        </div>
+        <div>
+          <label>{{ 'state' | transloco }}</label>
+          <input
+            type="text"
+            nz-input
+            formControlName="state"
+            [placeholder]="'state' | transloco"
+          />
+        </div>
+        <be-select-filter
+          label="country_code"
+          beCountries
+          formControlName="country_code"
+          mode="single"
+          placeHolder="country_code"
+        ></be-select-filter>
+        <div>
+          <label>{{ 'postcode' | transloco }}</label>
+          <input
+            type="text"
+            nz-input
+            formControlName="postcode"
+            [placeholder]="'postcode' | transloco"
+          />
+        </div>
+      </div>
+      <div class="customer-form-row-one-column">
+        <div>
+          <label>{{ 'address' | transloco }}</label>
+          <textarea
+            rows="2"
+            type="text"
+            nz-input
+            formControlName="street_address"
+            [placeholder]="'address' | transloco"
+          ></textarea>
+        </div>
+      </div>
+      <div class="form-title"></div>
+      <div class="customer-form-row">
+        <div>
+          <label>{{ 'customer_code' | transloco }}</label>
+          <nz-input-group [nzSuffix]="customerCodeSuffix">
+            <input
+              type="text"
+              nz-input
+              formControlName="customer_code"
+              [placeholder]="'customer_code' | transloco"
+            />
+          </nz-input-group>
+        </div>
+        <be-suggestion-filter
+          beTagsList
+          [groups]="tagGroups"
+          formControlName="tags"
+          mode="multiple"
+          label="hash_tags"
+          placeHolder="hash_tags"
+        ></be-suggestion-filter>
+        <be-select-filter
+          label="customer_sources"
+          beCustomerSourcesV2
+          formControlName="source_id"
+          mode="single"
+          placeHolder="customer_sources"
+        ></be-select-filter>
+      </div>
+      <div class="form-title"></div>
+      <div class="customer-form-row-one-column">
+        <div>
+          <label>{{ 'notes' | transloco }}</label>
+          <textarea
+            rows="4"
+            type="text"
+            nz-input
+            formControlName="notes"
+            [placeholder]="'notes' | transloco"
+          ></textarea>
+        </div>
+        <div *ngIf="!!customer" style="display: flex">
+          <div style="margin-right: 15px">
+            {{ 'crm.customer_active' | transloco }}
+          </div>
+          <label nz-checkbox formControlName="active"></label>
+        </div>
+      </div>
+      <be-extend-fields [formGroup]="formGroup"></be-extend-fields>
+      <div class="customer-form-actions">
+        <button
+          nz-button
+          nzShape="round"
+          (click)="$event.preventDefault(); onClose()"
+        >
+          {{ 'cancel' | transloco }}
+        </button>
+        <button nz-button nzType="primary" nzShape="round" type="submit">
+          {{ 'save' | transloco }}
+        </button>
+      </div>
+    </form>
+  </nz-spin>
+</nz-modal>
+
+<ng-template #customerCodeSuffix>
+  <a href="#" (click)="$event.preventDefault(); generateCustomerCode()">
+    {{ 'refresh' | transloco }}
+  </a>
+</ng-template>

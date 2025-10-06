@@ -1,0 +1,85 @@
+<nz-modal [(nzVisible)]='isVisible' [nzTitle]="'staff.payroll_invoice' | transloco" (nzOnCancel)='handleCancel()'
+          [nzWidth]='1000'>
+  <form class='be-filters' [formGroup]='invoiceForm'>
+
+    <div class='filter-line'>
+      <div class='filter-container'>
+        <div class='filters'>
+          <be-text-input formControlName='staffCode' label='staff.code'></be-text-input>
+          <be-text-input formControlName='staffName' label='staff.name'></be-text-input>
+        </div>
+      </div>
+    </div>
+
+    <div class='filter-line'>
+      <div class='filter-container'>
+        <div class='filters'>
+          <be-text-input formControlName='jobTitle' label='staff.job_title'></be-text-input>
+          <be-date-range formControlName='dateRange'></be-date-range>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div *ngFor='let id of selectedPayroll.plan_ids' class='commission-report-container'>
+    <div class='commission-name' *ngIf='selectedPayroll.plans[id]'>
+      {{'staff.commission-package' | transloco}}: {{selectedPayroll.plans[id].name}}
+    </div>
+    <be-invidual-service-commission-table
+      *ngIf='getApplyType(id) === COMMISSION_APPLY_TYPES.SERVICE'
+      [dataSet]='selectedPayroll?.plans[id]?.products || []'
+    ></be-invidual-service-commission-table>
+
+    <be-individual-receive-amount-commission-table
+      *ngIf='getApplyType(id) === COMMISSION_APPLY_TYPES.RECEIVED_AMOUNT
+      && getRevenueCalculatedBy(id) === REVENUE_CALCULATED_ON.INDIVIDUAL'
+      [dataSet]='selectedPayroll?.plans[id]?.individual?.items || []'
+      [calculationBy]='selectedPayroll.plans[id].calculation_by'
+      [calculationMethod]='selectedPayroll.plans[id].calculation_method'
+    ></be-individual-receive-amount-commission-table>
+
+    <be-single-location-receive-amount-commission-table
+      *ngIf='getApplyType(id) === COMMISSION_APPLY_TYPES.RECEIVED_AMOUNT
+      && getRevenueCalculatedBy(id) === REVENUE_CALCULATED_ON.SINGLE_LOCATION'
+      [dataSet]='selectedPayroll?.plans[id]?.sites || []'
+      [calculationMethod]='selectedPayroll.plans[id].calculation_method'
+      [calculationBy]='selectedPayroll.plans[id].calculation_by'
+    ></be-single-location-receive-amount-commission-table>
+
+    <be-all-location-receive-amount-commission-table
+      *ngIf='getApplyType(id) === COMMISSION_APPLY_TYPES.RECEIVED_AMOUNT
+      && getRevenueCalculatedBy(id) === REVENUE_CALCULATED_ON.ALL_LOCATION'
+      [dataSet]='selectedPayroll?.plans[id]?.all_sites?.items || []'
+      [calculationBy]='selectedPayroll.plans[id].calculation_by'
+      [calculationMethod]='selectedPayroll.plans[id].calculation_method'
+    ></be-all-location-receive-amount-commission-table>
+
+    <be-individual-revenue-commission-table
+      *ngIf='getApplyType(id) === COMMISSION_APPLY_TYPES.REVENUE
+      && getRevenueCalculatedBy(id) === REVENUE_CALCULATED_ON.INDIVIDUAL'
+      [dataSet]='selectedPayroll?.plans[id]?.individual?.items || []'
+      [calculationMethod]='selectedPayroll.plans[id].calculation_method'
+      [calculationBy]='selectedPayroll.plans[id].calculation_by'
+      [revenue]='selectedPayroll.plans[id].individual.revenue'
+    ></be-individual-revenue-commission-table>
+  </div>
+
+  <div class='payroll-footer'>
+    <div class='row'>
+      <div class='secondary-text'>{{'staff.salary' | transloco}}</div>
+      <div class='secondary-text'>{{selectedPayroll.base_salary | i18nCurrency}}</div>
+    </div>
+
+    <div class='row'>
+      <div class='secondary-text'>{{'staff.total_commission' | transloco}}</div>
+      <div class='secondary-text'>{{selectedPayroll.total_commission_amount | i18nCurrency}}</div>
+    </div>
+
+    <div class='row total-container'>
+      <div class='primary-text'>{{'total' | transloco}}</div>
+      <div class='primary-text'>{{selectedPayroll.total | i18nCurrency}}</div>
+    </div>
+  </div>
+
+</nz-modal>
+

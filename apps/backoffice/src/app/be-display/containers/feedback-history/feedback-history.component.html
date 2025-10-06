@@ -1,0 +1,57 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filters">
+        <be-hierarchy-filter
+          formControlName="sites"
+          [label]="'site'"
+        ></be-hierarchy-filter>
+        <be-suggestion-filter beDisplayList [extraParams]="sites.value ? { sites: sites.value } : {}" formControlName="displays" [label]="'be_display.displays'"
+                              placeHolder="all"></be-suggestion-filter>
+        <be-select-filter beSurveyQuestions formControlName="questions" [label]="'be_display.questions'"
+                          placeHolder="all"></be-select-filter>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filters">
+        <be-select-filter beCustomerGroups formControlName="customer_groups" [label]="'be_display.customer_groups'"
+                          placeHolder="all"></be-select-filter>
+        <be-suggestion-filter beCustomers formControlName="customers" [label]="'be_display.customer'"
+                          placeHolder="all"></be-suggestion-filter>
+        <be-date-range formControlName="dateRange" [label]="'period'"></be-date-range>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-nested-table
+  [page]="page"
+  [pageSize]="pageSize"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [parentColumns]="parentColumns"
+  [childrenColumns]="childrenColumns"
+  [rows]="rows"
+  [numberOfRows]="numberOfRows"
+  (fetchData)="gotoPage($event.page)"
+></be-core-nested-table>
+
+<ng-template #answerTpl tableCellDef let-data let-row="row" let-col="col">
+  <div style="display: flex">
+    <nz-tag *ngFor="let item of row['answers']">
+      <ng-container *ngIf="item !== 'additional_opinion'">
+        {{item | titlecase}}
+      </ng-container>
+      <ng-container *ngIf="item === 'additional_opinion'">
+        {{'others' | transloco}}
+      </ng-container>
+    </nz-tag>
+  </div>
+</ng-template>

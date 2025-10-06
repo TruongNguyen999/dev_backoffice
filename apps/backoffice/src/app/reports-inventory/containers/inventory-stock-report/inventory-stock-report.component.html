@@ -1,0 +1,167 @@
+<div class="page-header">
+  <h2 class="page-title">BÁO CÁO TỒN KHO</h2>
+</div>
+
+
+<div class="stats-container mb-3">
+  <div class="stats-row">
+    <div class="stats-box">
+      <div class="stats-title">{{ 'reports_inventory.total_items' | transloco }}</div>
+      <div class="stats-value">{{ totalItems }}</div>
+    </div>
+    <div class="stats-box">
+      <div class="stats-title">{{ 'reports_inventory.total_inventory_value' | transloco }}</div>
+      <div class="stats-value">{{ totalValue | i18nCurrency }}</div>
+    </div>
+    <div class="stats-box">
+      <div class="stats-title">{{ 'reports_inventory.below_threshold_items' | transloco }}</div>
+      <div class="stats-value">{{ belowThresholdItems }}</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="filter-section mb-3">
+  <div class="filter-controls">
+    <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+      <div class="filter-row">
+
+        <div class="filter-item">
+          <div class="filter-label">{{ 'reports_inventory.branch' | transloco }}</div>
+          <be-site-filter [control]="sites" [multiple]="true" [hasLabel]="false"></be-site-filter>
+        </div>
+        
+
+        <div class="filter-item">
+          <div class="filter-label">{{ 'reports_inventory.warehouse' | transloco }}</div>
+          <be-warehouse-filter [control]="warehouses" [multiple]="true" [hasLabel]="false"></be-warehouse-filter>
+        </div>
+        
+
+        <div class="filter-item">
+          <div class="filter-label">{{ 'reports_inventory.product_type' | transloco }}</div>
+          <be-product-category-suggestion [control]="categories" [label]="''"></be-product-category-suggestion>
+        </div>
+        
+
+        <div class="filter-item">
+          <div class="filter-label">{{ 'reports_inventory.product' | transloco }}</div>
+          <be-product-select
+            formControlName="products"
+            [label]="''"
+            [multiple]="true"
+          ></be-product-select>
+        </div>
+        
+
+        <div class="filter-item">
+          <div class="filter-label">{{ 'reports_inventory.standard_unit' | transloco }}</div>
+          <nz-select nzShowSearch nzAllowClear [formControl]="standardUnit" nzPlaceHolder="Tất cả">
+            <nz-option nzValue="" nzLabel="Tất cả"></nz-option>
+            <nz-option *ngFor="let item of units" [nzValue]="item.id" [nzLabel]="item.name"></nz-option>
+          </nz-select>
+        </div>
+      </div>
+      
+      <div class="filter-actions">
+        <button nz-button nzType="primary" class="export-btn" (click)="onExcelExport()" [disabled]="isExporting">
+          <i nz-icon nzType="download" nzTheme="outline"></i>
+          {{ 'reports_inventory.export_report' | transloco }}
+        </button>
+        <button nz-button nzType="primary" class="search-btn" type="submit">
+          <i nz-icon nzType="search" nzTheme="outline"></i>
+          {{ 'reports_inventory.view_report' | transloco }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<nz-card>
+  <nz-table 
+    #mainTable 
+    [nzData]="rows" 
+    [nzLoading]="isLoading"
+    [nzPageIndex]="page"
+    [nzPageSize]="pageSize"
+    [nzTotal]="total"
+    [nzShowSizeChanger]="true"
+    [nzFrontPagination]="false"
+    [nzShowPagination]="true"
+    (nzPageIndexChange)="fetchData({page: $event})"
+    (nzPageSizeChange)="pageSize = $event; fetchData({page: 1})">
+    <ng-template #nzPaginationItemRender let-type let-page="page">
+      <ng-container [ngSwitch]="type">
+        <a *ngSwitchCase="'prev'">
+          <i nz-icon nzType="left"></i>
+        </a>
+        <a *ngSwitchCase="'next'">
+          <i nz-icon nzType="right"></i>
+        </a>
+        <a *ngSwitchDefault>{{ page }}</a>
+      </ng-container>
+    </ng-template>
+    <thead>
+      <tr>
+        <th>{{ 'stt' | transloco }}</th>
+        <th>{{ 'reports_inventory.sku' | transloco }}</th>
+        <th>{{ 'reports_inventory.product_name' | transloco }}</th>
+        <th>{{ 'reports_inventory.unit' | transloco }}</th>
+        <th>{{ 'reports_inventory.attributes' | transloco }}</th>
+        <th>{{ 'reports_inventory.product_type' | transloco }}</th>
+        <th>{{ 'reports_inventory.quantity' | transloco }}</th>
+        <th>{{ 'reports_inventory.value' | transloco }}</th>
+        <th>{{ 'reports_inventory.min_stock' | transloco }}</th>
+        <th>{{ 'reports_inventory.max_stock' | transloco }}</th>
+        <th>{{ 'reports_inventory.lot_date' | transloco }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let row of mainTable.data">
+        <tr>
+          <td>{{ row.stt }}</td>
+          <td>{{ row.product_code }}</td>
+          <td>{{ row.product_name }}</td>
+          <td>{{ row.unit }}</td>
+          <td>{{ row.attributes }}</td>
+          <td>{{ row.product_type }}</td>
+          <td [ngClass]="{'text-danger': row.quantity < row.min_stock}">{{ row.quantity }}</td>
+          <td>{{ row.value | i18nCurrency }}</td>
+          <td>{{ row.min_stock }}</td>
+          <td>{{ row.max_stock }}</td>
+          <td>{{ row.lot_date }}</td>
+          <td>
+            <button nz-button nzType="link" (click)="toggleExpandRow(row)">
+              <i nz-icon nzType="right" *ngIf="!expandedRows[row.id]"></i>
+              <i nz-icon nzType="down" *ngIf="expandedRows[row.id]"></i>
+            </button>
+          </td>
+        </tr>
+
+        <tr [nzExpand]="expandedRows[row.id] !== undefined">
+          <td colspan="12">
+            <div *ngIf="isLoadingExpanded[row.id]" class="loading-container">
+              <nz-spin></nz-spin>
+            </div>
+            <div *ngIf="!isLoadingExpanded[row.id] && expandedRows[row.id]" class="expanded-content">
+              <div class="lot-header">
+                <span>{{ 'reports_inventory.lot_code' | transloco }}</span>
+                <span>{{ 'reports_inventory.warehouse' | transloco }}</span>
+                <span>{{ 'reports_inventory.quantity' | transloco }}</span>
+                <span>{{ 'reports_inventory.expiry_date' | transloco }}</span>
+              </div>
+              <div class="lot-row" *ngFor="let lot of expandedRows[row.id]">
+                <span>{{ lot.lot_code }}</span>
+                <span>{{ lot.warehouse }}</span>
+                <span>{{ lot.quantity }}</span>
+                <span>{{ lot.expiry_date }}</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </nz-table>
+</nz-card>

@@ -1,0 +1,22 @@
+<nz-card>
+  <div class="location-item-container" [routerLink]="['/settings/location', id]">
+    <div class="name-container">
+      <i nz-icon nzType="environment" nzTheme="outline" class="icon"></i>
+      <div>
+        <span class="index">{{index}}.</span>
+      </div>
+      <div>
+        <span class="name">{{name}}</span>
+        <div class="address">
+          {{address}}
+        </div>
+      </div>
+    </div>
+    <div *ngIf="isOpen" class="status-container open-background">
+      {{'location.open' | transloco}}
+    </div>
+    <div *ngIf="!isOpen" class="status-container close-background">
+      {{'location.close' | transloco}}
+    </div>
+  </div>
+</nz-card>

@@ -1,0 +1,175 @@
+<div style="display: flex; gap: 20px; width: 100%; min-width: 1200px; padding: 20px;">
+  <!-- Khu vực Section (Left) -->
+  <div class="zone-section" style="flex: 1; min-width: 50%; padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h2 style="margin-bottom: 15px;">Danh sách khu vực</h2>
+    <div class="buttons" style="margin-bottom: 15px;">
+      <button nz-button nzType="primary" [routerLink]="['/zone', 'create']" style="margin-right: 10px;">
+        <i nz-icon nzType="plus" nzTheme="outline"></i>
+        Tạo khu vực
+      </button>
+      <button nz-button nzType="default" [routerLink]="['/zone', 'view']">
+        Xem
+      </button>
+    </div>
+
+    <nz-card class="mb-3 be-card" style="margin-bottom: 15px;">
+      <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+        <div class="filter-line">
+          <div class="filter-container">
+            <nz-input-group [nzSuffix]="suffixIconSearch">
+              <input
+                formControlName="search_text"
+                nz-input
+                [placeholder]="'crm_search_placeholder' | transloco"
+                type="text"
+                style="width: 200px;"
+              />
+            </nz-input-group>
+            <ng-template #suffixIconSearch>
+              <i nz-icon nzType="search"></i>
+            </ng-template>
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top: 10px;">
+          <button nz-button nzType="primary" nzBlock type="submit" style="width: 100px;">
+            Tìm kiếm
+          </button>
+        </div>
+      </form>
+    </nz-card>
+
+   <be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table>
+
+    <ng-template #renderZoneCellStatus tableCellDef let-data let-row="row" let-col="col">
+      <div class="status-container {{row['status']}}">
+        {{ row['status'] | titlecase }}
+      </div>
+    </ng-template>
+
+    <ng-template #renderZoneCellAction tableCellDef let-data let-row="row" let-col="col">
+      <div class="action-container">
+        <i
+          *ngIf="row['status'] === PROMOTION_STATUS.SCHEDULED"
+          nz-icon nzType="pause-circle" nzTheme="outline" class="icon"
+          nz-popconfirm
+          [nzTooltipTitle]="'zone.stop_campaign' | transloco"
+          nz-tooltip
+          [nzPopconfirmTitle]="'zone.stop_auto_campaign_confirm' | transloco"
+          (nzOnConfirm)="onStopAutoCampaign(row['id'])"
+        ></i>
+        <i
+          *ngIf="row['status'] === PROMOTION_STATUS.STOPPED"
+          nz-icon nzType="play-circle" nzTheme="outline" class="icon"
+          nz-popconfirm
+          [nzTooltipTitle]="'zone.restart_campaign' | transloco"
+          nz-tooltip
+          [nzPopconfirmTitle]="'zone.restart_auto_campaign_confirm' | transloco"
+          (nzOnConfirm)="onRestartAutoCampaign(row['id'])"
+        ></i>
+      </div>
+    </ng-template>
+
+   <ng-template #renderZoneSummary tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['id']" [routerLink]="['/zone/summary', row['id']]" (click)="onZoneClick(row['id'], row['name'])">
+    {{ row['name'] }}
+  </a>
+</ng-template>
+  </div>
+
+  <!-- Bàn của khu vực Section (Right) -->
+  <div class="tables-section" style="flex: 1; min-width: 50%; padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h2 style="margin-bottom: 15px;">Danh sách bàn theo khu vực A</h2>
+    <div class="buttons" style="margin-bottom: 15px;">
+      <button nz-button nzType="primary" [routerLink]="['/table', 'create']" style="margin-right: 10px;">
+        <i nz-icon nzType="plus" nzTheme="outline"></i>
+        Tạo bàn
+      </button>
+      <button nz-button nzType="default" [routerLink]="['/table', 'view']">
+        Xem
+      </button>
+    </div>
+
+    <nz-card class="mb-3 be-card" style="margin-bottom: 15px;">
+      <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+        <div class="filter-line">
+          <div class="filter-container">
+            <nz-input-group [nzSuffix]="suffixIconSearch">
+              <input
+                formControlName="search_text"
+                nz-input
+                [placeholder]="'crm_search_placeholder' | transloco"
+                type="text"
+                style="width: 200px;"
+              />
+            </nz-input-group>
+            <ng-template #suffixIconSearch>
+              <i nz-icon nzType="search"></i>
+            </ng-template>
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top: 10px;">
+          <button nz-button nzType="primary" nzBlock type="submit" style="width: 100px;">
+            Tìm bàn
+          </button>
+        </div>
+      </form>
+    </nz-card>
+
+    <be-core-table
+      [allColumns]="tableColumns"
+      [reportId]="reportId"
+      [isLoading]="isLoading"
+      [rows]="tableRows"
+      [useFrontPagination]="false"
+      [numberOfRows]="numberOfTableRows"
+      [pageSize]="pageSize"
+      [page]="page"
+      (fetchData)="gotoPage($event.page)"
+    ></be-core-table>
+
+    <ng-template #renderTableCellStatus tableCellDef let-data let-row="row" let-col="col">
+      <div class="status-container {{row['status']}}">
+        {{ row['status'] | titlecase }}
+      </div>
+    </ng-template>
+
+    <ng-template #renderTableCellAction tableCellDef let-data let-row="row" let-col="col">
+      <div class="action-container">
+        <i
+          *ngIf="row['status'] === PROMOTION_STATUS.SCHEDULED"
+          nz-icon nzType="pause-circle" nzTheme="outline" class="icon"
+          nz-popconfirm
+          [nzTooltipTitle]="'table.stop_table' | transloco"
+          nz-tooltip
+          [nzPopconfirmTitle]="'table.stop_table_confirm' | transloco"
+          (nzOnConfirm)="onStopTable(row['id'])"
+        ></i>
+        <i
+          *ngIf="row['status'] === PROMOTION_STATUS.STOPPED"
+          nz-icon nzType="play-circle" nzTheme="outline" class="icon"
+          nz-popconfirm
+          [nzTooltipTitle]="'table.start_table' | transloco"
+          nz-tooltip
+          [nzPopconfirmTitle]="'table.start_table_confirm' | transloco"
+          (nzOnConfirm)="onStartTable(row['id'])"
+        ></i>
+      </div>
+    </ng-template>
+
+    <ng-template #renderTableSummary tableCellDef let-data let-row="row" let-col="col">
+      <a *ngIf="row['id']" [routerLink]="['/table/summary', row['id']]">
+        {{ row['name'] }}
+      </a>
+    </ng-template>
+  </div>
+</div>

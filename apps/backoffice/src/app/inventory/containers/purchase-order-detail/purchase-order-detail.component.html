@@ -1,0 +1,113 @@
+<div class="mb-3">
+  <be-order-info-form
+    [orderInfoForm]="stockOrderForm"
+    [transaction_category]="transactionCategory"
+    [loading]="isLoading"
+    *ngIf="isORDER()"
+  ></be-order-info-form>
+  <be-issue-info-form
+    [orderInfoForm]="stockOrderForm"
+    [transaction_category]="transactionCategory"
+    [loading]="isLoading"
+    *ngIf="isISSUE()"
+  ></be-issue-info-form>
+  <be-receipt-info-form
+    [orderInfoForm]="stockOrderForm"
+    [transaction_category]="transactionCategory"
+    [loading]="isLoading"
+    *ngIf="isRECEIPT()"
+  ></be-receipt-info-form>
+  <be-request-info-form
+    [orderInfoForm]="stockOrderForm"
+    [transaction_category]="transactionCategory"
+    [loading]="isLoading"
+    *ngIf="isREQUEST()"
+  ></be-request-info-form>
+</div>
+
+<div class="mb-3">
+  <be-stock-items-table
+    [stockItems]="stockItems"
+    [additionalColumns]="
+      !isREQUEST()
+        ? stockAddColumnsOrder
+        : stockOrderForm.get('status').value === STOCK_ORDER_STATUS.CONFIRMED
+        ? stockAddColumnsRequest
+        : [stockAddColumnsRequest[0]]
+    "
+  ></be-stock-items-table>
+</div>
+<div class="mb-3">
+  <be-stock-childs-table
+    [stockChilds]="stockOrderOthers"
+    [title]="childTitle"
+  ></be-stock-childs-table>
+</div>
+
+<div class="mb-3">
+  <div class="row buttons">
+    <button
+      nz-button
+      nzType="default"
+      nzShape="round"
+      type="button"
+      (click)="onCancel()"
+    >
+      {{ 'cancel' | transloco }}
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      type="button"
+      nzShape="round"
+      class="submit-btn"
+      [nzLoading]="isLoading"
+      (click)="onEdit()"
+    >
+      {{ 'edit' | transloco }}
+    </button>
+
+    <button
+      nz-button
+      nzType="primary"
+      type="button"
+      nzShape="round"
+      class="submit-btn"
+      [nzLoading]="isLoading"
+      nz-popconfirm
+      [nzPopconfirmTitle]="'inventory.confirm.confirmed' | transloco"
+      (nzOnConfirm)="onUpdateStatus('confirmed')"
+      *ngIf="stock_transaction.status == 'draft'"
+    >
+      {{ 'confirmed' | transloco }}
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      type="button"
+      nzShape="round"
+      class="submit-btn"
+      [nzLoading]="isLoading"
+      nz-popconfirm
+      [nzPopconfirmTitle]="'inventory.confirm.cancelled' | transloco"
+      (nzOnConfirm)="onUpdateStatus('cancelled')"
+      *ngIf="stock_transaction.status == 'draft'"
+    >
+      {{ 'cancelled' | transloco }}
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      type="button"
+      nzShape="round"
+      class="submit-btn"
+      [nzLoading]="isLoading"
+      nz-popconfirm
+      [nzPopconfirmTitle]="'inventory.confirm.returned' | transloco"
+      (nzOnConfirm)="onUpdateStatus('returned ')"
+      *ngIf="stock_transaction.status == 'draft'"
+    >
+      {{ 'returned' | transloco }}
+    </button>
+  </div>
+</div>

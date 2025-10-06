@@ -1,0 +1,35 @@
+<nz-modal
+  [nzVisible]='isVisible'
+  [nzTitle]="(isEdit ? 'integration.edit_section' : 'integration.add_section') | transloco"
+  [nzOkText]="'add' | transloco"
+  (nzOnOk)='onSubmit()'
+  (nzOnCancel)='onCancel.emit()'
+  [nzOkLoading]='isLoading'
+  [nzCancelLoading]='isLoading'
+  (nzAfterClose)='onAfterClose.emit()'
+>
+  <div [formGroup]='sectionForm'>
+    <div class='mb-3'>
+      <be-text-input formControlName='name' label='integration.name'></be-text-input>
+    </div>
+    <div>
+      <div>{{'integration.service_hours' | transloco}}</div>
+      <be-form-repeater [formArray]='serviceHours' [defaultValue]='defaultSectionHour'>
+        <ng-template beRepeaterContentTemplate let-control>
+          <div class='reminder-time-container'>
+            <div class='margin-bottom'>
+              <be-select-filter beDay [formControl]="control.get('days')"
+                                [allowClear]='false'></be-select-filter>
+            </div>
+            <be-form-repeater [formArray]="control.get('timeRanges')" [defaultValue]='defaultTimeRange'
+                              addButtonPosition='same-line' maxLength='3'>
+              <ng-template beRepeaterContentTemplate let-timeRangeControl>
+                <be-time-range [control]='timeRangeControl' label=''></be-time-range>
+              </ng-template>
+            </be-form-repeater>
+          </div>
+        </ng-template>
+      </be-form-repeater>
+    </div>
+  </div>
+</nz-modal>

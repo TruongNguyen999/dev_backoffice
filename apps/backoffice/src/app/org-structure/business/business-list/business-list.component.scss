@@ -1,0 +1,391 @@
+.business-table {
+  .filters {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #fafafa;
+    border-radius: 6px;
+    border: 1px solid #e8e8e8;
+    flex-wrap: wrap;
+    align-items: center;
+
+    .search-input {
+      flex: 2;
+      min-width: 300px;
+      height: 36px;
+    }
+
+    .industry-select,
+    .status-select {
+      flex: 1;
+      min-width: 200px;
+      height: 36px;
+    }
+
+    // Enhanced styles for form controls
+    ::ng-deep {
+      .ant-input {
+        border-radius: 4px;
+        border: 1px solid #d9d9d9;
+
+        &:focus {
+          border-color: #1890ff;
+          box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+        }
+
+        &::placeholder {
+          color: #bfbfbf;
+        }
+      }
+
+      .ant-select {
+        .ant-select-selection {
+          border-radius: 4px;
+          border: 1px solid #d9d9d9;
+
+          &:focus,
+          &.ant-select-selection--focused {
+            border-color: #1890ff;
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+          }
+        }
+
+        .ant-select-selection__placeholder {
+          color: #bfbfbf;
+        }
+      }
+    }
+
+    @media (max-width: 1024px) {
+      gap: 12px;
+
+      .search-input {
+        min-width: 250px;
+      }
+
+      .industry-select,
+      .status-select {
+        min-width: 180px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+
+      .search-input,
+      .industry-select,
+      .status-select {
+        width: 100%;
+        min-width: 100%;
+      }
+    }
+  }
+
+  // Table container with horizontal scroll - restored
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e8e8e8;
+    border-radius: 4px;
+
+    &::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f0f0f0;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #bfbfbf;
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+  }
+
+  // Enhanced table styling for 9 columns
+  ::ng-deep {
+    .ant-table-wrapper {
+      .ant-table {
+        min-width: 1200px; // Reduced from 1600px since we have fewer columns
+
+        .ant-table-thead > tr > th {
+          white-space: nowrap;
+          min-width: 120px;
+          padding: 12px 8px;
+          font-weight: 600;
+          background: #fafafa;
+
+          &:first-child {
+            min-width: 60px; // STT column
+          }
+
+          &:nth-child(2) {
+            // Email
+            min-width: 200px;
+          }
+
+          &:nth-child(3) {
+            // Số điện thoại
+            min-width: 130px;
+          }
+
+          &:nth-child(4) {
+            // Tên doanh nghiệp
+            min-width: 200px;
+          }
+
+          &:nth-child(5) {
+            // Địa chỉ
+            min-width: 250px;
+          }
+
+          &:nth-child(6) {
+            // Tên miền phụ
+            min-width: 150px;
+          }
+
+          &:nth-child(7) {
+            // Lĩnh vực kinh doanh
+            min-width: 150px;
+          }
+
+          &:nth-child(8) {
+            // Trạng thái
+            min-width: 120px;
+          }
+
+          &:nth-child(9) {
+            // Hành động
+            min-width: 80px;
+          }
+        }
+
+        .ant-table-tbody > tr {
+          &:hover > td {
+            background: #f5f5f5;
+          }
+
+          > td {
+            white-space: nowrap;
+            padding: 12px 8px;
+            min-width: 120px;
+
+            &:first-child {
+              min-width: 60px;
+              text-align: center;
+              font-weight: 600;
+            }
+
+            &:nth-child(2) {
+              // Email
+              min-width: 200px;
+            }
+
+            &:nth-child(3) {
+              // Số điện thoại
+              min-width: 130px;
+            }
+
+            &:nth-child(4) {
+              // Tên doanh nghiệp
+              min-width: 200px;
+              font-weight: 600;
+            }
+
+            &:nth-child(5) {
+              // Địa chỉ
+              min-width: 250px;
+              max-width: 250px;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+
+            &:nth-child(6) {
+              // Tên miền phụ
+              min-width: 150px;
+            }
+
+            &:nth-child(7) {
+              // Lĩnh vực kinh doanh
+              min-width: 150px;
+            }
+
+            &:nth-child(8) {
+              // Trạng thái
+              min-width: 120px;
+              text-align: center;
+            }
+
+            &:nth-child(9) {
+              // Hành động
+              min-width: 80px;
+              text-align: center;
+            }
+          }
+        }
+      }
+
+      // Pagination OUTSIDE container - this is the key!
+      .ant-pagination {
+        margin: 16px 0;
+        text-align: right;
+
+        .ant-pagination-item {
+          border-radius: 4px;
+
+          &:hover {
+            border-color: #1890ff;
+          }
+
+          &.ant-pagination-item-active {
+            border-color: #1890ff;
+
+            a {
+              color: #1890ff;
+            }
+          }
+        }
+
+        .ant-pagination-prev,
+        .ant-pagination-next {
+          border-radius: 4px;
+
+          &:hover {
+            border-color: #1890ff;
+            color: #1890ff;
+          }
+        }
+      }
+    }
+  }
+
+  // Keep original status styles + new ones
+  .status-active {
+    color: #52c41a;
+    background-color: #f6ffed;
+    border: 1px solid #b7eb8f;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .status-inactive {
+    color: #ff4d4f;
+    background-color: #fff1f0;
+    border: 1px solid #ffa39e;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .status-pending {
+    color: #fa8c16;
+    background-color: #fff7e6;
+    border: 1px solid #ffd591;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .status-suspended {
+    color: #722ed1;
+    background-color: #f9f0ff;
+    border: 1px solid #d3adf7;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .lock-icon {
+    font-size: 16px;
+    color: #999;
+    cursor: pointer;
+    padding: 4px;
+
+    &:hover {
+      color: #666;
+    }
+  }
+
+  a {
+    color: #1890ff;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+      color: #40a9ff;
+    }
+  }
+
+  // Mobile responsive
+  @media (max-width: 768px) {
+    .table-container {
+      border-radius: 4px;
+    }
+
+    ::ng-deep {
+      .ant-table-wrapper {
+        .ant-table {
+          min-width: 800px; // Reduced for mobile
+
+          .ant-table-thead > tr > th,
+          .ant-table-tbody > tr > td {
+            padding: 8px 6px;
+            font-size: 12px;
+
+            &:nth-child(5) {
+              // Địa chỉ on mobile
+              max-width: 150px;
+            }
+          }
+        }
+
+        .ant-pagination {
+          text-align: center;
+          margin: 12px 0;
+
+          .ant-pagination-item,
+          .ant-pagination-prev,
+          .ant-pagination-next {
+            margin: 0 2px;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// style for modal
+.business-details {
+  .detail-item {
+    margin-bottom: 16px;
+    
+    label {
+      font-weight: 500;
+      margin-right: 8px;
+      min-width: 150px;
+      display: inline-block;
+    }
+  }
+}
+
+a {
+  color: #1890ff;
+  cursor: pointer;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,92 @@
+<nz-spin [nzSpinning]="isLoading">
+  <div class="warehouse-create-container" [formGroup]="formGroup">
+    <div class="right-panel">
+      <nz-card [nzTitle]="'Tổng quan'" class="mb-3 be-card">
+        <div class="form-group">
+          <div class="form-row">
+            <label>Chi nhánh</label>
+            <nz-form-item>
+              <nz-form-control [nzErrorTip]="siteIdError">
+                <nz-select formControlName="site_id" [nzPlaceHolder]="'Chọn chi nhánh cha'" class="filter-select">
+                  <nz-option *ngFor="let br of branchList" [nzValue]="br.id" [nzLabel]="br.name"></nz-option>
+                </nz-select>
+                <ng-template #siteIdError let-control>
+                  <span *ngIf="control.hasError('invalidUuid')">UUID không hợp lệ</span>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="form-row">
+            <label>Mã kho hàng <span class="text-danger">*</span></label>
+            <input formControlName="code" nz-input placeholder="Nhập mã kho hàng" type="text" />
+            <div *ngIf="code.touched && code.errors?.required" class="text-danger">Bắt buộc nhập</div>
+            <div *ngIf="code.touched && code.errors?.minlength" class="text-danger">Mã phải có ít nhất 3 ký tự</div>
+          </div>
+
+          <div class="form-row">
+            <label>Tên kho hàng <span class="text-danger">*</span></label>
+            <input formControlName="name" nz-input placeholder="Nhập tên kho hàng" type="text" />
+            <div *ngIf="name.touched && name.errors?.required" class="text-danger">Bắt buộc nhập</div>
+            <div *ngIf="name.touched && name.errors?.minlength" class="text-danger">Tên phải có ít nhất 3 ký tự</div>
+          </div>
+
+          <div class="form-row">
+            <label>Địa chỉ <span class="text-info" (click)="openAddressSelector()" style="cursor: pointer;">(Chọn địa chỉ)</span></label>
+            <input formControlName="location" nz-input placeholder="Địa chỉ sẽ được điền tự động" type="text" readonly />
+          </div>
+
+          <div class="form-row">
+            <label>Thứ tự ưu tiên kho</label>
+            <input formControlName="priority" nz-input placeholder="Nhập thứ tự ưu tiên kho" type="number" />
+            <div *ngIf="priority.touched && priority.errors?.min" class="text-danger">Ưu tiên phải lớn hơn hoặc bằng 1</div>
+          </div>
+
+        
+        </div>
+      </nz-card>
+
+      <nz-modal
+        [(nzVisible)]="isAddressModalVisible"
+        nzTitle="Chọn địa chỉ"
+        (nzOnCancel)="handleAddressModalCancel()"
+        (nzOnOk)="handleAddressModalOk()"
+        nzWidth="600px"
+      >
+        <div class="address-selector">
+          <div class="form-row">
+            <label>Tỉnh/Thành phố</label>
+            <nz-select formControlName="province" [nzPlaceHolder]="'Chọn tỉnh/thành phố'" [nzDisabled]="isAddressLoading" (ngModelChange)="onProvinceChange($event)">
+              <nz-option *ngFor="let province of provinces" [nzValue]="province.code" [nzLabel]="province.name"></nz-option>
+            </nz-select>
+          </div>
+          <div class="form-row">
+            <label>Quận/Huyện</label>
+            <nz-select formControlName="district" [nzPlaceHolder]="'Chọn quận/huyện'" [nzDisabled]="isAddressLoading || !selectedProvince" (ngModelChange)="onDistrictChange($event)">
+              <nz-option *ngFor="let district of districts" [nzValue]="district.code" [nzLabel]="district.name"></nz-option>
+            </nz-select>
+          </div>
+          <div class="form-row">
+            <label>Phường/Xã</label>
+            <nz-select formControlName="ward" [nzPlaceHolder]="'Chọn phường/xã'" [nzDisabled]="isAddressLoading || !selectedDistrict">
+              <nz-option *ngFor="let ward of wards" [nzValue]="ward.code" [nzLabel]="ward.name"></nz-option>
+            </nz-select>
+          </div>
+        </div>
+      </nz-modal>
+
+      <div class="actions">
+        <button nz-button nzShape="round" nzType="primary" (click)="onSave()" [nzLoading]="isLoading">
+          {{ formGroup.get('id')?.value ? 'Cập nhật' : 'Tạo mới' }}
+        </button>
+        <button nz-button nzShape="round" (click)="onCancel()">
+          Hủy
+        </button>
+        <button *ngIf="formGroup.get('id')?.value" nz-button nzShape="round" nzType="danger" nz-popconfirm
+          [nzPopconfirmTitle]="'Bạn có chắc chắn muốn xóa?'" (nzOnConfirm)="onDelete()" [nzLoading]="isLoading">
+          Xóa
+        </button>
+      </div>
+    </div>
+  </div>
+</nz-spin>

@@ -1,0 +1,30 @@
+@import 'core';
+$be-light-grey: #f6f6f6;
+:host {
+  display: block;
+  overflow: auto;
+}
+
+.item-grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+
+  grid-gap: 1rem 1rem;
+
+  ::ng-deep .package-detail-view {
+    margin-bottom: 0;
+  }
+
+}
+
+.group-name {
+  background: $be-light-grey;
+  font-weight: bold;
+}
+
+.package-details {
+  ::ng-deep .package-detail-view {
+    height: 100%;
+  }
+}

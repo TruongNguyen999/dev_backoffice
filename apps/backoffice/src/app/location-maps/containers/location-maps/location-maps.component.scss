@@ -1,0 +1,75 @@
+$status-opened-color: #5fc022;
+$status-opening-color: #ff7f4f;
+$status-total-color: #2196f3;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.location-maps-info {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr minmax(30%, 220px);
+  height: calc(100% - 3rem);
+}
+
+agm-map {
+  min-height: 480px;
+  height: 100%;
+}
+
+.location-list {
+  padding: .5rem 1rem;
+}
+
+.operation-status {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  column-gap: 5px;
+  margin-bottom: .5rem;
+  padding: 0 0.5rem;
+  font-size: 1rem;
+}
+
+.operation-status-total {
+  color: $status-total-color;
+}
+
+.operation-status-opened {
+  color: $status-opened-color;
+}
+
+.operation-status-opening {
+  color: $status-opening-color;
+}
+
+.location-item {
+  margin-bottom: .5rem;
+  background-color: white;
+  padding: .5rem;
+  border-radius: 4px;
+  box-shadow: 1px 1px 10px rgba(0, 0, 0, .2);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  column-gap: 5px;
+}
+
+.location-operation-status {
+  display: inline-block;
+  padding: 5px;
+  border-radius: 10px;
+  width: 100%;
+  text-align: center;
+
+  &.status-opened {
+    background: $status-opened-color;
+    color: #fff;
+  }
+
+  &.status-opening {
+    background: $status-opening-color;
+    color: #fff;
+  }
+}

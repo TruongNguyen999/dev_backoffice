@@ -1,0 +1,203 @@
+.page-header {
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #1890ff;
+  margin-bottom: 16px;
+}
+
+
+.stats-container {
+  margin-bottom: 16px;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.stats-box {
+  flex: 1;
+  min-width: 200px;
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.stats-title {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.65);
+  margin-bottom: 8px;
+}
+
+.stats-value {
+  font-size: 24px;
+  font-weight: 500;
+  color: #1890ff;
+}
+
+
+.filter-section {
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+  padding: 16px;
+}
+
+.filter-labels {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.filter-label {
+  flex: 1;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 500;
+  padding: 0 8px;
+}
+
+.filter-controls {
+  .be-filters {
+    width: 100%;
+  }
+  
+  .filter-row {
+    display: flex;
+    margin-bottom: 16px;
+  }
+  
+  .filter-item {
+    flex: 1;
+    padding: 0 8px;
+    
+    nz-select {
+      width: 100%;
+    }
+  }
+  
+  .filter-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    padding: 0 8px;
+    
+    button {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      
+      i {
+        font-size: 16px;
+      }
+    }
+    
+    .search-btn {
+       background-color: #1890ff;
+       border-color: #1890ff;
+     }
+     
+     .export-btn {
+       background-color: #1890ff;
+       border-color: #1890ff;
+     }
+  }
+}
+
+
+nz-table {
+  width: 100%;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+
+@media (max-width: 768px) {
+  .stats-row {
+    flex-direction: column;
+  }
+
+  .stats-box {
+    width: 100%;
+  }
+
+  .be-filters .filters {
+    flex-direction: column;
+  }
+}
+
+
+.text-danger {
+  color: #f5222d !important;
+  font-weight: 500;
+}
+
+
+.expanded-content {
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  margin: 8px 0;
+
+  .lot-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    font-weight: bold;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .lot-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+
+
+
+.pagination-container {
+  margin-top: 16px;
+  display: flex !important;
+  justify-content: flex-end;
+  padding: 0 16px 16px;
+  visibility: visible !important;
+  z-index: 1000;
+  position: relative;
+
+  ::ng-deep .ant-pagination {
+    display: flex !important;
+    visibility: visible !important;
+  }
+
+  ::ng-deep .ant-pagination-item,
+  ::ng-deep .ant-pagination-prev,
+  ::ng-deep .ant-pagination-next,
+  ::ng-deep .ant-pagination-jump-prev,
+  ::ng-deep .ant-pagination-jump-next,
+  ::ng-deep .ant-pagination-options {
+    display: inline-block !important;
+    visibility: visible !important;
+  }
+}

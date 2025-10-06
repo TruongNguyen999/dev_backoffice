@@ -1,0 +1,13 @@
+.bo-table-configuration {
+  display: flex;
+  justify-content: flex-end;
+}
+.bo-table-configuration-button {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.bo-table-header {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr auto;
+}

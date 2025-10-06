@@ -1,0 +1,95 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filters">
+        <input
+          nz-input
+          [placeholder]="[
+             'order_no' | transloco,
+             'customer_no' | transloco,
+             'customer_name' | transloco,
+             'phone_number' | transloco,
+             'email' | transloco
+           ].join('/')"
+          formControlName="search_text"/>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filters">
+        <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+        <be-suggestion-filter beProducts formControlName="products" [label]="'products'"
+                              placeHolder="all"></be-suggestion-filter>
+        <be-select-filter beCustomerGroups formControlName="customer_groups" [label]="'customer_groups'"
+                          placeHolder="all"></be-select-filter>
+        <be-select-filter beOrderStatus formControlName="order_status" [label]="'online_orders.order_status'"
+                          placeHolder="all"></be-select-filter>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filters">
+        <be-suggestion-filter beTags formControlName="tags" [label]="'tags'"
+                              placeHolder="all"></be-suggestion-filter>
+        <be-select-filter beSourceOrder formControlName="source" [label]="'source'"
+                          placeHolder="all"></be-select-filter>
+        <be-select-filter beOnlineOrderStatus formControlName="handle_status" [label]="'online_orders.online_status'"
+                          placeHolder="all"></be-select-filter>
+        <be-date-range formControlName="dateRange"></be-date-range>
+
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-nested-table
+  [page]="page"
+  [pageSize]="pageSize"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [parentColumns]="parentColumns"
+  [childrenColumns]="childrenColumns"
+  [rows]="rows"
+  [numberOfRows]="numberOfRows"
+  (fetchData)="gotoPage($event.page)"
+></be-core-nested-table>
+
+<ng-template #saleNoTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['id']" [routerLink]="[SaleDetailUrl, row['id']]">
+    {{ row['sale_no'] }}
+  </a>
+</ng-template>
+
+<ng-template #productNameTmp tableCellDef let-data let-row="row" let-col="col">
+  <a (click)="showModal({productId: row['product_id'], orderId: row['order_id']})">
+    {{ row['product_name'] }}
+  </a>
+</ng-template>
+
+
+<nz-modal [(nzVisible)]="isVisible" nzTitle="{{'product' | transloco}}" (nzOnCancel)="handleCancelModal()"
+          [nzFooter]="modalFooter">
+  <nz-spin [nzSpinning]="isFetchingOrder">
+    <div *ngIf="!!product" class="product-container">
+      <div class="product-name">{{product.name}}</div>
+      <div *ngIf="product.variant_values" class="option">{{product.variant_values.join(' / ')}}</div>
+
+      <div *ngFor="let option of product.options" class="option">
+        <div [style.padding-left.px]="option.level * 8">{{option.name}}</div>
+      </div>
+
+      <div *ngFor="let modifier of product.modifiers" class="option">
+        {{modifier.name}}
+      </div>
+    </div>
+  </nz-spin>
+</nz-modal>
+
+<ng-template #modalFooter>
+  <button nz-button nzType="default" (click)="handleCancelModal()">Cancel</button>
+</ng-template>

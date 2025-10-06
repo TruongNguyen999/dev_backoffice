@@ -1,0 +1,22 @@
+@import 'core';
+
+.ant-card-bordered {
+  border: 0;
+  box-shadow: 0 3px 10px 0 rgba(214, 214, 214, 0.79);
+  border-radius: 5px;
+}
+.ant-card-head {
+  border-bottom: unset;
+  color: $bo-purple-color;
+}
+.ant-card-body {
+  padding: 15px;
+}
+.report-group .ant-card-body {
+  padding-top: 0;
+  padding-left: 24px;
+}
+
+.import-page .ant-card-body {
+  padding: 0 24px 24px;
+}

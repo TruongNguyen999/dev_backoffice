@@ -1,0 +1,8 @@
+:host ::ng-deep {
+  tr.ant-table-expanded-row td > .bo-inner-table {
+    margin: -0.5rem;
+    tr:last-child td {
+      border-bottom: 0;
+    }
+  }
+}

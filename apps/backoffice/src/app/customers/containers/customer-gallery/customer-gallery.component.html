@@ -1,0 +1,40 @@
+<nz-card>
+  <section class="photos-grid" *ngIf="customer.photos.length; else empty">
+    <ng-container *ngFor="let photo of customer.photos">
+      <div class="photo" tabindex="1" (click)="openModal(photo)">
+        <img
+          class="w-100"
+          [src]="photo.thumbnail || photo.fullSize"
+          [alt]="photo.name"
+        />
+        <div class="name">{{ photo.name }}</div>
+      </div>
+    </ng-container>
+  </section>
+</nz-card>
+
+<nz-modal
+  [nzVisible]="isModelVisible"
+  (nzOnCancel)="onCancel()"
+  (nzAfterClose)="onModalClose()"
+>
+  <ng-container *ngIf="activePhoto">
+    <section class="text-center">
+      <h5>{{ activePhoto.name }}</h5>
+    </section>
+
+    <section>
+      <a [href]="activePhoto.fullSize" target="_blank">
+        <img
+          class="w-100 cursor-pointer"
+          [src]="activePhoto.fullSize"
+          [alt]="activePhoto.name"
+        />
+      </a>
+    </section>
+  </ng-container>
+</nz-modal>
+
+<ng-template #empty>
+  <nz-empty></nz-empty>
+</ng-template>

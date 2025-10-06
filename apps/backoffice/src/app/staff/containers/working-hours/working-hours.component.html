@@ -1,0 +1,25 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter formControlName="site" [multiple]="false"></be-hierarchy-filter>
+          <be-suggestion-filter beEmployees formControlName="employees" label="staff.title" placeHolder="all"
+                                [extraParams]="site.value ? { sites: [site.value] } : {}">
+          </be-suggestion-filter>
+          <be-week-picker-v2 [control]="date" label="{{'period' | transloco}}" [clearable]="false"></be-week-picker-v2>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+    </div>
+  </form>
+</nz-card>
+
+<be-working-hours-calendar [dataSet]="gridDataSet" [isLoading]="isLoading" [selectedSiteId]="site.value"
+                           [numberOfEmployees]="totalRows" [columns]="columns" (onPageIndexChange)="onPageChange($event)"
+                           (onAdjustWeek)="onAdjustWeek($event)"></be-working-hours-calendar>

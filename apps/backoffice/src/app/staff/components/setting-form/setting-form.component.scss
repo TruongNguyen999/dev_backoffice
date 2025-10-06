@@ -1,0 +1,41 @@
+.title {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+  color: #000000;
+}
+
+.row {
+  margin-left: 0px;
+}
+
+.note-container {
+  margin-top: 20px;
+}
+
+.content-container {
+  display: grid;
+  grid-gap: 12px;
+  grid-template-columns: 1fr;
+  margin-top: 12px;
+  max-width: 235px;
+}
+
+:host ::ng-deep .ant-input-number {
+  width: 100%;
+}
+
+:host ::ng-deep .ant-select-selection--multiple {
+  max-width: 235px;
+}
+
+.working-status-container {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 17px;
+  color: #666666;
+
+  .switch {
+    margin-left: 8px;
+  }
+}

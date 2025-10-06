@@ -1,0 +1,72 @@
+// override
+::ng-deep .ant-modal-confirm-warning {
+  .ant-modal-content {
+    .ant-modal-body {
+      padding: 24px 20px;
+
+      .ant-modal-confirm-body-wrapper{
+        .ant-modal-confirm-body{
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+
+              & > i {
+                    margin: 0;
+              }
+
+              & > .ant-modal-confirm-title {
+                display: none;
+              }
+
+              & > .ant-modal-confirm-content {
+                margin: 0;
+
+                & .txt-form-warning-title{
+                    text-align: center;
+                    display: block;
+                    margin: 4px 0px;
+                    font-size: var(--font-size-desktop-small);
+                }
+
+                & .txt-form-warning-header{
+                  margin: 0 0 5px 0;
+                }
+
+                & .txt-form-warning-code {
+                      margin: 0 0 2px 0;
+                      padding-left: 10px;
+                }
+
+                & .txt-form-warning-footer{
+                  margin-top: 20px;
+                  display: block;
+                }
+              }
+        }
+
+        .ant-modal-confirm-btns {
+          display: flex;
+          width: 100%;
+          height: 42px;
+          margin-top: 18px;
+
+            & .ant-btn {
+              width: 100%;
+              height: 100%;
+              margin-left: 0;
+              background-color: transparent;
+              border: 1px solid #dcdcdc;
+              color: black;
+              transition: .2s;
+
+              &:hover{
+                box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+                background-color:#fefefe;
+              }
+            }
+        }
+      }
+    }
+  }
+}

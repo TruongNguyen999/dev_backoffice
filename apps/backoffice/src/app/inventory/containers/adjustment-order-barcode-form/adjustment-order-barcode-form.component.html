@@ -1,0 +1,34 @@
+<form [formGroup]="adjustmentForm" (ngSubmit)='onSubmit()'>
+  <nz-card>
+    <div class="content-container">
+      <be-text-input
+        [label]="'order_no'"
+        formControlName="orderNo"
+      ></be-text-input>
+
+      <be-text-input
+        [label]="'name'"
+        formControlName="name"
+      ></be-text-input>
+
+      <be-site-hierarchy-filter
+        formControlName="site"
+        [multiple]="false"
+        label="{{ 'inventory.adjust_at' | transloco }}"
+      ></be-site-hierarchy-filter>
+    </div>
+  </nz-card>
+
+  <div class="d-flex flex-row justify-content-end">
+    <button
+      nz-button
+      nzType="primary"
+      type='submit'
+      [disabled]="adjustmentForm.invalid"
+    >
+      {{ 'create' | transloco }}
+    </button>
+  </div>
+
+</form>
+

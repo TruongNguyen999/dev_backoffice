@@ -1,0 +1,32 @@
+.member-list {
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+
+    input {
+      width: 60%;
+    }
+
+    nz-select {
+      width: 35%;
+    }
+  }
+
+  .action-icon {
+    margin-right: 10px;
+    cursor: pointer;
+    color: #1890ff;
+
+    &:hover {
+      color: #40a9ff;
+    }
+  }
+}

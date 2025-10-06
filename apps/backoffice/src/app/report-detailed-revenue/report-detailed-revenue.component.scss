@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+nz-card {
+  text-align: center;
+}
+
+.table-wrapper {
+  margin-top: 24px;
+}
+.select-wrapper {
+  display: flex;
+  justify-content: flex-end; /* Căn chỉnh nz-select sang bên phải */
+}
+.summary-card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .summary-card-col {
+    flex: 1 1 calc(25% - 16px); // 4 items mỗi dòng
+    min-width: 200px;
+  }
+
+  .summary-card {
+    text-align: center;
+
+    .label {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .value {
+      font-size: 18px;
+      font-weight: 600;
+    }
+  }
+  .scroll-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,161 @@
+<form [formGroup]='adjustmentForm'>
+  <nz-card>
+    <div class='form-content'>
+      <be-text-input
+        [label]="'order_no'"
+        formControlName='orderNo'
+      ></be-text-input>
+
+
+      <div
+        class='d-flex flex-column'
+        *ngIf='adjustmentForm.getRawValue().status as status'
+      >
+        <div>{{ 'status' | transloco }}</div>
+        <div class='h-100 d-flex align-items-center'>
+            <span class='badge badge-pill {{ badgeColors[status] }}'>
+              {{ 'inventory.stock_order.status.' + status | transloco }}
+            </span>
+        </div>
+      </div>
+
+
+      <be-text-input
+        [label]="'name'"
+        formControlName='name'
+      ></be-text-input>
+
+      <div></div>
+
+      <be-site-hierarchy-filter
+        formControlName='toSiteId'
+        [multiple]='false'
+        label="{{ 'inventory.adjust_at' | transloco }}"
+        [disable]='true'
+      ></be-site-hierarchy-filter>
+
+    </div>
+  </nz-card>
+
+  <nz-spin
+    [nzSpinning]='isSyncing'
+    [nzTip]="('inventory.syncing' | transloco) + '...'"
+  >
+    <nz-card>
+      <be-stock-item-select
+        class='mb-3'
+        data-table-pre
+        [label]="'inventory.search_products'"
+        [resetOnSelect]='true'
+        (itemSelected)='openAddItemDialog($event.itemId)'
+      ></be-stock-item-select>
+
+      <be-flat-table-v2
+        [dataSet]='stockItems'
+        [isLoading]='isLoading && !isSyncing'
+        [clientPagination]='true'
+        [withConfigColumns]='false'
+        [pageIndex]='pageIndex'
+        [totalRows]='stockItems.length'
+        [reportId]='reportId'
+        [showIndex]='true'
+        (onPageIndexChange)='pageIndex = $event'
+      >
+        <be-col header='image' key='image_url'>
+          <ng-template beGridCellTemplate let-row>
+            <img [lazyLoad]="row['image_url']" class='cell-data-image'
+                 [defaultImage]="'/assets/img/no-product-image.png'"
+                 class='cell-data-image'>
+          </ng-template>
+        </be-col>
+        <be-col header='product_name' key='product_name'>
+        </be-col>
+        <be-col header='variant' key='variant'></be-col>
+        <be-col header='barcode' key='bar_code'>
+        </be-col>
+        <be-col header='unit' key='unit'></be-col>
+        <be-col header='quantity' key='quantity'></be-col>
+        <be-col header='inventory.supply_price' key='supply_price' [type]='REPORT_COLUMN_TYPES.CURRENCY'></be-col>
+        <be-col header='reason' key='action'>
+          <ng-template beGridCellTemplate let-row>
+            <div>{{row['action'] | transloco}}</div>
+          </ng-template>
+        </be-col>
+        <be-col header='action' key='quantity'>
+          <ng-template beGridCellTemplate let-row>
+            <div class='d-flex flex-row justify-content-around' *ngIf='isDraft'>
+              <a (click)='openEditItemDialog({ stockItem: row })'>
+                <i nz-icon nzType='edit' nzTheme='outline'></i>
+              </a>
+              <a (click)='openDeleteItemDialog({ stockItem: row })' *ngIf='isDraft'>
+                <i nz-icon nzType='delete' nzTheme='outline'></i>
+              </a>
+            </div>
+          </ng-template>
+        </be-col>
+      </be-flat-table-v2>
+    </nz-card>
+  </nz-spin>
+
+  <div *ngIf='isDraft'
+       class='d-flex flex-row justify-content-end'>
+    <button
+      nz-popconfirm
+      [nzPopconfirmTitle]="'inventory.stock_order.alert.delete' | transloco"
+      class='mr-3'
+      nz-button
+      nzType='secondary'
+      (nzOnConfirm)='delete()'
+      [disabled]='isSyncing'
+    >
+      {{ 'inventory.delete' | transloco }}
+    </button>
+
+    <button
+      nz-button
+      nzType='primary'
+      [nzLoading]='isLoading'
+      (click)='confirm()'
+      [disabled]='isSyncing'
+    >
+      {{ 'inventory.confirm' | transloco }}
+    </button>
+  </div>
+</form>
+
+<nz-modal
+  [nzVisible]='visibleAddItem'
+  [nzTitle]="'inventory.add_new_product' | transloco"
+  [nzOkText]="'add' | transloco"
+  (nzOnOk)='onOkAddItemDialog()'
+  (nzOnCancel)='this.visibleAddItem = false;'
+  [nzOkLoading]='!!!currentProduct.name'
+  [nzCancelLoading]='!!!currentProduct.name'
+>
+  <be-add-item-dialog #addItemDialogComponent [product]='currentProduct' [showReason]='true' [minimumQuantity]='-99999999999'></be-add-item-dialog>
+
+</nz-modal>
+
+<nz-modal
+  [nzVisible]='visibleEditItem'
+  [nzTitle]="'inventory.edit_new_product' | transloco"
+  [nzOkText]="'save' | transloco"
+  (nzOnOk)='onOkEditItemDialog()'
+  (nzOnCancel)='this.visibleEditItem = false;'
+  [nzOkLoading]='!!!currentProduct.name'
+  [nzCancelLoading]='!!!currentProduct.name'
+>
+  <be-edit-item-dialog #editItemDialogComponent [product]='currentProduct' [showReason]='true' [minimumQuantity]='-999999999999'></be-edit-item-dialog>
+</nz-modal>
+
+<nz-modal
+  [nzVisible]='visibleDeleteItem'
+  [nzTitle]="'inventory.delete_product' | transloco"
+  [nzOkText]="'yes' | transloco"
+  [nzCancelText]="'no' | transloco"
+  nzOkType='danger'
+  (nzOnCancel)='this.visibleDeleteItem = false;'
+  (nzOnOk)='onOkDeleteItemDialog()'
+>
+  <p>{{ 'inventory.delete_product' | transloco }} ?</p>
+</nz-modal>

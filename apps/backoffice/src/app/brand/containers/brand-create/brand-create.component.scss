@@ -1,0 +1,366 @@
+/* Container chính với bố cục hai cột */
+.brand-create-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background-color: #fff;
+  min-height: calc(100vh - 60px);
+}
+
+/* Toggle buttons (nếu có) */
+.toggle-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Bảng bên trái (Logo và Giấy phép kinh doanh) */
+.left-panel {
+  flex: 0 0 200px;
+  border: 1px solid #d9d9d9;
+  padding: 10px;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.left-panel .logo-section,
+.left-panel .business-license-section {
+  margin-bottom: 20px; /* Tăng khoảng cách giữa logo và giấy phép kinh doanh */
+
+  label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  .logo-preview,
+  .business-license-preview {
+    position: relative;
+    border: 1px dashed #d9d9d9;
+    padding: 20px;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    &.error {
+      border-color: #ff4d4f;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .preview-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+
+      .preview-image {
+        max-width: 100%;
+        max-height: 120px;
+        object-fit: contain;
+        border-radius: 4px;
+      }
+
+      .remove-button {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        width: 24px;
+        height: 24px;
+        line-height: 24px;
+        padding: 0;
+        background-color: #fff;
+        border: 1px solid #d9d9d9;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+    }
+
+    .upload-label {
+      cursor: pointer;
+      display: block;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: #f5f5f5;
+      }
+    }
+
+    button {
+      margin-top: 10px;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      padding: 0;
+    }
+
+    .upload-hint {
+      font-size: 12px;
+      color: #999;
+      margin-top: 10px;
+    }
+
+    .text-danger {
+      font-size: 12px;
+      color: #ff4d4f;
+      margin-top: 5px;
+      text-align: center;
+    }
+  }
+}
+
+/* Bảng bên phải (Thông tin chi tiết) */
+.right-panel {
+  flex: 1;
+  min-width: 0;
+
+  nz-card {
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 4px;
+
+    .ant-card-head {
+      border-bottom: 1px solid #f0f0f0;
+      padding: 10px 16px;
+    }
+
+    .ant-card-body {
+      padding: 16px;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    label {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 4px;
+
+      .text-danger {
+        color: #ff4d4f;
+        margin-left: 4px;
+      }
+    }
+
+    input[nz-input],
+    nz-select {
+      width: 100%;
+      height: 32px;
+      font-size: 14px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+
+      &:focus {
+        border-color: #40a9ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+        outline: none;
+      }
+
+      .ant-select-selector {
+        height: 100%;
+        padding: 4px 11px;
+        border: none !important;
+      }
+
+      .ant-select-arrow {
+        right: 11px;
+        color: #bfbfbf;
+      }
+    }
+
+    nz-switch {
+      margin-top: 4px;
+    }
+
+    .text-danger {
+      font-size: 12px;
+      color: #ff4d4f;
+    }
+  }
+}
+
+/* Nút hành động */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+
+  button {
+    padding: 0 15px;
+    height: 32px;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  button[nzType="primary"] {
+    background-color: #1890ff;
+    border-color: #1890ff;
+    color: #fff;
+
+    &:hover {
+      background-color: #40a9ff;
+      border-color: #40a9ff;
+    }
+  }
+
+  button[nzType="danger"] {
+    background-color: #ff4d4f;
+    border-color: #ff4d4f;
+    color: #fff;
+
+    &:hover {
+      background-color: #ff7875;
+      border-color: #ff7875;
+    }
+  }
+}
+.form-row {
+  .ant-time-picker {
+    width: 100%;
+    max-width: 120px; /* Giới hạn chiều rộng để phù hợp với layout */
+  }
+
+  .ant-time-picker-input {
+    height: 32px;
+    font-size: 14px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+
+    &:focus {
+      border-color: #40a9ff;
+      box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+    }
+  }
+}
+.business-license-section {
+  .business-license-preview {
+    .preview-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+
+      .preview-item {
+        position: relative;
+        width: 100px;
+        height: 100px;
+
+        .preview-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 4px;
+        }
+
+        .remove-button {
+          position: absolute;
+          top: -10px;
+          right: -10px;
+          width: 24px;
+          height: 24px;
+          line-height: 24px;
+          padding: 0;
+          background-color: #fff;
+          border: 1px solid #d9d9d9;
+          border-radius: 50%;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
+/* Responsive design */
+@media (max-width: 768px) {
+  .brand-create-container {
+    flex-direction: column;
+  }
+
+  .left-panel {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .right-panel {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .logo-section,
+  .business-license-section {
+    .logo-preview,
+    .business-license-preview {
+      min-height: 120px;
+      padding: 15px;
+    }
+
+    .preview-container {
+      .preview-image {
+        max-height: 100px;
+      }
+    }
+  }
+}
+
+
+.upload-scroll-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.preview-image-wrapper {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.delete-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.upload-box {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #d9d9d9;
+  border-radius: 4px;
+  background: #fafafa;
+}
+
+.upload-box .ant-upload-text {
+  margin-top: 8px;
+  color: #666;
+}

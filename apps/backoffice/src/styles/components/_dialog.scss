@@ -1,0 +1,5 @@
+.be-modal-scroll-body .ant-modal-body {
+  max-height: calc(90vh - 140px); /* header and footer height*/
+  overflow: auto;
+}
+

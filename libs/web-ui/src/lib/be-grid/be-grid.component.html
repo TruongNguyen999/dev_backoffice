@@ -1,0 +1,71 @@
+<nz-table
+  class='bo-table-scroll-x'
+  #basicTable
+  [nzData]='dataSet'
+  [nzPageSize]='pageSize'
+  [nzPageIndex]='pageIndex'
+  [nzFrontPagination]='clientPagination'
+  [nzTotal]='totalRows'
+  [nzLoading]='isLoading'
+  [nzShowTotal]='rangeTemplate'
+  [nzSize]='gridSize'
+  (nzPageIndexChange)='onPageIndexChange.emit($event)'
+  [nzBordered]='bordered'>
+  <thead>
+  <tr>
+    <th *ngIf='expandable' nzShowExpand></th>
+    <th *ngFor='let col of columns;' [nzShowSort]='col.sortable' [nzAlign]='col.align' [nzSort]='mapOfSort[col.key]'
+        (nzSortChange)='sort(col.key, $event)'>
+      <span *ngIf='!col.tplHeader'> {{col.header}}</span>
+      <ng-container *ngIf='col.tplHeader' [ngTemplateOutlet]='col.tplHeader.templateRef'
+                    [ngTemplateOutletContext]='{$implicit: col}'></ng-container>
+    </th>
+  </tr>
+  </thead>
+  <tbody *ngIf='!expandable'>
+  <tr *ngFor='let data of basicTable.data; let index = index'>
+    <td *ngFor='let col of columns;'
+        [class.header-cell]='col.fixedPosition'
+        [nzAlign]='col.align'
+    >
+      <span *ngIf="data['__isTotalRow']" class='bold' [beGridCell]='col.type' [data]='data[col.key]'></span>
+      <div *ngIf="!col.tplCell && !data['__isTotalRow']" class="cell" [beGridCell]='col.type' [data]='data[col.key]'></div>
+      <ng-container *ngIf="col.tplCell && !data['__isTotalRow']" [ngTemplateOutlet]='col.tplCell.templateRef'
+                    [ngTemplateOutletContext]='{$implicit: data, rowIndex: index, col: col }'></ng-container>
+    </td>
+  </tr>
+  </tbody>
+
+  <tbody *ngIf='expandable'>
+  <ng-container *ngFor='let data of basicTable.data; let index = index'>
+    <tr>
+      <td [nzShowExpand]="!data['__isTotalRow']" [(nzExpand)]='mapOfExpandData[data.id || data.name]'></td>
+      <td *ngFor='let col of columns;'
+          [class.header-cell]='col.fixedPosition'
+          [nzAlign]='col.align'
+      >
+
+        <span *ngIf="data['__isTotalRow']" class='bold' [beGridCell]='col.type' [data]='data[col.key]'></span>
+        <div *ngIf="!col.tplCell && !data['__isTotalRow']" [beGridCell]='col.type' [data]='data[col.key]'></div>
+        <ng-container *ngIf="col.tplCell && !data['__isTotalRow']" [ngTemplateOutlet]='col.tplCell.templateRef'
+                      [ngTemplateOutletContext]='{$implicit: data, rowIndex: index}'></ng-container>
+      </td>
+    </tr>
+    <tr [nzExpand]='mapOfExpandData[data.id || data.name]'>
+      <td></td>
+      <td [attr.colspan]='columns.length'>
+        <ng-container
+          *ngIf='expandedComponent'
+          [ngTemplateOutlet]='expandedComponent.templateRef'
+          [ngTemplateOutletContext]='{$implicit: data}'></ng-container>
+      </td>
+
+    </tr>
+  </ng-container>
+  </tbody>
+</nz-table>
+
+<ng-template #rangeTemplate let-range='range' let-total>
+  {{ range[0] }}-{{ range[1] }} {{ 'of' | transloco }} {{ total }}
+  {{ 'records' | transloco }}
+</ng-template>

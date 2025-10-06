@@ -1,0 +1,91 @@
+<div class="payment-method-list">
+  <div class="header-row">
+    <h3>Khai báo khuyến mãi</h3>
+    <button nz-button nzType="primary">+ Thêm khuyến mãi</button>
+  </div>
+
+  <div class="filter-row">
+    <input
+      nz-input
+      placeholder="Tìm theo tên..."
+      [(ngModel)]="searchKeyword"
+      (ngModelChange)="filterRows()"
+    />
+    <nz-select [(ngModel)]="selectedType" nzPlaceHolder="Lọc theo loại">
+      <nz-option
+        *ngFor="let option of typeOptions"
+        [nzValue]="option.value"
+        [nzLabel]="option.label"
+      ></nz-option>
+    </nz-select>
+    <nz-select [(ngModel)]="selectedStatus" nzPlaceHolder="Lọc theo trạng thái">
+      <nz-option value="active">Đang hoạt động</nz-option>
+      <nz-option value="inactive">Không hoạt động</nz-option>
+    </nz-select>
+    <nz-select [(ngModel)]="selectedBranch" nzPlaceHolder="Lọc theo chi nhánh">
+      <nz-option
+        *ngFor="let b of branchOptions"
+        [nzValue]="b"
+        [nzLabel]="b"
+      ></nz-option>
+    </nz-select>
+    <button nz-button nzType="default" (click)="clearFilters()">
+      <i nz-icon nzType="filter"></i> Xóa bộ lọc
+    </button>
+  </div>
+
+  <nz-table
+    [nzData]="filteredRows"
+    [nzBordered]="true"
+    [nzSize]="'middle'"
+    [nzPageSize]="10"
+    [nzShowPagination]="true"
+  >
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Logo</th>
+        <th>Tên phương thức</th>
+        <th>Loại</th>
+        <th>Mô tả</th>
+        <th>Trạng thái</th>
+        <th>Chi nhánh áp dụng</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of filteredRows; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td><img [src]="row.logoUrl" class="logo-img" /></td>
+        <td>{{ row.name }}</td>
+        <td>
+          <span
+            [ngClass]="
+              row.type === 'mac-dinh' ? 'tag-default' : 'tag-integrated'
+            "
+          >
+            {{ row.typeLabel }}
+          </span>
+        </td>
+        <td>{{ row.description }}</td>
+        <td>
+          <span [ngClass]="row.active ? 'status-active' : 'status-inactive'">
+            {{ row.active ? 'Đang hoạt động' : 'Không hoạt động' }}
+          </span>
+        </td>
+        <td>{{ row.branches.join(', ') }}</td>
+        <td>
+          <nz-dropdown>
+            <a nz-dropdown class="ant-dropdown-link">
+              <i nz-icon nzType="more" nzTheme="outline"></i>
+            </a>
+            <ul nz-menu>
+              <li nz-menu-item (click)="onEdit(row)">Chỉnh sửa</li>
+              <li nz-menu-item (click)="onDelete(row)">Xóa</li>
+            </ul>
+          </nz-dropdown>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>

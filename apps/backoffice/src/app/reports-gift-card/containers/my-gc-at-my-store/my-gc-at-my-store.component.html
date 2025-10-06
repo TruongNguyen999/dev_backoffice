@@ -1,0 +1,57 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter
+            [multiple]="false"
+            [formControl]="currentSite"
+            [label]="'current_site'"
+            [placeHolder]="'current_site.placeholder'"
+          ></be-hierarchy-filter>
+          <be-select-filter
+            beGcActions
+            [formControl]="actions"
+            mode="multiple"
+            [label]="'action'"
+            [placeHolder]="'all_actions'"
+          ></be-select-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export
+        (excelExport)="onExcelExport()"
+        [isLoading]="isExporting"
+      ></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-nested-table
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [parentColumns]="parentColumns"
+  [childrenColumns]="childColumns"
+  [rows]="rows"
+  [numberOfRows]="numberOfRows"
+  (fetchData)="fetchData($event)"
+></be-core-nested-table>
+
+<ng-template #renderCellTranslate tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ data | transloco }}
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellCode tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a [routerLink]="['/reports/gift-card/gc-history/', row['_giftcard_id']]">
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>

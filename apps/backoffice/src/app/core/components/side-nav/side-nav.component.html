@@ -1,0 +1,129 @@
+<ul
+  nz-menu
+  nzMode="inline"
+  nzTheme="light"
+  class="be-menu"
+  [nzInlineCollapsed]="isCollapsed"
+>
+  <ng-container *ngFor="let item of menus">
+    <ng-container *ngIf="!item.hide">
+      <!-- Nếu không có children: hiển thị item thường -->
+      <li
+        *ngIf="!item.children || item.children.length <= 0"
+        nz-menu-item
+        [routerLink]="item.routerLink"
+        nzMatchRouter
+        [routerLinkActive]="'ant-menu-item-selected'"
+      >
+        <i *ngIf="item.icon" nz-icon [nzType]="item.icon"></i>
+        <span>{{ item.name | transloco }}</span>
+      </li>
+
+      <!-- Nếu có children: hiển thị submenu -->
+      <li
+        *ngIf="item.children && item.children.length > 0"
+        nz-submenu
+        [nzTitle]="
+          (item.name | transloco)?.length > 18
+            ? (item.name | transloco)?.slice(0, 18) + '…'
+            : (item.name | transloco)
+        "
+        [nzIcon]="item.icon"
+        [nzOpen]="item.isOpen"
+      >
+        <ul>
+          <!-- Nếu cấp con có menu-group -->
+          <ng-container *ngFor="let child of item.children">
+            <ng-container *ngIf="child.groupTitle; else submenuOrItem">
+              <li nz-menu-group [nzTitle]="child.groupTitle">
+                <ul>
+                  <ng-container *ngFor="let groupItem of child.children">
+                    <li nz-menu-item [routerLink]="groupItem.routerLink">
+                      <i
+                        *ngIf="groupItem.icon"
+                        nz-icon
+                        [nzType]="groupItem.icon"
+                      ></i>
+                      <span>{{ groupItem.name | transloco }}</span>
+                    </li>
+                  </ng-container>
+                </ul>
+              </li>
+            </ng-container>
+
+            <ng-template #submenuOrItem>
+              <!-- Nếu là submenu con -->
+              <li
+                *ngIf="child.children && child.children.length > 0"
+                nz-submenu
+                [nzTitle]="
+                  (child.name | transloco)?.length > 18
+                    ? (child.name | transloco)?.slice(0, 18) + '…'
+                    : (child.name | transloco)
+                "
+                [nzOpen]="child.isOpen"
+              >
+                <ul>
+                  <ng-container *ngFor="let grandChild of child.children">
+                    <li
+                      *ngIf="!grandChild.children; else deeperSubmenu"
+                      nz-menu-item
+                      [routerLink]="grandChild.routerLink"
+                    >
+                      <i
+                        *ngIf="grandChild.icon"
+                        nz-icon
+                        [nzType]="grandChild.icon"
+                      ></i>
+                      <span>{{ grandChild.name | transloco }}</span>
+                    </li>
+
+                    <ng-template #deeperSubmenu>
+                      <li
+                        nz-submenu
+                        [nzTitle]="
+                          (grandChild.name | transloco)?.length > 18
+                            ? (grandChild.name | transloco)?.slice(0, 18) + '…'
+                            : (grandChild.name | transloco)
+                        "
+                        [nzOpen]="grandChild.isOpen"
+                      >
+                        <ul>
+                          <ng-container
+                            *ngFor="let lastChild of grandChild.children"
+                          >
+                            <li
+                              nz-menu-item
+                              [routerLink]="lastChild.routerLink"
+                            >
+                              <i
+                                *ngIf="lastChild.icon"
+                                nz-icon
+                                [nzType]="lastChild.icon"
+                              ></i>
+                              <span>{{ lastChild.name | transloco }}</span>
+                            </li>
+                          </ng-container>
+                        </ul>
+                      </li>
+                    </ng-template>
+                  </ng-container>
+                </ul>
+              </li>
+
+              <!-- Nếu là item thường -->
+              <li
+                *ngIf="!child.children"
+                nz-menu-item
+                [routerLink]="child.routerLink"
+              >
+                <i *ngIf="child.icon" nz-icon [nzType]="child.icon"></i>
+                <span>{{ child.name | transloco }}</span>
+              </li>
+            </ng-template>
+          </ng-container>
+        </ul>
+      </li>
+    </ng-container>
+  </ng-container>
+</ul>

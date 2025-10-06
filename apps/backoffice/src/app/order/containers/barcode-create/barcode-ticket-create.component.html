@@ -1,0 +1,190 @@
+<form
+  [formGroup]="createForm"
+  (ngSubmit)="onSubmit()"
+  class="barcode-create-form"
+>
+  <div class="form-section">
+    <label>Người lập phiếu</label>
+    <input
+      nz-input
+      formControlName="createdBy"
+      [value]="currentUserName"
+      disabled
+    />
+  </div>
+
+  <div class="form-section">
+    <label>Ngày lập phiếu</label>
+    <nz-date-picker formControlName="createdAt"></nz-date-picker>
+  </div>
+
+  <div class="form-section">
+    <label>Ghi chú</label>
+    <textarea nz-input formControlName="note" rows="3"></textarea>
+  </div>
+
+  <div class="form-section">
+    <label>Nguồn dữ liệu</label>
+    <nz-select formControlName="sourceType">
+      <nz-option
+        *ngFor="let s of sourceOptions"
+        [nzValue]="s.value"
+        [nzLabel]="s.label"
+      ></nz-option>
+    </nz-select>
+  </div>
+
+  <div class="form-section">
+    <button
+      nz-button
+      nzType="dashed"
+      type="button"
+      (click)="triggerFileInput()"
+    >
+      <i nz-icon nzType="download"></i>
+      Import dữ liệu từ tệp
+    </button>
+    <button
+      nz-button
+      nzType="dashed"
+      type="button"
+      (click)="openAddProductModal()"
+    >
+      <i nz-icon nzType="plus"></i>
+      Chọn sản phẩm
+    </button>
+    <input type="file" #fileInput hidden (change)="onFileSelected($event)" />
+  </div>
+
+  <nz-table
+    *ngIf="productList.length > 0"
+    [nzData]="productList"
+    nzBordered
+    nzSize="small"
+    [nzScroll]="{ y: '200px' }"
+    [nzShowPagination]="false"
+    [nzFooter]="tableFooter"
+  >
+    <thead>
+      <tr>
+        <th>Mã lô nhập</th>
+        <th>Tên hàng hóa</th>
+        <th>Đơn vị tính</th>
+        <th>Đơn giá</th>
+        <th>Số lượng in</th>
+        <th>Ghi chú 1</th>
+        <th>Ghi chú 2</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let item of productList; let i = index; trackBy: trackByIndex"
+      >
+        <td>{{ item.barcode }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.unit }}</td>
+        <td>
+          <input
+            nz-input
+            [(ngModel)]="item.price"
+            [ngModelOptions]="{ standalone: true }"
+            name="price{{ i }}"
+          />
+        </td>
+        <td>
+          <input
+            nz-input
+            [(ngModel)]="item.quantity"
+            [ngModelOptions]="{ standalone: true }"
+            name="quantity{{ i }}"
+          />
+        </td>
+        <td>
+          <input nz-input [(ngModel)]="item.note1" name="note1{{ i }}" />
+        </td>
+        <td>
+          <input nz-input [(ngModel)]="item.note2" name="note2{{ i }}" />
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <div *ngIf="productList.length === 0" class="empty-notice">
+    <div style="text-align: center; padding: 24px 0; color: #999;">
+      <i nz-icon nzType="inbox" style="font-size: 40px;"></i>
+      <p style="margin-top: 8px;">Danh sách sản phẩm đang trống</p>
+    </div>
+  </div>
+
+  <div class="button-group">
+    <button
+      nz-button
+      [disabled]="!createForm.valid"
+      htmlType="submit"
+      nzType="primary"
+    >
+      Lưu
+    </button>
+    <button nz-button type="button" (click)="onExport()">Xuất dữ liệu</button>
+  </div>
+</form>
+
+<nz-modal
+  [(nzVisible)]="isAddProductModalVisible"
+  nzTitle="Chọn sản phẩm"
+  [nzFooter]="modalFooter"
+  (nzOnCancel)="isAddProductModalVisible = false"
+>
+  <div class="search-box">
+    <input
+      nz-input
+      [(ngModel)]="searchKeyword"
+      [ngModelOptions]="{ standalone: true }"
+      (ngModelChange)="onSearch()"
+      placeholder="Tìm kiếm mã & tên..."
+    />
+  </div>
+  <br />
+
+  <nz-table
+    [nzData]="rows"
+    [nzBordered]="true"
+    [nzPageSize]="pageSize"
+    [nzTotal]="total"
+    [nzPageIndex]="pageIndex"
+    [nzShowPagination]="true"
+    [nzFrontPagination]="false"
+    (nzPageIndexChange)="onPageChange($event)"
+    [nzScroll]="{ y: '400px' }"
+  >
+    <thead>
+      <tr>
+        <th>Mã vạch</th>
+        <th>Tên sản phẩm</th>
+        <th>Đơn vị</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of rows">
+        <td>{{ p.barcode }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.unit }}</td>
+        <td>
+          <button nz-button nzType="link" (click)="addProductToList(p)">
+            Thêm
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <ng-template #modalFooter>
+    <button
+      nz-button
+      nzType="default"
+      (click)="isAddProductModalVisible = false"
+    >
+      Hoàn tất
+    </button>
+  </ng-template>
+</nz-modal>

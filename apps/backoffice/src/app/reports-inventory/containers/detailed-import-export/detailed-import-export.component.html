@@ -1,0 +1,104 @@
+<div class="report-header">
+  <h1 class="report-title">{{ 'detailed_import_export_report' | transloco }}</h1>
+  <div class="report-period" *ngIf="dateRange.value && dateRange.value.length === 2">
+    {{ 'from' | transloco }}: {{ dateRange.value[0] | date:'dd/MM/yyyy' }} {{ 'to' | transloco }}: {{ dateRange.value[1]
+    | date:'dd/MM/yyyy' }}
+  </div>
+</div>
+
+<div class="filter-section">
+  <form [formGroup]="filterForm" (ngSubmit)="onSubmit()" class="filter-form">
+    <div class="filter-row">
+
+      <div class="filter-item">
+        <label for="dateRange">{{ 'period' | transloco }}</label>
+        <nz-range-picker id="dateRange" formControlName="dateRange" nzFormat="dd/MM/yyyy" class="w-100"
+          [nzAllowClear]="false" [nzPlaceHolder]="'select_date_range' | transloco"></nz-range-picker>
+      </div>
+
+      <div class="filter-item">
+        <be-site-filter [control]="sites" [multiple]="true"></be-site-filter>
+      </div>
+
+      <div class="filter-item">
+        <label for="transactionCategory">{{ 'transaction_type' | transloco }}</label>
+        <nz-select id="transactionCategory" formControlName="transactionCategory"
+          nzPlaceHolder="{{ 'select_transaction_category' | transloco }}" class="w-100">
+          <nz-option *ngFor="let type of transactionCategoryOptions" [nzValue]="type.value"
+            [nzLabel]="type.label"></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="filter-item">
+        <label for="transactionType">{{ 'document_type' | transloco }}</label>
+        <nz-select id="transactionType" formControlName="transactionType"
+          nzPlaceHolder="{{ 'select_transaction_type' | transloco }}" class="w-100">
+          <nz-option *ngFor="let type of transactionTypeOptions" [nzValue]="type.value"
+            [nzLabel]="type.label"></nz-option>
+        </nz-select>
+      </div>
+    </div>
+
+    <div class="filter-row">
+
+      <div class="filter-item">
+        <be-product-category-suggestion [control]="categories"
+          [label]="'category' | transloco"></be-product-category-suggestion>
+      </div>
+
+      <div class="filter-item">
+        <be-product-select formControlName="products" [label]="'product' | transloco"
+          [multiple]="true"></be-product-select>
+      </div>
+
+      <div class="filter-actions">
+        <button nz-button nzType="primary" type="submit" [disabled]="isLoading" class="mr-2">
+          <i nz-icon nzType="search"></i>
+          {{ 'view_data' | transloco }}
+        </button>
+        <button nz-button nzType="default" type="button" [disabled]="isExporting || tableData.length === 0"
+          (click)="onExcelExport()" [nzLoading]="isExporting">
+          <i nz-icon nzType="file-excel"></i>
+          {{ 'export_excel' | transloco }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="summary-cards">
+  <div class="summary-card">
+    <div class="summary-title">{{ 'detailed_import_export.total_import_value' | transloco }}</div>
+    <div class="summary-value">{{ totalImportValue | number:'1.0-0' }} VND</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-title">{{ 'detailed_import_export.total_export_value' | transloco }}</div>
+    <div class="summary-value">{{ totalExportValue | number:'1.0-0' }} VND</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-title">{{ 'detailed_import_export.total_import_quantity' | transloco }}</div>
+    <div class="summary-value">{{ totalImportQuantity }}</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-title">{{ 'detailed_import_export.total_export_quantity' | transloco }}</div>
+    <div class="summary-value">{{ totalExportQuantity }}</div>
+  </div>
+</div>
+
+<div class="summary-cards">
+  <div class="summary-card">
+    <div class="summary-title">{{ 'detailed_import_export.change_in_value' | transloco }}</div>
+    <div class="summary-value">{{ changeInValue | number:'1.0-0' }} VND</div>
+    <div class="summary-subtitle">{{ 'value_change' | transloco }}</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-title">{{ 'detailed_import_export.change_in_quantity' | transloco }}</div>
+    <div class="summary-value">{{ changeInQuantity }}</div>
+    <div class="summary-subtitle">{{ 'quantity_change' | transloco }}</div>
+  </div>
+</div>
+
+<be-core-table [allColumns]="columns" [rows]="tableData" [isLoading]="isLoading" [page]="currentPage"
+  [pageSize]="pageSize" [numberOfRows]="totalItems" [isShowSizeChanger]="true" [pageSizeOptions]="[10, 20, 50, 100]"
+  [reportId]="reportId" (pageSizeChange)="onPageSizeChange($event)" (fetchData)="onPageChange($event.page)"
+  (sortChange)="onSortChange($event)"></be-core-table>

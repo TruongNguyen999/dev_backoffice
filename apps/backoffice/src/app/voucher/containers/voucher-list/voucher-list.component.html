@@ -1,0 +1,144 @@
+<div class="voucher-list-wrapper">
+  <div class="voucher-header">
+    <h2>Quản lý Voucher Khuyến mãi</h2>
+  </div>
+
+  <!-- FORM LỌC -->
+  <form
+    [formGroup]="filterForm"
+    (ngSubmit)="onFilterSubmit()"
+    class="voucher-filter-form"
+  >
+    <div class="voucher-form-row">
+      <!-- Search input: Tự động lọc theo mã -->
+      <input
+        nz-input
+        formControlName="code"
+        placeholder="Tìm theo mã voucher..."
+      />
+
+      <!-- Select status -->
+      <nz-select formControlName="status" nzPlaceHolder="Tất cả trạng thái">
+        <nz-option nzValue="" nzLabel="Tất cả trạng thái"></nz-option>
+        <nz-option nzValue="active" nzLabel="Kích hoạt"></nz-option>
+        <nz-option nzValue="expired" nzLabel="Hết hạn"></nz-option>
+        <nz-option nzValue="new" nzLabel="Mới tạo"></nz-option>
+        <nz-option nzValue="cancelled" nzLabel="Đã huỷ"></nz-option>
+      </nz-select>
+
+      <!-- Select discount_type -->
+      <nz-select
+        formControlName="discount_type"
+        nzPlaceHolder="Tất cả loại giảm"
+      >
+        <nz-option nzValue="" nzLabel="Tất cả loại giảm"></nz-option>
+        <nz-option nzValue="percent" nzLabel="Phần trăm"></nz-option>
+        <nz-option nzValue="amount" nzLabel="Giá trị cố định"></nz-option>
+      </nz-select>
+
+      <!-- Nút lọc chỉ áp dụng cho status & type -->
+      <div class="voucher-filter-actions">
+        <button nz-button nzType="primary" htmlType="submit">Lọc</button>
+        <button nz-button nzType="default" (click)="onCreate()">
+          + Thêm mới Voucher
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- BATCH ACTIONS -->
+  <div class="voucher-batch-actions">
+    <span>Đã chọn {{ selectedVouchers.length }} voucher</span>
+    <div>
+      <button nz-button nzType="default" (click)="onBatchDelete()">
+        Xóa đã chọn
+      </button>
+    </div>
+  </div>
+
+  <!-- BẢNG DỮ LIỆU -->
+  <nz-table
+    [nzData]="rows"
+    [nzLoading]="isLoading"
+    [nzBordered]="true"
+    [nzSize]="'middle'"
+    [nzScroll]="{ x: '1000px' }"
+    [nzPageIndex]="page"
+    [nzTotal]="numberOfRows"
+    [nzPageSize]="pageSize"
+    [nzFrontPagination]="false"
+    (nzPageIndexChange)="gotoPage($event)"
+  >
+    <thead>
+      <tr>
+        <th><input type="checkbox" (change)="toggleAllSelection($event)" /></th>
+        <th>Mã Voucher</th>
+        <th>Loại giảm</th>
+        <th>Giá trị</th>
+        <th>Bắt đầu</th>
+        <th>Hết hạn</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of rows">
+        <td>
+          <input
+            type="checkbox"
+            [checked]="isSelected(row)"
+            (change)="toggleSelection(row)"
+          />
+        </td>
+        <td>{{ row.code }}</td>
+        <td>
+          {{
+            row.discount_type === 'percent' ? 'Phần trăm' : 'Giá trị cố định'
+          }}
+        </td>
+        <td>{{ formatValue(row) }}</td>
+        <td>{{ row.start_on | date: 'yyyy-MM-dd' }}</td>
+        <td>{{ row.end_on | date: 'yyyy-MM-dd' }}</td>
+        <td>
+          <nz-tag [style.color]="getStatusColor(row.status)">
+            {{ getStatusLabel(row.status) }}
+          </nz-tag>
+        </td>
+        <td>
+          <ng-container [ngSwitch]="row.status">
+            <button
+              *ngSwitchCase="'new'"
+              nz-button
+              nzType="primary"
+              (click)="onActivate(row)"
+            >
+              Kích hoạt
+            </button>
+            <button
+              *ngSwitchCase="'active'"
+              nz-button
+              nzType="default"
+              (click)="onCancel(row)"
+            >
+              Huỷ kích hoạt
+            </button>
+            <span *ngSwitchCase="'expired'">Hết hạn</span>
+            <span *ngSwitchCase="'cancelled'">Đã huỷ</span>
+          </ng-container>
+        </td>
+        <td>
+          <button
+            nz-button
+            nzType="default"
+            nzShape="circle"
+            nzTooltip="Xem chi tiết"
+            (click)="openDetailModal(row.id)"
+          >
+            <i nz-icon nzType="eye"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>

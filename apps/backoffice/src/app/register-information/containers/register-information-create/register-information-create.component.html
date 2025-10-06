@@ -1,0 +1,682 @@
+<div class="register-create-container">
+  <!-- Page Header with Save Button -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <button nz-button nzType="text" class="back-button" (click)="goBack()">
+          <i nz-icon nzType="left" nzTheme="outline"></i>
+        </button>
+        <h2 class="page-title">
+          {{ isEdit ? 'Chỉnh sửa khách hàng' : 'Tạo khách hàng' }}
+        </h2>
+      </div>
+      <div class="header-actions">
+        <button
+          nz-button
+          nzType="primary"
+          [nzLoading]="isLoading"
+          (click)="onSubmit()"
+        >
+          Lưu thông tin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Form -->
+  <form [formGroup]="form" class="register-create-form">
+    <div class="form-container">
+      <!-- Two Column Layout -->
+      <div class="form-row align-items-start">
+        <!-- Left Column - Company Information -->
+        <div class="form-column">
+          <div class="section-title">
+            <h3>Thông tin chung</h3>
+          </div>
+
+          <!-- Mã doanh nghiệp (Read-only) -->
+          <div class="form-group mb-3">
+            <label class="form-label required">
+              Mã doanh nghiệp
+            </label>
+            <input
+              nz-input
+              formControlName="code"
+              placeholder="Mã tự động tạo"
+              readonly
+            />
+          </div>
+
+          <!-- Tên doanh nghiệp -->
+          <div class="form-group mb-3">
+            <label class="form-label required">
+              Tên doanh nghiệp
+            </label>
+            <input
+              nz-input
+              formControlName="company_name"
+              placeholder="Ví dụ: Công ty TNHH ABC"
+              maxlength="255"
+              [class.error]="
+                companyNameControl &&
+                companyNameControl.invalid &&
+                companyNameControl.touched
+              "
+            />
+            <div
+              *ngIf="
+                companyNameControl &&
+                companyNameControl.invalid &&
+                companyNameControl.touched
+              "
+              class="error-message"
+            >
+              <span *ngIf="companyNameControl.hasError('required')"
+                >Tên doanh nghiệp là bắt buộc</span
+              >
+              <span *ngIf="companyNameControl.hasError('maxlength')"
+                >Tên doanh nghiệp không được vượt quá 255 ký tự</span
+              >
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label class="form-label required">
+              Lĩnh vực kinh doanh
+            </label>
+            <nz-select
+              formControlName="business_field"
+              nzPlaceHolder="Chọn lĩnh vực kinh doanh"
+              [nzDisabled]="!isSuperAdmin"
+              [ngClass]="{
+                'is-invalid': businessFieldControl && businessFieldControl.invalid && businessFieldControl.touched,
+                'is-valid': businessFieldControl && businessFieldControl.valid && businessFieldControl.touched
+              }"
+              [class.error]="
+                businessFieldControl &&
+                businessFieldControl.invalid &&
+                businessFieldControl.touched ">
+              <nz-option
+                *ngFor="let option of businessFields"
+                [nzValue]="option.key"
+                [nzLabel]="option.label"
+              ></nz-option>
+            </nz-select>
+            <div *ngIf="businessFieldControl &&
+                businessFieldControl.invalid &&
+                businessFieldControl.touched " class="error-message">
+              <span *ngIf="businessFieldControl.hasError('required')">{{'Business sector is required' | transloco }}</span>
+            </div>
+          </div>
+
+          <!-- Loại hình doanh nghiệp -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Loại hình doanh nghiệp
+            </label>
+            <nz-select
+              formControlName="business_type"
+              nzPlaceHolder="Chọn loại hình doanh nghiệp"
+              [nzDisabled]="!isSuperAdmin"
+              [class.error]="
+                businessTypeControl &&
+                businessTypeControl.invalid &&
+                businessTypeControl.touched
+              "
+            >
+              <nz-option
+                *ngFor="let option of businessTypes"
+                [nzValue]="option.key"
+                [nzLabel]="option.label"
+              ></nz-option>
+            </nz-select>
+          </div>
+
+          <!-- Mã số thuế -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Mã số thuế
+            </label>
+            <input
+              nz-input
+              formControlName="tax_code"
+              placeholder="Ví dụ: 0123456789"
+              maxlength="255"
+              [class.error]="
+                taxCodeControl &&
+                taxCodeControl.invalid &&
+                taxCodeControl.touched
+              "
+            />
+            <div
+              *ngIf="
+                taxCodeControl &&
+                taxCodeControl.invalid &&
+                taxCodeControl.touched
+              "
+              class="error-message"
+            >
+              <span *ngIf="taxCodeControl.hasError('pattern')"
+                >Mã số thuế không hợp lệ</span
+              >
+              <span *ngIf="taxCodeControl.hasError('maxlength')"
+                >Mã số thuế không được vượt quá 255 ký tự</span
+              >
+            </div>
+          </div>
+
+          <!-- Website -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Website
+            </label>
+            <input
+              nz-input
+              formControlName="website"
+              placeholder="Ví dụ: https://company.com"
+              maxlength="255"
+              [class.error]="
+                websiteControl &&
+                websiteControl.invalid &&
+                websiteControl.touched
+              "
+            />
+            <div
+              *ngIf="
+                websiteControl &&
+                websiteControl.invalid &&
+                websiteControl.touched
+              "
+              class="error-message"
+            >
+              <span *ngIf="websiteControl.hasError('pattern')"
+                >URL không hợp lệ</span
+              >
+              <span *ngIf="websiteControl.hasError('maxlength')"
+                >Website không được vượt quá 255 ký tự</span
+              >
+            </div>
+          </div>
+
+          <!-- Tên miền phụ -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Tên miền phụ
+            </label>
+            <nz-input-group [nzPrefix]="prefixTemplate">
+              <input
+                nz-input
+                formControlName="subdomain"
+                placeholder="sub-domain"
+                maxlength="255"
+                [class.error]="
+                  subdomainControl &&
+                  subdomainControl.invalid &&
+                  subdomainControl.touched
+                "
+              />
+            </nz-input-group>
+            <div
+              *ngIf="
+                subdomainControl &&
+                subdomainControl.invalid &&
+                subdomainControl.touched
+              "
+              class="error-message"
+            >
+              <span *ngIf="subdomainControl.hasError('maxlength')"
+                >Tên miền phụ không được vượt quá 255 ký tự</span
+              >
+            </div>
+          </div>
+
+          <!-- Service Subscription Information -->
+          <div class="service-section">
+            <div class="section-title">
+              <h3>Thông tin sử dụng dịch vụ</h3>
+            </div>
+
+            <!-- Row 1: Gói dịch vụ -->
+            <div class="form-group mb-3">
+              <label class="form-label required">
+                Gói dịch vụ
+              </label>
+              <nz-select
+                formControlName="subscription_type"
+                nzPlaceHolder="Chọn gói dịch vụ"
+                [class.error]="
+                  subscriptionTypeControl &&
+                  subscriptionTypeControl.invalid &&
+                  subscriptionTypeControl.touched
+                "
+              >
+                <nz-option
+                  *ngFor="let option of subscriptionTypes"
+                  [nzValue]="option.key"
+                  [nzLabel]="option.label"
+                ></nz-option>
+              </nz-select>
+              <div
+                *ngIf="
+                  subscriptionTypeControl &&
+                  subscriptionTypeControl.invalid &&
+                  subscriptionTypeControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="subscriptionTypeControl.hasError('required')"
+                  >Gói dịch vụ là bắt buộc</span
+                >
+              </div>
+            </div>
+
+            <!-- Row 2: Ngày hết hạn gói -->
+            <div class="form-group mb-3">
+              <label class="form-label required">
+                Ngày hết hạn gói
+              </label>
+              <nz-date-picker
+                formControlName="subscription_end_date"
+                nzPlaceHolder="Chọn ngày hết hạn"
+                nzFormat="dd/MM/yyyy HH:mm"
+                [nzShowTime]="{ nzFormat: 'HH:mm' }"
+                class="full-width-picker"
+                [class.error]="
+                  subscriptionEndDateControl &&
+                  subscriptionEndDateControl.invalid &&
+                  subscriptionEndDateControl.touched
+                "
+              ></nz-date-picker>
+              <div
+                *ngIf="
+                  subscriptionEndDateControl &&
+                  subscriptionEndDateControl.invalid &&
+                  subscriptionEndDateControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="subscriptionEndDateControl.hasError('required')"
+                  >Ngày hết hạn gói là bắt buộc</span
+                >
+              </div>
+            </div>
+
+            <!-- Row 3: Số lượng đơn vị và người dùng -->
+            <div class="quantity-row">
+              <div class="quantity-field form-group">
+                <label class="form-label">
+                  Số lượng đơn vị
+                </label>
+                <nz-input-number
+                  formControlName="unit_limit"
+                  [nzMin]="1"
+                  [nzStep]="1"
+                  [nzParser]="numberParser"
+                  [nzFormatter]="numberFormatter"
+                  nzPlaceHolder="Số đơn vị"
+                  class="full-width-number"
+                  [class.error]="
+                    unitCountControl &&
+                    unitCountControl.invalid &&
+                    unitCountControl.touched
+                  "
+                ></nz-input-number>
+                <div
+                  *ngIf="
+                    unitCountControl &&
+                    unitCountControl.invalid &&
+                    unitCountControl.touched
+                  "
+                  class="error-message"
+                >
+                  <span *ngIf="unitCountControl.hasError('min')"
+                    >Số lượng đơn vị phải lớn hơn 0</span
+                  >
+                </div>
+              </div>
+
+              <div class="quantity-field form-group">
+                <label class="form-label">
+                  Số lượng người dùng
+                </label>
+                <nz-input-number
+                  formControlName="user_limit"
+                  [nzMin]="1"
+                  [nzStep]="1"
+                  [nzParser]="numberParser"
+                  [nzFormatter]="numberFormatter"
+                  nzPlaceHolder="Số người dùng"
+                  class="full-width-number"
+                  [class.error]="
+                    userCountControl &&
+                    userCountControl.invalid &&
+                    userCountControl.touched
+                  "
+                ></nz-input-number>
+                <div
+                  *ngIf="
+                    userCountControl &&
+                    userCountControl.invalid &&
+                    userCountControl.touched
+                  "
+                  class="error-message"
+                >
+                  <span *ngIf="userCountControl.hasError('min')"
+                    >Số lượng người dùng phải lớn hơn 0</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Contact Information -->
+        <div class="form-column">
+          <div class="section-title">
+            <h3>Thông tin liên hệ</h3>
+          </div>
+
+          <!-- Người đại diện -->
+          <div class="form-group mb-3">
+            <label class="form-label required">
+              Người đại diện
+            </label>
+            <input
+              nz-input
+              formControlName="representative_name"
+              placeholder="Ví dụ: Nguyễn Văn A"
+              maxlength="255"
+              [class.error]="
+                representativeNameControl &&
+                representativeNameControl.invalid &&
+                representativeNameControl.touched
+              "
+            />
+            <div
+              *ngIf="
+                representativeNameControl &&
+                representativeNameControl.invalid &&
+                representativeNameControl.touched
+              "
+              class="error-message"
+            >
+              <span *ngIf="representativeNameControl.hasError('required')"
+                >Tên người đại diện là bắt buộc</span
+              >
+              <span *ngIf="representativeNameControl.hasError('maxlength')"
+                >Tên người đại diện không được vượt quá 255 ký tự</span
+              >
+            </div>
+          </div>
+
+          <!-- Phone and Email Row -->
+          <div class="phone-email-row">
+            <!-- Số điện thoại -->
+            <div class="contact-field form-group">
+              <label class="form-label required">
+                Số điện thoại
+              </label>
+              <input
+                nz-input
+                formControlName="phone"
+                placeholder="Ví dụ: 0939373789"
+                maxlength="15"
+                [class.error]="
+                  phoneControl && phoneControl.invalid && phoneControl.touched
+                "
+              />
+              <div
+                *ngIf="
+                  phoneControl && phoneControl.invalid && phoneControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="phoneControl.hasError('required')"
+                  >Số điện thoại là bắt buộc</span
+                >
+                <span *ngIf="phoneControl.hasError('pattern')"
+                  >Số điện thoại không hợp lệ</span
+                >
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="contact-field form-group">
+              <label class="form-label required">
+                Email
+              </label>
+              <input
+                nz-input
+                formControlName="email"
+                placeholder="Ví dụ: contact@company.com"
+                maxlength="255"
+                [readonly]="isEdit"
+                [class.error]="
+                  emailControl && emailControl.invalid && emailControl.touched
+                "
+              />
+              <div
+                *ngIf="
+                  emailControl && emailControl.invalid && emailControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="emailControl.hasError('required')"
+                  >Email là bắt buộc</span
+                >
+                <span *ngIf="emailControl.hasError('email')"
+                  >Email không hợp lệ</span
+                >
+                <span *ngIf="emailControl.hasError('maxlength')"
+                  >Email không được vượt quá 255 ký tự</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Địa chỉ -->
+          <div class="form-group mb-3">
+            <label class="form-label required">
+              Địa chỉ
+            </label>
+            <textarea
+              nz-input
+              formControlName="address"
+              placeholder="Ví dụ: 32 Nguyễn Trãi, Phường 1, Quận 1, TP.HCM"
+              rows="3"
+              maxlength="255"
+              [class.error]="
+                addressControl &&
+                addressControl.invalid &&
+                addressControl.touched
+              "
+            ></textarea>
+            <div
+              *ngIf="
+                addressControl &&
+                addressControl.invalid &&
+                addressControl.touched
+              "
+              class="error-message"
+            >
+              <span *ngIf="addressControl.hasError('required')"
+                >Địa chỉ là bắt buộc</span
+              >
+              <span *ngIf="addressControl.hasError('maxlength')"
+                >Địa chỉ không được vượt quá 255 ký tự</span
+              >
+            </div>
+          </div>
+
+          <!-- Trạng thái -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Trạng thái
+            </label>
+            <nz-select formControlName="status" nzPlaceHolder="Chọn trạng thái">
+              <nz-option nzValue="active" nzLabel="Đang hoạt động"></nz-option>
+              <nz-option
+                nzValue="inactive"
+                nzLabel="Ngừng hoạt động"
+              ></nz-option>
+            </nz-select>
+          </div>
+
+          <!-- Password field - only show when creating new -->
+          <ng-container *ngIf="!isEdit">
+            <div class="form-group mb-3">
+              <label class="form-label required">
+                Mật khẩu
+              </label>
+              <nz-input-group [nzSuffix]="suffixIcon">
+                <input
+                  nz-input
+                  [type]="showPassword ? 'text' : 'password'"
+                  formControlName="password"
+                  placeholder="Nhập mật khẩu đăng nhập"
+                  autocomplete="new-password"
+                  [class.error]="
+                    passwordControl &&
+                    passwordControl.invalid &&
+                    passwordControl.touched
+                  "
+                />
+              </nz-input-group>
+              <ng-template #suffixIcon>
+                <i
+                  nz-icon
+                  [nzType]="showPassword ? 'eye-invisible' : 'eye'"
+                  (click)="showPassword = !showPassword"
+                  style="cursor: pointer;"
+                ></i>
+              </ng-template>
+              <div
+                *ngIf="
+                  passwordControl &&
+                  passwordControl.invalid &&
+                  passwordControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="passwordControl.hasError('required')"
+                  >Mật khẩu là bắt buộc</span
+                >
+                <span *ngIf="passwordControl.hasError('minlength')"
+                  >Mật khẩu phải có ít nhất 6 ký tự</span
+                >
+              </div>
+            </div>
+
+            <!-- Confirm Password field -->
+            <div class="form-group mb-3">
+              <label class="form-label required">
+                Xác nhận mật khẩu
+              </label>
+              <nz-input-group [nzSuffix]="suffixIconConfirm">
+                <input
+                  nz-input
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  formControlName="confirm_password"
+                  placeholder="Nhập lại mật khẩu để xác nhận"
+                  [class.error]="
+                    confirmPasswordControl &&
+                    confirmPasswordControl.invalid &&
+                    confirmPasswordControl.touched
+                  "
+                />
+              </nz-input-group>
+              <ng-template #suffixIconConfirm>
+                <i
+                  nz-icon
+                  [nzType]="showConfirmPassword ? 'eye-invisible' : 'eye'"
+                  (click)="showConfirmPassword = !showConfirmPassword"
+                  style="cursor: pointer;"
+                ></i>
+              </ng-template>
+              <div
+                *ngIf="
+                  confirmPasswordControl &&
+                  confirmPasswordControl.invalid &&
+                  confirmPasswordControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="confirmPasswordControl.hasError('required')"
+                  >Xác nhận mật khẩu là bắt buộc</span
+                >
+                <span *ngIf="confirmPasswordControl.hasError('confirmPassword')"
+                  >Mật khẩu xác nhận không khớp</span
+                >
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- Introducer Information Section -->
+          <div class="introducer-section" [ngClass]="{'introducer-display': !id}">
+            <div class="section-title">
+              <h3>Thông tin giới thiệu</h3>
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">
+                Mã người giới thiệu
+              </label>
+              <input
+                nz-input
+                formControlName="introducer_code"
+                placeholder="Mã người giới thiệu"
+                maxlength="50"
+                [readonly]="isEdit"
+                [class.error]="
+                  introducerCodeControl &&
+                  introducerCodeControl.invalid &&
+                  introducerCodeControl.touched
+                "
+              />
+              <div
+                *ngIf="
+                  introducerCodeControl &&
+                  introducerCodeControl.invalid &&
+                  introducerCodeControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="introducerCodeControl.hasError('maxlength')"
+                  >Mã người giới thiệu không được vượt quá 50 ký tự</span
+                >
+              </div>
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">
+                Tên người giới thiệu
+              </label>
+              <input
+                nz-input
+                formControlName="introducer_name"
+                placeholder="Tên người giới thiệu"
+                maxlength="255"
+                [readonly]="isEdit"
+                [class.error]="
+                  introducerNameControl &&
+                  introducerNameControl.invalid &&
+                  introducerNameControl.touched
+                "
+              />
+              <div
+                *ngIf="
+                  introducerNameControl &&
+                  introducerNameControl.invalid &&
+                  introducerNameControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="introducerNameControl.hasError('maxlength')"
+                  >Tên người giới thiệu không được vượt quá 255 ký tự</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

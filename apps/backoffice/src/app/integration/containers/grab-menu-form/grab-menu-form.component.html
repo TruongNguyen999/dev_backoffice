@@ -1,0 +1,180 @@
+<form [formGroup]="menuForm" class="container" (ngSubmit)="onSubmit()">
+  <nz-card>
+    <be-text-input
+      formControlName="name"
+      label="integration.name"
+    ></be-text-input>
+    <be-site-hierarchy-filter
+      formControlName="siteIds"
+      label="{{ 'site_group' | transloco }}"
+    ></be-site-hierarchy-filter>
+  </nz-card>
+  <nz-card>
+    <div>
+      <div>
+        <div class="section-container"></div>
+        <div class="section-container">
+          <div class="font-weight-bold">
+            {{ 'integration.section' | transloco }}
+          </div>
+          <div class="font-weight-bold">{{ 'category' | transloco }}</div>
+          <ng-container
+            *ngFor="
+              let sectionControl of sectionFormArray.controls;
+              let sectionIndex = index
+            "
+          >
+            <div class="mt-2 row mr-4">
+              <div style="min-height: 32px" class="col">
+                <a
+                  (click)="onEditSection(sectionControl.value, sectionIndex)"
+                  >{{ sectionControl.get('name').value }}</a
+                >
+              </div>
+
+              <div
+                (click)="onRemoveSection(sectionIndex)"
+                class="icon-container"
+              >
+                <i nz-icon nzType="minus" nzTheme="outline" class="icon"></i>
+              </div>
+            </div>
+
+            <div class="mt-2">
+              <ng-container
+                *ngFor="
+                  let categoryControl of getCategoryFormArray(sectionControl)
+                    .controls;
+                  let categoryIndex = index
+                "
+              >
+                <div class="mb-1 row">
+                  <be-text-input
+                    [formControl]="categoryControl.get('name')"
+                    class="col"
+                  ></be-text-input>
+                  <div
+                    (click)="onRemoveCategory(sectionControl, categoryIndex)"
+                    class="icon-container mr-2"
+                  >
+                    <i
+                      nz-icon
+                      nzType="minus"
+                      nzTheme="outline"
+                      class="icon"
+                    ></i>
+                  </div>
+                  <div
+                    (click)="
+                      onEditCategory(
+                        categoryControl.value,
+                        categoryIndex,
+                        sectionIndex
+                      )
+                    "
+                    class="icon-container mr-2"
+                  >
+                    <i nz-icon nzType="edit" nzTheme="outline" class="icon"></i>
+                  </div>
+                  <div
+                    [nzTooltipTitle]="
+                      'integration.mark_as_special_category' | transloco
+                    "
+                    nzTooltipPlacement="top"
+                    nz-tooltip
+                    (click)="
+                      categoryControl
+                        .get('isSpecial')
+                        .patchValue(!categoryControl.get('isSpecial').value)
+                    "
+                    class="mr-3"
+                    [class.disabled-star-icon-container]="
+                      !categoryControl.get('isSpecial').value
+                    "
+                    [class.active-star-icon-container]="
+                      categoryControl.get('isSpecial').value
+                    "
+                  >
+                    <i nz-icon nzType="star" nzTheme="outline" class="icon"></i>
+                    <!-- <i nz-icon nzType="edit" nzTheme="outline" class="icon"></i> -->
+                  </div>
+                </div>
+              </ng-container>
+              <div (click)="onAddCategory(sectionIndex)" class="icon-container">
+                <i nz-icon nzType="plus" nzTheme="outline" class="icon"></i>
+              </div>
+            </div>
+          </ng-container>
+          <div (click)="onAddSection()" class="icon-container">
+            <i nz-icon nzType="plus" nzTheme="outline" class="icon"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nz-card>
+
+  <div class="buttons">
+    <button
+      nz-button
+      nzType="default"
+      nzShape="round"
+      type="button"
+      (click)="onCancel()"
+    >
+      {{ 'cancel' | transloco }}
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      nzShape="round"
+      type="button"
+      class="submit-btn"
+      (click)="onPreview()"
+    >
+      {{ 'preview' | transloco }}
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      type="submit"
+      nzShape="round"
+      class="submit-btn"
+      [nzLoading]="isLoading"
+    >
+      {{ 'save' | transloco }}
+    </button>
+  </div>
+</form>
+
+<be-section-form-dialog
+  [isVisible]="isVisibleSectionDialog"
+  (onSave)="onSaveSection($event)"
+  (onCancel)="this.isVisibleSectionDialog = false"
+  (onAfterClose)="onAfterCloseSectionFormDialog()"
+  [defaultValue]="this.selectedSection.data"
+>
+</be-section-form-dialog>
+
+<be-add-category-form-dialog
+  [isVisible]="isVisibleAddCategoryDialog"
+  (onCancel)="this.isVisibleAddCategoryDialog = false"
+  (onSave)="addCategory($event)"
+>
+</be-add-category-form-dialog>
+
+<be-edit-category-form-dialog
+  [isVisible]="isVisibleEditCategoryDialog"
+  (onCancel)="this.isVisibleEditCategoryDialog = false"
+  (onSave)="editCategory($event)"
+  (onAfterClose)="onAfterCloseEditCategoryDialog()"
+  [defaultValue]="this.selectedCategory.data"
+  [allProductsInCurrentSection]="this.selectedCategory.allProducts"
+>
+</be-edit-category-form-dialog>
+
+<be-menu-preview
+  [isVisible]="isVisibleMenuPreview"
+  [treeNodes]="menuTreeNodes"
+  (onCancel)="this.isVisibleMenuPreview = false"
+>
+</be-menu-preview>

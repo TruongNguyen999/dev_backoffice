@@ -1,0 +1,9 @@
+<be-cashbook-form
+  saveButton="create"
+  [transactionNumber]="transNo"
+  [transactionType]="transType"
+  [isLoading]="isLoading"
+  [isSaving]="isCreating"
+  (save)="onSaveClick($event)"
+  (cancel)="onCancelClick()"
+></be-cashbook-form>

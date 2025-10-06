@@ -1,0 +1,22 @@
+<div class="be-filters">
+  <div class="filter-line">
+    <div>
+      <button nz-button nzType="primary" (click)="goBack()"><i nz-icon nzType="left"></i>{{ 'back' | transloco }}</button>
+    </div>
+    <div class="form-actions">
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </div>
+</div>
+
+<be-core-table
+  [allColumns]="itemColumns"
+  [reportId]="reportId"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [isLoading]="isLoading"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  [title]="tableTitle"
+></be-core-table>

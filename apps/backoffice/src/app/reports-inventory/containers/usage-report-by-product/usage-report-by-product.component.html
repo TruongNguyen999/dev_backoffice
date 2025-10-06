@@ -1,0 +1,45 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+          <be-category-filter mode="single" formControlName="categories" [extraParams]="sites.value ? { sites: sites.value } : {}"></be-category-filter>
+          <be-suggestion-filter
+            beProducts formControlName="products" label="products"
+            placeHolder="products_placeholder" [extraParams]="{ category_id: categories.value }">
+          </be-suggestion-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">{{ 'view' | transloco }}</button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isTreeData]="true"
+  [treeRows]="rows"
+  [rowTotal]="rowTotal"
+  [isLoading]="isLoading"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [isShowSizeChanger]="false"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table>
+
+<ng-template #renderCellParentRows tableCellDef let-data let-row="row" let-col="col">
+  <strong *ngIf="row['__is_parent__']">
+    {{ row[col['propName']] }}
+  </strong>
+  <span *ngIf="!row['__is_parent__']">
+    {{ row[col['propName']] }}
+  </span>
+</ng-template>

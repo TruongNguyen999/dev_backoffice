@@ -1,0 +1,120 @@
+<div class="report-container">
+  <div class="report-content">
+    <div class="report-header">
+      <h1 class="report-title">{{ 'reports_inventory.warehouse_transfer_report_by_date' | transloco }}</h1>
+    </div>
+
+    <div class="filter-section">
+      <form [formGroup]="filterForm" (ngSubmit)="onSubmit()" class="filter-form">
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-label">{{ 'reports_inventory.time_period' | transloco }}</div>
+            <div class="filter-control">
+              <nz-range-picker formControlName="dateRange" nzFormat="dd/MM/yyyy"></nz-range-picker>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-label">{{ 'reports_inventory.source_branch' | transloco }}</div>
+            <div class="filter-control">
+              <be-site-filter [control]="sourceSitesControl" [hasLabel]="false" [multiple]="true"></be-site-filter>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-label">{{ 'reports_inventory.source_warehouse' | transloco }}</div>
+            <div class="filter-control">
+              <be-warehouse-filter [control]="sourceWarehousesControl" [hasLabel]="false" [multiple]="true"></be-warehouse-filter>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-label">{{ 'reports_inventory.destination_branch' | transloco }}</div>
+            <div class="filter-control">
+              <be-site-filter [control]="destSitesControl" [hasLabel]="false" [multiple]="true"></be-site-filter>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-label">{{ 'reports_inventory.destination_warehouse' | transloco }}</div>
+            <div class="filter-control">
+              <be-warehouse-filter [control]="destWarehousesControl" [hasLabel]="false" [multiple]="true"></be-warehouse-filter>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <!-- <div class="filter-label">{{ 'reports_inventory.product_group' | transloco }}</div> -->
+            <div class="filter-control">
+              <be-product-category-suggestion [control]="categoriesControl" [label]="'reports_inventory.product_group' | transloco"></be-product-category-suggestion>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column product-and-actions">
+          <div class="filter-row">
+            <!-- <div class="filter-label">{{ 'reports_inventory.product' | transloco }}</div> -->
+            <div class="filter-control">
+              <be-product-select
+                formControlName="products"
+                [label]="'product' | transloco"
+                [multiple]="true"
+              ></be-product-select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column action-buttons">
+          <div class="filter-row">
+            <div class="filter-label">&nbsp;</div>
+            <div class="filter-actions">
+              <button nz-button nzType="primary" type="submit">{{ 'reports_inventory.view_report' | transloco }}</button>
+              <button nz-button (click)="onExcelExport()" [disabled]="!tableData.length" [nzLoading]="isExporting">{{ 'reports_inventory.export_report' | transloco }}</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Data Table -->
+<be-core-table
+  [allColumns]="columns"
+  [rows]="tableData"
+  [isLoading]="isLoading"
+  [page]="currentPage"
+  [pageSize]="pageSize"
+  [numberOfRows]="totalItems"
+  [isShowSizeChanger]="true"
+  [pageSizeOptions]="[10, 20, 50, 100]"
+  [reportId]="reportId"
+  (pageSizeChange)="onPageSizeChange($event)"
+  (fetchData)="onPageChange($event.page)"
+  (sortChange)="onSortChange($event)"
+>
+  <!-- Custom template for quantity column -->
+  <ng-template #quantityTemplate let-row let-col="col">
+    <span class="quantity-cell" 
+      [ngClass]="{
+        'summary-value': row.isSummaryRow
+      }">
+      {{ row[col.key] | number:'1.0-0' }}
+    </span>
+  </ng-template>
+  
+  <ng-template #dateTemplate let-row let-col="col">
+    <span [ngClass]="{'summary-value': row.isSummaryRow}">
+      {{ row[col.key] }}
+    </span>
+  </ng-template>
+</be-core-table>

@@ -1,0 +1,58 @@
+<div [formGroup]="form">
+  <nz-card class="mb-3">
+    <div class="voucher-info mb-3">
+      <be-text-input
+        label="code"
+        formControlName="takings_id"
+      ></be-text-input>
+      <!-- <be-text-input label="name" formControlName="name"></be-text-input>
+      <be-date-time formControlName="dateTime" [disabledDate]="isFuture"></be-date-time>
+      <be-payment-methods formControlName="paymentMethod" mode="default" placeHolder="cashbook.enter_trans_method"></be-payment-methods> -->
+      <be-text-input label="trans_type" formControlName="type"></be-text-input>
+      <be-currency-input
+        label="amount"
+        formControlName="amount"
+      ></be-currency-input>
+      <be-hierarchy-filter label="location" formControlName="site_id"></be-hierarchy-filter>
+      <div class="d-flex flex-column">
+        <span>{{ 'status' | transloco }}</span>
+        <nz-select
+          [nzPlaceHolder]="'status' | transloco"
+          formControlName="status"
+        >
+          <nz-option nzValue="confirmed" nzLabel="Confirmed"></nz-option>
+        </nz-select>
+      </div>
+      <div class="d-flex flex-column">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="input-title">{{ 'is_new' | transloco }}</div>
+            <nz-switch class="switch" formControlName="is_new"></nz-switch>
+          </div>
+          <div class="col-md-6">
+            <div class="input-title">{{ 'active' | transloco }}</div>
+            <nz-switch class="switch" formControlName="active"></nz-switch>
+          </div>
+        </div>
+      </div>
+    </div>
+    <be-text-area formControlName="notes" label="notes"></be-text-area>
+  </nz-card>
+
+  <section class="buttons mt-3">
+    <button class="cancel" nz-button nzBlock (click)="cancel.emit()">
+      <span>{{ 'cancel' | transloco }}</span>
+    </button>
+
+    <button
+      [nzLoading]="isSaving"
+      [disabled]="this.disabled"
+      nzType="primary"
+      class="save"
+      nz-button
+      (click)="onSaveClick()"
+    >
+      <span>{{ saveButton | transloco }}</span>
+    </button>
+  </section>
+</div>

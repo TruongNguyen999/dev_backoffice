@@ -1,0 +1,27 @@
+<ng-container [formGroup]="formGroup">
+  <div class="form-row">
+    <div class="title-center">{{ 'location' | transloco }}</div>
+    <be-hierarchy-filter formControlName="site_id" [label]="null" [multiple]="false"></be-hierarchy-filter>
+    <div></div>
+  </div>
+  <div class="form-row">
+    <div class="title-center">{{ 'start_time' | transloco }}</div>
+    <be-date-time formControlName="start_date" [label]="null"></be-date-time>
+    <div></div>
+  </div>
+  <div class="form-row">
+    <div class="title-center">{{ 'hash_tags' | transloco }}</div>
+    <be-suggestion-filter beTagsList [groups]="tagsGroup" formControlName="tags" [label]="null" mode="multiple"></be-suggestion-filter>
+    <div></div>
+  </div>
+  <div class="form-row">
+    <div class="title-center">{{ 'created_by' | transloco }}</div>
+    <input nz-input disabled [value]="booking?.id ? booking?.created_by_employee_name : created_by">
+    <div></div>
+  </div>
+  <div class="form-row">
+    <div class="title-center">{{ 'notes' | transloco }}</div>
+    <textarea rows="4" nz-input formControlName="notes"></textarea>
+    <div></div>
+  </div>
+</ng-container>

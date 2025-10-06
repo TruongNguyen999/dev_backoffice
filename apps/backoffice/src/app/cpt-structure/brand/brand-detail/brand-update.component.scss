@@ -1,0 +1,58 @@
+.brand-form {
+  .row {
+    display: flex;
+    gap: 24px;
+
+    .col {
+      flex: 1;
+
+      h4 {
+        margin-top: 0;
+      }
+
+      div {
+        margin-bottom: 12px;
+
+        label {
+          font-weight: 600;
+          display: block;
+          margin-bottom: 4px;
+        }
+      }
+
+      .logo-preview {
+        width: 100px;
+        border: 1px solid #ddd;
+        padding: 4px;
+        background: #f9f9f9;
+      }
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+    gap: 8px;
+  }
+
+  .policy-section {
+    margin-top: 32px;
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .action-icon {
+      cursor: pointer;
+      color: #1890ff;
+
+      &:hover {
+        color: #40a9ff;
+      }
+    }
+  }
+}

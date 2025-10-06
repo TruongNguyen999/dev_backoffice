@@ -1,0 +1,60 @@
+<div [formGroup]="formGroup">
+  <be-core-table
+    [allColumns]="allColumns"
+    [reportId]="reportId"
+    [rows]="rows"
+    [rowTotal]="rowTotal"
+    [useFrontPagination]="false"
+    [numberOfRows]="numberOfRows"
+    [pageSize]="pageSize"
+    [page]="page"
+    (fetchData)="gotoPage($event.page)"
+    [isLoading]="isLoading"
+  >
+    <ng-template #titleTemplate>
+      <div class="table-title">
+      <button type="button" nz-button nz-dropdown [nzDropdownMenu]="menu" nzPlacement="bottomRight" nzTrigger="click">
+        {{ pickerMode | transloco }}
+      </button>
+      <be-date-range
+        *ngIf="pickerMode === DATE_PICKER_MODE.DAY"
+        formControlName="dateRange"
+        [freeSelect]="true"
+        [label]="null"
+        (changeValue)="onWeekChange()"
+      >
+      </be-date-range>
+      <be-week-picker
+        *ngIf="pickerMode === DATE_PICKER_MODE.WEEK"
+        formControlName="dateRange"
+        [hasLabel]="false"
+        [freeSelect]="true"
+        (changeValue)="onWeekChange()"
+      ></be-week-picker>
+      </div>
+    </ng-template>
+  </be-core-table>
+</div>
+
+<ng-template #renderBookingNo tableCellDef let-data let-row="row" let-col="col">
+  <a [routerLink]="['/schedule/detail', row.booking_id]">{{ '#' + row.booking_no }}</a>
+</ng-template>
+
+<ng-template #renderStatus tableCellDef let-data let-row="row" let-col="col">
+  {{ ('booking.' + row.status) | transloco }}
+</ng-template>
+
+<ng-template #renderSource tableCellDef let-data let-row="row" let-col="col">
+  {{ ('booking.source.' + row.source) | transloco }}
+</ng-template>
+
+<ng-template #renderCustomerName tableCellDef let-data let-row="row" let-col="col">
+  <a [routerLink]="['/customers/d/', row.customer_id]" target="_blank">{{ row.customer_name }}</a>
+</ng-template>
+
+<nz-dropdown-menu #menu="nzDropdownMenu">
+  <ul nz-menu>
+    <li nz-menu-item (click)="$event.preventDefault(); changeMode(DATE_PICKER_MODE.WEEK);">{{ DATE_PICKER_MODE.WEEK | transloco }}</li>
+    <li nz-menu-item (click)="$event.preventDefault(); changeMode(DATE_PICKER_MODE.DAY);">{{ DATE_PICKER_MODE.DAY | transloco }}</li>
+  </ul>
+</nz-dropdown-menu>

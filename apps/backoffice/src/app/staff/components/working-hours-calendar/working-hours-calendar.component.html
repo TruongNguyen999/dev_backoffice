@@ -1,0 +1,73 @@
+<nz-card>
+  <div class="adjust-week-container">
+    <div class="previous-week" (click)="goToPreviousWeek()">
+      <i nz-icon nzType="left" nzTheme="outline"></i>
+      {{'previous_week' | transloco}}
+    </div>
+    <div class="next-week" (click)="goToNextWeek()">
+      {{'next_week' | transloco}}
+      <i nz-icon nzType="right" nzTheme="outline"></i>
+    </div>
+  </div>
+
+  <be-grid [dataSet]="dataSet" [isLoading]="isLoading" [totalRows]="numberOfEmployees"
+    (onPageIndexChange)="onPageIndexChange.emit($event)">
+
+    <be-col header="Name" key="employee_name" fixedPosition="left" align="center">
+      <ng-template beGridHeaderTemplate let-column>
+        <div class="staff-title">
+          {{'staff.title' | transloco}}
+        </div>
+      </ng-template>
+
+      <ng-template beGridCellTemplate let-item>
+        <div class="staff-name">
+          {{item.employee_name}}
+        </div>
+        <div *ngIf="item.duration" class="total-working-hours">
+          ({{item.duration | minuteToHour}} {{'hours' | transloco}})
+        </div>
+      </ng-template>
+    </be-col>
+
+    <ng-container *ngFor="let col of columns; trackBy: trackColumnByKey">
+      <be-col [header]="col.header" [key]="col.key" align="center">
+        <ng-template beGridHeaderTemplate let-column>
+          <div class="date">
+            {{column.header | formatDate: 'd, MMMM': lang}}
+          </div>
+          <div class="weekday">
+            {{column.header | formatDate: 'EEE': lang}}
+          </div>
+        </ng-template>
+
+        <ng-template beGridCellTemplate let-item>
+          <div *ngIf="item[col.key]" (click)="onGenerateTimeShift(
+              {
+                employeeId: item.id,
+                date: col.date,
+                employeeName: item.employee_name,
+                siteId: selectedSiteId,
+                shifts: item[col.key].shifts
+              })">
+            <div *ngFor="let shift of item[col.key].shifts" class="time-shift">
+              {{shift.start_at | minuteToTime}} - {{shift.end_at | minuteToTime}}
+            </div>
+          </div>
+
+          <ng-container *ngIf="!item[col.key]">
+            <div *ngIf="isFutureDate(col.date)" class="add-icon-container"
+              (click)="onGenerateTimeShift({employeeId: item.id, date: col.date, employeeName: item.employee_name, siteId: selectedSiteId})">
+              <i nz-icon nzType="plus" nzTheme="outline" class="add-icon"></i>
+            </div>
+          </ng-container>
+        </ng-template>
+      </be-col>
+    </ng-container>
+
+  </be-grid>
+
+  <be-generate-time-shift-form [selectedCell]="selectedCell" [isVisible]="isVisibleTimeShiftForm"
+    (onCancel)="onCancelGenerateTimeShift()"
+    (onSubmitCompleted)="onGenerateTimeShiftCompleted()"></be-generate-time-shift-form>
+</nz-card>

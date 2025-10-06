@@ -1,0 +1,18 @@
+<nz-spin [nzSpinning]="context.loading$ | async">
+  <nz-card
+      [nzTitle]="'best_performance' | transloco"
+      [nzBordered]="true">
+
+    <div *ngIf="!context.noData; else empty">
+      <div>
+        <be-highcharts
+            [options]="chartOptions"
+        ></be-highcharts>
+      </div>
+    </div>
+  </nz-card>
+</nz-spin>
+
+<ng-template #empty>
+  <nz-empty></nz-empty>
+</ng-template>

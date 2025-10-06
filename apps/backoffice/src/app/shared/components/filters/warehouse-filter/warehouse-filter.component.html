@@ -1,0 +1,12 @@
+<div class="d-flex flex-column">
+  <span *ngIf="hasLabel">{{ 'warehouse' | transloco }}</span>
+  <nz-select nzAllowClear [nzMode]="multiple ? 'multiple' : null" [nzMaxTagCount]="3"
+    [nzPlaceHolder]="'all_warehouses' | transloco" [formControl]="control">
+    <nz-option *ngFor="let option of warehouseOptions$ | async" [nzLabel]="option.label" [nzValue]="option.key"
+      [nzCustomContent]="true">
+      <span style="white-space: normal; word-break: break-word; line-height: 1.4;">
+        {{ option.label }}
+      </span>
+    </nz-option>
+  </nz-select>
+</div>

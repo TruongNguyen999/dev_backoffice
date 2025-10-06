@@ -1,0 +1,12 @@
+<ng-container *ngIf="extendedFields?.use_extra_customer_fields" [formGroup]="formGroup">
+  <div class="form-title">{{ 'customer_form.extended_customer_fields' | transloco }}</div>
+  <div class="customer-form-row">
+    <div *ngFor="let field of extendedFields?.fields; index as i;">
+      <label>{{ field.label || ('customer_form.extended_field' | transloco) + ' ' + i }}</label>
+      <input
+        type="text" nz-input [formControlName]="field.name"
+        [placeholder]="field.label || ('customer_form.extended_field' | transloco) + ' ' + i"
+      >
+    </div>
+  </div>
+</ng-container>

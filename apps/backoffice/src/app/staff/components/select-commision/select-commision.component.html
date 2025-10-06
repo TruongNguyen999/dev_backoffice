@@ -1,0 +1,14 @@
+<form [formGroup]="createStaffForm">
+  <div class="title">{{'staff.commission-package' | transloco}}</div>
+  <div class="form-row">
+    <div class="input-title">{{'staff.commission' | transloco}}</div>
+    <div class="selector">
+      <be-form-repeater [formArray]="commissionList" [defaultValue]="defaultCommission">
+        <ng-template beRepeaterContentTemplate let-control>
+          <be-suggestion-filter beCommissions [formControl]="control.get('commissionId')" mode="single">
+          </be-suggestion-filter>
+        </ng-template>
+      </be-form-repeater>
+    </div>
+  </div>
+</form>

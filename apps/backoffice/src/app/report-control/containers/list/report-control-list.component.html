@@ -1,0 +1,172 @@
+<div class="report-filter">
+  <div class="reports-control-header">
+    <h2>Báo cáo điều khiển kho</h2>
+  </div>
+  <form [formGroup]="filterForm" (ngSubmit)="loadReport()">
+    <div class="filter-grid">
+      <nz-range-picker
+        formControlName="dateRange"
+        [nzFormat]="'dd/MM/yyyy'"
+      ></nz-range-picker>
+
+      <nz-select
+        formControlName="branchOut"
+        nzMode="multiple"
+        nzPlaceHolder="Chi nhánh Xuất"
+      >
+        <nz-option
+          *ngFor="let b of branches"
+          [nzValue]="b.id"
+          [nzLabel]="b.name"
+        ></nz-option>
+      </nz-select>
+
+      <nz-select
+        formControlName="warehouseOut"
+        nzMode="multiple"
+        nzPlaceHolder="Kho Xuất"
+      >
+        <nz-option
+          *ngFor="let w of warehouses"
+          [nzValue]="w.id"
+          [nzLabel]="w.name"
+        ></nz-option>
+      </nz-select>
+
+      <nz-select
+        formControlName="branchIn"
+        nzMode="multiple"
+        nzPlaceHolder="Chi nhánh Nhận"
+      >
+        <nz-option
+          *ngFor="let b of branches"
+          [nzValue]="b.id"
+          [nzLabel]="b.name"
+        ></nz-option>
+      </nz-select>
+
+      <nz-select
+        formControlName="warehouseIn"
+        nzMode="multiple"
+        nzPlaceHolder="Kho Nhận"
+      >
+        <nz-option
+          *ngFor="let w of warehouses"
+          [nzValue]="w.id"
+          [nzLabel]="w.name"
+        ></nz-option>
+      </nz-select>
+
+      <nz-select
+        formControlName="productGroup"
+        nzMode="multiple"
+        nzPlaceHolder="Nhóm Sản Phẩm"
+      >
+        <nz-option
+          *ngFor="let g of productGroups"
+          [nzValue]="g.id"
+          [nzLabel]="g.name"
+        ></nz-option>
+      </nz-select>
+
+      <nz-select
+        formControlName="product"
+        nzMode="multiple"
+        nzPlaceHolder="Sản Phẩm"
+      >
+        <nz-option
+          *ngFor="let p of products"
+          [nzValue]="p.id"
+          [nzLabel]="p.name"
+        ></nz-option>
+      </nz-select>
+
+      <button nz-button nzType="primary" (click)="showModal()">
+        Xem báo cáo
+      </button>
+
+      <button nz-button (click)="exportReport()">Xuất báo cáo</button>
+    </div>
+  </form>
+</div>
+
+<nz-table
+  [nzData]="reportData"
+  [nzBordered]="true"
+  [nzScroll]="{ x: '1000px' }"
+>
+  <thead>
+    <tr>
+      <th>Chi nhánh Xuất</th>
+      <th>Kho Xuất</th>
+      <th>Chi nhánh Nhận</th>
+      <th>Kho Nhận</th>
+      <th>Mã Hàng</th>
+      <th>Tên Hàng</th>
+      <th>Nhóm Hàng</th>
+      <th>Đơn vị tính</th>
+      <th>Số lượng Xuất</th>
+      <th>Số lượng Nhập</th>
+      <th>Chênh lệch</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of reportData">
+      <td>{{ item.branchOutName }}</td>
+      <td>{{ item.warehouseOutName }}</td>
+      <td>{{ item.branchInName }}</td>
+      <td>{{ item.warehouseInName }}</td>
+      <td>{{ item.productCode }}</td>
+      <td>{{ item.productName }}</td>
+      <td>{{ item.productGroupName }}</td>
+      <td>{{ item.unit }}</td>
+      <td>{{ item.quantityOut }}</td>
+      <td>{{ item.quantityIn }}</td>
+      <td>{{ item.quantityIn - item.quantityOut }}</td>
+    </tr>
+  </tbody>
+</nz-table>
+<nz-modal
+  [(nzVisible)]="isModalVisible"
+  nzTitle="Kết quả báo cáo điều chuyển kho"
+  [nzFooter]="null"
+  (nzOnCancel)="handleCancel()"
+  [nzWidth]="1200"
+>
+  <nz-table
+    [nzData]="reportData"
+    [nzBordered]="true"
+    [nzScroll]="{ x: '1000px' }"
+  >
+    <thead>
+      <tr>
+        <th>Chi nhánh Xuất</th>
+        <th>Kho Xuất</th>
+        <th>Chi nhánh Nhận</th>
+        <th>Kho Nhận</th>
+        <th>Mã hàng</th>
+        <th>Tên hàng</th>
+        <th>Nhóm hàng</th>
+        <th>ĐVT</th>
+        <th>Số lượng Xuất</th>
+        <th>Số lượng Nhập</th>
+        <th>Chênh lệch</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of reportData">
+        <td>{{ item.branchOutName }}</td>
+        <td>{{ item.warehouseOutName }}</td>
+        <td>{{ item.branchInName }}</td>
+        <td>{{ item.warehouseInName }}</td>
+        <td>{{ item.productCode }}</td>
+        <td>{{ item.productName }}</td>
+        <td>{{ item.productGroupName }}</td>
+        <td>{{ item.unit }}</td>
+        <td>{{ item.quantityOut }}</td>
+        <td>{{ item.quantityIn }}</td>
+        <td>{{ item.quantityIn - item.quantityOut }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-modal>

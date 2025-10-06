@@ -1,0 +1,89 @@
+<form [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+  <nz-card class="mb-3 be-card">
+    <div class="be-filters">
+      <div class="filter-line">
+        <div class="filter-container">
+          <nz-input-group [nzSuffix]="suffixIconSearch">
+            <input
+              type="text"
+              nz-input
+              formControlName="search_text"
+              [placeholder]="['booking_no' | transloco].join(' / ')"
+            />
+          </nz-input-group>
+          <ng-template #suffixIconSearch>
+            <i nz-icon nzType="search"></i>
+          </ng-template>
+        </div>
+      </div>
+      <div class="filter-line">
+        <div class="filter-container">
+          <div class="filters">
+            <be-hierarchy-filter [multiple]="false" formControlName="sites"></be-hierarchy-filter>
+            <be-suggestion-filter beEmployees formControlName="employees" label="created_by" placeHolder="employees_placeholder" [extraParams]="sites.value ? { sites: [sites.value] } : {}"></be-suggestion-filter>
+            <be-suggestion-filter beEmployees formControlName="assigned_staff" label="assigned_staff" placeHolder="employees_placeholder" [extraParams]="sites.value ? { sites: [sites.value] } : {}"></be-suggestion-filter>
+            <be-suggestion-filter beEmployees formControlName="technicians" label="technician" placeHolder="employees_placeholder" [extraParams]="sites.value ? { sites: [sites.value] } : {}"></be-suggestion-filter>
+            <be-select-filter beBookingStatus formControlName="status" label="status" placeHolder="all_status"></be-select-filter>
+            <be-suggestion-filter beTags formControlName="tags" label="hash_tags" placeHolder="hash_tags_placeholder" ></be-suggestion-filter>
+            <be-suggestion-filter beCustomers formControlName="customers" label="customer" placeHolder="customer_placeholder" ></be-suggestion-filter>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button [nzLoading]="isLoading" nz-button nzType="primary" nzBlock type="submit">
+          {{ 'view' | transloco }}
+        </button>
+        <button type="button" nz-button nz-dropdown [nzDropdownMenu]="menu" nzPlacement="bottomRight" nzTrigger="click">
+          <i nz-icon nzType="sliders" nzTheme="outline"></i> {{ 'mode' | transloco }}
+        </button>
+        <button
+          nz-button
+          [nzLoading]="isSiteLoading"
+          (click)="$event.preventDefault(); onClickNewBooking();"
+        >
+          <i nz-icon nzType="plus" nzTheme="outline"></i> {{ 'schedule.add_new_appointment' | transloco }}
+        </button>
+      </div>
+    </div>
+  </nz-card>
+
+  <be-schedule-dashboard-list
+    *ngIf="mode === MODES.LIST"
+    [formGroup]="filterForm"
+    [rows]="rows"
+    [rowTotal]="rowTotal"
+    [numberOfRows]="numberOfRows"
+    [pageSize]="pageSize"
+    [page]="page"
+    [isLoading]="isLoading"
+    [pickerMode]="pickerMode"
+    (changePage)="gotoPage($event)"
+    (changeWeek)="onWeekChange()"
+  ></be-schedule-dashboard-list>
+
+  <be-schedule-dashboard-calendar
+    *ngIf="mode === MODES.CALENDAR"
+    [isLoading]="isLoading"
+    [selectedDate]="selectedDate"
+    [eventSettings]="eventSettings"
+    [employeeResources]="employeeResources"
+    [filterForm]="filterForm"
+    [availableToBook]="!!sites.value && !!isSiteAvailableToBook"
+    (navigating)="onNavigatingSchedule($event)"
+    (created)="onCreatedSchedule()"
+    (reloadData)="onSubmit()"
+  ></be-schedule-dashboard-calendar>
+</form>
+
+<br />
+<p>
+  <span>{{ 'schedule.go_to_booking_report' | transloco }}</span>
+  <a routerLink="/reports/appointment/reports"> {{ 'schedule.go_to_booking_report.here' | transloco }}.</a>
+</p>
+
+<nz-dropdown-menu #menu="nzDropdownMenu">
+  <ul nz-menu>
+    <li nz-menu-item (click)="$event.preventDefault(); changeMode(MODES.LIST);">{{ MODES.LIST | transloco }}</li>
+    <li nz-menu-item (click)="$event.preventDefault(); changeMode(MODES.CALENDAR);">{{ MODES.CALENDAR | transloco }}</li>
+  </ul>
+</nz-dropdown-menu>

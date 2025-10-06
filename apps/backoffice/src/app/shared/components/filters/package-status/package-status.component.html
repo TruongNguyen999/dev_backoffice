@@ -1,0 +1,12 @@
+<div class="d-flex flex-column">
+  <span>{{ 'status' | transloco }}</span>
+  <nz-select
+    nzAllowClear
+    [nzPlaceHolder]="'all_status' | transloco"
+    [formControl]="control">
+    <nz-option
+      *ngFor="let option of options"
+      [nzLabel]="option.label | transloco" [nzValue]="option.key">
+    </nz-option>
+  </nz-select>
+</div>

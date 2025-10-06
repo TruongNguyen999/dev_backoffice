@@ -1,0 +1,159 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+          <be-category-filter
+            mode="multiple"
+            formControlName="categories"
+          ></be-category-filter>
+          <be-suggestion-filter
+            beProducts
+            formControlName="services"
+            label="products_and_services"
+            placeHolder="all_products_and_services"
+            [extraParams]="
+              categories && categories.value
+                ? { category_id: categories.value }
+                : {}
+            "
+          ></be-suggestion-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+          <be-suggestion-filter
+            beCustomers
+            formControlName="customers"
+            label="customer"
+            placeHolder="customer_placeholder"
+          ></be-suggestion-filter>
+          <be-suggestion-filter
+            mode="multiple"
+            beEmployees
+            formControlName="assignedStaffs"
+            label="assigned_staff_1"
+            placeHolder="all_staff"
+            [extraParams]="sites && sites.value ? { sites: sites.value } : {}"
+          ></be-suggestion-filter>
+          <be-suggestion-filter
+            beEmployees
+            formControlName="technicians"
+            label="technician_1"
+            placeHolder="all_staff"
+            [extraParams]="sites && sites.value ? { sites: sites.value } : {}"
+          ></be-suggestion-filter>
+
+          <be-select-filter
+            beProductTypes
+            formControlName="types"
+            label="type"
+            placeHolder="all_types"
+          ></be-select-filter>
+          <be-select-filter
+            beOrderStatus
+            formControlName="status"
+            label="status"
+            placeHolder="all_status"
+          ></be-select-filter>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export
+        (excelExport)="onPressExport()"
+        [isLoading]="isExporting"
+      ></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]="this.reportResult ? this.reportResult.rows : []"
+    [isLoading]="isLoading"
+    [totalRows]="this.reportResult ? this.reportResult.meta.no_of_rows : 0"
+    #beGrid
+    [pageIndex]="state.page"
+    [reportId]="reportId"
+    [showIndex]="true"
+    (onPageIndexChange)="onPageChange($event)"
+  >
+    <be-col
+      header="date_time"
+      key="sale_date"
+      [type]="REPORT_COLUMN_TYPES.DATETIME"
+    >
+    </be-col>
+    <be-col header="order_no" key="sale_no">
+      <ng-template beGridCellTemplate let-item>
+        <a
+          *ngIf="item['order_id']"
+          [routerLink]="[SaleDetailUrl, item['order_id']]"
+        >
+          {{ item['sale_no'] }}
+        </a>
+      </ng-template>
+    </be-col>
+    <be-col header="category" key="category_names"> </be-col>
+
+    <be-col header="service_name" key="service_name"> </be-col>
+    <be-col header="type" key="type">
+      <ng-template beGridCellTemplate let-item>
+        <div>{{ 'product_type.' + item['type'] | transloco }}</div>
+      </ng-template>
+    </be-col>
+    <be-col header="service_code" key="service_code"> </be-col>
+    <be-col header="customer_name" key="customer_name"> </be-col>
+    <be-col header="customer_phone" key="customer_phone"> </be-col>
+
+    <be-col header="status" key="status">
+      <ng-template beGridCellTemplate let-item>
+        <div>{{ item['status'] | transloco }}</div>
+      </ng-template>
+    </be-col>
+
+    <be-col header="notes" key="notes"> </be-col>
+    <be-col header="cashier" key="cashier"> </be-col>
+    <be-col header="assigned_staff_1" key="assigned_staff"> </be-col>
+    <be-col header="technician_1" key="technicians"> </be-col>
+    <be-col header="quantity" key="quantity"> </be-col>
+    <be-col header="price" key="price" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col header="net" key="net" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col
+      header="discount"
+      key="discount"
+      [type]="REPORT_COLUMN_TYPES.CURRENCY"
+    >
+    </be-col>
+    <be-col
+      header="reward_discount"
+      key="discount_reward"
+      [type]="REPORT_COLUMN_TYPES.CURRENCY"
+    >
+    </be-col>
+    <be-col
+      header="coupon"
+      key="discount_coupon"
+      [type]="REPORT_COLUMN_TYPES.CURRENCY"
+    >
+    </be-col>
+    <be-col header="tax" key="tax" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col
+      header="surcharge"
+      key="surcharge"
+      [type]="REPORT_COLUMN_TYPES.CURRENCY"
+    >
+    </be-col>
+    <be-col
+      header="revenue"
+      key="revenue"
+      [type]="REPORT_COLUMN_TYPES.CURRENCY"
+    >
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

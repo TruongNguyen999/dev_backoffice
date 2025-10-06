@@ -1,0 +1,64 @@
+.top-buttons {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 15px;
+}
+
+.footer-buttons {
+  display: flex;
+  flex-direction: row-reverse;
+  margin-top: 15px;
+}
+
+button {
+  width: auto;
+  border: 0;
+  color: white;
+}
+
+.action-container {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  grid-column-gap: 10px;
+
+  .icon {
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .primary {
+    color: #FC287A;
+  }
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.status-active {
+  background-color: #28a745; // green
+}
+
+.status-inactive {
+  background-color: #6c757d; // gray
+}
+
+.status-draft {
+  background-color: #007bff; // blue
+}
+
+.status-expired {
+  background-color: #dc3545; // red
+}
+
+.status-default {
+  background-color: #adb5bd; // light gray fallback
+}
+
+

@@ -1,0 +1,323 @@
+<nz-modal
+  [nzVisible]="isVisible"
+  [nzTitle]="'integration.edit_category' | transloco"
+  [nzOkText]="'update' | transloco"
+  (nzOnOk)="onSubmit()"
+  (nzOnCancel)="onCancel.emit()"
+  [nzOkLoading]="isLoading"
+  [nzCancelLoading]="isLoading"
+  [nzWidth]="1300"
+  (nzAfterClose)="onAfterClose.emit()"
+>
+  <div [formGroup]="categoryForm">
+    <div class="buttons">
+      <button
+        nz-button
+        nzType="primary"
+        nzBlock
+        type="button"
+        (click)="onAddProduct()"
+      >
+        <i nz-icon nzType="plus" nzTheme="outline"></i>
+        {{ 'product' | transloco }}
+      </button>
+    </div>
+
+    <nz-table
+      [nzData]="productsFormArray.value"
+      [nzShowPagination]="false"
+      nzSize="small"
+    >
+      <thead>
+        <tr>
+          <th>{{ 'index_header' | transloco }}</th>
+          <th>{{ 'name' | transloco }}</th>
+          <th>{{ 'image' | transloco }}</th>
+          <th>{{ 'original_price' | transloco }}</th>
+          <th>{{ 'price' | transloco }}</th>
+          <th>{{ 'available' | transloco }}</th>
+          <th>{{ 'suggestion_products' | transloco }}</th>
+          <th>{{ 'action' | transloco }}</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <ng-container
+          *ngFor="
+            let productControl of productsFormArray.controls;
+            let i = index
+          "
+        >
+          <tr class="editable-row">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <div
+                class="editable-cell"
+                *ngIf="
+                  !getIsEditing(productControl.get('id').value, 'name');
+                  else productNameEditTpl
+                "
+              >
+                <div
+                  class="editable-cell-value-wrap"
+                  (click)="
+                    startEdit(productControl.get('id').value, 'name', $event)
+                  "
+                >
+                  {{ productControl.get('name').value }}
+                </div>
+              </div>
+              <ng-template #productNameEditTpl>
+                <input
+                  type="text"
+                  nz-input
+                  [formControl]="productControl.get('name')"
+                />
+              </ng-template>
+            </td>
+            <td>
+              <nz-spin
+                [nzSpinning]="
+                  isUploadingImageById[productControl.get('id').value]
+                "
+              >
+                <input
+                  #fileInput
+                  hidden
+                  type="file"
+                  (change)="
+                    onChangeImage(productControl, $event);
+                    fileInput.value = null
+                  "
+                  accept="image/png,image/jpeg,image/jpg,image/webp"
+                />
+
+                <img
+                  [lazyLoad]="productControl.get('image').value"
+                  [defaultImage]="'/assets/img/no-product-image.png'"
+                  alt=""
+                  height="80"
+                  width="80"
+                  (click)="onClickProductImage(fileInput)"
+                />
+              </nz-spin>
+            </td>
+            <td>
+              <div
+                class="editable-cell"
+                *ngIf="
+                  !getIsEditing(
+                    productControl.get('id').value,
+                    'originalPrice'
+                  );
+                  else productOriginalPriceTpl
+                "
+              >
+                <div
+                  class="editable-cell-value-wrap"
+                  (click)="
+                    startEdit(
+                      productControl.get('id').value,
+                      'originalPrice',
+                      $event
+                    )
+                  "
+                >
+                  {{ productControl.get('originalPrice').value | i18nCurrency }}
+                </div>
+              </div>
+              <ng-template #productOriginalPriceTpl>
+                <be-currency-input
+                  [formControl]="productControl.get('originalPrice')"
+                ></be-currency-input>
+              </ng-template>
+            </td>
+            <td>
+              <div
+                class="editable-cell"
+                *ngIf="
+                  !getIsEditing(productControl.get('id').value, 'price');
+                  else productPriceEditTpl
+                "
+              >
+                <div
+                  class="editable-cell-value-wrap"
+                  (click)="
+                    startEdit(productControl.get('id').value, 'price', $event)
+                  "
+                >
+                  {{ productControl.get('price').value | i18nCurrency }}
+                </div>
+              </div>
+              <ng-template #productPriceEditTpl>
+                <be-currency-input
+                  [formControl]="productControl.get('price')"
+                ></be-currency-input>
+              </ng-template>
+            </td>
+            <td>
+              <div class="center-items">
+                <label
+                  nz-checkbox
+                  [formControl]="productControl.get('available')"
+                ></label>
+              </div>
+            </td>
+            <td>
+              <be-select-filter
+                [beSuggestedProducts]="allProducts"
+                [formControl]="productControl.get('suggestedProductIds')"
+              ></be-select-filter>
+            </td>
+            <td>
+              <a (click)="onEditProduct(productControl.value, i)">{{
+                'edit' | transloco
+              }}</a>
+              <a (click)="onDeleteProduct(i)" class="ml-3">{{
+                'delete' | transloco
+              }}</a>
+            </td>
+          </tr>
+
+          <ng-container
+            *ngFor="
+              let optionGroupControl of getOptionGroupFormArray(productControl)
+                .controls
+            "
+          >
+            <tr class="editable-row">
+              <td></td>
+              <td class="editable-row">
+                <div class="option-group-name-container">
+                  <div
+                    class="editable-cell"
+                    *ngIf="
+                      !getIsEditing(optionGroupControl.get('id').value, 'name');
+                      else optionGroupNameEditTpl
+                    "
+                  >
+                    <div
+                      class="editable-cell-value-wrap"
+                      (click)="
+                        startEdit(
+                          optionGroupControl.get('id').value,
+                          'name',
+                          $event
+                        )
+                      "
+                    >
+                      {{ optionGroupControl.get('name').value }}
+                    </div>
+                  </div>
+                  <ng-template #optionGroupNameEditTpl>
+                    <input
+                      type="text"
+                      nz-input
+                      [formControl]="optionGroupControl.get('name')"
+                    />
+                  </ng-template>
+                </div>
+              </td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+
+            <ng-container
+              *ngFor="
+                let modifierControl of getModifierFormArray(optionGroupControl)
+                  .controls
+              "
+            >
+              <tr class="editable-row">
+                <td></td>
+                <td>
+                  <div class="modifier-name-container">
+                    <div
+                      class="editable-cell"
+                      *ngIf="
+                        !getIsEditing(modifierControl.get('id').value, 'name');
+                        else modifierNameEditTpl
+                      "
+                    >
+                      <div
+                        class="editable-cell-value-wrap"
+                        (click)="
+                          startEdit(
+                            modifierControl.get('id').value,
+                            'name',
+                            $event
+                          )
+                        "
+                      >
+                        {{ modifierControl.get('name').value }}
+                      </div>
+                    </div>
+                    <ng-template #modifierNameEditTpl>
+                      <input
+                        type="text"
+                        nz-input
+                        [formControl]="modifierControl.get('name')"
+                      />
+                    </ng-template>
+                  </div>
+                </td>
+                <td></td>
+                <td></td>
+                <td>
+                  <div
+                    class="editable-cell"
+                    *ngIf="
+                      !getIsEditing(modifierControl.get('id').value, 'price');
+                      else modifierPriceEditTpl
+                    "
+                  >
+                    <div
+                      class="editable-cell-value-wrap"
+                      (click)="
+                        startEdit(
+                          modifierControl.get('id').value,
+                          'price',
+                          $event
+                        )
+                      "
+                    >
+                      {{ modifierControl.get('price').value | i18nCurrency }}
+                    </div>
+                  </div>
+                  <ng-template #modifierPriceEditTpl>
+                    <be-currency-input
+                      [formControl]="modifierControl.get('price')"
+                    ></be-currency-input>
+                  </ng-template>
+                </td>
+                <td>
+                  <div class="center-items">
+                    <label
+                      nz-checkbox
+                      [formControl]="modifierControl.get('available')"
+                    ></label>
+                  </div>
+                </td>
+                <td></td>
+                <td></td>
+              </tr>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </tbody>
+    </nz-table>
+  </div>
+</nz-modal>
+
+<be-product-form-dialog
+  [isVisible]="isVisibleProductForm"
+  [defaultValue]="selectedProduct.data"
+  (onCancel)="this.isVisibleProductForm = false"
+  (onSave)="saveProduct($event)"
+  (onAfterClose)="onAfterCloseProductFormDialog()"
+>
+</be-product-form-dialog>

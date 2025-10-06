@@ -1,0 +1,21 @@
+<div class="d-flex flex-column">
+  <span>{{ label | transloco:labelParams }}</span>
+  <nz-select
+    nzAllowClear
+    [nzShowSearch]="true"
+    [nzLoading]="loading"
+    [nzPlaceHolder]="'all_categories' | transloco"
+    [formControl]="control"
+    (ngModelChange)="modelChange($event)"
+    [nzMode]="selectMode"
+  >
+    <nz-option
+      *ngFor="let option of options"
+      [nzLabel]="option.label" [nzValue]="option.key">
+    </nz-option>
+  </nz-select>
+
+  <div *ngIf="control.touched && control.getError('required')" class="text-danger">
+    {{ 'errors.required' | transloco }}
+  </div>
+</div>

@@ -1,0 +1,109 @@
+<div class="business-table">
+  <div class="filters">
+    <input nz-input placeholder="Tìm kiếm (tên doanh nghiệp, email, số điện thoại...)" [(ngModel)]="searchKeyword"
+      class="search-input" (ngModelChange)="onSearch()" />
+
+    <nz-select nzPlaceHolder="Lọc theo lĩnh vực kinh doanh" [(ngModel)]="selectedIndustry"
+      (ngModelChange)="onFilterChange()" nzAllowClear class="industry-select">
+      <nz-option *ngFor="let i of IndustryList" [nzValue]="i.value" [nzLabel]="i.name"></nz-option>
+    </nz-select>
+
+    <nz-select nzPlaceHolder="Lọc theo trạng thái" [(ngModel)]="selectedStatus" (ngModelChange)="onFilterChange()"
+      nzAllowClear class="status-select">
+      <nz-option *ngFor="let i of StatusList" [nzValue]="i.value" [nzLabel]="i.name"></nz-option>
+    </nz-select>
+  </div>
+  <div class="table-container">
+    <nz-spin [nzSpinning]="isLoading">
+      <nz-table [nzData]="rows" [nzBordered]="true" [nzPageSize]="pageSize" [nzTotal]="total" [nzPageIndex]="pageIndex"
+        [nzShowPagination]="true" [nzFrontPagination]="false" [nzPageSizeOptions]="[10, 20, 50, 100]"
+        (nzPageIndexChange)="onPageChange($event)" (nzPageSizeChange)="onPageSizeChange($event)">
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Tên doanh nghiệp</th>
+            <th>Địa chỉ</th>
+            <th>Tên miền phụ</th>
+            <th>Lĩnh vực kinh doanh</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of rows; let i = index">
+            <td>{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+            <td>
+              <a href="/org-structure/business/{{ item.id }}">{{ item.email }}</a>
+            </td>
+            <td>{{ item.phone }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.address }}</td>
+            <td>
+              <a> {{ item.subDomain }} </a>
+            </td>
+            <td>{{ item.business_type }}</td>
+            <td>
+              <span [ngClass]="{
+                  'status-active': item.status === 'active',
+                  'status-inactive': item.status === 'inactive',
+                  'status-pending': item.status === 'pending',
+                  'status-suspended': item.status === 'suspended'
+                }">
+                {{ item.status === 'active' ? 'Đang hoạt động' :
+                item.status === 'inactive' ? 'Ngừng hoạt động' :
+                item.status === 'pending' ? 'Chờ duyệt' :
+                item.status === 'suspended' ? 'Tạm khóa' : item.status }}
+              </span>
+            </td>
+            <td>
+              <i class="cursor-pointer" nz-icon [nzType]="item.active ? 'lock' : 'unlock'" [class.active]="item.active"
+                (click)="updateStatus(item)">
+              </i>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-spin>
+  </div>
+</div>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="'Xem chi tiết doanh nghiệp'" [nzFooter]="null"
+  (nzOnCancel)="handleModalCancel()">
+  <div class="business-details" *ngIf="selectedBusiness">
+    <div class="detail-item">
+      <label>Số điện thoại:</label>
+      <span>{{ selectedBusiness.phone || 'Chưa cập nhật' }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Email:</label>
+      <span>{{ selectedBusiness.email }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Tên doanh nghiệp:</label>
+      <span>{{ selectedBusiness.name }}</span>
+    </div>
+
+    <div class="detail-item">
+      <label>Địa chỉ:</label>
+      <span>{{ selectedBusiness.address || 'Chưa cập nhật' }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Tên miền phụ:</label>
+      <span>{{ selectedBusiness.subDomain || 'Chưa cập nhật' }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Lĩnh vực kinh doanh:</label>
+      <span>{{ selectedBusiness.industry || 'Chưa cập nhật' }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Loại hình doanh nghiệp:</label>
+      <span>{{ selectedBusiness.business_type || 'Chưa cập nhật' }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Mã số thuế:</label>
+      <span>{{ selectedBusiness.tax_setting || 'Chưa cập nhật' }}</span>
+    </div>
+  </div>
+</nz-modal>

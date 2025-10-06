@@ -1,0 +1,93 @@
+<div class="industry-tax-form-container">
+  <nz-card>
+    <div class="card-header">
+      <h3 class="card-title">
+        {{ isEditMode ? ('industry_tax.edit_title' | transloco) : ('industry_tax.create_title' | transloco) }}
+      </h3>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="tax-form">
+      <nz-spin [nzSpinning]="isLoading">
+        <div class="form-content">
+          <!-- Tên thuế -->
+          <div class="form-group">
+            <label class="form-label required">
+              {{ 'industry_tax.name' | transloco }}
+            </label>
+            <nz-form-item>
+              <nz-form-control 
+                [nzErrorTip]="getFieldError('name')"
+                [nzValidateStatus]="isFieldInvalid('name') ? 'error' : ''"
+              >
+                <input
+                  nz-input
+                  formControlName="name"
+                  [placeholder]="'industry_tax.name_placeholder' | transloco"
+                  [class.error]="isFieldInvalid('name')"
+                />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <!-- Giá trị thuế -->
+          <div class="form-group">
+            <label class="form-label required">
+              {{ 'industry_tax.value' | transloco }}
+            </label>
+            <nz-form-item>
+              <nz-form-control 
+                [nzErrorTip]="getFieldError('value')"
+                [nzValidateStatus]="isFieldInvalid('value') ? 'error' : ''"
+              >
+                <nz-input-group nzSuffix="%">
+                  <input
+                    nz-input
+                    formControlName="value"
+                    [placeholder]="'industry_tax.value_placeholder' | transloco"
+                    [class.error]="isFieldInvalid('value')"
+                    type="text"
+                    (input)="onValueInput($event)"
+                    (keypress)="onValueKeyPress($event)"
+                    maxlength="3"
+                  />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button 
+            nz-button 
+            nzType="default" 
+            type="button" 
+            (click)="goBack()"
+            [disabled]="isLoading"
+          >
+            {{ 'cancel' | transloco }}
+          </button>
+          
+          <button 
+            nz-button 
+            nzType="default" 
+            type="button" 
+            (click)="onReset()"
+            [disabled]="isLoading"
+          >
+            {{ 'reset' | transloco }}
+          </button>
+          
+          <button 
+            nz-button 
+            nzType="primary" 
+            type="submit"
+            [disabled]="isLoading || form.invalid"
+            [nzLoading]="isLoading"
+          >
+            {{ isEditMode ? ('update' | transloco) : ('create' | transloco) }}
+          </button>
+        </div>
+      </nz-spin>
+    </form>
+  </nz-card>
+</div>

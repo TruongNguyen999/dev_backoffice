@@ -1,0 +1,110 @@
+<div class="sites-table">
+  <div class="filters">
+    <input nz-input placeholder="Tìm kiếm (tên chi nhánh, số điện thoại, người đại diện...)" [(ngModel)]="searchValue"
+      class="search-input" />
+
+    <nz-select nzPlaceHolder="Lọc theo doanh nghiệp" [(ngModel)]="selectedBusiness" (ngModelChange)="onFilterChange()"
+      nzAllowClear class="business-select">
+      <nz-option *ngFor="let business of businessList" [nzValue]="business.id" [nzLabel]="business.name"></nz-option>
+    </nz-select>
+
+    <nz-select nzPlaceHolder="Lọc theo thương hiệu" [(ngModel)]="selectedBrand" (ngModelChange)="onFilterChange()"
+      nzAllowClear class="brand-select">
+      <nz-option *ngFor="let brand of brandList" [nzValue]="brand.id" [nzLabel]="brand.name"></nz-option>
+    </nz-select>
+
+    <nz-select nzPlaceHolder="Lọc theo trạng thái" [(ngModel)]="selectedStatus" (ngModelChange)="onFilterChange()"
+      nzAllowClear class="status-select">
+      <nz-option *ngFor="let status of StatusList" [nzValue]="status.value" [nzLabel]="status.name"></nz-option>
+    </nz-select>
+  </div>
+
+  <div class="table-container">
+    <nz-spin [nzSpinning]="isLoading">
+      <nz-table [nzData]="rows" [nzBordered]="true" [nzPageSize]="pageSize" [nzTotal]="total" [nzPageIndex]="pageIndex"
+        [nzShowPagination]="true" [nzFrontPagination]="false" [nzPageSizeOptions]="[10, 20, 50, 100]"
+        (nzPageIndexChange)="onPageChange($event)" (nzPageSizeChange)="onPageSizeChange($event)">
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Tên chi nhánh</th>
+            <th>Địa chỉ</th>
+            <th>Tên doanh nghiệp</th>
+            <th>Tên thương hiệu</th>
+            <th>Số điện thoại</th>
+            <th>Sub-domain</th>
+            <th>Người đại diện</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of rows; let i = index">
+            <td>{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+            <td class="site-name">
+              <a href="/site/detail/{{ item.id }}">{{ item.name }}</a>
+            </td>
+            <td class="address">{{ item.address }}</td>
+            <td class="business-name">{{ item.businessName }}</td>
+            <td class="brand-name">{{ item.brandName }}</td>
+            <td class="phone">{{ item.phone }}</td>
+            <td class="subdomain">
+              <a>{{ item.subDomain }}</a>
+            </td>
+            <td class="representative">{{ item.representative }}</td>
+            <td class="status">
+              <span [ngClass]="{
+                  'status-active': item.status === 'active',
+                  'status-inactive': item.status === 'inactive',
+                  'status-pending': item.status === 'pending',
+                  'status-suspended': item.status === 'suspended'
+                }">
+                {{ formatStatus(item.status) }}
+              </span>
+            </td>
+            <td class="sites-action">
+              <i class="cursor-pointer" nz-icon [nzType]="item.active ? 'lock' : 'unlock'" [class.active]="item.active"
+                (click)="updateStatus(item)">
+              </i>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-spin>
+  </div>
+</div>
+
+<!-- Add modal at the bottom of the file -->
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="'Xem chi tiết chi nhánh'" [nzFooter]="null"
+  (nzOnCancel)="handleModalCancel()">
+  <div class="site-details" *ngIf="selectedSite">
+    <div class="detail-item">
+      <label>Mã cửa hàng:</label>
+      <span>{{ selectedSite.id }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Tên cửa hàng:</label>
+      <span>{{ selectedSite.name }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Website:</label>
+      <span>{{ selectedSite.website }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Địa chỉ:</label>
+      <span>{{ selectedSite.address || 'Chưa cập nhật' }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Số điện thoại:</label>
+      <span>{{ selectedSite.phone || 'Chưa cập nhật' }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Email:</label>
+      <span>{{ selectedSite.email || 'Chưa cập nhật' }}</span>
+    </div>
+    <div class="detail-item">
+      <label>Người đại diện:</label>
+      <span>{{ selectedSite.representative || 'Chưa cập nhật' }}</span>
+    </div>
+  </div>
+</nz-modal>

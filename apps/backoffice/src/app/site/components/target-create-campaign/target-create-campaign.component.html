@@ -1,0 +1,18 @@
+<nz-spin [nzSpinning]="isLoading">
+  <nz-card class="mb-3 be-card">
+    <be-customer-filters (requestReport)="onRequest($event)" [pendingValue]="criteria.value"></be-customer-filters>
+  </nz-card>
+
+  <be-core-table
+    class="mt-3"
+    [allColumns]="allColumns"
+    [reportId]="reportId"
+    [isLoading]="isLoading"
+    [rows]="rows"
+    [numberOfRows]="numberOfRows"
+    [useFrontPagination]="false"
+    [page]="page"
+    [pageSize]="pageSize"
+    (fetchData)="goToPage($event.page)"
+  ></be-core-table>
+</nz-spin>

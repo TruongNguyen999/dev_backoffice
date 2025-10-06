@@ -1,0 +1,67 @@
+/* customer-debt.component.scss */
+.customer-debt-container {
+  padding: 24px;
+
+  h2 {
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+
+    nz-select,
+    nz-range-picker {
+      min-width: 200px;
+    }
+
+    button {
+      align-self: center;
+    }
+  }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    i[nz-icon] {
+      position: absolute;
+      left: 10px;
+      z-index: 1;
+      font-size: 16px;
+      color: #999;
+      line-height: 1;
+    }
+    input[nz-input] {
+      padding-left: 30px;
+      height: 38px;
+      border-radius: 8px;
+      min-width: 220px;
+    }
+  }
+  nz-table {
+    background: white;
+  }
+  .status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-block;
+    text-align: center;
+
+    &.active {
+      background-color: #e6f7e6;
+      color: #389e0d;
+      border: 1px solid #b7eb8f;
+    }
+
+    &.inactive {
+      background-color: #fff1f0;
+      color: #cf1322;
+      border: 1px solid #ffa39e;
+    }
+  }
+}

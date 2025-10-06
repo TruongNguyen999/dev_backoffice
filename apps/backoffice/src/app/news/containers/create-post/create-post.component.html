@@ -1,0 +1,189 @@
+<nz-card class="form-container">
+  <form [formGroup]="createCateForm">
+    <div *ngIf="!id; else editTitle" class="title">
+      {{'news.create_post' | transloco}}
+    </div>
+    <div class="content-container">
+      <div class="block">
+        <div class="row sub-title">{{'news.categories' | transloco}}</div>
+
+        <div class="row">
+          <div>{{"news.choose_category" | transloco}}</div>
+          <div>
+            <be-select-filter beNewsCategories formControlName="category" mode="single"></be-select-filter>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="block">
+        <div class="row sub-title">{{'news.post' | transloco}}</div>
+
+        <div class="row">
+          <div>{{"news.en_name" | transloco}}</div>
+          <div>
+            <input nz-input formControlName="enName"/>
+            <span class="text-danger"
+                  *ngIf="enName.touched && enName.getError('required')">{{ 'errors.required' | transloco }}</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>{{"news.vi_name" | transloco}}</div>
+          <div>
+            <input nz-input formControlName="viName"/>
+            <span class="text-danger"
+                  *ngIf="viName.touched && viName.getError('required')">{{ 'errors.required' | transloco }}</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>{{"news.banner" | transloco}}</div>
+          <nz-spin [nzSpinning]="imageService.isUploading">
+            <div>
+              <nz-upload
+                [nzBeforeUpload]="beforeUploadBanner"
+                [nzShowUploadList]="false"
+                nzFileType="image/png,image/jpeg,image/jpg,image/webp">
+                <button nz-button type="button">
+                  <i nz-icon nzType="upload"></i>
+                  <span>{{"online_booking.click_to_upload" | transloco}}</span>
+                </button>
+              </nz-upload>
+            </div>
+            <div class="best-resolution">{{"news.best_image_resolution" | transloco}}</div>
+
+            <span class="text-danger"
+                  *ngIf="banner.touched && banner.getError('required')">{{ 'errors.required' | transloco }}</span>
+          </nz-spin>
+        </div>
+
+        <div class="row" *ngIf="!!banner.value">
+          <div></div>
+          <div class="banner-container">
+            <div>
+              <div>
+                <img alt="example" [src]="banner.value" height="120" width="170"/>
+              </div>
+              <div class="banner-footer">
+                <div></div>
+                <i nz-icon nzType="delete" nzTheme="outline" (click)="onDeleteBanner()"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block no-border">
+        <div>
+          <div class="row">
+            <div class="sub-title">{{'news.content' | transloco}}</div>
+            <nz-radio-group formControlName="contentType">
+              <label nz-radio [nzValue]="POST_TYPE.URL">URL</label>
+              <label nz-radio [nzValue]="POST_TYPE.HTML">{{'news.edit_content' | transloco}}</label>
+            </nz-radio-group>
+          </div>
+        </div>
+
+
+        <ng-container
+          [ngSwitch]="contentType.value">
+          <ng-container *ngSwitchCase="POST_TYPE.URL">
+            <div class="row">
+              <div>{{"news.en_link" | transloco}}</div>
+              <div>
+                <input nz-input formControlName="enLink"/>
+                <span class="text-danger"
+                      *ngIf="enLink.touched && enLink.getError('required')">{{ 'errors.required' | transloco }}</span>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>{{"news.vi_link" | transloco}}</div>
+              <div>
+                <input nz-input formControlName="viLink"/>
+                <span class="text-danger"
+                      *ngIf="viLink.touched && viLink.getError('required')">{{ 'errors.required' | transloco }}</span>
+              </div>
+            </div>
+          </ng-container>
+          <ng-container *ngSwitchCase="POST_TYPE.HTML">
+            <div class="row">
+              <div>{{"news.en_content" | transloco}}</div>
+            </div>
+            <div class="row editor-container">
+              <editor
+                [init]="editorConfig"
+                formControlName="enContent"
+              >
+              </editor>
+              <span class="text-danger"
+                    *ngIf="enContent.touched && enContent.getError('required')">{{ 'errors.required' | transloco }}</span>
+            </div>
+
+            <div class="row">
+              <div>{{"news.vi_content" | transloco}}</div>
+            </div>
+            <div class="row editor-container">
+              <editor
+                [init]="editorConfig"
+                formControlName="viContent"
+              >
+              </editor>
+              <span class="text-danger"
+                    *ngIf="viContent.touched && viContent.getError('required')">{{ 'errors.required' | transloco }}</span>
+            </div>
+          </ng-container>
+        </ng-container>
+
+      </div>
+
+      <div class="footer-container">
+        <button
+          nz-button
+          nzType="default"
+          nzBlock
+          nzShape="round"
+          class="save-btn"
+          type="button"
+          (click)="this.onBackToList()"
+          [nzLoading]="isSubmitting"
+        >
+          {{ 'cancel' | transloco }}
+        </button>
+
+        <button
+          nz-button
+          nzType="default"
+          nzBlock
+          nzShape="round"
+          class="save-btn"
+          type="button"
+          (click)="this.onSaveAsDraft()"
+          [nzLoading]="isSubmitting"
+        >
+          {{ 'save_as_draft' | transloco }}
+        </button>
+
+        <button
+          nz-button
+          nzType="primary"
+          nzBlock
+          nzShape="round"
+          class="save-btn"
+          type="button"
+          (click)="this.onPost()"
+          [nzLoading]="isSubmitting"
+        >
+          {{ 'post' | transloco }}
+        </button>
+      </div>
+    </div>
+  </form>
+</nz-card>
+
+<ng-template #editTitle>
+  <div class="title">
+    {{'news.edit_post' | transloco}}
+  </div>
+</ng-template>

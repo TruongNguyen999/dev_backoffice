@@ -1,0 +1,64 @@
+@import 'core';
+.splash-container {
+  height: 100vh;
+  background-color: #1565ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  background-color: white;
+  padding: 40px 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  width: 360px;
+}
+
+.logo {
+  width: 120px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.subtext {
+  color: #4f4f4f;
+  font-size: 14px;
+  margin: 10px 0 30px;
+}
+
+.login-button {
+  width: 100%;
+  background-color: #1565ff;
+  color: white;
+  padding: 12px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  margin: 0;
+}
+
+.login-button:hover {
+  background-color: #0b4ddb;
+}
+
+.signup-text {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #4f4f4f;
+}
+
+.signup-link {
+  color: #1565ff;
+  text-decoration: none;
+  font-weight: bold;
+}

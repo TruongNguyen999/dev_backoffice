@@ -1,0 +1,591 @@
+<div class="register-information-list-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h2 class="page-title">Danh sách đăng ký</h2>
+      </div>
+      <div class="header-actions">
+        <button nz-button nzType="primary" (click)="openCreateModal()">
+          <i nz-icon nzType="plus"></i>
+          Tạo khách hàng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <form [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+      <div class="search-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch" class="search-input">
+          <input
+            type="text"
+            nz-input
+            formControlName="searchText"
+            [placeholder]="'register.search_placeholder' | transloco"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+
+        <!-- Status Filter -->
+        <div class="filter-select">
+          <nz-select
+            formControlName="status"
+            [nzPlaceHolder]="'register.all_status' | transloco"
+            class="status-select"
+            nzAllowClear
+            (nzSelectionChange)="onStatusChange()"
+          >
+            <nz-option nzValue="active" [nzLabel]="'register.active' | transloco"></nz-option>
+            <nz-option nzValue="inactive" [nzLabel]="'register.inactive' | transloco"></nz-option>
+          </nz-select>
+        </div>
+
+        <!-- Business Field Filter -->
+        <div class="filter-select">
+          <nz-select
+            formControlName="business_field"
+            nzPlaceHolder="Lĩnh vực kinh doanh"
+            class="business-field-select"
+            nzAllowClear
+            (nzSelectionChange)="onBusinessFieldChange()"
+          >
+            <nz-option
+              *ngFor="let field of businessFieldOptions"
+              [nzValue]="field.key"
+              [nzLabel]="field.label"
+            ></nz-option>
+          </nz-select>
+        </div>
+
+        <!-- Advanced Filter Button -->
+        <button
+          nz-button
+          nzType="default"
+          class="advanced-filter-btn"
+          (click)="openAdvancedFilterModal(); $event.stopPropagation()"
+          [nzTitle]="'Lọc khác'"
+          nz-tooltip
+          type="button"
+        >
+          <i nz-icon nzType="filter"></i>
+          Lọc khác
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Active Filters Bar -->
+  <div class="active-filters-bar" *ngIf="hasActiveFilters()">
+    <span class="filter-label">Lọc:</span>
+    <div class="filter-tags">
+      <!-- Search Text Filter -->
+      <div class="filter-tag" *ngIf="getActiveSearchText()">
+        <span class="tag-text">Từ khóa: {{ getActiveSearchText() }}</span>
+        <button class="remove-tag-btn" (click)="removeSearchFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Status Filter -->
+      <div class="filter-tag" *ngIf="getActiveStatusName()">
+        <span class="tag-text">Trạng thái: {{ getActiveStatusName() }}</span>
+        <button class="remove-tag-btn" (click)="removeStatusFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Business Field Filter -->
+      <div class="filter-tag" *ngIf="getActiveBusinessFieldName()">
+        <span class="tag-text">Lĩnh vực: {{ getActiveBusinessFieldName() }}</span>
+        <button class="remove-tag-btn" (click)="removeBusinessFieldFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Introducer Name Filter -->
+      <div class="filter-tag" *ngIf="getActiveIntroducerName()">
+        <span class="tag-text">Người giới thiệu: {{ getActiveIntroducerName() }}</span>
+        <button class="remove-tag-btn" (click)="removeIntroducerNameFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Register Source Filter -->
+      <div class="filter-tag" *ngIf="getActiveRegisterSourceName()">
+        <span class="tag-text">Nguồn đăng ký: {{ getActiveRegisterSourceName() }}</span>
+        <button class="remove-tag-btn" (click)="removeRegisterSourceFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Created Date Range Filter -->
+      <div class="filter-tag" *ngIf="getCreatedDateRangeText()">
+        <span class="tag-text">Thời gian đăng ký: {{ getCreatedDateRangeText() }}</span>
+        <button class="remove-tag-btn" (click)="removeCreatedDateFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Modified Date Range Filter -->
+      <div class="filter-tag" *ngIf="getModifiedDateRangeText()">
+        <span class="tag-text">Thời gian cập nhật: {{ getModifiedDateRangeText() }}</span>
+        <button class="remove-tag-btn" (click)="removeModifiedDateFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Subscription Type Filter -->
+      <div class="filter-tag" *ngIf="getActiveSubscriptionTypeName()">
+        <span class="tag-text">Loại gói: {{ getActiveSubscriptionTypeName() }}</span>
+        <button class="remove-tag-btn" (click)="removeSubscriptionTypeFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Subscription End Date Range Filter -->
+      <div class="filter-tag" *ngIf="getSubscriptionEndDateRangeText()">
+        <span class="tag-text">Ngày hết hạn gói: {{ getSubscriptionEndDateRangeText() }}</span>
+        <button class="remove-tag-btn" (click)="removeSubscriptionEndDateFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Reset All Button -->
+      <button class="reset-all-btn" (click)="resetAllFilters()">
+        Đặt lại
+      </button>
+    </div>
+  </div>
+
+  <nz-card class="card-table--width">
+    <be-flat-table-v2
+      [dataSet]="gridDataSet"
+      [isLoading]="isLoading"
+      [totalRows]="totalRows"
+      #beGrid
+      [pageIndex]="state.page"
+      [reportId]="reportId"
+      [showIndex]="true"
+      [showCheckbox]="false"
+      [withConfigColumns]="false"
+      [pageSize]="pageSize"
+      (onPageIndexChange)="onPageChange($event)"
+      (onSortChange)="onSortChange($event)"
+    >
+
+      <be-col header="Tài khoản" key="contact_email" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <a 
+            class="email-link"
+            (click)="openDetailModal(row)"
+            style="color: #1890ff; cursor: pointer; text-decoration: none;"
+          >
+            {{ row['email'] || '-' }}
+          </a>
+        </ng-template>
+      </be-col>
+
+      <be-col header="Số điện thoại" key="contact_phone" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ row['phone'] || '-' }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="Tên doanh nghiệp" key="name" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ row['name'] || '-' }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="Địa chỉ" key="address" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ row['address'] || '-' }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="Tên miền phụ" key="subdomain" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ row['subdomain'] || '-' }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="Lĩnh vực kinh doanh" key="business_field" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ getBusinessFieldLabel(row.business_field) }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="Mã giới thiệu" key="introducer_code" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ row['introducer_code'] || '-' }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="Người giới thiệu" key="introducer_name" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ row['introducer_name'] || '-' }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="Nguồn đăng ký" key="register_source" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ getRegisterSourceLabel(row.register_source) }}
+        </ng-template>
+      </be-col>
+
+      <!-- Gói dịch vụ -->
+      <be-col header="Gói dịch vụ" key="s.type" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <span
+            *ngIf="canShowSubscriptionHistory(row); else noLinkTemplate"
+            class="subscription-type-link"
+            (click)="openSubscriptionChangeLogPanel(row)"
+          >
+            {{ getSubscriptionTypeLabel(row) }}
+          </span>
+          <ng-template #noLinkTemplate>
+            {{ getSubscriptionTypeLabel(row) }}
+          </ng-template>
+        </ng-template>
+      </be-col>
+
+      <!-- Ngày hết hạn gói -->
+      <be-col header="Ngày hết hạn gói" key="end_date" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ getSubscriptionEndDate(row) }}
+        </ng-template>
+      </be-col>
+
+      <!-- Ngày sử dụng còn lại của gói -->
+      <be-col header="Ngày sử dụng còn lại" key="subscription_remaining_days" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <span [style.color]="getRemainingDaysColor(row)">
+            {{ getRemainingDaysText(row) }}
+          </span>
+        </ng-template>
+      </be-col>
+
+      <be-col header="Ngày đăng ký" key="created_at" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ formatDate(row.created_at) }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="Ngày cập nhật" key="modified_at" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ formatDate(row.modified_at) }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="Trạng thái" key="active" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <span [ngClass]="'status-tag status-' + (row.active ? 'active' : 'inactive')">
+            {{ row.active ? ('register.active' | transloco) : ('register.inactive' | transloco) }}
+          </span>
+        </ng-template>
+      </be-col>
+
+      <!-- Action Column -->
+      <be-col header="Hành động" key="action">
+        <ng-template beGridCellTemplate let-row>
+          <div class="table-actions">
+            <!-- Edit -->
+            <a
+              (click)="openEditModal(row)"
+              nz-tooltip
+              nzTooltipTitle="Chỉnh sửa"
+              style="color: #1890ff; margin-right: 8px;"
+            >
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </a>
+
+            <!-- Reset Password -->
+            <a
+              (click)="openResetPasswordModal(row)"
+              nz-tooltip
+              nzTooltipTitle="Đặt lại mật khẩu"
+              style="color: #52c41a; margin-right: 8px;"
+            >
+              <i nz-icon nzType="key" nzTheme="outline"></i>
+            </a>
+
+            <!-- Toggle Active -->
+            <a
+              nz-popconfirm
+              [nzPopconfirmTitle]="
+                (row.active
+                  ? 'Bạn có chắc chắn muốn vô hiệu hóa tài khoản này?'
+                  : 'Bạn có chắc chắn muốn kích hoạt tài khoản này?')
+              "
+              (nzOnConfirm)="toggleActive(row.id, row.active)"
+              nz-tooltip
+              [nzTooltipTitle]="
+                (row.active
+                  ? 'registration.deactivate'
+                  : 'registration.activate') | transloco
+              "
+              [style.color]="row.active ? '#faad14' : '#52c41a'"
+            >
+              <i nz-icon [nzType]="row.active ? 'lock' : 'unlock'" nzTheme="outline"></i>
+            </a>
+          </div>
+        </ng-template>
+      </be-col>
+    </be-flat-table-v2>
+  </nz-card>
+
+  <!-- Reset Password Dialog -->
+  <div class="dialog-overlay" [class.active]="isResetPasswordVisible">
+    <div class="dialog-box reset-password-dialog">
+      <div class="dialog-header">
+        <h3>Đặt lại mật khẩu</h3>
+        <button class="close-button" (click)="closeResetPasswordModal()">
+          <i nz-icon nzType="close"></i>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <form [formGroup]="resetPasswordForm">
+          <div class="form-group">
+            <label for="new-password">Mật khẩu</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="new-password"
+                formControlName="password"
+                [type]="passwordVisible ? 'text' : 'password'"
+                placeholder="Nhập mật khẩu mới"
+                class="password-input"
+              />
+              <button 
+                type="button"
+                class="toggle-password-btn"
+                (click)="passwordVisible = !passwordVisible"
+              >
+                <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"></i>
+              </button>
+            </div>
+            <div *ngIf="resetPasswordForm.get('password').errors && resetPasswordForm.get('password').errors['required'] && resetPasswordForm.get('password').touched" class="error-message">
+              Mật khẩu không được để trống
+            </div>
+            <div *ngIf="resetPasswordForm.get('password').errors && resetPasswordForm.get('password').errors['minlength'] && resetPasswordForm.get('password').touched" class="error-message">
+              Mật khẩu phải có ít nhất 6 ký tự
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="confirm-password">Nhập lại mật khẩu</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="confirm-password"
+                formControlName="confirmPassword"
+                [type]="confirmPasswordVisible ? 'text' : 'password'"
+                placeholder="Nhập lại mật khẩu mới"
+                class="password-input"
+              />
+              <button 
+                type="button"
+                class="toggle-password-btn"
+                (click)="confirmPasswordVisible = !confirmPasswordVisible"
+              >
+                <i nz-icon [nzType]="confirmPasswordVisible ? 'eye-invisible' : 'eye'"></i>
+              </button>
+            </div>
+            <div *ngIf="resetPasswordForm.errors && resetPasswordForm.errors['passwordMismatch'] && resetPasswordForm.get('confirmPassword').touched" class="error-message">
+              Mật khẩu không khớp
+            </div>
+          </div>
+        </form>
+        
+        <div class="dialog-actions">
+          <button 
+            type="button"
+            class="btn-cancel" 
+            (click)="closeResetPasswordModal()"
+          >
+            Hủy
+          </button>
+          <button 
+            type="button"
+            class="btn-primary" 
+            (click)="confirmResetPassword()"
+            [disabled]="isResettingPassword || resetPasswordForm.invalid"
+          >
+            <span *ngIf="isResettingPassword">Đang xử lý...</span>
+            <span *ngIf="!isResettingPassword">Xác nhận</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Dialog -->
+  <div class="dialog-overlay" [class.active]="isSuccessModalVisible">
+    <div class="dialog-box success-dialog">
+      <div class="dialog-header">
+        <h3>Đặt lại mật khẩu thành công</h3>
+        <button class="close-button" (click)="closeSuccessModal()">
+          <i nz-icon nzType="close"></i>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <div class="success-content">
+          <div class="success-icon">
+            <i nz-icon nzType="check" class="check-icon"></i>
+          </div>
+          <h4>Mật khẩu mới đã đặt thành công</h4>
+          <p>Bạn có thể sao chép mật khẩu để gửi cho khách hàng.</p>
+        </div>
+        
+        <div class="password-display">
+          <div class="password-field">
+            <span class="password-text" [style.font-family]="passwordFieldVisible ? 'inherit' : 'monospace'">
+              {{ passwordFieldVisible ? newPassword : '••••••••' }}
+            </span>
+            <button 
+              type="button"
+              class="toggle-password-btn"
+              (click)="passwordFieldVisible = !passwordFieldVisible"
+            >
+              <i nz-icon [nzType]="passwordFieldVisible ? 'eye-invisible' : 'eye'"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="dialog-actions single-row">
+          <button 
+            type="button"
+            class="btn-copy" 
+            (click)="copyPassword()"
+          >
+            <i nz-icon nzType="copy"></i>
+            Sao chép mật khẩu
+          </button>
+          <button 
+            type="button"
+            class="btn-cancel" 
+            (click)="closeSuccessModal()"
+          >
+            Hủy
+          </button>
+          <button 
+            type="button"
+            class="btn-primary" 
+            (click)="closeSuccessModal()"
+          >
+            Xác nhận
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subscription Change Log Panel -->
+  <be-subscription-change-log-panel
+    [visible]="showSubscriptionChangeLogPanel"
+    [subscriptionId]="selectedSubscriptionId"
+    (close)="closeSubscriptionChangeLogPanel()"
+  ></be-subscription-change-log-panel>
+
+  <!-- Advanced Filter Modal -->
+  <nz-modal
+    [(nzVisible)]="showAdvancedFilterModal"
+    nzTitle="Lọc nâng cao"
+    (nzOnCancel)="closeAdvancedFilterModal()"
+    [nzFooter]="null"
+    nzWidth="600px"
+  >
+    <div class="advanced-filter-modal-content" [formGroup]="advancedFilterForm">
+      <div class="filter-row">
+        <label>Tên người giới thiệu:</label>
+        <input
+          nz-input
+          formControlName="introducerName"
+          placeholder="Nhập tên người giới thiệu"
+          class="w-100"
+        />
+      </div>
+
+      <div class="filter-row">
+        <label>Nguồn đăng ký:</label>
+        <nz-select
+          formControlName="registerSource"
+          nzPlaceHolder="Chọn nguồn đăng ký"
+          class="w-100"
+          nzAllowClear
+        >
+          <nz-option
+            *ngFor="let source of registerSourceOptions"
+            [nzValue]="source.key"
+            [nzLabel]="source.label"
+          ></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="filter-row">
+        <label>Loại gói:</label>
+        <nz-select
+          formControlName="subscriptionType"
+          nzPlaceHolder="Chọn loại gói"
+          class="w-100"
+          nzAllowClear
+        >
+          <nz-option
+            *ngFor="let subscriptionType of subscriptionTypeOptions"
+            [nzValue]="subscriptionType.key"
+            [nzLabel]="subscriptionType.label"
+          ></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="filter-row">
+        <label>Ngày hết hạn gói:</label>
+        <nz-range-picker
+          formControlName="subscriptionEndDateRange"
+          [nzShowTime]="{ nzFormat: 'HH:mm' }"
+          nzFormat="dd/MM/yyyy HH:mm"
+          nzPlaceHolder="['Từ ngày', 'Đến ngày']"
+          class="w-100"
+          [nzAllowClear]="true"
+        ></nz-range-picker>
+      </div>
+
+      <div class="filter-row">
+        <label>Khoảng thời gian đăng ký:</label>
+        <nz-range-picker
+          formControlName="createdDateRange"
+          [nzShowTime]="{ nzFormat: 'HH:mm' }"
+          nzFormat="dd/MM/yyyy HH:mm"
+          nzPlaceHolder="['Từ ngày', 'Đến ngày']"
+          class="w-100"
+          [nzAllowClear]="true"
+        ></nz-range-picker>
+      </div>
+
+      <div class="filter-row">
+        <label>Khoảng thời gian cập nhật:</label>
+        <nz-range-picker
+          formControlName="modifiedDateRange"
+          [nzShowTime]="{ nzFormat: 'HH:mm' }"
+          nzFormat="dd/MM/yyyy HH:mm"
+          nzPlaceHolder="['Từ ngày', 'Đến ngày']"
+          class="w-100"
+          [nzAllowClear]="true"
+        ></nz-range-picker>
+      </div>
+
+      <div class="filter-actions">
+        <button nz-button nzType="default" (click)="resetAdvancedFiltersOnly()">
+          Hủy
+        </button>
+        <button nz-button nzType="primary" (click)="applyAdvancedFilters()">
+          Áp dụng
+        </button>
+      </div>
+    </div>
+  </nz-modal>
+</div>

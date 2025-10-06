@@ -1,0 +1,33 @@
+.top-buttons {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 15px;
+}
+
+.footer-buttons {
+  display: flex;
+  flex-direction: row-reverse;
+  margin-top: 15px;
+}
+
+button {
+  width: 150px;
+  border: 0;
+  color: white;
+}
+
+.action-container {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  grid-column-gap: 10px;
+
+  .icon {
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .primary {
+    color: #FC287A;
+  }
+}
+

@@ -1,0 +1,62 @@
+<div class="voucher-detail-container">
+  <h3>Chi tiết Voucher</h3>
+
+  <!-- Thông tin cơ bản -->
+  <div class="section">
+    <div class="form-row">
+      <label>Mã voucher:</label>
+      <input nz-input [value]="voucher?.code" disabled />
+    </div>
+    <div class="form-row">
+      <label>Loại giảm:</label>
+      <input
+        nz-input
+        [value]="
+          voucher?.discount_type === 'percent' ? 'Phần trăm' : 'Giá trị cố định'
+        "
+        disabled
+      />
+    </div>
+    <div class="form-row">
+      <label>Giá trị giảm:</label>
+      <input
+        nz-input
+        [value]="
+          voucher?.discount_type === 'percent'
+            ? voucher?.discount_value + '%'
+            : (voucher?.discount_value | currency: 'VND':'symbol':'1.0-0')
+        "
+        disabled
+      />
+    </div>
+    <div class="form-row">
+      <label>Trạng thái:</label>
+      <input nz-input [value]="getStatusLabel(voucher?.status)" disabled />
+    </div>
+    <div class="form-row">
+      <label>Thời gian áp dụng:</label>
+      <input
+        nz-input
+        [value]="
+          (voucher?.start_on | date: 'short') +
+          ' - ' +
+          (voucher?.end_on | date: 'short')
+        "
+        disabled
+      />
+    </div>
+  </div>
+
+  <!-- Thông tin hệ thống -->
+  <h4>Thông tin hệ thống</h4>
+  <div class="section">
+    <div class="form-row">
+      <label>Ngày tạo:</label>
+      <input nz-input [value]="voucher?.created_at | date: 'short'" disabled />
+    </div>
+    <div class="form-row">
+      <label>ID công ty:</label>
+      <input nz-input [value]="voucher?.company_id" disabled />
+    </div>
+  </div>
+</div>

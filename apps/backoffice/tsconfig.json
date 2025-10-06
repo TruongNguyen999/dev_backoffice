@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "jest"]
+  },
+  "include": ["**/*.ts", "src/app/core/services/data/warehouse.service.ts", "../../libs/models-v1/src/lib/industry-product-group.ts"]
+}

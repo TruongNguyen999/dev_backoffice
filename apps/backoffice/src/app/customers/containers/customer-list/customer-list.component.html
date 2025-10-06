@@ -1,0 +1,183 @@
+<div class="buttons">
+  <button nz-button nzType="primary" nzBlock type="submit" (click)="onPressCreateCustomer()">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    {{ 'create_customer' | transloco }}
+  </button>
+</div>
+
+<be-customer-form [visible]="visibleCustomerModal" (beOnClose)="this.visibleCustomerModal = false"
+  (beOnOk)="onOkCreateCustomer($event)"></be-customer-form>
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input [formControl]="filterForm.get('searchTerm')" nz-input
+            [placeholder]="'crm_search_placeholder' | transloco" type="text" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- <div class="filter-line">
+      <nz-collapse [nzBordered]="false">
+        <nz-collapse-panel [nzHeader]="'advanced' | transloco">
+          <div class="filter-container mx-1 mb-1">
+            <div class="filters">
+              <be-date-range
+                label="created_at"
+                [formControl]="filterForm.get('createdRange')"
+              >
+              </be-date-range>
+
+              <be-suggestion-filter
+                beEmployees
+                [formControl]="filterForm.get('created_employee')"
+                label="created_by_employee"
+                placeHolder="created_by_employee"
+              ></be-suggestion-filter>
+
+              <be-date-range
+                label="last_visit"
+                [formControl]="filterForm.get('lastVisitRange')"
+              >
+              </be-date-range>
+
+              <be-hierarchy-filter [formControl]="filterForm.get('sites')">
+              </be-hierarchy-filter>
+
+              <be-date-range
+                label="last_booking"
+                [formControl]="filterForm.get('lastBookingRange')"
+              >
+              </be-date-range>
+
+              <be-day-month-range
+                label="birthday2"
+                [control]="filterForm.get('birthdayRange')"
+              >
+              </be-day-month-range>
+
+              <be-number-range
+                label="age"
+                formControlName="ageRange"
+              ></be-number-range>
+              <be-number-range
+                label="number_of_sales"
+                formControlName="numberOfSalesRange"
+              ></be-number-range>
+              <be-number-range
+                label="sale_amount"
+                formControlName="saleAmountRange"
+              ></be-number-range>
+              <be-number-range
+                label="loyalty_points"
+                formControlName="loyaltyPointRange"
+              ></be-number-range>
+
+              <be-suggestion-filter
+                beTags
+                [formControl]="filterForm.get('tags')"
+                label="hash_tags"
+                placeHolder="hash_tags_placeholder"
+              ></be-suggestion-filter>
+
+              <be-select-filter
+                beBooleans
+                formControlName="active"
+                label="active"
+                mode="default"
+                placeHolder="all"
+              ></be-select-filter>
+              <be-select-filter
+                beBooleans
+                formControlName="is_beconnect_user"
+                label="is_beconnect_user"
+                mode="default"
+                placeHolder="all"
+              ></be-select-filter>
+              <be-select-filter
+                beBooleans
+                formControlName="marketing_allowed"
+                label="marketing_allowed"
+                mode="default"
+                placeHolder="all"
+              ></be-select-filter>
+
+              <be-select-filter
+                label="customer_groups"
+                beCustomerGroups
+                formControlName="groups"
+                mode="multiple"
+                placeHolder="all_groups"
+              >
+              </be-select-filter>
+              <be-select-filter
+                label="customer_sources"
+                beCustomerSourcesV2
+                formControlName="sources"
+                mode="multiple"
+                placeHolder="all_sources"
+              >
+              </be-select-filter>
+              <be-text-input
+                label="address"
+                formControlName="area"
+                placeHolder="address_placeholder"
+              ></be-text-input>
+              <be-select-filter
+                label="gender"
+                beGender
+                formControlName="genders"
+                mode="multiple"
+                placeHolder="all"
+              >
+              </be-select-filter>
+              <be-hierarchy-filter
+                label="booked_locations"
+                formControlName="booked_locations"
+              ></be-hierarchy-filter>
+            </div>
+          </div>
+        </nz-collapse-panel>
+      </nz-collapse>
+    </div> -->
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+
+      <input type="file" #fileInput style="display: none" accept=".xlsx, .xls" (change)="onFileSelected($event)" />
+      <button nz-button nzType="primary" type="button" (click)="importExcel()">
+        {{ 'import_excel' | transloco }}
+      </button>
+      <button nz-button nzType="default" type="button" (click)="downloadSampleExcel()">
+        {{ 'download_sample_excel' | transloco }}
+      </button>
+      <button nz-button nzType="secondary" nzBlock [nzLoading]="isExporting" class="mr-3"
+        (click)="$event.preventDefault(); getCustomersExcel()">
+        {{ 'crm.import.export_customers' | transloco }}
+      </button>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table class="mt-3" [allColumns]="allColumns" [reportId]="reportId" [isLoading]="isLoading" [rows]="rows"
+  [numberOfRows]="numberOfRows" [useFrontPagination]="false" [page]="page" [pageSize]="pageSize"
+  (fetchData)="fetchData($event)"></be-core-table>
+
+<ng-template #renderCellName tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['id']" [routerLink]="['/customers/d/', row['id']]">
+    {{ row[col['propName']] }}
+  </a>
+</ng-template>
+
+<ng-template #renderCellBoolean tableCellDef let-data let-row="row" let-col="col">
+  <ng-container>
+    {{ (data ? 'yes' : 'no') | transloco }}
+  </ng-container>
+</ng-template>

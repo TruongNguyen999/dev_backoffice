@@ -1,0 +1,38 @@
+<div class="container">
+  <nz-card class="booking-container">
+    <label class="title">{{'connect_3rdparty.connect_to_Zalo' | transloco}}</label>
+    <div class="description">{{'connect_3rdparty.description' | transloco}} Zalo</div>
+    <div *ngIf="connectZalo.length <= 0">
+      <div class="sub-title">{{'connect_3rdparty.link' | transloco}}:
+        <a class="link" target="_blank" [href]="linkConnectZalo">{{linkConnectZalo}}</a>
+      </div>
+      <a [href]="linkConnectZalo" class="btn-zalo" nz-button nzShape="round" nzType="primary">
+        {{ 'connect' | transloco }}
+      </a>
+    </div>
+    <div *ngIf="connectZalo.length > 0">
+      <div>
+        <div class="sub-title">{{'connect_3rdparty.token' | transloco}}:
+          <span class="span-title">{{ 'connect_3rdparty.active' | transloco }}</span>
+        </div>
+      </div>
+      <!-- <div>
+        <div class="sub-title">{{'connect_3rdparty.expired_time' | transloco}}: <span class="span-title">{{
+          countExpireTime() }}</span>
+        </div>
+      </div> -->
+      <div *ngIf="countExpireTime() > 30">
+        <a [href]="linkConnectZalo" class="btn-zalo" nz-button nzShape="round">
+          {{ 'disconnect' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="countExpireTime() <= 30">
+        <div class="div-note">{{ 'connect_3rdparty.note' | transloco }}</div>
+        <a [href]="linkConnectZalo" class="btn-zalo" nz-button nzShape="round">
+          {{ 'connect' | transloco }}
+        </a>
+      </div>
+    </div>
+  </nz-card>
+
+</div>

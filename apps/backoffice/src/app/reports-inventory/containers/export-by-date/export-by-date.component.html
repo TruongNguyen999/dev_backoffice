@@ -1,0 +1,118 @@
+<div class="report-container">
+  <div class="report-content">
+    <div class="report-header">
+      <h1 class="report-title">{{ 'reports_inventory.export_report_by_date' | transloco }}</h1>
+    </div>
+
+    <div class="filter-section">
+      <form [formGroup]="filterForm" (ngSubmit)="onSubmit()" class="filter-form">
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-label">{{ 'reports_inventory.time_period' | transloco }}</div>
+            <div class="filter-control">
+              <nz-range-picker formControlName="dateRange" nzFormat="dd/MM/yyyy"></nz-range-picker>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-control">
+              <be-site-filter [control]="sitesControl" [multiple]="true"></be-site-filter>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-control">
+              <be-warehouse-filter [control]="warehouseControl" [multiple]="true"></be-warehouse-filter>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-label">{{ 'reports_inventory.partner_type' | transloco }}</div>
+            <div class="filter-control">
+              <nz-select formControlName="partnerType" nzAllowClear nzPlaceHolder="{{ 'reports_inventory.all' | transloco }}">
+                <nz-option *ngFor="let option of partnerTypeOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+              </nz-select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-label">{{ 'reports_inventory.partner' | transloco }}</div>
+            <div class="filter-control">
+              <nz-select formControlName="partner" nzAllowClear nzPlaceHolder="{{ 'reports_inventory.all' | transloco }}">
+                <nz-option *ngFor="let option of partnerOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+              </nz-select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-control">
+              <be-product-category-suggestion [control]="categoriesControl"></be-product-category-suggestion>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-control">
+              <be-product-select
+                formControlName="products"
+                [label]="'product' | transloco"
+                [multiple]="true"
+              ></be-product-select>     
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-actions">
+          <button nz-button nzType="primary" type="submit">{{ 'reports_inventory.export_data' | transloco }}</button>
+          <button nz-button (click)="onExcelExport()" [disabled]="!tableData.length" [nzLoading]="isExporting">{{ 'reports_inventory.export_report' | transloco }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Data Table -->
+<be-core-table
+  [allColumns]="columns"
+  [rows]="tableData"
+  [isLoading]="isLoading"
+  [page]="currentPage"
+  [pageSize]="pageSize"
+  [numberOfRows]="totalItems"
+  [isShowSizeChanger]="true"
+  [pageSizeOptions]="[10, 20, 50, 100]"
+  [reportId]="reportId"
+  (pageSizeChange)="onPageSizeChange($event)"
+  (fetchData)="onPageChange($event.page)"
+  (sortChange)="onSortChange($event)"
+>
+  <!-- Custom template for value column -->
+  <ng-template #valueTemplate let-row let-col="col">
+    <span class="value-cell" 
+      [ngClass]="{
+        'positive-value': row[col.key] > 0 && !row.isSummaryRow, 
+        'negative-value': row[col.key] < 0 && !row.isSummaryRow,
+        'summary-value': row.isSummaryRow
+      }">
+      {{ row[col.key] | number:'1.0-0' }} VND
+    </span>
+  </ng-template>
+  
+  <!-- Custom template for date column -->
+  <ng-template #dateTemplate let-row let-col="col">
+    <span [ngClass]="{'summary-value': row.isSummaryRow}">
+      {{ row[col.key] }}
+    </span>
+  </ng-template>
+</be-core-table>

@@ -1,0 +1,30 @@
+.form-container {
+  display: grid;
+  grid-template-columns: 70% 30%;
+  //grid-template-areas: 'booking button button' 'order button button' 'tools tools tools';
+  grid-gap: 16px;
+
+  .title {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    color: #000000;
+  }
+}
+
+.hidden-card {
+  visibility: hidden;
+}
+
+.buttons {
+  display: flex;
+  margin-bottom: 15px;
+  justify-content: flex-end;
+
+  .submit-btn {
+    width: auto;
+    margin-left: 10px;
+    border: 0;
+    color: white;
+  }
+}

@@ -1,0 +1,78 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+          <be-suggestion-filter beEmployees formControlName="employees" label="employee" placeHolder="employees_placeholder" [extraParams]="sites.value ? { sites: sites.value } : {}"></be-suggestion-filter>
+          <be-select-filter beStaffActivityActions formControlName="actions" label="activities.action" placeHolder="activities.all_actions"></be-select-filter>
+          <be-select-filter beStaffActivityEntities formControlName="entities" label="entity" placeHolder="all_entities"></be-select-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="goToPage($event.page)"
+></be-core-table>
+
+<ng-template #renderCellTranslate tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <span [class]="actionClass[data] || ''">{{ data | transloco }}</span>
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellEntity tableCellDef let-data let-row="row" let-col="col">
+  <div *ngIf="data">
+    <div [ngSwitch]="row._entity">
+      <ng-container *ngSwitchCase="ACTIVITY_ENTITIES.ORDER">
+        <a *ngIf="row._action !== ACTIVITY_ACTIONS.DELETE" [routerLink]="['/reports/sale/sales-by-location/sale-detail', row['_entity_id']]">
+          {{ data | transloco }}
+        </a>
+        <span *ngIf="row._action === ACTIVITY_ACTIONS.DELETE">
+          {{ data | transloco }}
+        </span>
+      </ng-container>
+      <ng-container *ngSwitchCase="ACTIVITY_ENTITIES.ORDER_ITEM">
+        <a [routerLink]="['/reports/sale/sales-by-location/sale-detail', row['_parent_entity_id']]">
+          {{ data | transloco }}
+        </a>
+      </ng-container>
+      <ng-container *ngSwitchCase="ACTIVITY_ENTITIES.CUSTOMER">
+        <a [routerLink]="['/customers/d', row['_entity_id']]">
+          {{ data | transloco }}
+        </a>
+      </ng-container>
+      <ng-container *ngSwitchCase="ACTIVITY_ENTITIES.GIFT_CARD">
+        <a [routerLink]="['/reports/gift-card/gc-history', row['_entity_id']]">
+          {{ data | transloco }}
+        </a>
+      </ng-container>
+      <ng-container *ngSwitchCase="ACTIVITY_ENTITIES.TAKINGS">
+        <a [routerLink]="['/cash-book/takings', row['_entity_id']]">
+          {{ data | transloco }}
+        </a>
+      </ng-container>
+      <ng-container *ngSwitchDefault>
+        {{ data | transloco }}
+      </ng-container>
+    </div>
+  </div>
+</ng-template>

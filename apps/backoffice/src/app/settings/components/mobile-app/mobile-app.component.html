@@ -1,0 +1,66 @@
+<div class="container">
+  <nz-card>
+    <div class="form-container">
+      <form [formGroup]="mobileSettingForm" (ngSubmit)="onSubmit()">
+        <div class="block">
+          <div class="row title">{{'mobile_app.general' | transloco}}</div>
+          <div class="row">
+            <div>{{"mobile_app.enable_online_order" | transloco}}</div>
+            <nz-switch formControlName="enableOnlineOrder" nzCheckedChildren="On" nzUnCheckedChildren="Off"></nz-switch>
+          </div>
+          <div class="row">
+            <div>{{"mobile_app.enable_booking_service" | transloco}}</div>
+            <nz-switch formControlName="enableBookingService" nzCheckedChildren="On"
+                       nzUnCheckedChildren="Off"></nz-switch>
+          </div>
+          <div class="row">
+            <div>{{"mobile_app.news_tab" | transloco}}</div>
+            <input nz-input formControlName="newsTabUrl"/>
+          </div>
+        </div>
+
+        <div class="block no-border">
+          <div class="row title">{{'mobile_app.theme' | transloco}}</div>
+          <div class="row">
+            <div>{{"mobile_app.primary_color" | transloco}}</div>
+            <div class="input-with-tail-container">
+              <input nz-input formControlName="primaryColor" class="input"/>
+              <div class="square" [ngStyle]="{backgroundColor: primaryColor.value}"></div>
+            </div>
+          </div>
+          <div class="row">
+            <div>{{"mobile_app.accent_color" | transloco}}</div>
+            <div class="input-with-tail-container">
+              <input nz-input formControlName="accentColor" class="input"/>
+              <div class="square" [ngStyle]="{backgroundColor: accentColor.value}"></div>
+            </div>
+          </div>
+          <div class="row">
+            <div>{{"mobile_app.header_colors" | transloco}}</div>
+            <div class="input-with-tail-container">
+              <div class="header-colors-container input">
+                <input *ngFor="let headerColor of headerColors.controls" nz-input [formControl]="headerColor"/>
+              </div>
+              <div class="square" [ngStyle]="{background: headerColorsLinearStyle}"></div>
+            </div>
+          </div>
+        </div>
+
+
+        <button
+          nz-button
+          nzType="primary"
+          nzBlock
+          nzShape="round"
+          class="save-btn"
+          type="submit"
+          [nzLoading]="isSubmitting"
+        >
+          {{ 'online_booking.save_changes' | transloco }}
+        </button>
+      </form>
+    </div>
+  </nz-card>
+</div>
+
+

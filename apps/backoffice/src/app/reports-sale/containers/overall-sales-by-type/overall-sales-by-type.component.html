@@ -1,0 +1,36 @@
+<div class="be-filters">
+  <div class="filter-line">
+    <div>
+      <button nz-button nzType="primary" (click)="goBack()"><i nz-icon nzType="left"></i>Back</button>
+    </div>
+    <div class="form-actions">
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </div>
+</div>
+
+<be-core-table
+  [allColumns]="columns"
+  [reportId]="reportId"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [isLoading]="isLoading"
+  [numberOfRows]="numberOfRows"
+  [useFrontPagination]="false"
+  [page]="page"
+  [pageSize]="pageSize"
+  (fetchData)="goToPage($event.page)"
+></be-core-table>
+
+<ng-template #renderCellProductName tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['_product_id'] && site_id" [routerLink]="['/reports/sale/sales-by-location/site/', site_id, report_type, row['_product_id']]" [queryParams]="saleQueries">
+    {{ row[col['propName']]  }}
+  </a>
+</ng-template>
+
+<ng-template #renderCellProductNameByProductType tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['_product_id']" [routerLink]="['/reports/sale/sales-by-product-type/', report_type, row['_product_id']]" [queryParams]="saleQueries">
+    {{ row[col['propName']]  }}
+  </a>
+</ng-template>
+

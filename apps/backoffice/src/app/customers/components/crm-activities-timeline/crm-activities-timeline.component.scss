@@ -1,0 +1,51 @@
+.appointments-orders-group {
+  padding: 1rem;
+
+  overflow: hidden;
+
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-gap: 0.75rem;
+
+  .appointments, .orders {
+    overflow: auto;
+    &.loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  .no-appointments {
+    text-align: center;
+    font-size: 1.2rem;
+  }
+
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  background: white;
+}
+
+.crm-activity-time-line {
+  ::ng-deep .ant-timeline-item-tail {
+    left: 19px;
+  }
+  ::ng-deep .ant-timeline-item-head-custom {
+    left: 20px;
+  }
+  ::ng-deep .ant-timeline-item-content {
+    margin: 0 0 0 50px;
+  }
+  ::ng-deep .ant-tabs-bar {
+    margin: 0;
+  }
+  ::ng-deep .ant-tabs-tabpane {
+    height: 450px;
+    overflow: auto;
+    padding-top: 16px;
+  }
+}
+

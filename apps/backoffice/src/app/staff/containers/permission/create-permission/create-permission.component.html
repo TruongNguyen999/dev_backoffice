@@ -1,0 +1,54 @@
+<form nz-form [formGroup]="permissionForm" (ngSubmit)="onSubmit()">
+    <div>
+        <label nzRequired>Tên quyền</label>
+        <nz-form-control nzErrorTip="Vui lòng nhập tên quyền">
+            <input nz-input formControlName="name" placeholder="Nhập tên quyền" />
+        </nz-form-control>
+    </div>
+
+    <div>
+        <label nzRequired>Mô tả</label>
+        <nz-form-control nzErrorTip="Vui lòng nhập mô tả">
+            <textarea nz-input formControlName="description" placeholder="Nhập mô tả"
+                [nzAutosize]="{ minRows: 3, maxRows: 5 }"></textarea>
+        </nz-form-control>
+    </div>
+
+    <div>
+        <label>Controller name</label>
+        <nz-form-control>
+            <input nz-input formControlName="controller_name" placeholder="Nhập tên controller" />
+        </nz-form-control>
+    </div>
+
+    <div>
+        <label>Action Name</label>
+        <nz-form-control>
+            <input nz-input formControlName="action_name" placeholder="Nhập tên action" />
+        </nz-form-control>
+    </div>
+
+    <div>
+        <label>Method</label>
+        <nz-form-control>
+            <nz-select formControlName="method" nzPlaceHolder="Chọn method">
+                <nz-option nzValue="GET" nzLabel="GET"></nz-option>
+                <nz-option nzValue="POST" nzLabel="POST"></nz-option>
+                <nz-option nzValue="PUT" nzLabel="PUT"></nz-option>
+                <nz-option nzValue="DELETE" nzLabel="DELETE"></nz-option>
+                <nz-option nzValue="PATCH" nzLabel="PATCH"></nz-option>
+            </nz-select>
+        </nz-form-control>
+    </div>
+
+    <div>
+        <label>Endpoint</label>
+        <nz-form-control>
+            <input nz-input formControlName="endpoint" placeholder="Nhập endpoint" />
+        </nz-form-control>
+    </div>
+
+    <button nz-button nzType="primary" type="submit" [disabled]="!permissionForm.valid" [nzLoading]="isLoading">
+        {{ isEdit ? 'Cập nhật' : 'Tạo mới' }}
+    </button>
+</form>

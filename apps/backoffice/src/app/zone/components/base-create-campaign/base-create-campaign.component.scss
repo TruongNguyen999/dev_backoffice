@@ -1,0 +1,18 @@
+.create-campaign {
+  margin-top: 30px;
+  ::ng-deep.ant-steps-item-title {
+    font-size: 13px;
+  }
+  .actions {
+    margin-top: 15px;
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: auto 1fr;
+    &-right {
+      text-align: right;
+      button {
+        margin-left: 15px;
+      }
+    }
+  }
+}

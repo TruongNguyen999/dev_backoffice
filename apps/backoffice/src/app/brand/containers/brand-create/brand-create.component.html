@@ -1,0 +1,255 @@
+<nz-spin [nzSpinning]="isLoading">
+  <div class="brand-create-container" [formGroup]="formGroup">
+    <div class="left-panel">
+      <!-- Logo -->
+      <div class="logo-section">
+        <label>Logo</label>
+        <div class="logo-preview">
+          <div class="upload-scroll-wrapper">
+            <!-- Logo preview -->
+            <div class="preview-image-wrapper" *ngIf="logoPreview">
+              <img
+                [src]="logoPreview | fullImageUrl"
+                class="preview-image"
+                (click)="openLogoPreview()"
+              />
+              <button
+                class="delete-btn"
+                type="button"
+                (click)="removeLogo($event)"
+              >
+                <i nz-icon nzType="delete"></i>
+              </button>
+            </div>
+
+            <!-- Upload button -->
+            <nz-upload
+              [nzBeforeUpload]="beforeUploadLogo"
+              [nzShowUploadList]="false"
+              [nzMultiple]="false"
+              nzListType="picture-card"
+              nzFileType="image/png,image/jpeg,image/jpg,image/webp"
+              class="upload-box"
+            >
+              <i nz-icon nzType="plus"></i>
+              <div class="ant-upload-text">Upload</div>
+            </nz-upload>
+          </div>
+
+          <!-- Modal preview -->
+          <nz-modal
+            [nzVisible]="previewVisible"
+            [nzFooter]="null"
+            (nzOnCancel)="previewVisible = false"
+            [nzWidth]="600"
+            nzCentered
+          >
+            <img [src]="logoPreview | fullImageUrl" alt="Logo Preview" style="width: 100%" />
+          </nz-modal>
+        </div>
+      </div>
+
+      <!-- Business License -->
+      <div class="business-license-section">
+        <label>Giấy phép kinh doanh</label>
+        <div class="business-license-preview">
+          <div class="upload-scroll-wrapper">
+            <!-- Business License previews -->
+            <div class="preview-image-wrapper" *ngFor="let url of businessLicensePreviewUrls; let i = index">
+              <img
+                [src]="url | fullImageUrl"
+                class="preview-image"
+                (click)="openBusinessLicensePreview(i)"
+              />
+              <button
+                class="delete-btn"
+                type="button"
+                (click)="removeBusinessLicensePreview(i, $event)"
+              >
+                <i nz-icon nzType="delete"></i>
+              </button>
+            </div>
+
+            <!-- Upload button -->
+            <nz-upload
+              [nzBeforeUpload]="beforeUploadBusinessLicense"
+              [nzShowUploadList]="false"
+              [nzMultiple]="true"
+              nzListType="picture-card"
+              nzFileType="image/png,image/jpeg,image/jpg,image/webp"
+              class="upload-box"
+            >
+              <i nz-icon nzType="plus"></i>
+              <div class="ant-upload-text">Upload</div>
+            </nz-upload>
+          </div>
+
+          <!-- Modal preview -->
+          <nz-modal
+            [nzVisible]="businessLicensePreviewVisible"
+            [nzFooter]="null"
+            (nzOnCancel)="businessLicensePreviewVisible = false"
+            [nzWidth]="600"
+            nzCentered
+          >
+            <img [src]="selectedBusinessLicensePreview | fullImageUrl" alt="Business License Preview" style="width: 100%" />
+          </nz-modal>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <nz-card [nzTitle]="'Tổng quan'" class="mb-3 be-card">
+        <div class="form-group">
+          <div class="form-row">
+            <label>Tên thương hiệu <span class="text-danger">*</span></label>
+            <input formControlName="name" nz-input placeholder="Nhập tên" type="text" />
+            <div *ngIf="name.touched && name.errors?.required" class="text-danger">
+              Bắt buộc nhập
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Mã số thuế</label>
+            <input formControlName="taxId" nz-input placeholder="Nhập mã số thuế" type="text" />
+          </div>
+
+          <div class="form-row">
+            <label>Tên miền phụ <span class="text-danger">*</span></label>
+            <input formControlName="subdomain" nz-input placeholder="Nhập tên miền phụ" type="text" />
+            <div *ngIf="subdomain.touched && subdomain.errors?.required" class="text-danger">
+              Bắt buộc nhập
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Website</label>
+            <input formControlName="website" nz-input placeholder="Nhập địa chỉ website" type="text" />
+          </div>
+
+          <div class="form-row">
+            <label>Địa chỉ <span class="text-info" (click)="openAddressSelector()" style="cursor: pointer;">(Chọn địa chỉ)</span></label>
+            <input formControlName="address" nz-input placeholder="Địa chỉ sẽ được điền tự động" type="text" readonly />
+          </div>
+
+          <nz-modal
+            [(nzVisible)]="isAddressModalVisible"
+            nzTitle="Chọn địa chỉ"
+            (nzOnCancel)="handleAddressModalCancel()"
+            (nzOnOk)="handleAddressModalOk()"
+            nzWidth="600px"
+          >
+            <div class="address-selector">
+              <div class="form-row">
+                <label>Tỉnh/Thành phố</label>
+                <nz-select formControlName="province" [nzPlaceHolder]="'Chọn tỉnh/thành phố'" (ngModelChange)="onProvinceChange($event)">
+                  <nz-option *ngFor="let province of provinces" [nzValue]="province.code" [nzLabel]="province.name"></nz-option>
+                </nz-select>
+              </div>
+              <div class="form-row">
+                <label>Quận/Huyện</label>
+                <nz-select formControlName="district" [nzPlaceHolder]="'Chọn quận/huyện'" [nzDisabled]="!selectedProvince" (ngModelChange)="onDistrictChange($event)">
+                  <nz-option *ngFor="let district of districts" [nzValue]="district.code" [nzLabel]="district.name"></nz-option>
+                </nz-select>
+              </div>
+              <div class="form-row">
+                <label>Phường/Xã</label>
+                <nz-select formControlName="ward" [nzPlaceHolder]="'Chọn phường/xã'" [nzDisabled]="!selectedDistrict">
+                  <nz-option *ngFor="let ward of wards" [nzValue]="ward.code" [nzLabel]="ward.name"></nz-option>
+                </nz-select>
+              </div>
+            </div>
+          </nz-modal>
+
+          <div class="form-row">
+            <label>Email</label>
+            <input formControlName="email" nz-input placeholder="Nhập email" type="email" />
+          </div>
+
+          <div class="form-row">
+            <label>Ngành nghề</label>
+            <nz-select formControlName="recipient" [nzPlaceHolder]="'Chọn ngành nghề'">
+              <nz-option *ngFor="let option of recipientOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+            </nz-select>
+          </div>
+
+          <div class="form-row">
+            <label>Người đại diện</label>
+            <nz-form-item>
+              <nz-form-control [nzErrorTip]="representativeError">
+                <nz-select formControlName="representative" [nzPlaceHolder]="'Chọn người đại diện'" class="filter-select" [nzAllowClear]="true">
+                  <nz-option *ngFor="let emp of employeeList" [nzValue]="emp.id" [nzLabel]="emp.name"></nz-option>
+                </nz-select>
+                <ng-template #representativeError let-control>
+                  <span *ngIf="control.hasError('invalidUuid')">UUID không hợp lệ</span>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="form-row CPI">
+            <label>Bán sỉ</label>
+            <nz-switch [formControl]="isWholesale" [nzCheckedChildren]="" [nzUnCheckedChildren]=""></nz-switch>
+          </div>
+
+          <div class="form-row">
+            <label>Chi nhánh cha</label>
+            <nz-form-item>
+              <nz-form-control [nzErrorTip]="parentError">
+                <nz-select formControlName="parent" [nzPlaceHolder]="'Chọn chi nhánh cha'" class="filter-select">
+                  <nz-option *ngFor="let br of branchList" [nzValue]="br.id" [nzLabel]="br.name"></nz-option>
+                </nz-select>
+                <ng-template #parentError let-control>
+                  <span *ngIf="control.hasError('invalidUuid')">UUID không hợp lệ</span>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="form-row">
+            <label>Loại hình doanh nghiệp</label>
+            <nz-select formControlName="businessTypes" [nzPlaceHolder]="'Chọn loại hình doanh nghiệp'">
+              <nz-option *ngFor="let option of businessTypeOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+            </nz-select>
+          </div>
+
+          <div class="form-row">
+            <label>Giờ hoạt động</label>
+            <div style="display: flex; gap: 10px;">
+              <nz-time-picker formControlName="startTime" [nzPlaceHolder]="'Chọn giờ bắt đầu'" [nzFormat]="'HH:mm'" [nzDisabledHours]="disabledHours" [nzDisabledMinutes]="disabledMinutes"></nz-time-picker>
+              <span>to</span>
+              <nz-time-picker formControlName="endTime" [nzPlaceHolder]="'Chọn giờ kết thúc'" [nzFormat]="'HH:mm'" [nzDisabledHours]="disabledHours" [nzDisabledMinutes]="disabledMinutes"></nz-time-picker>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Chính sách đổi trả</label>
+            <textarea formControlName="returnPolicy" nz-input [nzAutosize]="{ minRows: 3, maxRows: 5 }" placeholder="Nhập chính sách đổi trả"></textarea>
+          </div>
+
+          <div class="form-row">
+            <label>Chính sách giao hàng</label>
+            <textarea formControlName="shippingPolicy" nz-input [nzAutosize]="{ minRows: 3, maxRows: 5 }" placeholder="Nhập chính sách giao hàng"></textarea>
+          </div>
+
+          <div class="form-row">
+            <label>Hoạt động</label>
+            <nz-switch [formControl]="active" [nzCheckedChildren]="" [nzUnCheckedChildren]=""></nz-switch>
+          </div>
+        </div>
+      </nz-card>
+
+      <div class="actions">
+        <button nz-button nzShape="round" nzType="primary" (click)="onSave()">
+          {{ id.value ? 'Cập nhật' : 'Tạo mới' }}
+        </button>
+        <button nz-button nzShape="round" routerLink="/brand">
+          Hủy
+        </button>
+        <button *ngIf="id.value" nz-button nzShape="round" nzType="danger" nz-popconfirm [nzPopconfirmTitle]="'Bạn có chắc chắn muốn xóa?'" (nzOnConfirm)="onDelete()">
+          Xóa
+        </button>
+      </div>
+    </div>
+  </div>
+</nz-spin>

@@ -1,0 +1,70 @@
+@import "core";
+
+nz-card {
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+
+nz-card:hover {
+  transform: scale(1.01)
+}
+
+.location-item-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.location-item-container:focus {
+  outline: none;
+}
+
+
+.name-container {
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  font-size: 26px;
+  color: $primary-color;
+  margin-right: 20px;
+}
+
+.index {
+  font-size: 18px;
+  line-height: 19px;
+  color: #1F1E4D;
+  font-weight: 500;
+  margin: 20px;
+}
+
+.name {
+  font-size: 18px;
+  line-height: 19px;
+  color: #1F1E4D;
+  font-weight: 500;
+}
+
+.address {
+  font-size: 14px;
+  line-height: 16px;
+  color: #666666;
+  margin-top: 2px;
+}
+
+.status-container {
+  border-radius: 20px;
+  padding: 4px 24px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.open-background {
+  background: #1792CC;
+}
+
+.close-background {
+  background: #999999;
+}

@@ -1,0 +1,85 @@
+<nz-spin [nzSpinning]="context.loading$ | async">
+  <nz-card [formGroup]="formGroup" [nzTitle]="'sales_report' | transloco" [nzBordered]="true" [nzExtra]="checkboxTpl">
+    <ng-template #checkboxTpl>
+      <span class="mr-1">{{ 'detail_by_employee' | transloco }}</span>
+      <label nz-checkbox formControlName="byQuantity"></label>
+    </ng-template>
+
+    <ng-container *ngIf="(context.data$ | async) as data">
+      <!-- Nếu không có dữ liệu hoặc data rỗng -->
+      <div *ngIf="!data.length">
+        <div class="filter-line">
+          <div class="filter-container">
+            <div class="filters" *ngIf="!showDetailTable">
+              <div>
+                <highcharts-chart
+                  *ngIf="chartReady"
+                  [Highcharts]="Highcharts"
+                  [options]="chartOptions"
+                  style="width: 100%; height: 400px; display: block;"
+                >
+                </highcharts-chart>
+              </div>
+              <div class="compare-container">
+                <div class="compare-item">
+                  <h4>{{ 'number_of_sales' | transloco }}</h4>
+                  <h3 class="number">{{ total_order | i18nDecimal }}</h3>
+                </div>
+                <div class="compare-item">
+                  <span>&nbsp;</span>
+                  <i nz-icon class="text-purple" nzType="close"></i>
+                </div>
+                <div class="compare-item">
+                  <h4>{{ 'sales_average' | transloco }}</h4>
+                  <h3 class="number">{{ total_average | i18nCurrency }}</h3>
+                </div>
+                <div class="compare-item">
+                  <span>&nbsp;</span>
+                  <span class="compare-icon"> = </span>
+                </div>
+                <div class="compare-item">
+                  <h4>{{ 'sales_amount' | transloco }}</h4>
+                  <h3 class="number text-purple">{{ total_revenue | i18nCurrency }}</h3>
+                </div>
+                <div class="compare-item">
+                  <a href="#" class="compare-btn" routerLink="compare-revenue">
+                    {{ 'compare_revenue' | transloco }}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nếu có dữ liệu và đang hiển thị bảng chi tiết -->
+      <div *ngIf="data.length && showDetailTable" class="employee-grid">
+        <div class="employee-card-wrapper" *ngFor="let item of data">
+          <nz-card [nzBordered]="false" [nzBodyStyle]="{ padding: '16px' }" class="employee-card">
+            <div class="employee-header">
+              <div class="employee-info">
+                <img src="assets/img/portrait_placeholder.png" alt="avatar" class="avatar" />
+                <div class="employee-name">
+                  <div class="name">{{ getEmployeeName(item.employee) }}</div>
+                </div>
+              </div>
+              <div class="employee-revenue">{{ item.total_revenue | i18nCurrency }}</div>
+            </div>
+
+            <div class="product-line" *ngFor="let product of item.products">
+              <div class="product-name">
+                {{ product.total_quantity }}x {{ product.product_name }}
+              </div>
+              <div class="product-amount">{{ product.total_revenue | i18nCurrency }}</div>
+            </div>
+          </nz-card>
+        </div>
+      </div>
+    </ng-container>
+
+  </nz-card>
+</nz-spin>
+
+<ng-template #empty>
+  <nz-empty></nz-empty>
+</ng-template>

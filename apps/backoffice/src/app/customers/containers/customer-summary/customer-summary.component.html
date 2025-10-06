@@ -1,0 +1,68 @@
+<div class="summary-grid">
+  <nz-card>
+    <div class="personal-information-group">
+
+      <div class="d-flex justify-content-end">
+        <span class="cursor-pointer" (click)="onEditClick()">
+          <i nz-icon nzType="edit" nzTheme="outline"></i>
+        </span>
+      </div>
+
+      <div class="avatar-name-group">
+        <div class="user">
+          <be-profile-image [url]="customer.photoUrl"></be-profile-image>
+        </div>
+        <div class="name">
+          {{ customer.name }}
+        </div>
+      </div>
+
+      <div class="information-lines">
+        <ng-container *ngTemplateOutlet="informationLineTemplate; context:
+      { label: 'customer_code', value: customer.code }">
+        </ng-container>
+        <ng-container *ngTemplateOutlet="informationLineTemplate; context:
+      { label: 'crm.mobile_phone', value: customer.phone }">
+        </ng-container>
+        <ng-container *ngTemplateOutlet="informationLineTemplate; context:
+      { label: 'email', value: customer.email }">
+        </ng-container>
+        <ng-container *ngTemplateOutlet="informationLineTemplate; context:
+      { label: 'crm.dob', value: customer.dob | i18nDate:'P' }">
+        </ng-container>
+        <ng-container *ngTemplateOutlet="informationLineTemplate; context:
+      { label: 'address', value: customer.address }">
+        </ng-container>
+        <ng-container *ngTemplateOutlet="informationLineTemplate; context:
+      { label: 'crm.info_points', value: customer.points | i18nDecimal }">
+        </ng-container>
+        <ng-container *ngTemplateOutlet="informationLineTemplate; context:
+      { label: 'crm.spent_amount', value: customer.spentAmount | i18nCurrency }">
+        </ng-container>
+      </div>
+
+    </div>
+  </nz-card>
+
+  <div class="summary-group-grid">
+    <nz-card>
+      <be-crm-log-activity-form [customer]="customer" [timeLine]="crmActivitiesTimeline"></be-crm-log-activity-form>
+    </nz-card>
+    <be-crm-activities-timeline #crmActivitiesTimeline [customer]="customer"></be-crm-activities-timeline>
+  </div>
+</div>
+
+<ng-template #informationLineTemplate let-label="label" let-value="value">
+  <div class="information-line">
+    <div class="line-label">{{ label | transloco }}</div>
+    <div class="line-value">{{ value }}</div>
+  </div>
+</ng-template>
+
+<be-customer-form
+  [visible]="visibleCustomerModal"
+  [customer]="firestoreCustomer"
+  (beOnClose)="this.visibleCustomerModal = false"
+  (beOnOk)="this.onCloseModal()"
+>
+</be-customer-form>

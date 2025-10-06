@@ -1,0 +1,36 @@
+<ng-container *ngIf="wrapInCard; else noWrap">
+  <nz-card [nzBordered]="true">
+    <ng-container [ngTemplateOutlet]="table"></ng-container>
+  </nz-card>
+</ng-container>
+
+<ng-template #noWrap>
+  <ng-container [ngTemplateOutlet]="table"></ng-container>
+</ng-template>
+
+<ng-template #table>
+  <be-nested-table-container
+    [title]="title"
+    [parentColumns]="allParentColumns"
+    [childrenColumns]="allChildrenColumns"
+    [rows]="rows"
+    [isLoading]="isLoading"
+    [isOptimisticUpdate]="isOptimisticUpdate"
+    [pageSizeOptions]="pageSizeOptions"
+    [pageSize]="pageSize"
+    [showCheckbox]="showCheckbox"
+    [labels]="labels"
+    [isBordered]="isBordered"
+    [page]="page"
+    [numberOfRows]="numberOfRows"
+    [rowTotal]="rowTotal"
+    [size]="size"
+    [useFrontPagination]="useFrontPagination"
+    [isShowSizeChanger]="isShowSizeChanger"
+    (selectAll)="selectAll.emit($event)"
+    (fetchData)="fetchData.emit($event)"
+    (columnsOrderChanged)="onColumnsOrderChanged($event)"
+    (resetColumnSettings)="onResetColumnSettings()"
+    (pageSizeChange)="pageSizeChange.emit($event)"
+  ></be-nested-table-container>
+</ng-template>

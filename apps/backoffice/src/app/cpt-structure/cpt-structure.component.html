@@ -1,0 +1,13 @@
+<div class="org-structure">
+  <h2 class="title">Cấu trúc doanh nghiệp</h2>
+
+  <nz-tabset [(nzSelectedIndex)]="activeTabIndex">
+    <nz-tab nzTitle="Thương hiệu">
+      <app-brand-list *ngIf="activeTabIndex === 0"></app-brand-list>
+    </nz-tab>
+
+    <nz-tab nzTitle="Chi nhánh">
+      <app-sites-list *ngIf="activeTabIndex === 1"></app-sites-list>
+    </nz-tab>
+  </nz-tabset>
+</div>

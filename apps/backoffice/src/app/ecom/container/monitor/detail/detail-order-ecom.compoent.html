@@ -1,0 +1,84 @@
+<div class="order-detail-modal">
+  <div class="form-grid">
+    <div class="form-item">
+      <label>Mã đơn hàng:</label>
+      <div>{{ selectedOrderDetail.order_no }}</div>
+    </div>
+    <div class="form-item">
+      <label>Loại đơn:</label>
+      <div>{{ selectedOrderDetail.type }}</div>
+    </div>
+    <div class="form-item">
+      <label>Trạng thái:</label>
+      <div>{{ selectedOrderDetail.status }}</div>
+    </div>
+    <div class="form-item">
+      <label>Ngày bán:</label>
+      <div>{{ selectedOrderDetail.sale_date | date: 'short' }}</div>
+    </div>
+    <div class="form-item ">
+      <label>Loại đơn hàng:</label>
+      <div>{{ selectedOrderDetail.order_kind || '-' }}</div>
+    </div>
+    <div class="form-item">
+      <label>Trạng thái đồng bộ:</label>
+      <div>{{ selectedOrderDetail.sync_status }}</div>
+    </div>
+  </div>
+
+  <h4>Danh sách sản phẩm</h4>
+  <div style="max-height: 240px; overflow-y: auto;">
+    <nz-table
+      [nzData]="selectedOrderDetail.items"
+      [nzBordered]="true"
+      [nzSize]="'small'"
+      [nzShowPagination]="false"
+    >
+      <thead>
+        <tr>
+          <th>Tên SP</th>
+          <th>Đơn giá</th>
+          <th>Số lượng</th>
+          <th>Thành tiền</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of selectedOrderDetail.items">
+          <td>{{ item.name }}</td>
+          <td>{{ item.price | number: '1.0-0' }}</td>
+          <td>{{ item.amount }}</td>
+          <td>{{ item.price * item.amount | number: '1.0-0' }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+
+  <h4>Thanh toán</h4>
+  <div class="form-grid">
+    <div class="form-item">
+      <label>Phương thức:</label>
+      <div>{{ selectedOrderDetail.payments[0]?.method_name || '-' }}</div>
+    </div>
+    <div class="form-item">
+      <label>Tiền khách đưa:</label>
+      <div>
+        {{ selectedOrderDetail.payments[0]?.tendered | number: '1.0-0' }}đ
+      </div>
+    </div>
+    <div class="form-item">
+      <label>Tiền trả lại:</label>
+      <div>
+        {{ (selectedOrderDetail.payments[0]?.change || 0) | number: '1.0-0' }}đ
+      </div>
+    </div>
+    <div class="form-item">
+      <label>Tổng tiền:</label>
+      <div>{{ selectedOrderDetail.total | number: '1.0-0' }}đ</div>
+    </div>
+  </div>
+</div>
+<div
+  class="modal-footer"
+  *ngIf="selectedOrderDetail.status === 'finalized'"
+  style="margin-top: 20px; text-align: right;"
+></div>

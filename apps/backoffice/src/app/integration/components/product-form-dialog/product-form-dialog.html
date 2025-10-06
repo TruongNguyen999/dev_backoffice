@@ -1,0 +1,36 @@
+<nz-modal
+  [nzVisible]='isVisible'
+  [nzTitle]="(isEdit ? 'integration.edit_product' :'inventory.add_new_product') | transloco"
+  [nzOkText]="(isEdit ? 'update' :'add') | transloco"
+  (nzOnOk)='onSubmit()'
+  (nzOnCancel)='onCancel.emit()'
+  [nzOkLoading]='isLoading'
+  [nzCancelLoading]='isLoading'
+  (nzAfterClose)='onAfterClose.emit()'
+>
+  <div [formGroup]='form'>
+    <div class='form-row'>
+      <div>{{'products' | transloco}}</div>
+      <div class='margin-bottom'>
+        <be-suggestion-filter
+          mode='single'
+          beProducts formControlName='id'
+          placeHolder='products_placeholder'
+        ></be-suggestion-filter>
+      </div>
+    </div>
+
+
+    <div class='form-row'>
+      <div>{{'option_group' | transloco}}</div>
+      <be-form-repeater [formArray]='optionGroupsFormArray'
+                        [defaultValue]='defaultOptionGroupFormGroup'>
+        <ng-template beRepeaterContentTemplate let-optionGroupControl>
+          <be-suggestion-filter mode='single' beOptionGroups [formControl]="optionGroupControl.get('id')"
+                                placeHolder='option_groups_placeholder'></be-suggestion-filter>
+        </ng-template>
+      </be-form-repeater>
+    </div>
+  </div>
+
+</nz-modal>

@@ -1,0 +1,85 @@
+.buttons {
+  display: flex;
+  margin-bottom: 15px;
+
+  button {
+    width: auto;
+    margin-right: 10px;
+    border: 0;
+    color: white;
+  }
+}
+
+.status-container {
+  padding: 6px 12px 6px 12px;
+  border-radius: 30px;
+  color: #ffffff;
+  align-items: center;
+  text-align: center;
+}
+
+.sent {
+  background: #1792cc;
+}
+
+.stopped {
+  background: #fb4571;
+}
+
+.scheduled {
+  background: #ffc700;
+}
+
+.draft {
+  background: #999999;
+}
+
+.action-container {
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  grid-column-gap: 10px;
+
+  .icon {
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .primary {
+    color: #fc287a;
+  }
+}
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  min-width: 120px;
+  color: white;
+
+  &.active {
+    background-color: #52c41a; // xanh lá
+  }
+
+  &.inactive {
+    background-color: #f5222d; // đỏ
+  }
+  .badge-type {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 13px;
+    display: inline-block;
+    color: #fff;
+  }
+
+  .badge-manual {
+    background-color: #fadb14;
+    color: #000;
+  }
+
+  .badge-auto {
+    background-color: #1890ff;
+  }
+}

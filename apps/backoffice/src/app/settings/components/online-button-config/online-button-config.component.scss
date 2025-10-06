@@ -1,0 +1,55 @@
+.content-container {
+  margin-top: 3rem;
+}
+
+.sub-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 17px;
+  color: #1F1E4D;
+  margin-top: 16px;
+}
+
+.title-container {
+  margin-bottom: 8px;
+}
+
+.button-setting-container {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-gap: 24px;
+
+  .color-container {
+    display: inline-grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .color-square-container {
+    height: 35px;
+    width: 35px;
+  }
+
+  .color-square-container:hover {
+    opacity: 0.8;
+  }
+
+  .color-square {
+    height: 100%;
+    width: 100%;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+  }
+
+  .active-color {
+    outline: #ffffff 2px solid;
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+  }
+}
+
+.copy-button {
+  width: auto;
+  margin-top: 10px;
+}
+

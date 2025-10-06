@@ -1,0 +1,14 @@
+<!--<be-sales-report-chart-->
+<!--    class="widget"-->
+<!--    [formGroup]="formGroup.get(ReportType.OverallSale)"-->
+<!--&gt;</be-sales-report-chart>-->
+
+<ng-container *ngFor="let widget of widgets$ | async; let i = index">
+  <div class="widget" [style.margin-top.px]="!isBookingAddonEnable && (i == 4 || i == 5 || i == 6) ? -10 : 0">
+    <div style="display: none; visibility: hidden"
+         beWidgetHost
+         [widget]="widget"
+         [formGroup]="formGroup"
+    ></div>
+  </div>
+</ng-container>

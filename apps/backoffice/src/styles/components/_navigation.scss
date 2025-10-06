@@ -1,0 +1,117 @@
+[id^="cdk-overlay-"] {
+  // left: 240px !important;
+  background-color: transparent;
+}
+
+.ant-menu-item {
+  margin: 8px 0px !important;
+  border-radius: 8px;
+  // width: 240px;
+
+  // span {
+  //   margin-right: 20px;
+  // }
+}
+
+.custom_sub_item {
+  span {
+    margin-right: 20px;
+  }
+}
+
+.cdk-overlay-container .ant-menu-submenu-popup:nth-child(1) {
+  min-width: auto;
+  width: auto;
+  margin-left: 10px;
+}
+
+.be-menu {
+  background: #0958D9;
+  padding: 4 10px;
+
+
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+
+    [nz-icon] {
+      font-size: 1rem;
+    }
+  }
+
+  &.ant-menu {
+    color: white;
+    padding: 12px 10px;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  &.ant-menu:not(.ant-menu-horizontal) .ant-menu-item-selected {
+    background: #1668DC;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    // border-top-right-radius: 20px;
+    // border-bottom-right-radius: 20px;
+  }
+
+  &.ant-menu-vertical .ant-menu-item::after,
+  &.ant-menu-vertical-left .ant-menu-item::after,
+  &.ant-menu-vertical-right .ant-menu-item::after,
+  &.ant-menu-inline .ant-menu-item::after {
+    right: unset;
+    left: 0;
+  }
+
+  &.ant-menu-inline,
+  &.ant-menu-vertical,
+  &.ant-menu-vertical-left {
+    border-right: 0;
+  }
+
+  &.ant-menu>.menu-item {
+    // height: 2.25em; // 36px
+    line-height: 22px;
+    font-size: 14px;
+    font-weight: 400;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  &.ant-menu-vertical .ant-menu-submenu {
+    .ant-menu-submenu-title {
+      width: 100%;
+      font-size: inherit;
+      border-radius: 8px;
+
+      &:hover {
+        color: #1677FF !important;
+        background-color: white;
+      }
+    }
+  }
+
+  .ant-menu-submenu-vertical>.ant-menu-submenu-title {
+    // .ant-menu-submenu-arrow {
+
+    //   &::before,
+    //   &::after {
+    //     background-image: unset;
+    //   }
+    // }
+
+    &:hover {
+      .ant-menu-submenu-arrow {
+        color: white;
+
+        &::before,
+        &::after {
+          background-image: linear-gradient(to right, $primary-color, $primary-color);
+          color: white;
+        }
+      }
+    }
+  }
+
+}

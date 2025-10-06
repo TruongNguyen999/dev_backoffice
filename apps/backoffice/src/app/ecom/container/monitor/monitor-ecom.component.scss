@@ -1,0 +1,84 @@
+.monitor-ecom {
+  padding: 24px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .stat-box {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+
+    .stat-card {
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+
+      .stat-title {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+
+      .stat-value {
+        font-size: 20px;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    nz-select,
+    nz-range-picker {
+      width: 180px;
+    }
+
+    button {
+      white-space: nowrap;
+    }
+  }
+
+  .status-success {
+    background: #f6ffed;
+    color: #52c41a;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .status-waiting {
+    background: #fffbe6;
+    color: #faad14;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .status-failed {
+    background: #fff1f0;
+    color: #f5222d;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .mapping-info {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .mapping-status {
+      font-size: 14px;
+    }
+  }
+}

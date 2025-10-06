@@ -1,0 +1,48 @@
+<nz-card class='mb-3 be-card'>
+  <form class='be-filters' [formGroup]='filterForm' (ngSubmit)='onSubmit()'>
+    <div class='filter-line'>
+      <div class='filter-container'>
+        <div class='filters'>
+          <be-site-hierarchy-filter formControlName='siteIds'
+                                    label="{{ 'site_group' | transloco }}"></be-site-hierarchy-filter>
+        </div>
+      </div>
+    </div>
+    <div class='form-actions'>
+      <button nz-button nzType='primary' nzBlock type='submit'>{{ 'view' | transloco }}</button>
+    </div>
+  </form>
+</nz-card>
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]='gridDataSet'
+    [isLoading]='isLoading'
+    [totalRows]='totalRows'
+    [pageIndex]='state.page'
+    [reportId]='reportId'
+    [showIndex]='true'
+    (onPageIndexChange)='onPageChange($event)'
+  >
+    <be-col header='name' key='name'>
+    </be-col>
+    <be-col header='source' key='menu'>
+      <ng-template beGridCellTemplate let-row>
+        <div *ngFor='let menu of row.menus'>{{(menu.source | titlecase) + ' - ' + menu.name}}</div>
+      </ng-template>
+    </be-col>
+    <be-col header='action' key=''>
+      <ng-template beGridCellTemplate let-row>
+        <a (click)='onConfig(row)'>{{'configuration' | transloco}}</a>
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>
+
+<be-menu-site-configuration-dialog
+  [isVisible]='isVisibleSiteConfiguration' [defaultValue]='selectedSite'
+  (onCancel)='this.isVisibleSiteConfiguration = false'
+  (onSaveSuccess)='onConfigMenuSuccess()'
+  (onAfterClose)='onAfterCloseMenuSiteConfigDialog()'
+>
+
+</be-menu-site-configuration-dialog>

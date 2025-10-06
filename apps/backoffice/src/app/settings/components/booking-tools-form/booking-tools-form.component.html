@@ -1,0 +1,178 @@
+<div class='form-container'>
+  <form [formGroup]='bookingForm' (ngSubmit)='onSubmit()'>
+    <div class='block'>
+      <div class='row title'>{{'online_booking.booking_availability' | transloco}}</div>
+      <div class='row'>
+        <div>{{"online_booking.book_up_to" | transloco}}</div>
+        <div class='input-with-tail-container'>
+          <be-select-filter beBookingTimeUpTo formControlName='bookingUpto' class='input'
+                            mode='single'></be-select-filter>
+          <span>{{"online_booking.in_advance" | transloco}}</span>
+        </div>
+      </div>
+      <div class='row'>
+        <div>{{"online_booking.book_no_more_than" | transloco}}</div>
+        <div class='input-with-tail-container'>
+          <be-select-filter beBookingTimeNoMoreThan formControlName='bookingNoMoreThan' class='input'
+                            mode='single'></be-select-filter>
+          <span>{{"online_booking.in_future" | transloco}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class='block'>
+      <div class='row title'>{{'online_booking.cancellation_notice' | transloco}}</div>
+      <div class='row'>
+        <div>{{"online_booking.cancel_up_to" | transloco}}</div>
+        <div class='input-with-tail-container'>
+          <be-select-filter beBookingTimeCancel formControlName='cancelUpto' class='input'
+                            mode='single'></be-select-filter>
+          <span>{{"online_booking.in_advance" | transloco}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class='block'>
+      <div class='row title'>{{'online_booking.booking_policy' | transloco}}</div>
+
+      <div class='row'>
+        <div>{{"online_booking.display_policy" | transloco}}</div>
+        <textarea rows='4' nz-input formControlName='policy'></textarea>
+      </div>
+
+      <div class='row'>
+        <div></div>
+        <label nz-checkbox
+               formControlName='isAllowSelectStaff'>{{"online_booking.allow_select_staff" | transloco}}</label>
+      </div>
+    </div>
+
+    <div class='block'>
+      <div class='row title'>{{'online_booking.banner' | transloco}}</div>
+
+      <div class='row'>
+        <div>{{"online_booking.banner_description" | transloco}}</div>
+        <nz-spin [nzSpinning]='isUploading'>
+          <nz-upload
+            [nzBeforeUpload]='beforeUploadBookingImage'
+            [nzShowUploadList]='false'
+            nzFileType='image/png,image/jpeg,image/jpg,image/webp'>
+            <button nz-button type='button'>
+              <i nz-icon nzType='upload'></i>
+              <span>{{"online_booking.click_to_upload" | transloco}}</span>
+            </button>
+          </nz-upload>
+          <div class='best-resolution'>{{"online_booking.best_image_resolution" | transloco}}</div>
+        </nz-spin>
+      </div>
+
+      <div class='row'>
+        <div></div>
+        <div class='banner-container'>
+          <div *ngFor='let banner of activeBannerControls; index as i'>
+            <div>
+              <img alt='example' [src]='banner.value.photo_url' height='120'
+                   width='170' />
+            </div>
+            <div class='banner-footer'>
+              <nz-switch nzCheckedChildren='On' nzUnCheckedChildren='Off'
+                         [formControl]="banner.get('active')"></nz-switch>
+              <i nz-icon nzType='delete' nzTheme='outline' (click)='onDeleteBanner(banner.value.id)'></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class='block'>
+      <div class='row title'>{{'online_booking.booking_policy' | transloco}}</div>
+      <div class='row'>
+        <div>{{"online_booking.link_website" | transloco}}</div>
+        <input nz-input placeholder="{{'optional' | transloco}}" formControlName='websiteLink' />
+      </div>
+      <div class='row'>
+        <div>{{"online_booking.link_instagram" | transloco}}</div>
+        <input nz-input placeholder="{{'optional' | transloco}}" formControlName='instaLink' />
+      </div>
+      <div class='row'>
+        <div>{{"online_booking.link_facebook" | transloco}}</div>
+        <input nz-input placeholder="{{'optional' | transloco}}" formControlName='facebookLink' />
+      </div>
+      <div class='row'>
+        <div>{{"online_booking.link_youtube" | transloco}}</div>
+        <input nz-input placeholder="{{'optional' | transloco}}" formControlName='youtubeLink' />
+      </div>
+
+    </div>
+
+    <div class='block'>
+      <div class='row title'>{{'online_booking.others' | transloco}}</div>
+
+      <div class='row'>
+        <div>{{"online_booking.appreciation" | transloco}}</div>
+        <textarea rows='4' nz-input formControlName='appreciation'></textarea>
+      </div>
+
+      <div class='row'>
+        <div>{{"online_booking.choose_theme" | transloco}}</div>
+        <div class='input-with-tail-container'>
+          <be-select-filter beTheme formControlName='theme' class='input'
+                            mode='single'></be-select-filter>
+          <div class='square' [ngStyle]='{backgroundColor: themeColor}'></div>
+        </div>
+      </div>
+
+      <div class='row'>
+        <div>{{"online_booking.appreciation_image" | transloco}}</div>
+        <nz-spin [nzSpinning]='isUploading'>
+          <nz-upload
+            [nzBeforeUpload]='beforeUploadAppreciationImage'
+            [nzShowUploadList]='false'
+            nzFileType='image/png,image/jpeg,image/jpg,image/webp'>
+            <button nz-button type='button'>
+              <i nz-icon nzType='upload'></i>
+              <span>{{"online_booking.click_to_upload" | transloco}}</span>
+            </button>
+          </nz-upload>
+        </nz-spin>
+      </div>
+
+      <div class='row' *ngIf='!!appreciationImage.value'>
+        <div></div>
+        <div class='banner-container'>
+          <div>
+            <div>
+              <img alt='example' [src]='appreciationImage.value' height='120' width='170' />
+            </div>
+            <div class='banner-footer'>
+              <div></div>
+              <i nz-icon nzType='delete' nzTheme='outline' (click)='onDeleteAppreciationImage()'></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class='block no-border'>
+      <div class='row title'>{{'online_booking.customer_details' | transloco}}</div>
+      <div class='row'>
+        <div>{{"online_booking.require_address" | transloco}}</div>
+        <nz-switch formControlName='isRequireAddress' nzCheckedChildren='On' nzUnCheckedChildren='Off'></nz-switch>
+      </div>
+    </div>
+
+    <button
+      nz-button
+      nzType='primary'
+      nzBlock
+      nzShape='round'
+      class='save-btn'
+      type='submit'
+      [nzLoading]='isSubmitting'
+    >
+      {{ 'online_booking.save_changes' | transloco }}
+    </button>
+  </form>
+</div>
+

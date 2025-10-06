@@ -1,0 +1,76 @@
+<nz-spin [nzSpinning]="isLoading">
+  <div *ngIf="summaryInfo" class="voucher-name">{{ summaryInfo?.name }}</div>
+  <nz-card *ngIf="summaryInfo" [nzTitle]="overviewTitle">
+    <div class="grid-info">
+      <div *ngIf="summaryInfo?.started_at" class="d-flex flex-column">
+        <div class="title">{{ 'marketing.started_at' | transloco }}</div>
+        <div class="value">{{ summaryInfo?.started_at | i18nDate : 'P' }}</div>
+      </div>
+      <div *ngIf="summaryInfo?.expiry_on" class="d-flex flex-column">
+      
+        <div class="title">{{ 'marketing.expiry_on' | transloco }}</div>
+        <div class="value">{{ summaryInfo?.expiry_on | i18nDate : 'P' }}</div>
+      </div>
+      <div *ngIf="summaryInfo?.channels" class="d-flex flex-column">
+        <div class="title">{{ 'marketing.channel' | transloco }}</div>
+        <div class="value">{{ summaryInfo?.channels }}</div>
+      </div>
+      <div *ngIf="summaryInfo?.sites" class="d-flex flex-column">
+        <div class="title">{{ 'marketing.location' | transloco }}</div>
+        <div class="value location" nz-tooltip [nzTooltipTitle]="summaryInfo?.sites">{{ summaryInfo?.sites }}</div>
+      </div>
+      <div *ngIf="summaryInfo?.no_of_targets" class="d-flex flex-column">
+        <div class="title">{{ 'marketing.no_of_targets' | transloco }}</div>
+        <div class="value">{{ summaryInfo?.no_of_targets }}</div>
+      </div>
+    </div>
+  </nz-card>
+  <br/>
+  <nz-card *ngIf="summaryInfo">
+    <div class="grid-info">
+      <div *ngIf="summaryInfo?.campaign_type" class="d-flex flex-column">
+        <div class="title">{{ 'marketing.campaign_type' | transloco }}</div>
+        <div class="value">{{ ('marketing.' + summaryInfo?.campaign_type) | transloco }}</div>
+      </div>
+      <div *ngIf="summaryInfo?.discount_value || summaryInfo?.product_name" class="d-flex flex-column">
+        <div class="title">{{ (summaryInfo?.campaign_type !== MARKETING_CAMPAIGN_TYPES.SERVICE ?  'marketing.value' : 'service') | transloco }}</div>
+        <div class="value">
+          <ng-container *ngIf="![MARKETING_CAMPAIGN_TYPES.SERVICE, MARKETING_CAMPAIGN_TYPES.VOUCHER].includes(summaryInfo?.campaign_type) && summaryInfo?.discount_type === DISCOUNT_TYPES.AMOUNT">{{ summaryInfo?.discount_value | i18nCurrency }}</ng-container>
+          <ng-container *ngIf="![MARKETING_CAMPAIGN_TYPES.SERVICE, MARKETING_CAMPAIGN_TYPES.VOUCHER].includes(summaryInfo?.campaign_type) && summaryInfo?.discount_type === DISCOUNT_TYPES.PERCENT">{{ summaryInfo?.discount_value }}%</ng-container>
+          <ng-container *ngIf="summaryInfo?.campaign_type === MARKETING_CAMPAIGN_TYPES.SERVICE">{{ summaryInfo?.product_name }}</ng-container>
+          <ng-container *ngIf="summaryInfo?.campaign_type === MARKETING_CAMPAIGN_TYPES.VOUCHER">{{ summaryInfo?.discount_value | i18nCurrency }}</ng-container>
+        </div>
+      </div>
+      <div class="d-flex flex-column">
+        <div class="title">{{ 'marketing.no_of_redeemed' | transloco }}</div>
+        <div class="value">{{ summaryInfo?.no_of_redeemed }} ({{ summaryInfo?.redeemed_percentage | i18nDecimal }}%)</div>
+      </div>
+    </div>
+  </nz-card>
+  <br/>
+  <be-core-table
+    [title]="'marketing.report' | transloco"
+    [allColumns]="allColumns"
+    [reportId]="reportId"
+    [isLoading]="isLoading"
+    [rows]="rows"
+    [useFrontPagination]="false"
+    [numberOfRows]="numberOfRows"
+    [pageSize]="pageSize"
+    [page]="page"
+    (fetchData)="getVouchers($event.page)"
+  ></be-core-table>
+</nz-spin>
+
+<ng-template #overviewTitle>
+  <div class="d-flex align-items-center">
+    <div>{{ 'marketing.overview' | transloco }}</div>
+    <div class="status-container {{ summaryInfo?.status }}">{{ summaryInfo?.status | titlecase }}</div>
+  </div>
+</ng-template>
+
+<ng-template #statusTmpl tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ ('marketing.' + data) | transloco }}
+  </ng-container>
+</ng-template>

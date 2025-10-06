@@ -1,0 +1,120 @@
+<nz-table
+  #parentTbl
+  [nzData]="displayRows"
+  class="bo-table-scroll-x"
+  nzShowPagination
+  [nzBordered]="isBordered"
+  nzShowSizeChanger
+  [nzLoading]="isLoading"
+  [nzSize]="size"
+  [nzPageSize]="pageSize"
+  [nzTotal]="numberOfRows"
+  [nzShowTotal]="rangeTemplate"
+  [nzFrontPagination]="useFrontPagination"
+  [nzPageSizeOptions]="pageSizeOptions"
+  [nzShowSizeChanger]="isShowSizeChanger"
+  (nzPageIndexChange)="fetchData.emit({ page: $event })"
+  (nzCurrentPageDataChange)="currentPageDataChange($event)"
+  (nzPageSizeChange)="pageSizeChange.emit($event)"
+>
+  <thead>
+  <tr>
+    <th class="be-table-expansion-col" style="width: 1%"></th>
+    <th
+      *ngFor="let col of parentDisplayColumns"
+      [ngClass]="buildAlignment(col)"
+    >
+      {{ col.title }}
+    </th>
+  </tr>
+  </thead>
+  <tbody>
+  <ng-container *ngTemplateOutlet="innerBody"></ng-container>
+  <tr class="bo-row-total" *ngIf="withRowTotal">
+    <th scope="col"></th>
+    <th
+      scope="col"
+      *ngFor="let cell of displayRowTotal.cellsData"
+      [ngClass]="buildAlignment(cell.colDef)"
+    >
+      <div
+        [beRenderCell]="cell"
+        [ngStyle]="cell.colDef.meta?.style"
+        [ngClass]="cell.colDef.meta?.classList"
+      ></div>
+    </th>
+  </tr>
+  </tbody>
+</nz-table>
+<ng-template #innerBody>
+  <ng-container *ngFor="let parentData of parentTable.data">
+    <tr>
+      <td nzShowExpand [(nzExpand)]="parentData.expand"></td>
+      <td
+        *ngFor="let cell of parentData.cellsData"
+        class="bo-table-cell"
+        [ngClass]="buildAlignment(cell.colDef)"
+      >
+        <div
+          [beRenderCell]="cell"
+          [style.maxWidth]="cell.colDef.maxWidth"
+          [hasTooltip]="!!cell.colDef.maxWidth"
+          [ngStyle]="cell.colDef.meta?.style"
+          [ngClass]="cell.colDef.meta?.classList"
+        ></div>
+      </td>
+    </tr>
+    <tr *ngIf="parentData.expand" [nzExpand]="parentData.expand">
+      <td>&nbsp;</td>
+      <td [attr.colspan]="parentDisplayColumns.length">
+        <ng-container *ngTemplateOutlet="innerTable; context: { $implicit: parentData.children }"></ng-container>
+      </td>
+    </tr>
+  </ng-container>
+</ng-template>
+
+<ng-template #innerTable let-data>
+  <nz-table
+    class="bo-inner-table"
+    #childTbl
+    [nzData]="data"
+    nzSize="middle"
+    nzPageSize="100000"
+    [nzShowPagination]="false"
+  >
+    <thead>
+    <tr>
+      <th
+        *ngFor="let col of childrenDisplayColumns"
+        [ngClass]="buildAlignment(col)"
+      >
+        {{ col.title }}
+      </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let data of childTbl.data">
+      <td
+        *ngFor="let cell of data"
+        class="bo-table-cell"
+        [ngClass]="buildAlignment(cell.colDef)"
+      >
+        <div
+          class="cell"
+          [class.text-ellipsis]="!!cell.colDef.maxWidth"
+          [style.maxWidth]="cell.colDef.maxWidth"
+          [hasTooltip]="!!cell.colDef.maxWidth"
+          [ngStyle]="cell.colDef.meta?.style"
+          [ngClass]="cell.colDef.meta?.classList"
+          [beRenderCell]="cell"
+        ></div>
+      </td>
+    </tr>
+    </tbody>
+  </nz-table>
+</ng-template>
+
+<ng-template #rangeTemplate let-range="range" let-total>
+  {{ range[0] }}-{{ range[1] }} {{ 'of' | transloco }} {{ total }}
+  {{ 'records' | transloco }}
+</ng-template>

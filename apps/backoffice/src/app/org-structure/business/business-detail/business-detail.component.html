@@ -1,0 +1,314 @@
+<div class="register-detail-container">
+  <!-- Page Header with Edit Button -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <button nz-button nzType="text" class="back-button" (click)="goBack()">
+          <i nz-icon nzType="left" nzTheme="outline"></i>
+        </button>
+        <h2 class="page-title">Chi tiết doanh nghiệp {{ data?.name || data?.company_name || '' }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Form (Disabled) -->
+  <form [formGroup]="form" class="register-detail-form" *ngIf="!isLoading && data">
+    <div class="form-container">
+      <!-- Two Column Layout -->
+      <div class="form-row align-items-start">
+        <!-- Left Column - Company Information -->
+        <div class="form-column">
+          <div class="section-title">
+            <h3>Thông tin chung</h3>
+          </div>
+
+          <!-- Mã doanh nghiệp (Read-only) -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Mã doanh nghiệp
+            </label>
+            <input
+              nz-input
+              formControlName="company_code"
+              placeholder="Mã tự động tạo"
+              readonly
+            />
+          </div>
+
+          <!-- Tên doanh nghiệp -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Tên doanh nghiệp
+            </label>
+            <input
+              nz-input
+              formControlName="company_name"
+              disabled
+            />
+          </div>
+
+          <!-- Lĩnh vực kinh doanh -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Lĩnh vực kinh doanh
+            </label>
+            <nz-select
+              formControlName="business_field"
+              nzPlaceHolder="Chọn lĩnh vực kinh doanh"
+              nzDisabled
+            >
+              <nz-option
+                *ngFor="let option of businessFields"
+                [nzValue]="option.key"
+                [nzLabel]="option.label"
+              ></nz-option>
+            </nz-select>
+          </div>
+
+          <!-- Loại hình kinh doanh -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Loại hình kinh doanh
+            </label>
+            <nz-select
+              formControlName="business_type"
+              nzPlaceHolder="Chọn loại hình kinh doanh"
+              nzDisabled
+            >
+              <nz-option
+                *ngFor="let option of businessTypes"
+                [nzValue]="option.key"
+                [nzLabel]="option.label"
+              ></nz-option>
+            </nz-select>
+          </div>
+
+          <!-- Mã số thuế -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Mã số thuế
+            </label>
+            <input
+              nz-input
+              formControlName="tax_code"
+              disabled
+            />
+          </div>
+
+          <!-- Website -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Website
+            </label>
+            <input
+              nz-input
+              formControlName="website"
+              disabled
+            />
+          </div>
+
+          <!-- Tên miền phụ -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Tên miền phụ
+            </label>
+            <nz-input-group>
+              <input
+                nz-input
+                formControlName="subdomain"
+                disabled
+              />
+            </nz-input-group>
+          </div>
+
+          <!-- Service Subscription Information -->
+          <div class="service-section">
+            <div class="section-title">
+              <h3>Thông tin sử dụng dịch vụ</h3>
+            </div>
+
+            <!-- Row 1: Gói dịch vụ -->
+            <div class="form-group mb-3">
+              <label class="form-label">
+                Gói dịch vụ
+              </label>
+              <nz-select
+                formControlName="subscription_type"
+                nzPlaceHolder="Chọn gói dịch vụ"
+                nzDisabled
+              >
+                <nz-option
+                  *ngFor="let option of subscriptionTypes"
+                  [nzValue]="option.key"
+                  [nzLabel]="option.label"
+                ></nz-option>
+              </nz-select>
+            </div>
+
+            <!-- Row 2: Ngày hết hạn gói -->
+            <div class="form-group mb-3">
+              <label class="form-label">
+                Ngày hết hạn gói
+              </label>
+              <nz-date-picker
+                formControlName="subscription_end_date"
+                nzPlaceHolder="Chọn ngày hết hạn"
+                nzFormat="dd/MM/yyyy HH:mm"
+                [nzShowTime]="{ nzFormat: 'HH:mm' }"
+                class="full-width-picker"
+                nzDisabled
+              ></nz-date-picker>
+            </div>
+
+            <!-- Row 3: Số lượng đơn vị và người dùng -->
+            <div class="quantity-row">
+              <div class="quantity-field form-group">
+                <label class="form-label">
+                  Số lượng đơn vị
+                </label>
+                <nz-input-number
+                  formControlName="unit_limit"
+                  [nzMin]="1"
+                  [nzStep]="1"
+                  [nzParser]="numberParser"
+                  [nzFormatter]="numberFormatter"
+                  nzPlaceHolder="Không giới hạn"
+                  class="full-width-number"
+                  nzDisabled
+                ></nz-input-number>
+              </div>
+
+              <div class="quantity-field form-group">
+                <label class="form-label">
+                  Số lượng người dùng
+                </label>
+                <nz-input-number
+                  formControlName="user_limit"
+                  [nzMin]="1"
+                  [nzStep]="1"
+                  [nzParser]="numberParser"
+                  [nzFormatter]="numberFormatter"
+                  nzPlaceHolder="Không giới hạn"
+                  class="full-width-number"
+                  nzDisabled
+                ></nz-input-number>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Contact Information -->
+        <div class="form-column">
+          <div class="section-title">
+            <h3>Thông tin liên hệ</h3>
+          </div>
+
+          <!-- Người đại diện -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Người đại diện
+            </label>
+            <input
+              nz-input
+              formControlName="representative_name"
+              disabled
+            />
+          </div>
+
+          <!-- Phone and Email Row -->
+          <div class="phone-email-row">
+            <!-- Số điện thoại -->
+            <div class="contact-field form-group">
+              <label class="form-label">
+                Số điện thoại
+              </label>
+              <input
+                nz-input
+                formControlName="phone"
+                disabled
+              />
+            </div>
+
+            <!-- Email -->
+            <div class="contact-field form-group">
+              <label class="form-label">
+                Email
+              </label>
+              <input
+                nz-input
+                formControlName="email"
+                disabled
+              />
+            </div>
+          </div>
+
+          <!-- Địa chỉ -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Địa chỉ
+            </label>
+            <textarea
+              nz-input
+              formControlName="address"
+              rows="3"
+              disabled
+            ></textarea>
+          </div>
+
+          <!-- Trạng thái -->
+          <div class="form-group mb-3">
+            <label class="form-label">
+              Trạng thái
+            </label>
+            <nz-select formControlName="status" nzPlaceHolder="Chọn trạng thái" nzDisabled>
+              <nz-option nzValue="active" nzLabel="Đang hoạt động"></nz-option>
+              <nz-option nzValue="inactive" nzLabel="Ngừng hoạt động"></nz-option>
+              <nz-option nzValue="pending" nzLabel="Chờ duyệt"></nz-option>
+            </nz-select>
+          </div>
+
+          <!-- Introducer Information Section -->
+          <div class="introducer-section">
+            <div class="section-title">
+              <h3>Thông tin giới thiệu</h3>
+            </div>
+
+            <!-- Mã người giới thiệu -->
+            <div class="form-group mb-3">
+              <label class="form-label">
+                Mã người giới thiệu
+              </label>
+              <input
+                nz-input
+                formControlName="introducer_code"
+                disabled
+              />
+            </div>
+
+            <!-- Tên người giới thiệu -->
+            <div class="form-group mb-3">
+              <label class="form-label">
+                Tên người giới thiệu
+              </label>
+              <input
+                nz-input
+                formControlName="introducer_name"
+                disabled
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <nz-spin nzSize="large"></nz-spin>
+  </div>
+
+  <!-- Prefix template for subdomain -->
+  <ng-template #prefixTemplate>
+    <span>https://</span>
+  </ng-template>
+</div>

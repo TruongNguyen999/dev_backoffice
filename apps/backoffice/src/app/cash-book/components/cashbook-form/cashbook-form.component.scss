@@ -1,0 +1,102 @@
+@import 'core';
+
+:host {
+  max-width: 80%;
+}
+
+nz-card {
+  .voucher-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 0.75rem;
+  }
+}
+
+nz-card {
+  table {
+
+    tbody tr {
+      td {
+        padding: 0.5rem;
+      }
+    }
+  }
+}
+
+
+form {
+  //max-width: 400px;
+}
+
+.controls {
+
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-gap: 0.5rem;
+
+  button.save {
+    grid-column-start: -1;
+    grid-column-end: -2;
+    grid-row: 1;
+  }
+
+  button.cancel {
+    grid-column-start: -2;
+    grid-column-end: -3;
+    grid-row: 1;
+  }
+
+}
+
+table {
+  width: 100%;
+
+  $cat: 1;
+  $prod: 1.5;
+  $quantity: 0.5;
+  $price: 0.65;
+  $total: 0.65;
+
+  $all: $cat + $prod + $quantity + $price + $total;
+
+  @function getWidthFor($var) {
+    @return  $var / $all * 100%;
+  }
+
+  .index-col {
+    width: 50px;
+  }
+
+  .cat-col {
+    width: getWidthFor($cat);
+  }
+
+  .product-col {
+    width: getWidthFor($prod);
+  }
+
+  .quantity-col {
+    width: getWidthFor($quantity);
+  }
+
+  .price-col {
+    width: getWidthFor($price);
+  }
+
+  .total-col {
+    width: getWidthFor($total);
+  }
+
+  tr {
+    vertical-align: top;
+  }
+
+  thead th {
+    padding: 0 0.5rem;
+  }
+
+}
+

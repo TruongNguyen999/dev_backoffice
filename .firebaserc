@@ -1,0 +1,45 @@
+{
+  "projects": {
+    "dev": "be-backoffice-dev"
+  },
+  "targets": {
+    "business-engine-dev": {
+      "hosting": {
+        "kshop-bo": [
+          "kshop-bo"
+        ]
+      }
+    },
+    "be-backoffice-dev": {
+      "hosting": {
+        "kshop-bo": [
+          "kshop-bo-dev"
+        ],
+        "bepos-bo": [
+          "be-backoffice-dev"
+        ]
+      }
+    },
+    "be-test2": {
+      "hosting": {
+        "kshop-bo": [
+          "kshop-test2"
+        ],
+        "bepos-bo": [
+          "be-test2"
+        ]
+      }
+    },
+    "be-backoffice-live": {
+      "hosting": {
+        "bepos-bo": [
+          "be-backoffice-live"
+        ],
+        "kshop-bo": [
+          "kshop-bo-live"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

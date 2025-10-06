@@ -1,0 +1,26 @@
+<div class="staff-grid" [formGroup]="formGroup">
+  <nz-select
+    nzShowSearch
+    nzMode="default"
+    [nzPlaceHolder]="'assigned_staff' | transloco"
+    formControlName="employee_id"
+  >
+    <nz-option
+      *ngFor="let option of options"
+      [nzValue]="option.id"
+      [nzLabel]="option.full_name"
+    ></nz-option>
+  </nz-select>
+  <nz-select
+    nzShowSearch
+    nzMode="multiple"
+    [nzPlaceHolder]="'technician' | transloco"
+    formControlName="staff"
+  >
+    <nz-option
+      *ngFor="let option of options"
+      [nzValue]="option.id"
+      [nzLabel]="option.full_name"
+    ></nz-option>
+  </nz-select>
+</div>

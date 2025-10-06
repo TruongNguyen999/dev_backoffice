@@ -1,0 +1,82 @@
+<nz-card class="form-container">
+  <form [formGroup]="createCateForm" (ngSubmit)="onSubmit()">
+    <div *ngIf="!id; else editTitle" class="title">
+      {{'news.create_category' | transloco}}
+    </div>
+
+    <div class="content-container">
+      <div class="block">
+        <div class="row sub-title">{{'news.name' | transloco}}</div>
+
+        <div class="row">
+          <div>{{"news.en_category" | transloco}}</div>
+          <div>
+            <input nz-input formControlName="enName"/>
+            <span class="text-danger" *ngIf="enName.touched && enName.getError('required')">{{ 'errors.required' | transloco }}</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>{{"news.vi_category" | transloco}}</div>
+          <div>
+            <input nz-input formControlName="viName"/>
+            <span class="text-danger" *ngIf="viName.touched && viName.getError('required')">{{ 'errors.required' | transloco }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="row sub-title">{{'news.display_order' | transloco}}</div>
+
+        <div class="row">
+          <div>{{"news.display_order" | transloco}}</div>
+          <nz-input-number class="max-width" formControlName="displayOrder" [nzMin]="1" [nzStep]="1"></nz-input-number>
+        </div>
+      </div>
+
+      <div class="block no-border">
+        <div class="row sub-title">{{'news.template' | transloco}}</div>
+
+        <div class="row">
+          <div>{{"news.choose_template" | transloco}}</div>
+          <be-select-filter beNewsTemplate formControlName="template" mode="single"></be-select-filter>
+        </div>
+
+      </div>
+
+      <div class="footer-container">
+        <button
+          nz-button
+          nzType="primary"
+          nzBlock
+          nzShape="round"
+          class="save-btn"
+          type="submit"
+          [nzLoading]="isSubmitting"
+        >
+          {{ 'online_booking.save_changes' | transloco }}
+        </button>
+
+        <button
+          nz-button
+          nzType="default"
+          nzBlock
+          nzShape="round"
+          class="save-btn"
+          type="button"
+          (click)="onBackToList()"
+          [nzLoading]="isSubmitting"
+        >
+          {{ 'cancel' | transloco }}
+        </button>
+
+      </div>
+    </div>
+  </form>
+</nz-card>
+
+<ng-template #editTitle>
+  <div class="title">
+    {{'news.edit_category' | transloco}}
+  </div>
+</ng-template>

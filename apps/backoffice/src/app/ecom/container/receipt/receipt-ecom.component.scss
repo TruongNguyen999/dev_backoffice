@@ -1,0 +1,95 @@
+.receipt-ecom {
+  padding: 24px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: #888;
+    margin-bottom: 20px;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+
+    .stat-card {
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      box-shadow: 0 0 0 1px #f0f0f0;
+
+      .count {
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      .label {
+        font-size: 14px;
+        color: #555;
+      }
+
+      &.success {
+        border: 2px solid #52c41a;
+      }
+
+      &.failed {
+        border: 2px solid #f5222d;
+      }
+
+      &.processing {
+        border: 2px solid #faad14;
+      }
+    }
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    input,
+    nz-range-picker {
+      width: 200px;
+    }
+  }
+
+  .table-info {
+    margin-bottom: 10px;
+    color: #888;
+  }
+
+  .status-success {
+    background: #f6ffed;
+    color: #52c41a;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .status-failed {
+    background: #fff1f0;
+    color: #f5222d;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .status-processing {
+    background: #fffbe6;
+    color: #faad14;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .pagination-placeholder {
+    margin-top: 12px;
+    text-align: right;
+  }
+}

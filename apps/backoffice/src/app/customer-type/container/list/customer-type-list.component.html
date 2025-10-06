@@ -1,0 +1,50 @@
+<!-- promotion-list.component.html -->
+<div class="promotion-list">
+  <div class="header-row">
+    <div>
+      <button nz-button nzType="primary" (click)="openCreateModal()">
+        + Thêm loại khách hàng
+      </button>
+    </div>
+  </div>
+  <!-- BỘ LỌC -->
+  <div class="filter-row">
+    <div class="filter-left">
+      <!-- Hình thức -->
+      <div class="search-box">
+        <i nz-icon nzType="search"></i>
+        <input nz-input [(ngModel)]="searchKeyword" (ngModelChange)="onSearch()" placeholder="Tìm theo tên..." />
+      </div>
+    </div>
+  </div>
+  <nz-spin [nzSpinning]="isLoading">
+    <nz-table [nzData]="rows" [nzBordered]="true" [nzPageSize]="pageSize" [nzTotal]="total" [nzPageIndex]="pageIndex"
+      [nzShowPagination]="true" [nzFrontPagination]="false" (nzPageIndexChange)="onPageChange($event)">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Mã</th>
+          <th>Tên</th>
+          <th>Ghi chú</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of rows; let i = index">
+          <td style="text-align: center;">
+            {{ i + 1 }}
+          </td>
+          <td>{{ item.code }}</td>
+          <td>{{ item.name }}</td>
+          <td style="white-space: pre-wrap">{{ item.note }}</td>
+          <td class="action-buttons">
+            <button nz-button nzType="text" nz-tooltip nzTooltipTitle="Chỉnh sửa" (click)="openCreateModal(item)">
+              <i nz-icon nzType="edit"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-spin>
+</div>

@@ -1,0 +1,53 @@
+<nz-modal
+  [nzVisible]="isVisible"
+  [nzTitle]="'product_brand' | transloco"
+  [nzOkText]="'update' | transloco"
+  (nzOnOk)="onSubmit()"
+  (nzOnCancel)="onCancel.emit()"
+  [nzOkLoading]="isLoading"
+  [nzCancelLoading]="isLoading"
+  (nzAfterClose)="onAfterClose.emit()"
+  (nzAfterOpen)="onAfterOpen()"
+>
+  <nz-spin [nzSpinning]="isLoading">
+    <div class="content-container" [formGroup]="formBrandGroup">
+      <div class="row">
+        <div class="input-title">{{ 'name' | transloco }}</div>
+        <input nz-input formControlName="name" [placeholder]="'name' | transloco"/>
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{ 'notes' | transloco }}</div>
+        <input nz-input formControlName="notes" [placeholder]="'notes' | transloco"/>
+      </div>
+
+      <div class="row">
+        <be-hierarchy-filter
+          formControlName="available_at_sites"
+          label="available_at_sites"
+          placeHolder="all_sites"
+          style="width: 100%"
+        ></be-hierarchy-filter>
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{ 'active' | transloco }}</div>
+        <nz-switch class="switch" formControlName="active"></nz-switch>
+      </div>
+    </div>
+
+    <div *nzModalFooter>
+      <button nz-button nzType="default" (click)="handleCancel()">
+        {{ 'cancel' | transloco }}
+      </button>
+      <button
+        nz-button
+        nzType="primary"
+        [nzLoading]="isLoading"
+        (click)="onSaveBrand()"
+      >
+        {{ 'update' | transloco }}
+      </button>
+    </div>
+  </nz-spin>
+</nz-modal>

@@ -1,0 +1,49 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container"></div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="siteGroup"></be-hierarchy-filter>
+          <be-date-range [formControl]="dateRange" [label]="'voided_period'"></be-date-range>
+          <be-voided-return-item-select [control]="isReturn"></be-voided-return-item-select>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">{{ 'view' | transloco }}</button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [isLoading]="isLoading"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+>
+</be-core-table>
+
+<ng-template #saleNoTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['_id']" [routerLink]="[SaleDetailUrl, row['_id']]">
+    {{ row['_sale_no'] }}
+  </a>
+</ng-template>
+
+<ng-template #voidReturnItemTmp tableCellDef let-data let-row="row" let-col="col">
+  <span *ngIf="row['_voided_return_item'] === true">
+    {{ 'yes' | transloco }}
+  </span>
+  <span *ngIf="row['_voided_return_item'] === false">
+    {{ 'no' | transloco }}
+  </span>
+</ng-template>

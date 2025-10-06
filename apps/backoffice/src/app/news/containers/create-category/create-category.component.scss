@@ -1,0 +1,53 @@
+.form-container {
+  width: 80%;
+  align-self: center;
+  margin: 0 auto;
+
+  .content-container {
+    width: 80%;
+    align-self: center;
+    margin: 0 auto;
+  }
+
+  .title {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    color: #1F1E4D
+  }
+
+
+  .sub-title {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 19px;
+    color: #1F1E4D;
+  }
+
+  .block {
+    border-bottom: 1px solid #DDDDDD;
+    padding-bottom: 2rem;
+    padding-top: 1rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    //align-items: center;
+    margin-top: 12px;
+  }
+
+  .no-border {
+    border: 0;
+  }
+
+  .save-btn {
+    width: auto;
+    float: right;
+    margin-left: 8px;
+  }
+
+  .max-width {
+    width: 100%;
+  }
+}

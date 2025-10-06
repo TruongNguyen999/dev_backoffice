@@ -1,0 +1,28 @@
+<form [formGroup]="roleForm" class="form-container">
+  <div>
+    <label for="code">Mã module</label>
+    <input id="code" type="text" formControlName="code" placeholder="Nhập mã module" />
+    <div *ngIf="roleForm.get('code')?.invalid && roleForm.get('code')?.touched" class="error">
+      Mã module là bắt buộc
+    </div>
+  </div>
+  <div>
+    <label for="name">Tên module</label>
+    <input id="name" type="text" formControlName="name" placeholder="Nhập tên module" />
+    <div *ngIf="roleForm.get('name')?.invalid && roleForm.get('name')?.touched" class="error">
+      Tên module là bắt buộc
+    </div>
+  </div>
+  <div>
+    <label for="platform">Platform</label>
+    <nz-select id="platform" formControlName="platform" nzPlaceHolder="Chọn platform">
+      <nz-option nzValue="app" nzLabel="App"></nz-option>
+      <nz-option nzValue="portal" nzLabel="Portal"></nz-option>
+    </nz-select>
+    <div *ngIf="roleForm.get('platform')?.invalid && roleForm.get('platform')?.touched" class="error">
+      Platform là bắt buộc
+    </div>
+  </div>
+
+  <button type="submit" (click)="onSubmit()" [disabled]="!roleForm.valid">Lưu</button>
+</form>

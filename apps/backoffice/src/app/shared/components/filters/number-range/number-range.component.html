@@ -1,0 +1,19 @@
+<span>{{ label | transloco }}</span>
+
+<div class="number-range">
+  <nz-input-number
+      class="w-100"
+      [nzPlaceHolder]="minPlaceholder | transloco"
+      [formControl]="minControl"
+  ></nz-input-number>
+
+  <span class="d-inline-flex align-items-center">
+    ~
+  </span>
+
+  <nz-input-number
+      class="w-100"
+      [nzPlaceHolder]="maxPlaceholder | transloco"
+      [formControl]="maxControl"
+  ></nz-input-number>
+</div>

@@ -1,0 +1,14 @@
+<div class="d-flex flex-column">
+  <span *ngIf="!!label">{{ label | transloco }}</span>
+  <nz-date-picker
+    [formControl]="control"
+    [nzDisabledDate]="!freeSelect ? (disabledDateRange || disabledDate) : undefined"
+    [nzPlaceHolder]="'select_date' | transloco"
+    [nzShowTime]="showTime"
+    [nzFormat]="showTime ? 'dd-MM-yyyy HH:mm' : 'dd-MM-yyyy'"
+    [nzAllowClear]="showClearButton"
+  ></nz-date-picker>
+  <div *ngIf="control.touched && control.getError('required')" class="text-danger">
+    {{ 'errors.required' | transloco }}
+  </div>
+</div>

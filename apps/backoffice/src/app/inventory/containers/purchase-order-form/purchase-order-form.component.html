@@ -1,0 +1,243 @@
+<div class="grid-container">
+  <div class="row">
+    <div class="col-md-8">
+      <nz-card>
+        <div class="section-container mb-3" [formGroup]="searchProductForm">
+          <be-product-suggestion
+            selectMode="default"
+            [returnMode]="'object'"
+            formControlName="product_id"
+            placeHolder="search_product"
+            (itemSelected)="onProductSelected($event)"
+          ></be-product-suggestion>
+          <!-- <be-suggestion-filter mode='single' beProducts4Sale formControlName="product_id" placeHolder="search_product"></be-suggestion-filter> -->
+        </div>
+        <div
+          class="section-container"
+          style="width: 100%;"
+          [formGroup]="stockOrderItemForm"
+        >
+          <nz-table
+            [nzData]="productsFormArray.value"
+            [nzShowPagination]="false"
+            nzSize="small"
+            style="width: 100%;"
+          >
+            <thead>
+              <tr>
+                <th style="width: 30px;">{{ 'index_header' | transloco }}</th>
+                <th>{{ 'inventory.purchase.product_code' | transloco }}</th>
+                <th>{{ 'inventory.purchase.product_name' | transloco }}</th>
+                <th>{{ 'attributes' | transloco }}</th>
+                <th style="width: 100px;">{{ 'unit' | transloco }}</th>
+                <th style="width: 100px;">{{ 'quantity' | transloco }}</th>
+                <th style="width: 100px;" *ngIf="!isREQUEST()">
+                  {{ 'price' | transloco }}
+                </th>
+                <th style="width: 100px;" *ngIf="!isREQUEST()">
+                  {{ 'discount' | transloco }}
+                </th>
+                <th style="width: 100px;" *ngIf="!isREQUEST()">
+                  {{ 'total' | transloco }}
+                </th>
+                <th style="width: 90px;">{{ 'action' | transloco }}</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <ng-container
+                *ngFor="
+                  let productControl of productsFormArray.controls;
+                  let i = index
+                "
+              >
+                <tr class="editable-row">
+                  <td>{{ i + 1 }}</td>
+                  <td>
+                    {{ productControl.get('code').value }}
+                  </td>
+                  <td>
+                    {{ productControl.get('name').value }}
+                  </td>
+                  <td></td>
+                  <td>
+                    {{ productControl.get('unit').value }}
+                  </td>
+                  <td>
+                    <be-number-input
+                      [formControl]="productControl.get('quantity')"
+                      (change)="updateItemTotal(productControl)"
+                    ></be-number-input>
+                  </td>
+                  <td *ngIf="!isREQUEST()">
+                    <be-currency-input
+                      [formControl]="productControl.get('cost_price')"
+                      (change)="updateItemTotal(productControl)"
+                    ></be-currency-input>
+                  </td>
+                  <td *ngIf="!isREQUEST()">
+                    <be-currency-input
+                      [formControl]="productControl.get('discount_per_unit')"
+                      (change)="updateItemTotal(productControl)"
+                    ></be-currency-input>
+                  </td>
+                  <td *ngIf="!isREQUEST()">
+                    <be-currency-input
+                      [formControl]="productControl.get('total')"
+                    ></be-currency-input>
+                  </td>
+                  <td>
+                    <a
+                      nz-popconfirm
+                      [nzPopconfirmTitle]="
+                        'product_list.confirm_delete' | transloco
+                      "
+                      (nzOnConfirm)="onRemoveProduct(i)"
+                    >
+                      <i nz-icon nzType="delete" nzTheme="outline"></i>
+                    </a>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </nz-table>
+        </div>
+      </nz-card>
+    </div>
+    <div class="col-md-4">
+      <nz-spin [nzSpinning]="loading">
+        <nz-card
+          [nzTitle]="info_purchase | transloco"
+          [formGroup]="stockOrderForm"
+        >
+          <div class="order-info">
+            <input type="hidden" formControlName="transaction_category" />
+            <input type="hidden" formControlName="transaction_type" />
+
+            <be-date-picker
+              [label]="'date'"
+              formControlName="transaction_date"
+              showTime="true"
+            ></be-date-picker>
+
+            <be-text-input
+              *ngIf="isREQUEST()"
+              [label]="'inventory.purchase.name_purchase_requests'"
+              formControlName="name"
+            ></be-text-input>
+
+            <be-select-filter
+              beSuppliers
+              formControlName="supplier_id"
+              label="suppliers"
+              placeHolder="all_suppliers"
+              mode="single"
+              *ngIf="
+                transactionCategory == 'purchase_order' ||
+                transactionCategory == 'receipt'
+              "
+            ></be-select-filter>
+
+            <be-select-filter
+              beWarehouses
+              formControlName="warehouse_id"
+              label="warehouse.title"
+              placeHolder="select_warehouse"
+              mode="single"
+              *ngIf="
+                transactionCategory == 'receipt' ||
+                transactionCategory == 'issue'
+              "
+            ></be-select-filter>
+
+            <be-site-filter
+              [control]="getSiteId"
+              *ngIf="isREQUEST()"
+            ></be-site-filter>
+
+            <be-select-filter
+              beInventoryStatus
+              formControlName="status"
+              label="status"
+              placeHolder="all_status"
+              [inventoryOrderType]="transactionCategory"
+              mode="single"
+            >
+            </be-select-filter>
+
+            <be-text-input
+              [label]="'notes'"
+              formControlName="note"
+            ></be-text-input>
+
+            <be-currency-input
+              [label]="'inventory.purchase.total'"
+              formControlName="total"
+              *ngIf="!isREQUEST()"
+            ></be-currency-input>
+
+            <be-currency-input
+              [label]="'inventory.purchase.discount'"
+              formControlName="discount_value"
+              *ngIf="!isREQUEST()"
+            ></be-currency-input>
+
+            <be-number-input
+              [label]="'inventory.purchase.vat'"
+              formControlName="vat"
+              *ngIf="!isREQUEST()"
+            ></be-number-input>
+
+            <be-currency-input
+              [label]="'inventory.purchase.import_cost'"
+              formControlName="import_cost"
+              *ngIf="!isREQUEST()"
+            ></be-currency-input>
+
+            <be-currency-input
+              [label]="'inventory.purchase.other_costs'"
+              formControlName="other_costs"
+              *ngIf="!isREQUEST()"
+            ></be-currency-input>
+
+            <be-date-picker
+              [label]="'inventory.purchase.expected_delivery_date'"
+              formControlName="expected_delivery_date"
+              *ngIf="isORDER()"
+              [disabledDateRange]="disabledDate"
+            ></be-date-picker>
+
+            <be-date-picker
+              [label]="'inventory.purchase_request.expected_delivery_date'"
+              formControlName="expected_delivery_date"
+              *ngIf="isREQUEST()"
+              [disabledDateRange]="disabledDate"
+            ></be-date-picker>
+          </div>
+        </nz-card>
+      </nz-spin>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-md-12 buttons">
+      <button
+        nz-button
+        nzType="default"
+        nzShape="round"
+        type="button"
+        (click)="onCancel()"
+      >
+        {{ 'cancel' | transloco }}
+      </button>
+      <button
+        nz-button
+        nzType="primary"
+        nzShape="round"
+        (click)="createDraftOrder()"
+      >
+        {{ 'save' | transloco }}
+      </button>
+    </div>
+  </div>
+</div>

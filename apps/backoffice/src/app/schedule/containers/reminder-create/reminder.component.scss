@@ -1,0 +1,63 @@
+.form-container {
+  width: 90%;
+  align-self: center;
+  margin: 0 auto;
+
+  .block {
+    border-bottom: 1px solid #DDDDDD;
+    padding-bottom: 2rem;
+    padding-top: 1rem;
+
+    .title {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 19px;
+      color: #1F1E4D;
+    }
+  }
+
+  .no-border {
+    border: 0;
+  }
+
+
+}
+
+.save-btn {
+  width: auto;
+  float: right;
+  margin: 20px 0px
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.align-top {
+  align-self: flex-start;
+}
+
+.title {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+  color: #1F1E4D
+}
+
+.reminder-time-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 8px;
+}
+
+.margin-top {
+  margin-top: 20px;
+}
+
+.tag-container{
+  margin-top: 4px;
+  cursor: pointer;
+}

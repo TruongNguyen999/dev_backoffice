@@ -1,0 +1,27 @@
+<div class="form-row" [formGroup]="formGroup">
+  <div class="title-center">{{ ('service' | transloco) + ' #' + (index + 1) }}</div>
+  <be-suggestion-filter
+    beBookableProducts formControlName="product"
+    [label]="null" mode="single"
+    [pendingValue]="pendingValue"
+    placeHolder="schedule.detail.select_services"
+  ></be-suggestion-filter>
+  <nz-spin [nzSpinning]="disabledRemoveService && !item.__is_new" [nzIndicator]="none">
+    <div class="booking-service-actions">
+      <input nz-input disabled [value]="duration" *ngIf="item.product_id">
+      <be-staff-and-technician-select
+        *ngIf="item.product_id"
+        [item]="item"
+        [params]="params"
+      ></be-staff-and-technician-select>
+      <div>
+        <button *ngIf="!disabledRemoveService" nz-button nzType="primary" nzShape="circle" (click)="$event.preventDefault(); onRemoveRow(index)">
+          <i nz-icon nzType="minus" nzTheme="outline"></i>
+        </button>
+      </div>
+    </div>
+  </nz-spin>
+</div>
+
+<ng-template #none>
+</ng-template>

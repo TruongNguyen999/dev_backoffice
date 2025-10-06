@@ -1,0 +1,62 @@
+<!-- <div class="location-maps-info" *ngIf="(enableMapFeature$ | async)?.enable; else notAvailable"> -->
+  <div class="location-maps-info">
+  <div class="map-container">
+    <agm-map
+      [latitude]="lat"
+      [longitude]="lng"
+      [zoom]="zoomLevel$ | async"
+      [streetViewControl]="false"
+      (mapReady)="onMapReady($event)"
+      (zoomChange)="onZoom($event)"
+    >
+      <ng-container *ngFor="let site of sitesWithGeoInfo">
+        <agm-circle
+          [latitude]="site.location.l[0]"
+          [longitude]="site.location.l[1]"
+          [fillColor]="site.operation_status === 'opening' ? '#ff7f4f' : '#5fc022'"
+          [fillOpacity]="1"
+          [radius]="circleRadius$ | async"
+        ></agm-circle>
+      </ng-container>
+
+      <agm-data-layer [geoJson]="countryGeoJson" [style]="getHighlightStyleForCountry"></agm-data-layer>
+
+      <agm-data-layer [geoJson]="provinceGeoJson$ | async" [style]="getHighlightStyle"></agm-data-layer>
+    </agm-map>
+  </div>
+
+  <div class="location-list">
+    <h4 class="operation-status">
+      <span class="operation-status-total">
+        {{ 'sites_location_operation.total' | transloco }}
+        ({{operationStatus.totalOpened + operationStatus.totalOpening}})
+      </span>
+      <span class="operation-status-opened text-center">
+        {{ 'sites_location_operation.opened' | transloco }}({{operationStatus.totalOpened}})
+      </span>
+      <span class="operation-status-opening text-center">
+        {{ 'sites_location_operation.opening' | transloco }}({{operationStatus.totalOpening}})
+      </span>
+    </h4>
+
+    <div class="location-item cursor-pointer" *ngFor="let loc of sitesGrouped"
+         (click)="highLightProvince(loc.province)" tabindex="0">
+      <span>{{ loc.province ? loc.province : ('unknown_location' | transloco) }}</span>
+      <span>
+        <small class="location-operation-status status-opened">
+          {{ 'sites_location_operation.opened' | transloco }}({{loc.totalOpened}})
+        </small>
+      </span>
+      <span>
+        <small class="location-operation-status status-opening">
+          {{ 'sites_location_operation.opening' | transloco }}({{loc.totalOpening}})
+        </small>
+      </span>
+    </div>
+  </div>
+</div>
+
+
+<ng-template #notAvailable>
+  <p>{{ 'location_maps_not_available' | transloco }}</p>
+</ng-template>

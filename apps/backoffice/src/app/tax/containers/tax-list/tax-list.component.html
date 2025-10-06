@@ -1,0 +1,122 @@
+<div class="buttons">
+  <button nz-button nzType="primary" [routerLink]="['/tax', 'create']">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    Tạo mới
+  </button>
+</div>
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            formControlName="search"
+            nz-input
+            [placeholder]="'crm_search_placeholder' | transloco"
+            type="text"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">Tìm kiếm</button>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table>
+
+<ng-template #renderCellStatus tableCellDef let-data let-row="row" let-col="col">
+  <div class="status-container" [ngClass]="row['active'] === true || row['active'] === 'true' ? 'active' : 'inactive'">
+    {{ row['active'] === true || row['active'] === 'true' ? 'Hoạt động' : 'Không hoạt động' }}
+  </div>
+</ng-template>
+
+<ng-template #renderCellIcons tableCellDef let-data let-row="row" let-col="col">
+  <div class="icon-container">
+    <!-- Edit Icon -->
+    <i
+      [nzTooltipTitle]="'tax.edit' | transloco"
+      nz-tooltip
+      [routerLink]="['/tax/create', row['id']]"
+      nz-icon nzType="edit"
+      nzTheme="outline"
+      class="icon"
+    ></i>
+
+    <!-- Temporarily Lock Icon -->
+  <nz-popconfirm
+      [nzTitle]="(row['is_active'] ? 'tax.deactivate_confirm' : 'tax.activate_confirm') | transloco"
+      (nzOnConfirm)="onLock(row['id'])"
+    >
+      <i
+        [nzTooltipTitle]="(row['is_active'] ? 'tax.deactivate' : 'tax.activate') | transloco"
+        nz-tooltip
+        nz-icon [nzType]="row['is_active'] ? 'lock' : 'unlock'"
+        nzTheme="outline"
+        class="icon"
+      ></i>
+    </nz-popconfirm>
+
+    <!-- Delete Icon (Soft Delete) -->
+    <nz-popconfirm
+     
+      [nzTitle]="'tax.delete' | transloco"
+      (nzOnConfirm)="onDelete(row['id'])"
+    >
+      <i
+        [nzTooltipTitle]="'tax.delete' | transloco"
+        nz-tooltip
+        nz-icon nzType="delete"
+        nzTheme="outline"
+        class="icon"
+      ></i>
+    </nz-popconfirm>
+
+    <!-- New Permanent Delete Icon -->
+    <nz-popconfirm
+      *ngIf="row['status'] === PROMOTION_STATUS.DRAFT"
+      [nzTitle]="'tax.permanent_delete_confirm' | transloco"
+      (nzOnConfirm)="onPermanentDelete(row['id'])"
+    >
+      <i
+        [nzTooltipTitle]="'tax.permanent_delete' | transloco"
+        nz-tooltip
+        nz-icon nzType="delete"
+        nzTheme="outline"
+        class="icon"
+        style="color: #ff4d4f;"
+      ></i>
+    </nz-popconfirm>
+  </div>
+</ng-template>
+
+
+<ng-template #renderTypeTmpl tableCellDef let-data let-row="row" let-col="col">
+  {{ row['campaign_type'] ? ('tax.' + row['campaign_type'] | transloco) : '' }}
+</ng-template>
+
+<ng-template #renderSummary tableCellDef let-data let-row="row" let-col="col">
+  
+    {{ row['name'] }}
+  
+</ng-template>
+
+<ng-template #renderLevel tableCellDef let-data let-row="row" let-col="col">
+  <span>Cấp {{ row['level'] }}</span>
+</ng-template>

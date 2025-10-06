@@ -1,0 +1,16 @@
+<div class="d-flex flex-column">
+  <span>{{ 'method' | transloco }}</span>
+  <nz-select
+    nzAllowClear
+    [nzPlaceHolder]="placeHolder | transloco"
+    [nzMode]="mode"
+    [formControl]="control">
+    <nz-option
+      *ngFor="let option of options$ | async"
+      [nzLabel]="option.label" [nzValue]="option.key">
+    </nz-option>
+  </nz-select>
+  <div *ngIf="control.touched && control.getError('required')" class="text-danger">
+    {{ 'errors.required' | transloco }}
+  </div>
+</div>

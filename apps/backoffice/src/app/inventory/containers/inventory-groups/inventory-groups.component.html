@@ -1,0 +1,118 @@
+<div class="report-groups-grid">
+  <div class="report-group">
+    <nz-card nzBordered [nzTitle]="'inventory.product' | transloco">
+      <div>
+        <a routerLink="/inventory/products">
+          {{ 'products' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/price-list">
+          {{ 'price_list' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/product-categories">
+          {{ 'product_categories' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/product-brands">
+          {{ 'product_brand' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/product-attributes">
+          {{ 'attribute' | transloco }}
+        </a>
+      </div>
+      <!-- <div>
+        <a routerLink="/inventory/product-units">
+          {{ 'product_units' | transloco }}
+        </a>
+      </div> -->
+    </nz-card>
+  </div>
+  <div class="report-group">
+    <nz-card nzBordered [nzTitle]="'purchase_orders' | transloco">
+      <div>
+        <a routerLink="/inventory/purchase-orders">
+          {{ 'inventory.purchase_orders' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/purchase-receipts">
+          {{ 'inventory.purchase_receipts' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/purchase-issues">
+          {{ 'inventory.purchase_issues' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/purchase-requests">
+          {{ 'inventory.purchase_requests' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/purchase-order-approval">
+          {{ 'inventory.approve.purchase_orders' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/order-summary">
+          {{ 'inventory.order.summary_order' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+    <nz-card nzBordered [nzTitle]="'inventory.purchase_transfers.group' | transloco">
+      <div>
+        <a routerLink="/inventory/transfer-orders">
+          {{ 'inventory.purchase_transfers.title' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/transfer-orders/approval">
+          {{ 'inventory.purchase_transfers.title_approval' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+  </div>
+  <div class="report-group">
+    <nz-card nzBordered [nzTitle]="'inventory.stock' | transloco">
+      <div>
+        <a routerLink="/warehouse/list">
+          {{ 'inventory.stock' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/stock-control">
+          {{ 'inventory.stock_control' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/stock-check">
+          {{ 'inventory.stock_check.title' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/inventory/stock-check/approval">
+          {{ 'inventory.stock_check.approval' | transloco }}
+        </a>
+      </div>
+      <!-- <div>
+        <a routerLink="/inventory/stock-movement-history">
+          {{ 'stock_movement_history' | transloco }}
+        </a>
+      </div> -->
+    </nz-card>
+    <!-- <nz-card nzBordered [nzTitle]="'adjustment_orders' | transloco">
+      <div>
+        <a routerLink="/inventory/adjustment-orders">
+          {{ 'adjustment_orders_list' | transloco }}
+        </a>
+      </div>
+    </nz-card> -->
+  </div>
+</div>

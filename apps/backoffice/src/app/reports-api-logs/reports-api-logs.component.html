@@ -1,0 +1,57 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            type="text"
+            nz-input
+            formControlName="searchText"
+            [placeholder]="'api_logs.message' | transloco"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-select-filter beApiLogsTypes formControlName="types" label="type"
+                            placeHolder="all"></be-select-filter>
+          <be-suggestion-filter beFunctionNames formControlName="funcs" label="api_logs.function_name"
+                                placeHolder="all"></be-suggestion-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock>
+        {{ 'view' | transloco }}
+      </button>
+      <be-export
+        (excelExport)="onPressExport()"
+        [isLoading]="isExporting"
+      ></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" #beGrid
+    [pageIndex]="state.page"
+    [reportId]="reportId"
+    [showIndex]="true"
+    (onPageIndexChange)="onPageChange($event)"
+    (onSortChange)="onSort($event)">
+    <be-col header="date_time" key="datetime" [type]="REPORT_COLUMN_TYPES.DATETIME">
+    </be-col>
+    <be-col header="api_logs.function_name" key="func"></be-col>
+    <be-col header="type" key="type">
+    </be-col>
+    <be-col header="api_logs.message" key="message">
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

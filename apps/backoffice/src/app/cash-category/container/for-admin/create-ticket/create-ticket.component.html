@@ -1,0 +1,76 @@
+<div class="create-ticket">
+  <form #ticketForm="ngForm">
+    <!-- Thông tin chung -->
+    <div class="form-group">
+      <nz-form-item>
+        <nz-form-label>Chi nhánh <span class="required">*</span></nz-form-label>
+        <nz-form-control>
+          <nz-select [(ngModel)]="ticket.created_at_site_id" name="created_at_site_id"
+            nzPlaceHolder="Dành cho chi nhánh">
+            <nz-option *ngFor="let site of siteList" [nzValue]="site.id" [nzLabel]="site.name"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="form-group">
+      <label for="account">Hình thức thanh toán <span class="required">*</span>:</label>
+      <nz-select class="filter-select" nzPlaceHolder="Hình thức thanh toán" [(ngModel)]="ticket.payment_method"
+        name="payment_method">
+        <nz-option nzValue="cash" nzLabel="Tiền mặt "></nz-option>
+        <nz-option nzValue="Ecopay" nzLabel="Ecopay"></nz-option>
+        <nz-option nzValue="qr" nzLabel="QR thanh toán"></nz-option>
+      </nz-select>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Lý do <span class="required">*</span>:</label>
+      <nz-select class="filter-select" nzPlaceHolder="Lý do thu chi" [(ngModel)]="ticket.type" name="type"
+        (ngModelChange)="onFilterChange()">
+        <nz-option nzValue="refund_to_customer" nzLabel="Hoàn tiền cho khách hàng"></nz-option>
+        <nz-option nzValue="sale_income" nzLabel="Thu nhập bán hàng"></nz-option>
+        <nz-option nzValue="other_income" nzLabel="Thu nhập khác"></nz-option>
+        <nz-option nzValue="deposit" nzLabel="Nạp tiền vào quỹ"></nz-option>
+        <nz-option nzValue="withdrawal" nzLabel="Rút tiền khỏi quỹ"></nz-option>
+        <nz-option nzValue="pay_supplier" nzLabel="Trả tiền nhà cung cấp"></nz-option>
+        <nz-option nzValue="receive_from_owner" nzLabel="Nhận tiền từ chủ cửa hàng"></nz-option>
+        <nz-option nzValue="give_to_owner" nzLabel="Chi tiền cho chủ cửa hàng"></nz-option>
+        <nz-option nzValue="cash_adjustment" nzLabel="Điều chỉnh quỹ tiền mặt"></nz-option>
+        <nz-option nzValue="opening_balance" nzLabel="Số dư đầu kỳ"></nz-option>
+        <nz-option nzValue="closing_balance" nzLabel="Số dư cuối kỳ"></nz-option>
+        <nz-option nzValue="transfer_in" nzLabel="Nhận tiền chuyển từ nơi khác"></nz-option>
+        <nz-option nzValue="transfer_out" nzLabel="Chuyển tiền đến nơi khác"></nz-option>
+        <nz-option nzValue="expense" nzLabel="Chi phí hoạt động"></nz-option>
+        <nz-option nzValue="other_expense" nzLabel="Chi phí khác"></nz-option>
+      </nz-select>
+    </div>
+
+    <!-- Thông tin giao dịch -->
+    <div class="form-group">
+      <label for="amount">Số tiền <span class="required">*</span>:</label>
+      <input id="amount" type="number" name="amount" [(ngModel)]="ticket.amount" #amountInput="ngModel" required
+        [min]="1" appNumberOnly />
+      <div *ngIf="
+          ticketForm.controls['amount']?.invalid &&
+          ticketForm.controls['amount']?.touched
+        " class="error">
+        Số tiền phải lớn hơn 0.
+      </div>
+      <div *ngIf="balanceWarning" class="warning">
+        Cảnh báo: Số tiền chi vượt quá tồn quỹ hiện tại ({{ currentBalance }}).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Ghi chú <span class="required">*</span>:</label>
+      <textarea id="notes" [(ngModel)]="ticket.notes" name="notes" required></textarea>
+    </div>
+
+    <!-- Nút -->
+    <div class="actions">
+      <button type="button" (click)="onSubmit()">
+        Lưu phiếu
+      </button>
+    </div>
+  </form>
+</div>

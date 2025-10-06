@@ -1,0 +1,164 @@
+<nz-card
+  class="mb-3 be-card"
+  [nzTitle]="'marketing.overview' | transloco"
+  [formGroup]="formGroup"
+>
+  <div class="form-row">
+    <span>{{ 'marketing.name' | transloco }}</span>
+    <strong>{{ name.value }}</strong>
+    <div></div>
+  </div>
+  <div class="form-row">
+    <span>{{ 'marketing.location' | transloco }}</span>
+    <be-hierarchy-filter
+      formControlName="discount_for_sites"
+      [label]="null"
+    ></be-hierarchy-filter>
+    <div></div>
+  </div>
+  <div
+    *ngIf="expiry_on_enabled.value && type.value === CAMPAIGN_TYPES.MANUAL"
+    class="form-row"
+  >
+    <span>{{ 'marketing.expiry_on' | transloco }}</span>
+    <strong>{{ expiry_on.value | i18nDate: 'PPpp' }}</strong>
+    <div></div>
+  </div>
+  <div
+    *ngIf="expiry_after_enabled.value && type.value === CAMPAIGN_TYPES.AUTO"
+    class="form-row"
+  >
+    <span>{{ 'marketing.expiry_after' | transloco }}</span>
+    <strong
+      >{{ created_at.value | i18nDate: 'P' }} - {{ expiry_after.value }}
+      {{ 'marketing.' + expiry_interval.value | transloco }}</strong
+    >
+    <div></div>
+  </div>
+  <div class="form-row">
+    <span>{{ 'marketing.campaign_type' | transloco }}</span>
+    <strong>{{ 'marketing.' + campaign_type.value | transloco }}</strong>
+    <div></div>
+  </div>
+  <div
+    *ngIf="campaign_type.value === MARKETING_CAMPAIGN_TYPES.DISCOUNT"
+    class="form-row"
+  >
+    <span>{{ 'marketing.discount' | transloco }}</span>
+    <strong>{{ discountStr }}</strong>
+    <div></div>
+  </div>
+  <div
+    *ngIf="campaign_type.value === MARKETING_CAMPAIGN_TYPES.VOUCHER"
+    class="form-row"
+  >
+    <span>{{ 'marketing.discount' | transloco }}</span>
+    <strong>{{ discount_value.value }}</strong>
+    <div></div>
+  </div>
+  <div
+    *ngIf="campaign_type.value === MARKETING_CAMPAIGN_TYPES.SERVICE"
+    class="form-row"
+    [formGroup]="formGroup"
+  >
+    <span>{{ 'service' | transloco }}</span>
+    <be-suggestion-filter
+      beProducts
+      formControlName="product_id"
+      [label]="null"
+      mode="single"
+      placeHolder="schedule.detail.select_services"
+      [pendingValue]="pendingValue"
+    ></be-suggestion-filter>
+    <div></div>
+  </div>
+  <div class="form-row">
+    <span>{{ 'marketing.target' | transloco }}</span>
+    <strong
+      >{{ numOfCustomers.value }}
+      {{ 'marketing.customers' | transloco }}</strong
+    >
+    <div></div>
+  </div>
+</nz-card>
+
+<nz-card
+  *ngIf="type.value === CAMPAIGN_TYPES.AUTO"
+  class="mb-3 be-card"
+  [nzTitle]="'marketing.trigger' | transloco"
+>
+  <div class="form-row">
+    <span>{{ 'marketing.trigger' | transloco }}</span>
+    <strong>{{ 'marketing.' + trigger_for.value | transloco }}</strong>
+    <div></div>
+  </div>
+  <div class="form-row" *ngIf="automation_expiry_on_enabled.value">
+    <span>{{ 'marketing.expiry_on' | transloco }}</span>
+    <strong>{{ automation_expiry_on.value | i18nDate: 'PPpp' }}</strong>
+    <div></div>
+  </div>
+</nz-card>
+
+<nz-card
+  class="mb-3 be-card"
+  [nzTitle]="'marketing.marketing_content' | transloco"
+>
+  <ng-container *ngIf="channel.value === CHANNELS.EMAIL">
+    <div class="form-row">
+      <span>{{ 'marketing.channel' | transloco }}</span>
+      <strong>{{ 'marketing.email' | transloco }}</strong>
+      <div></div>
+    </div>
+    <div class="form-row">
+      <span>{{ 'marketing.content' | transloco }}</span>
+      <div class="d-flex flex-column">
+        <strong>{{ email_subject.value }}</strong>
+        <div [innerHTML]="email_content.value"></div>
+      </div>
+      <div></div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="channel.value === CHANNELS.IN_APP">
+    <div class="form-row">
+      <span>{{ 'marketing.channel' | transloco }}</span>
+      <strong>{{ 'marketing.in_app' | transloco }}</strong>
+      <div></div>
+    </div>
+    <div class="form-row">
+      <span>{{ 'marketing.content' | transloco }}</span>
+      <div class="d-flex flex-column">
+        <strong>{{ inapp_message_title.value }}</strong>
+        <span>{{ inapp_message_content.value }}</span>
+      </div>
+      <div></div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="channel.value === CHANNELS.SMS">
+    <div class="form-row">
+      <span>{{ 'marketing.channel' | transloco }}</span>
+      <strong>{{ 'marketing.sms' | transloco }}</strong>
+      <div></div>
+    </div>
+    <div class="form-row">
+      <span>{{ 'marketing.content' | transloco }}</span>
+      <div class="d-flex flex-column">
+        <strong>{{ sms_content.value }}</strong>
+      </div>
+      <div></div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="channel.value === CHANNELS.ZALO">
+    <div class="form-row">
+      <span>{{ 'marketing.channel' | transloco }}</span>
+      <strong>{{ 'marketing.zalo' | transloco }}</strong>
+      <div></div>
+    </div>
+    <div class="form-row">
+      <span>{{ 'marketing.zalo_template' | transloco }}</span>
+      <div class="d-flex flex-column">
+        <strong>{{ zalo_template.value?.templateName }}</strong>
+      </div>
+      <div></div>
+    </div>
+  </ng-container>
+</nz-card>

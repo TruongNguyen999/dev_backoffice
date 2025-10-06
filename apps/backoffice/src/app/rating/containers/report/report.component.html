@@ -1,0 +1,48 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-site-hierarchy-filter
+            formControlName="sites"
+            label="{{ 'site_group' | transloco }}"
+          ></be-site-hierarchy-filter>
+          <be-select-filter beSourceReview formControlName="sources" label="source" placeHolder="all_sources"></be-select-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock>
+        {{ 'view' | transloco }}
+      </button>
+      <be-export
+        (excelExport)="onPressExport()"
+        [isLoading]="isExporting"
+      ></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" #beGrid
+    [pageIndex]="state.page"
+    [reportId]="reportId"
+    (onPageIndexChange)="onPageChange($event)"
+    (onSortChange)="onSort($event)">
+    <be-col header="review.rating_note" key="comment"></be-col>
+    <be-col header="customer_name" key="customer_name">
+    </be-col>
+    <be-col header="review.rating" key="rating">
+      <ng-template beGridCellTemplate let-item>
+        <nz-rate [ngModel]="+item.rating" nzAllowHalf nzDisabled></nz-rate>
+      </ng-template>
+    </be-col>
+    <be-col header="review.review_at" key="review_at" [type]="REPORT_COLUMN_TYPES.DATETIME">
+    </be-col>
+    <be-col header="site_name" key="site_name"></be-col>
+    <be-col header="source" key="source">
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

@@ -1,0 +1,32 @@
+<div class="report-groups-grid">
+  <div class="report-group">
+    <nz-card
+      nzBordered
+      [nzTitle]="'marketing.title' | transloco">
+      <div>
+        <a routerLink="/marketing/list">
+          {{ 'marketing.list_campaigns' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+  </div>
+  <div class="report-group">
+    <nz-card
+      *ngIf="user?.role === 'owner' || user?.permissions?.can_manage_post"
+      nzBordered
+      [nzTitle]="'news' | transloco">
+      <div>
+        <a routerLink="/marketing/news/categories">
+          {{ 'news.categories' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/marketing/news/posts">
+          {{ 'news.posts' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+  </div>
+  <div class="report-group">
+  </div>
+</div>

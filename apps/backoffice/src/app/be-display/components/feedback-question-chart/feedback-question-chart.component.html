@@ -1,0 +1,18 @@
+<nz-card [nzTitle]="data.title" [nzExtra]="checkboxTpl" [formGroup]="formGroup">
+  <ng-template #checkboxTpl>
+    <span class="mr-1">{{ 'by_percent' | transloco }}</span>
+    <label nz-checkbox formControlName="byPercent"></label>
+  </ng-template>
+
+  <div *ngIf="!noData; else empty" >
+    <div class="chart-container">
+      <be-highcharts
+        [options]="chartData"
+      ></be-highcharts>
+    </div>
+  </div>
+</nz-card>
+
+<ng-template #empty>
+  <nz-empty></nz-empty>
+</ng-template>

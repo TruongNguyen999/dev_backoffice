@@ -1,0 +1,66 @@
+<div class="login">
+  <div class="full-screen-background"></div>
+
+  <div class="login-container">
+    <nz-card class="login-card">
+      <div class="login-wrap">
+        <p class="login-title">{{ 'signIn.login' | transloco | uppercase }}</p>
+        <form nz-form [formGroup]="formGroup" (ngSubmit)="onLoginClick()">
+          <nz-form-item>
+            <nz-form-control [nzErrorTip]="emailErrorTpl">
+              <input
+                nz-input
+                formControlName="email"
+                type="text"
+                placeholder="Tên tài khoản"
+              />
+              <ng-template #emailErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('required')">
+                  The input is not valid E-mail!
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-control [nzErrorTip]="passwordErrorTpl">
+              <input
+                nz-input
+                formControlName="password"
+                type="password"
+                placeholder="Mật khẩu"
+              />
+              <ng-template #passwordErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('required')">
+                  Vui lòng nhập mật khẩu!
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+
+          <button
+            nz-button
+            class="login-button"
+            [nzLoading]="loading"
+            [disabled]="formGroup.invalid"
+            type="submit"
+          >
+            {{ 'signIn.login' | transloco }}
+          </button>
+        </form>
+
+        <!-- <a class="support-text" routerLink="/auth/sign-up">
+          Đăng kí tài khoản
+        </a> -->
+      </div>
+    </nz-card>
+
+    <footer class="powered-footer">
+      <img
+        src="assets/img/slogan.png"
+        alt="Powered by Finviet"
+        class="finviet-logo"
+      />
+    </footer>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="sites"></be-hierarchy-filter>
+          <be-suggestion-filter beProducts formControlName="products" label="products"
+                                placeHolder="products_placeholder"></be-suggestion-filter>
+          <be-select-filter beStockActions [formControl]="actions" mode="multiple" label="action"
+                            placeHolder="all_actions"></be-select-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="goToPage($event.page)"></be-core-table>
+
+<ng-template #renderCellAction tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ getAction(data) | transloco }}
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellOrderNo tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <ng-container [ngSwitch]="row['_action']">
+      <a *ngSwitchCase="'sold'"
+         [routerLink]="row['_action'] === 'sold' ? ['/reports/sale/sales-by-location/sale-detail/', row['_order_id']] : ['/reports/sale/overall-sales/sale-detail/', row['_order_id']]">
+        {{data}}
+      </a>
+      <a *ngSwitchCase="'transfer'"
+         [routerLink]="row['_action'] === 'transfer' ? ['/inventory/stock-orders/transfer', row['_stock_order_id'], 'send'] : ['/inventory/stock-orders/transfer', row['_order_id'], 'send']">
+        {{data}}
+      </a>
+      <span *ngSwitchDefault>
+        {{data}}
+      </span>
+    </ng-container>
+  </ng-container>
+</ng-template>

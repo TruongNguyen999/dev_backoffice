@@ -1,0 +1,14 @@
+<div class="d-flex flex-column">
+  <input style="display: none;" [formControl]="control">
+  <nz-spin [nzSpinning]="isLoading">
+    <div class="avatar-container" (click)="onUploadImageClick(imageInput)">
+      <img alt="" [src]="control?.value || placeholder" class="avatar">
+    </div>
+
+    <input
+      #imageInput hidden type="file"
+      (change)="onChange($event); imageInput.value = null"
+      accept="image/png, image/jpeg, , image/bmp"
+    >
+  </nz-spin>
+</div>

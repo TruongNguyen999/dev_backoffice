@@ -1,0 +1,190 @@
+<div class="report-container">
+  <div class="report-content">
+    <div class="report-header">
+      <h1 class="report-title">
+        {{
+          'reports_inventory.detailed_import_export_by_transaction_report'
+            | transloco
+        }}
+      </h1>
+      <p class="report-period" *ngIf="dateRange.value">
+        {{ 'reports_inventory.time_period' | transloco }}:
+        {{ dateRange.value[0] | date: 'dd/MM/yyyy' }} -
+        {{ dateRange.value[1] | date: 'dd/MM/yyyy' }}
+      </p>
+    </div>
+
+    <div class="filter-section">
+      <form
+        [formGroup]="filterForm"
+        (ngSubmit)="onSubmit()"
+        class="filter-form"
+      >
+        <div class="filter-row">
+          <!-- Date Range Filter -->
+          <div class="filter-item">
+            <label for="dateRange">{{
+              'reports_inventory.date_range' | transloco
+            }}</label>
+            <nz-range-picker
+              formControlName="dateRange"
+              nzFormat="dd/MM/yyyy"
+              class="w-100"
+              [nzAllowClear]="false"
+            ></nz-range-picker>
+          </div>
+
+          <!-- Site Filter -->
+          <div class="filter-item">
+            <be-site-filter
+              [control]="sites"
+              [multiple]="true"
+            ></be-site-filter>
+          </div>
+
+          <!-- Warehouse Filter -->
+          <div class="filter-item">
+            <be-warehouse-filter
+              [control]="warehouses"
+              [multiple]="true"
+            ></be-warehouse-filter>
+          </div>
+
+          <!-- Partner Type Filter -->
+          <div class="filter-item">
+            <label for="partnerType">{{
+              'reports_inventory.partner_type' | transloco
+            }}</label>
+            <nz-select
+              formControlName="partnerType"
+              [nzPlaceHolder]="
+                'reports_inventory.select_partner_type' | transloco
+              "
+              class="w-100"
+            >
+              <nz-option
+                *ngFor="let option of partnerTypeOptions"
+                [nzLabel]="option.label | transloco"
+                [nzValue]="option.value"
+              ></nz-option>
+            </nz-select>
+          </div>
+
+          <!-- Transaction Type Filter -->
+          <div class="filter-item">
+            <label for="transactionType">{{
+              'reports_inventory.transaction_type' | transloco
+            }}</label>
+            <nz-select
+              formControlName="transactionType"
+              [nzPlaceHolder]="
+                'reports_inventory.select_transaction_type' | transloco
+              "
+              class="w-100"
+            >
+              <nz-option
+                *ngFor="let option of transactionTypeOptions"
+                [nzLabel]="option.label | transloco"
+                [nzValue]="option.value"
+              ></nz-option>
+            </nz-select>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <!-- Document Type Filter -->
+          <div class="filter-item">
+            <label for="documentType">{{
+              'reports_inventory.document_type' | transloco
+            }}</label>
+            <nz-select
+              formControlName="documentType"
+              nzMode="multiple"
+              [nzPlaceHolder]="
+                'reports_inventory.select_document_type' | transloco
+              "
+              class="w-100"
+              [nzAllowClear]="true"
+            >
+              <nz-option
+                *ngFor="let option of documentTypeOptions"
+                [nzLabel]="option.label | transloco"
+                [nzValue]="option.value"
+              ></nz-option>
+            </nz-select>
+          </div>
+          <!-- Category Filter -->
+          <div class="filter-item">
+            <be-product-category-suggestion
+              [control]="categories"
+              [label]="'reports_inventory.product_category' | transloco"
+            ></be-product-category-suggestion>
+          </div>
+
+          <!-- Product Filter -->
+          <div class="filter-item">
+            <be-product-select
+              formControlName="products"
+              [label]="'reports_inventory.product' | transloco"
+              [multiple]="true"
+            ></be-product-select>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="filter-actions">
+            <button
+              nz-button
+              nzType="primary"
+              type="submit"
+              [disabled]="isLoading"
+              class="mr-2"
+            >
+              <i nz-icon nzType="search"></i>
+              {{ 'reports_inventory.view_report' | transloco }}
+            </button>
+            <button
+              nz-button
+              nzType="default"
+              type="button"
+              [disabled]="isExporting || tableData.length === 0"
+              (click)="onExcelExport()"
+            >
+              <i nz-icon nzType="file-excel"></i>
+              {{ 'reports_inventory.export_report' | transloco }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Data Table -->
+    <be-core-table
+      [allColumns]="columns"
+      [rows]="tableData"
+      [isLoading]="isLoading"
+      [page]="currentPage"
+      [pageSize]="pageSize"
+      [numberOfRows]="totalItems"
+      [isShowSizeChanger]="true"
+      [pageSizeOptions]="[10, 20, 50, 100]"
+      [reportId]="reportId"
+      (pageSizeChange)="onPageSizeChange($event)"
+      (fetchData)="onPageChange($event.page)"
+      (sortChange)="onSortChange($event)"
+    >
+      <!-- Template tùy chỉnh cho cột giá trị -->
+      <ng-template #valueTemplate let-row let-col="col">
+        <span
+          class="value-cell"
+          [ngClass]="{
+            'positive-value': row[col.key] > 0 && !row.isSummaryRow,
+            'negative-value': row[col.key] < 0 && !row.isSummaryRow,
+            'summary-value': row.isSummaryRow
+          }"
+        >
+          {{ row[col.key] | number: '1.0-0' }} VND
+        </span>
+      </ng-template>
+    </be-core-table>
+  </div>
+</div>

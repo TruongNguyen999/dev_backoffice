@@ -1,0 +1,42 @@
+<div class="report-groups-grid">
+  <div class="report-group">
+    <nz-card
+      nzBordered
+      [nzTitle]="'products' | transloco">
+      <div>
+        <a routerLink="/products/list">
+          {{ 'product_list' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="!(user?.role !== 'owner' && user?.company_id === '-LrJh2qUCPNJWFApXMzW')">
+        <a routerLink="/products/import-services">
+          {{ 'import_services' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="!(user?.role !== 'owner' && user?.company_id === '-LrJh2qUCPNJWFApXMzW')">
+        <a routerLink="/products/import-products">
+          {{ 'import_products' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="!(user?.role !== 'owner' && user?.company_id === '-LrJh2qUCPNJWFApXMzW')">
+        <a routerLink="/products/import-packages">
+          {{ 'import_packages' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="!(user?.role !== 'owner' && user?.company_id === '-LrJh2qUCPNJWFApXMzW')">
+        <a routerLink="/products/update-products">
+          {{ 'update_products' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="!(user?.role !== 'owner' && user?.company_id === '-LrJh2qUCPNJWFApXMzW')">
+        <a routerLink="/products/update-services">
+          {{ 'update_services' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+  </div>
+  <div class="report-group">
+  </div>
+  <div class="report-group">
+  </div>
+</div>

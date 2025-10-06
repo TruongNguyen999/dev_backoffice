@@ -1,0 +1,44 @@
+<nz-spin [nzSpinning]="isLoading">
+<div class="form-row" [formGroup]="packageForm">
+  <div class="title-center">{{ 'package' | transloco }}</div>
+  <nz-select
+    [nzAllowClear]="false"
+    nzMode="default"
+    formControlName="id"
+    [nzDisabled]="disabledRemoveService"
+  >
+    <nz-option
+      *ngFor="let packageInfo of customerPackages"
+      [nzLabel]="packageInfo._name"
+      [nzValue]="packageInfo._id"
+    ></nz-option>
+  </nz-select>
+  <div></div>
+</div>
+<nz-spin *ngFor="let item of bookingItems" [nzSpinning]="disabledRemoveService && item.checked && !item.__is_new" [nzIndicator]="none">
+  <div class="form-row">
+    <div></div>
+    <div class="package-item">
+      <label
+        nz-checkbox [nzValue]="item.product_id" [nzChecked]="item.checked"
+        (change)="onToggleCheckBox(item.product_id)"
+        [nzDisabled]="item.redeemed === item.quantity"
+      ></label>
+      <div>{{ item.name }}</div>
+      <div>{{ item.redeemed }}/{{ item.quantity }}</div>
+    </div>
+    <div>
+      <div *ngIf="item.checked" class="actions">
+        <be-staff-and-technician-select
+          [item]="item"
+          [params]="{ product_id: item.product_id, site_id: site_id.value, start_date: start_date.value }"
+        ></be-staff-and-technician-select>
+        <div></div>
+      </div>
+    </div>
+  </div>
+</nz-spin>
+</nz-spin>
+
+<ng-template #none>
+</ng-template>

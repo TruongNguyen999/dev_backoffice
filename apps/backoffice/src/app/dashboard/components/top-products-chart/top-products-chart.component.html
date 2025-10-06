@@ -1,0 +1,25 @@
+<nz-spin [nzSpinning]="context.loading$ | async">
+  <nz-card
+      [formGroup]="formGroup"
+      [nzTitle]="chartTitle | transloco"
+      [nzBordered]="true"
+      >
+      <!-- [nzExtra]="checkboxTpl" -->
+    <!-- <ng-template #checkboxTpl>
+      <span class="mr-1">{{ 'by_quantity' | transloco }}</span>
+      <label nz-checkbox formControlName="byQuantity"></label>
+    </ng-template> -->
+
+    <div *ngIf="!context.noData; else empty">
+      <div>
+        <be-highcharts
+            [options]="chartOptions"
+        ></be-highcharts>
+      </div>
+    </div>
+  </nz-card>
+</nz-spin>
+
+<ng-template #empty>
+  <nz-empty></nz-empty>
+</ng-template>

@@ -1,0 +1,62 @@
+<div
+  class="package-detail-view"
+  [ngClass]="{
+    'pkg-status-in-progress': pkg._status === PackageStatus.InProgress,
+    'pkg-status-pending': pkg._status === PackageStatus.Pending,
+    'pkg-status-completed': pkg._status === PackageStatus.Completed,
+    'pkg-status-deactivate': pkg._status === PackageStatus.Deactivate,
+    'pkg-status-expired': pkg._status === PackageStatus.Expired
+  }"
+>
+  <header class="pkg-dv-header">
+    <h4 class="pkg-dv-heading">
+      <span class="pkg-status-icon">
+        <ng-container [ngSwitch]="pkg._status">
+          <span
+            nz-icon
+            *ngSwitchCase="PackageStatus.InProgress"
+            nzType="bo:in-progress"
+          ></span>
+          <span
+            *ngSwitchCase="PackageStatus.Pending"
+            class="status-dot blue"
+          ></span>
+          <span
+            nz-icon
+            *ngSwitchCase="PackageStatus.Completed"
+            nzType="bo:done-all"
+          ></span>
+          <span
+            nz-icon
+            *ngSwitchCase="PackageStatus.Deactivate"
+            nzType="close-circle"
+          ></span>
+          <span
+            nz-icon
+            *ngSwitchCase="PackageStatus.Expired"
+            nzType="bo:expired"
+          ></span>
+        </ng-container>
+      </span>
+      {{ pkg._name }}
+    </h4>
+  </header>
+  <div class="pkg-dv-content">
+    <div class="pkg-progress">
+      <div>{{ pkg._redeemed }}</div>
+      <div>/</div>
+      <div>{{ pkg._quantity ? pkg._quantity : PackageItemUnlimitedQtyStr }}</div>
+    </div>
+    <div class="pkg-item-list">
+      <div class="pkg-item" *ngFor="let item of pkg._items; last as last">
+        <div class="pk-item-name">
+          {{ item.name }}
+          <!--          <span *ngIf="last && pkg.remainingItemsCount">(+{{ pkg.remainingItemsCount }} more)</span>-->
+        </div>
+        <div class="pk-item-progress">
+          {{ item.redeemed }}/{{ item.quantity ? item.quantity : PackageItemUnlimitedQtyStr }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

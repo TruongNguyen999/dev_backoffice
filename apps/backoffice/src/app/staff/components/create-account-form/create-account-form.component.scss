@@ -1,0 +1,18 @@
+.row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  margin-top: 12px;
+
+  .input-title {
+    font-size: 14px;
+    line-height: 17px;
+    color: #4A4A4A;
+  }
+}
+
+.content-container {
+  width: 80%;
+  align-self: center;
+  margin: 0 auto;
+}

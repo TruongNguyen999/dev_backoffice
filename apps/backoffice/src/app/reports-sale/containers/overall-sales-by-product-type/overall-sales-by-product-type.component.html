@@ -1,0 +1,55 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-time-range [control]="timeRange"></be-time-range>
+          <div></div>
+        </div>
+      </div>
+    </div> -->
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">{{ 'view' | transloco }}</button>
+      <be-export (excelExport)="onPressExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="gridDataSet"
+  [rowTotal]="rowTotal"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="pageFormControl.value"
+  [isOptimisticUpdate]="isOptimisticUpdate"
+  (fetchData)="goToPage($event.page)"
+></be-core-table>
+
+<ng-template #soldQtyTmpl tableCellDef let-date let-row="row" let-col="col">
+  <a *ngIf="row['_type'] && row['_quantity']"
+     [routerLink]="['/reports/sale/sales-by-product-type', row['_type']]"
+     [queryParams]="saleQueries">
+    {{ row[col['propName']]  }}
+  </a>
+</ng-template>
+
+<ng-template #returnQtyTmpl tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['_type'] && row['_refund_quantity']" [routerLink]="['/reports/sale/return-sales-by-type/', row['_type']]" [queryParams]="saleQueries">
+    {{ row[col['propName']]  }}
+  </a>
+</ng-template>
+
+<ng-template #translateTypeTmpl tableCellDef let-data let-row="row" let-col="col">
+  {{ ('product_type.' + row[col['propName']]) | transloco }}
+</ng-template>

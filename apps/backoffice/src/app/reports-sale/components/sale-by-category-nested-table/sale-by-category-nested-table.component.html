@@ -1,0 +1,96 @@
+<nz-card>
+  <be-nested-table-v2
+    [sortField]="sortField"
+    [sortDirection]="sortDirection"
+    [dataSet]="rows"
+    [isLoading]="isLoading"
+    [rowTotal]="rowTotal"
+    [reportId]="reportId"
+    [showIndex]="false"
+    [pageIndex]="1"
+    [childrenKey]="'items'"
+    (onSortChange)="onSort.emit($event)"
+  >
+    <be-col beParentCol header="category" key="name" [sortable]="true">
+      <ng-template beGridCellTemplate let-row>
+        <ng-container *ngIf="row">
+          <a
+            *ngIf="row['id']"
+            [routerLink]="['/reports/sale/by-category', row['id']]"
+            [queryParams]="{
+              sites: queryParams?.sites,
+              from: queryParams?.from,
+              to: queryParams?.to
+            }"
+          >
+            {{ row.name }}
+          </a>
+        </ng-container>
+      </ng-template>
+    </be-col>
+    <be-col beParentCol header="net" key="net" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beParentCol header="discount_amount" key="discount" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beParentCol header="coupon" key="discount_coupon" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beParentCol header="reward_discount" key="discount_reward" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beParentCol header="revenue" key="revenue" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beParentCol header="percent_revenue" key="revenue_percent" [sortable]="true" [type]="REPORT_COLUMN_TYPES.PERCENT">
+    </be-col>
+    <be-col beParentCol header="quantity" key="quantity" [sortable]="true" [type]="REPORT_COLUMN_TYPES.NUMBER">
+    </be-col>
+    <be-col beParentCol header="surcharge" key="surcharge" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beParentCol header="tax" key="tax" [sortable]="true" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+
+    <be-col beChildCol header="image" key="image_url" [type]="REPORT_COLUMN_TYPES.TEXT">
+      <ng-template beGridCellTemplate let-row>
+        <img [lazyLoad]="row.image_url" class="cell-data-image" [defaultImage]="'/assets/img/no-product-image.png'"/>
+      </ng-template>
+    </be-col>
+    <be-col beChildCol header="product_name" key="product_name" [type]="REPORT_COLUMN_TYPES.TEXT">
+    </be-col>
+    <be-col beChildCol header="variant" key="variant_values" [type]="REPORT_COLUMN_TYPES.TEXT">
+    </be-col>
+    <be-col beChildCol header="barcode" key="bar_code" [type]="REPORT_COLUMN_TYPES.TEXT">
+    </be-col>
+    <be-col beChildCol header="code" key="product_code" [type]="REPORT_COLUMN_TYPES.TEXT">
+    </be-col>
+    <be-col beChildCol header="quantity" key="quantity" [type]="REPORT_COLUMN_TYPES.NUMBER">
+    </be-col>
+    <be-col beChildCol header="net" key="net" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beChildCol header="discount_amount" key="discount_amount" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beChildCol header="coupon" key="discount_coupon" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beChildCol header="reward_discount" key="discount_reward" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beChildCol header="revenue" key="revenue" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beChildCol header="surcharge" key="surcharge" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+    <be-col beChildCol header="tax" key="tax" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+    </be-col>
+  </be-nested-table-v2>
+</nz-card>
+
+<ng-template #renderCellDetail tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a
+      *ngIf="row['id']"
+      [routerLink]="['/reports/sale/by-category', row['id']]"
+      [queryParams]="{
+        sites: queryParams?.sites,
+        from: queryParams?.from,
+        to: queryParams?.to
+      }"
+    >
+      {{ data  }}
+    </a>
+  </ng-container>
+</ng-template>

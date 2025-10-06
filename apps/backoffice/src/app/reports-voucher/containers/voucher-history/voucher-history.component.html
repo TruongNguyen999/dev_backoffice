@@ -1,0 +1,38 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+          <be-select-filter beVoucherStatus formControlName="status" mode="default" label="status" placeHolder="all_status"></be-select-filter>
+          <be-select-filter beBooleans formControlName="expired" mode="default" label="expired" placeHolder="all"></be-select-filter>
+          <be-select-filter beVoucherTypes formControlName="type" mode="default" label="type" placeHolder="all_types"></be-select-filter>
+          <be-select-filter beVoucherSources formControlName="sources" label="source" placeHolder="all_sources"></be-select-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export
+        (excelExport)="onExcelExport()"
+        [isLoading]="isExporting"
+      ></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-voucher-history-table
+  [type]="tableParams.type"
+  [status]="tableParams.status"
+  [expired]="tableParams.expired"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-voucher-history-table>

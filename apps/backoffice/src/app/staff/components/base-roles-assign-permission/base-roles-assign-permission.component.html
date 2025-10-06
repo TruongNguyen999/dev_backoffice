@@ -1,0 +1,26 @@
+<nz-modal [(nzVisible)]="isVisible" nzTitle="{{'staff.roles.assign_permissions' | transloco}}" nzWidth="800" (nzOnCancel)="handleCancel()" (nzAfterOpen)="onAfterOpen()">
+  <nz-spin [nzSpinning]="isLoading">
+    <form [formGroup]="assignPermissionForm" (ngSubmit)="onSubmit()" class="content-container">
+
+      <div class="row">
+        <div class="input-title">{{'staff.roles' | transloco}}</div>
+        <input nz-input [value]="selectedRole.name" disabled="true" />
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{'staff.roles.modules' | transloco}}</div>
+        <be-select-filter beModules formControlName="module_id" mode="single" placeHolder="staff.roles.modules"></be-select-filter>
+      </div>
+
+      <div class="row">
+        <div class="input-title">{{'staff.permissions' | transloco}}</div>
+        <be-select-filter bePermissions formControlName="permissions" placeHolder="staff.permissions"></be-select-filter>
+      </div>
+
+      <div *nzModalFooter>
+        <button nz-button nzType="default" [nzLoading]="isSubmitting" (click)="handleCancel()">{{'cancel' | transloco}}</button>
+        <button nz-button nzType="primary" [nzLoading]="isSubmitting" (click)="onSubmit()">{{'save' | transloco}}</button>
+      </div>
+    </form>
+  </nz-spin>
+</nz-modal>

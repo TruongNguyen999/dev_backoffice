@@ -1,0 +1,82 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter
+            formControlName="sites"
+            [label]="'site'"
+          ></be-hierarchy-filter>
+          <be-suggestion-filter beDisplayList [extraParams]="sites.value ? { sites: sites.value } : {}"
+                                formControlName="displays" [label]="'be_display.displays'"
+                                placeHolder="all"></be-suggestion-filter>
+          <be-date-range formControlName="dateRange" [label]="'period'"></be-date-range>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+    </div>
+  </form>
+</nz-card>
+
+<div class="content-container">
+  <nz-spin [nzSpinning]="isLoading" class="csat-container">
+    <nz-card [nzTitle]="'be_display.csat_result' | transloco" [nzExtra]="summaryReviewTpl">
+      <ng-template #summaryReviewTpl>
+        <div class="rating-container" *ngIf="!noData">
+          <span>{{'be_display.rating' | transloco}}</span>
+          <span class="rating">{{overview.no_of_reviews || 0}}</span>
+        </div>
+      </ng-template>
+
+      <div class="rating-group" *ngIf="!noData; else empty">
+        <div *ngFor="let overviewItem of overview.items" class="rating-item">
+          <img [src]="overviewItem.img" alt="img" height="80" width="80">
+          <div>{{overviewItem.title}}</div>
+          <div class="percent">{{overviewItem.percent.toFixed(2)}}%</div>
+        </div>
+        <div class="rating-bar-container">
+          <div class="rating-bar">
+            <div class="rating-bar-active" [style.width]="overview.avg / 5 * 100 + '%'">
+              <div class="heart">{{overview.avg}}</div>
+            </div>
+          </div>
+          <span>CSAT</span>
+        </div>
+      </div>
+    </nz-card>
+  </nz-spin>
+
+  <nz-spin [nzSpinning]="isLoading">
+    <nz-card [nzTitle]="'be_display.number_of_rating' | transloco">
+      <div *ngIf="!noData; else empty">
+        <be-highcharts
+          [options]="ratingNumberChartOptions"
+        ></be-highcharts>
+      </div>
+    </nz-card>
+  </nz-spin>
+
+  <nz-spin [nzSpinning]="isLoading">
+    <nz-card [nzTitle]="'be_display.csat_overtime' | transloco">
+      <div *ngIf="!noData; else empty">
+        <be-highcharts
+          [options]="csatOvertimeChartOptions"
+        ></be-highcharts>
+      </div>
+    </nz-card>
+  </nz-spin>
+
+  <nz-spin *ngFor="let question of byQuestions" [nzSpinning]="isLoading">
+    <be-feedback-question-chart [data]="question" [noData]="noData"></be-feedback-question-chart>
+  </nz-spin>
+
+</div>
+
+<ng-template #empty>
+  <nz-empty></nz-empty>
+</ng-template>

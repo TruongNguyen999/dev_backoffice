@@ -1,0 +1,75 @@
+<div class="member-list-header">
+  <div class="summary-card">
+    <i nz-icon nzType="team"></i>
+    <div>
+      <div class="count">15</div>
+      <div>Tổng Thành Viên</div>
+    </div>
+  </div>
+  <div class="summary-card">
+    <i nz-icon nzType="calendar"></i>
+    <div>
+      <div class="count">9</div>
+      <div>Đang Hiệu Lực</div>
+    </div>
+  </div>
+  <div class="summary-card">
+    <i nz-icon nzType="star"></i>
+    <div>
+      <div class="count">4</div>
+      <div>Thành Viên VIP</div>
+    </div>
+  </div>
+  <div class="summary-card">
+    <i nz-icon nzType="clock-circle"></i>
+    <div>
+      <div class="count">1</div>
+      <div>Sắp Hết Hạn</div>
+    </div>
+  </div>
+</div>
+
+<nz-table [nzData]="members" [nzPageSize]="10" [nzShowPagination]="false">
+  <thead>
+    <tr>
+      <th>Ảnh</th>
+      <th>Mã Thẻ</th>
+      <th>Họ Tên</th>
+      <th>Loại Thành Viên</th>
+      <th>Ngày Hiệu Lực</th>
+      <th>Ngày Hết Hạn</th>
+      <th>Trạng Thái</th>
+      <th>Hành Động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let member of members">
+      <td><img [src]="member.avatar" class="avatar" /></td>
+      <td>{{ member.code }}</td>
+      <td>{{ member.name }}</td>
+      <td>
+        <nz-tag [ngClass]="getTypeClass(member.type)">
+          {{ member.type }}
+        </nz-tag>
+      </td>
+      <td>{{ member.startDate }}</td>
+      <td>{{ member.endDate }}</td>
+      <td>
+        <nz-tag [nzColor]="getStatusColor(member.status)">
+          {{ member.status }}
+        </nz-tag>
+      </td>
+      <td>
+        <i nz-icon nzType="more" class="action-icon"></i>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-pagination
+  [(nzPageIndex)]="pageIndex"
+  [nzTotal]="15"
+  [nzPageSize]="10"
+  [nzShowSizeChanger]="false"
+>
+</nz-pagination>

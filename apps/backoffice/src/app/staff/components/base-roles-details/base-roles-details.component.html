@@ -1,0 +1,119 @@
+<nz-spin [nzSpinning]="isLoading">
+  <div [formGroup]="formGroup">
+    <nz-card [nzTitle]="'staff.over_view' | transloco" class="mb-3 be-card">
+      <div class="overview-container">
+        <div>
+          <input
+            formControlName="name"
+            nz-input
+            [placeholder]="'name' | transloco"
+            type="text"
+          />
+          <div
+            *ngIf="name.touched && name.getError('required')"
+            class="text-danger"
+          >
+            {{ 'errors.required' | transloco }}
+          </div>
+        </div>
+        <input
+          formControlName="description"
+          nz-input
+          [placeholder]="'description' | transloco"
+          type="text"
+        />
+      </div>
+      <div *ngIf="!!id.value">
+        {{ 'staff.feature_still_valid' | transloco }}
+        <nz-switch formControlName="active"></nz-switch>
+      </div>
+    </nz-card>
+
+    <nz-card
+      [nzTitle]="'staff.roles.assign_permissions' | transloco"
+      class="mb-3 be-card"
+    >
+      <div class="overview-container">
+        <nz-table [nzData]="modules">
+          <thead>
+            <tr>
+              <th>Tên module</th>
+              <th>Danh sách quyền</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let module of modules"></tr>
+            <tr>
+              <td>
+                <label>
+                  <input
+                    type="checkbox"
+                    [checked]="isAllPermissionsChecked(module.id)"
+                    (change)="onToggleModule(module.id, $event.target.checked)"
+                  />
+                  {{ module.name }}
+                </label>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <table class="inner-table">
+                  <tbody>
+                    <tr>
+                      <td *ngFor="let perm of permissions">
+                        <label>
+                          <input
+                            type="checkbox"
+                            [checked]="isPermissionChecked(module.id, perm.id)"
+                            (change)="onTogglePermission(module.id, perm.id, $event.target.checked)"
+                          />
+                          {{ perm.name }}
+                        </label>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </div>
+    </nz-card>
+  </div>
+
+  <div class="mb-3 actions">
+    <button nz-button nzShape="round" nzType="primary" (click)="onSave()">
+      {{ 'save' | transloco }}
+    </button>
+    <button nz-button nzShape="round" routerLink="/staff/roles">
+      {{ 'cancel' | transloco }}
+    </button>
+    <button
+      *ngIf="id.value && !assigned_staff"
+      nz-button
+      nzShape="round"
+      nzType="sub-danger"
+      nz-popconfirm
+      [nzPopconfirmTitle]="'staff.roles.delete_confirm' | transloco"
+      (nzOnConfirm)="onDelete()"
+    >
+      {{ 'delete' | transloco }}
+    </button>
+
+    <button
+      *ngIf="id.value && !assigned_staff"
+      nz-button
+      nzShape="round"
+      (click)="onAssignPerrmission()"
+    >
+      {{ 'staff.roles.assign_permissions' | transloco }}
+    </button>
+  </div>
+</nz-spin>
+
+<be-base-roles-assign-permission
+  [isVisible]="isVisibleAddPermission"
+  [selectedRole]="selectedRole"
+  (onAssignPerrmissionSuccessfully)="onAssignPerrmissionSuccessfully($event)"
+  (onCancel)="onCancelAssignPerrmission()"
+></be-base-roles-assign-permission>

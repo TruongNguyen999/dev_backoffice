@@ -1,0 +1,103 @@
+<div class="supplier-detail">
+  <nz-tabset class="content-container">
+    <nz-tab nzTitle="Thông tin NCC">
+      <div *ngIf="activeTab === 'info' && supplier">
+        <h3>Thông tin nhà cung cấp</h3>
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <div class="info-item">
+              <label>Mã NCC *:</label>
+              <input nz-input [value]="supplier.code" disabled />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="info-item">
+              <label>Tên NCC *:</label>
+              <input nz-input [value]="supplier.name" disabled />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="info-item">
+              <label>Mã số thuế:</label>
+              <input nz-input [value]="supplier.email" disabled />
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <div class="info-item">
+              <label>Email:</label>
+              <input nz-input [value]="supplier.email" disabled />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="info-item">
+              <label>Số điện thoại:</label>
+              <input nz-input [value]="supplier.phone" disabled />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="info-item">
+              <label>Hoạt động:</label>
+              <input nz-input [value]="supplier.active" disabled />
+            </div>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-12">
+            <div class="info-item">
+              <label>Đja chỉ:</label>
+              <input nz-input [value]="supplier.address" disabled />
+            </div>
+          </div>
+        </div>
+      </div>
+    </nz-tab>
+    <nz-tab nzTitle="Lịch sử mua hàng">
+      <div *ngIf="activeTab === 'history'">
+        <h3>Lịch sử mua hàng</h3>
+        <nz-table [nzData]="purchaseHistory" [nzBordered]="true" [nzLoading]="isLoadingHistory" [nzSize]="'small'">
+          <thead>
+            <tr>
+              <th nzWidth="25%">Ngày mua</th>
+              <th nzWidth="25%">Sản phẩm</th>
+              <th nzWidth="25%">Số lượng</th>
+              <th nzWidth="25%">Tổng tiền</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of purchaseHistory">
+              <td>{{ item.date }}</td>
+              <td>{{ item.product }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>{{ item.total }}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </div>
+    </nz-tab>
+    <nz-tab nzTitle="Sản phẩm hàng bán">
+      <div *ngIf="activeTab === 'products'">
+        <h3>Sản phẩm hàng bán</h3>
+        <nz-table [nzData]="soldProducts" [nzBordered]="true" [nzLoading]="isLoadingProducts" [nzSize]="'small'">
+          <thead>
+            <tr>
+              <th nzWidth="25%">Tên sản phẩm</th>
+              <th nzWidth="25%">Danh mục</th>
+              <th nzWidth="25%">Giá</th>
+              <th nzWidth="25%">Số lượng đã bán</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of soldProducts">
+              <td>{{ product.name }}</td>
+              <td>{{ product.category }}</td>
+              <td>{{ product.price }}</td>
+              <td>{{ product.soldQuantity }}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </div>
+    </nz-tab>
+  </nz-tabset>
+</div>

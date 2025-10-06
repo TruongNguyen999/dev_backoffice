@@ -1,0 +1,27 @@
+<div class="d-flex flex-column">
+  <span>{{ label | transloco:labelParams }}</span>
+  <nz-input-group>
+    <input
+      [type]="type"
+      class="be-input"
+      nz-input
+      [formControl]="control"
+      [placeholder]="placeHolder | transloco"
+    />
+  </nz-input-group>
+  <div *ngIf="description" class="description-text">{{ description | transloco}}</div>
+  <ng-container *ngIf="control.touched">
+    <div class="text-danger" *ngIf="control.getError('required')">
+      {{ 'errors.required' | transloco }}
+    </div>
+    <div class="text-danger" *ngIf="control.getError('orderNoExists')">
+      {{ 'errors.orderNoExists' | transloco }}
+    </div>
+    <div class="text-danger" *ngIf="control.getError('email')">
+      {{ 'errors.email' | transloco }}
+    </div>
+    <div class="text-danger" *ngIf="control.getError('minlength')">
+      {{ 'errors.min_length' | transloco }}
+    </div>
+  </ng-container>
+</div>

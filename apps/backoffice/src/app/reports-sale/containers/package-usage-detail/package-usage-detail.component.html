@@ -1,0 +1,53 @@
+<div class="be-filters">
+  <div class="filter-line">
+    <div>
+      <button nz-button nzType="primary" (click)="goBack()">
+        <i nz-icon nzType="left"></i>{{ 'back' | transloco }}
+      </button>
+    </div>
+    <div class="form-actions">
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </div>
+</div>
+
+<nz-card>
+  <div class="line-info">
+    <div><strong>{{ 'package' | transloco }}: </strong>{{ packageInfo.name }}</div>
+    <div><strong>{{ 'status' | transloco }}: </strong>{{ packageInfo.status | transloco }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'used' | transloco }}: </strong>{{ packageInfo.redeemed }}/{{ packageInfo.quantity || PackageItemUnlimitedQtyStr }}</div>
+    <div><strong>{{ 'expired_date' | transloco }}: </strong>{{ packageInfo.expired_date | i18nDate: 'PP' }}</div>
+  </div>
+</nz-card>
+<br/>
+
+<be-core-nested-table
+  [parentColumns]="parentColumns"
+  [childrenColumns]="childColumns"
+  [rows]="rows"
+  [numberOfRows]="numberOfRows"
+  [isLoading]="isLoading"
+  [reportId]="reportId"
+></be-core-nested-table>
+
+<ng-template #renderCellTranslate tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ data | transloco }}
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellUsed tableCellDef let-data let-row="row" let-col="col">
+  <ng-container>
+    {{ row['total_redeemed'] }} /
+    {{ row['quantity'] || PackageItemUnlimitedQtyStr }}
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellSaleNo tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['order_id']" [routerLink]="['/reports/sale/sales-by-location/sale-detail', row['order_id']]">
+    {{ row['sale_no'] }}
+  </a>
+</ng-template>
+

@@ -1,0 +1,89 @@
+<div class="receipt-ecom">
+  <h2>Theo dõi đồng bộ phiếu nhập hàng ECOM</h2>
+  <p class="subtitle">
+    Tổng quan và chi tiết các phiếu nhập hàng đồng bộ từ hệ thống ECOM.
+  </p>
+
+  <div class="stat-grid">
+    <div class="stat-card total">
+      <div class="count">{{ stats.total }}</div>
+      <div class="label">Tổng số phiếu</div>
+    </div>
+    <div class="stat-card success">
+      <div class="count">{{ stats.success }}</div>
+      <div class="label">Đồng bộ thành công</div>
+    </div>
+    <div class="stat-card failed">
+      <div class="count">{{ stats.failed }}</div>
+      <div class="label">Đồng bộ thất bại</div>
+    </div>
+    <div class="stat-card processing">
+      <div class="count">{{ stats.processing }}</div>
+      <div class="label">Đang xử lý</div>
+    </div>
+  </div>
+
+  <nz-card nzTitle="Danh sách phiếu đồng bộ" [nzBordered]="false">
+    <div class="filter-row">
+      <input
+        nz-input
+        placeholder="Tìm theo tên cửa hàng..."
+        [(ngModel)]="filters.store"
+      />
+      <input
+        nz-input
+        placeholder="Tìm theo mã phiếu..."
+        [(ngModel)]="filters.code"
+      />
+      <nz-range-picker [(ngModel)]="filters.dateRange"></nz-range-picker>
+      <button nz-button nzType="primary" (click)="onSearch()">Tìm kiếm</button>
+    </div>
+
+    <div class="table-info">
+      Hiển thị {{ filteredReceipts.length }} trên tổng số
+      {{ receipts.length }} phiếu nhập đồng bộ.
+    </div>
+
+    <nz-table
+      [nzData]="filteredReceipts"
+      [nzBordered]="true"
+      [nzSize]="'middle'"
+      [nzShowPagination]="false"
+    >
+      <thead>
+        <tr>
+          <th>Mã phiếu</th>
+          <th>Cửa hàng</th>
+          <th>Loại phiếu</th>
+          <th>Ngày tạo</th>
+          <th>Trạng thái xử lý</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let receipt of filteredReceipts">
+          <td>{{ receipt.code }}</td>
+          <td>{{ receipt.store }}</td>
+          <td>{{ receipt.type }}</td>
+          <td>{{ receipt.createdAt }}</td>
+          <td>
+            <span
+              [ngClass]="{
+                'status-success': receipt.status === 'Thành công',
+                'status-failed': receipt.status === 'Thất bại',
+                'status-processing': receipt.status === 'Đang xử lý'
+              }"
+            >
+              {{ receipt.status }}
+            </span>
+          </td>
+          <td><i nz-icon nzType="more" nzTheme="outline"></i></td>
+        </tr>
+      </tbody>
+    </nz-table>
+
+    <div class="pagination-placeholder">
+      <!-- Nếu có phân trang thực -->
+    </div>
+  </nz-card>
+</div>

@@ -1,0 +1,37 @@
+.customer-type-create-container {
+  .nz-modal {
+    width: 600px;
+  }
+
+  .button-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .nz-form-item {
+    margin-bottom: 16px;
+  }
+
+  .nz-form-label {
+    font-weight: 600;
+  }
+
+  .nz-form-control input,
+  .nz-form-control textarea {
+    width: 100%;
+  }
+
+  .image-preview-wrapper {
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .image-preview {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 8px;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  }
+}

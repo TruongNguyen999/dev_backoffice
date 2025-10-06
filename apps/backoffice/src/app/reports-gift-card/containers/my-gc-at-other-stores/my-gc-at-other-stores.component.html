@@ -1,0 +1,43 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [multiple]="false" [formControl]="currentSite" [label]="'current_site'" [placeHolder]="'current_site.placeholder'"></be-hierarchy-filter>
+          <be-hierarchy-filter beGcCompanySites [formControl]="usedAtSites" [label]="'used_at_sites'"></be-hierarchy-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [numberOfRows]="numberOfRows"
+  [useFrontPagination]="false"
+  [page]="page"
+  [pageSize]="pageSize"
+  (fetchData)="fetchData($event)"
+></be-core-table>
+
+<ng-template #renderLocationDetail tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a
+      [routerLink]="'/reports/gift-card/my-gift-card-at-other-stores-detail'"
+      [queryParams]="{ used_at_sites: row['_site_id'], current_site_id: queryParams.current_site_id, from: queryParams.from, to: queryParams.to }"
+    >
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>

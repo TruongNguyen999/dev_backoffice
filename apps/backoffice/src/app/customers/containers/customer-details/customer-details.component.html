@@ -1,0 +1,46 @@
+<nz-tabset *ngIf="customer" [nzSize]="'small'">
+  <nz-tab [nzTitle]="'crm.tabs.summary' | transloco">
+    <ng-template nz-tab>
+      <be-customer-summary [customer]="customer" [firestoreCustomer]="firestoreCustomer"></be-customer-summary>
+    </ng-template>
+  </nz-tab>
+  <nz-tab [nzTitle]="'crm.upcoming_apps' | transloco">
+    <ng-template nz-tab>
+      <be-crm-upcoming-appointments [customer]="customer"></be-crm-upcoming-appointments>
+    </ng-template>
+  </nz-tab>
+  <nz-tab [nzTitle]="'crm.tabs.top_ten' | transloco">
+    <ng-template nz-tab>
+      <be-customer-top-products
+        [customer]="customer"
+      ></be-customer-top-products>
+    </ng-template>
+  </nz-tab>
+  <nz-tab [nzTitle]="'crm.tabs.packages' | transloco">
+    <ng-template nz-tab>
+      <be-customer-packages [customer]="customer"></be-customer-packages>
+    </ng-template>
+  </nz-tab>
+  <nz-tab [nzTitle]="'crm.tabs.appointments_history' | transloco">
+    <ng-template nz-tab>
+      <be-customer-appointments-history
+        [customer]="customer"
+      ></be-customer-appointments-history>
+    </ng-template>
+  </nz-tab>
+  <nz-tab [nzTitle]="'crm.tabs.sales_history' | transloco">
+    <ng-template nz-tab>
+      <be-customer-sales-history
+        [customer]="customer"
+      ></be-customer-sales-history>
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab [nzTitle]="'crm.tabs.gallery' | transloco">
+    <ng-template nz-tab>
+      <be-customer-gallery
+        [customer]="customer"
+      ></be-customer-gallery>
+    </ng-template>
+  </nz-tab>
+</nz-tabset>

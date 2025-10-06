@@ -1,0 +1,11 @@
+<div class="d-flex flex-column">
+  <span *ngIf="label">{{ label }}</span>
+  <nz-week-picker [formControl]="control" [nzDisabledDate]="disabledDate" nzFormat="{{control.value | weekFormat}}"
+    [nzAllowClear]="clearable">
+  </nz-week-picker>
+  <ng-container *ngIf="control.touched">
+    <div *ngFor="let errorKey of errorKeys" class="text-danger">
+      {{'errors.' + errorKey | transloco}}
+    </div>
+  </ng-container>
+</div>

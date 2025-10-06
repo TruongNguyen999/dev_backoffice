@@ -1,0 +1,163 @@
+<nz-spin [nzSpinning]="isLoading">
+  <div>
+    <h2>{{ 'taking-reconciliation' | transloco }} - {{ takingInfo.takings_no }}</h2>
+    <h5>{{ takingInfo.finalized_at | i18nDate: 'PPpp' }}</h5>
+  </div>
+  <div>
+    <div>{{ userInfo.company_name }}</div>
+    <div>{{ 'location' | transloco }}: {{ takingInfo.site_name }}</div>
+    <div>{{ 'created_by' | transloco }}: {{ takingInfo.employee_name }}</div>
+  </div>
+  <hr />
+  <div>
+    <div>{{ 'from' | transloco }}: {{ takingInfo.first_sale_at | i18nDate: 'PPpp' }}</div>
+    <div>{{ 'to' | transloco }}: {{ takingInfo.last_sale_at | i18nDate: 'PPpp' }}</div>
+  </div>
+  <hr />
+  <nz-card class="mb-3 be-card">
+    <strong>{{ 'non_cash' | transloco }}</strong>
+    <div class="taking-line" *ngFor="let item of takingInfo?.non_cash?.items">
+      <div>{{ item.payment_method_name }}</div>
+      <div class="amount">{{ item.counted | i18nCurrency }}</div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'total' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ takingInfo?.non_cash?.total | i18nCurrency }}</strong></div>
+    </div>
+    <hr/>
+    <div class="taking-line">
+      <div><strong>{{ 'expected' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ takingInfo?.non_cash?.recorded | i18nCurrency }}</strong></div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'counted' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ takingInfo?.non_cash?.counted | i18nCurrency }}</strong></div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'difference' | transloco }}</strong></div>
+      <div class="amount" [style.color]="takingInfo?.non_cash?.difference <= 0 ? 'cornflowerblue' : 'red'"><strong>{{ takingInfo?.non_cash?.difference | i18nCurrency }}</strong></div>
+    </div>
+  </nz-card>
+
+  <nz-card class="mb-3 be-card">
+    <strong>{{ 'gift_card' | transloco }}</strong>
+    <div class="taking-line">
+      <div>{{ takingInfo?.giftcard?.payment_method_name }}</div>
+      <div class="amount">{{ takingInfo?.giftcard?.counted | i18nCurrency }}</div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'total' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ (takingInfo?.giftcard?.total || 0) | i18nCurrency }}</strong></div>
+    </div>
+    <hr/>
+    <div class="taking-line">
+      <div><strong>{{ 'expected' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ takingInfo?.giftcard?.recorded | i18nCurrency }}</strong></div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'counted' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ takingInfo?.giftcard?.counted | i18nCurrency }}</strong></div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'difference' | transloco }}</strong></div>
+      <div class="amount" [style.color]="takingInfo?.giftcard?.difference <= 0 ? 'cornflowerblue' : 'red'"><strong>{{ takingInfo?.giftcard?.difference | i18nCurrency }}</strong></div>
+    </div>
+  </nz-card>
+
+  <nz-card class="mb-3 be-card">
+    <strong>{{ 'voucher' | transloco }}</strong>
+    <div class="taking-line">
+      <div>{{ takingInfo?.voucher?.payment_method_name }}</div>
+      <div class="amount">{{ takingInfo?.voucher?.counted | i18nCurrency }}</div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'total' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ (takingInfo?.voucher?.total || 0) | i18nCurrency }}</strong></div>
+    </div>
+    <hr/>
+    <div class="taking-line">
+      <div><strong>{{ 'expected' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ (takingInfo?.voucher?.recorded || 0) | i18nCurrency }}</strong></div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'counted' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ (takingInfo?.voucher?.counted || 0) | i18nCurrency }}</strong></div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'difference' | transloco }}</strong></div>
+      <div class="amount" [style.color]="takingInfo?.voucher?.difference <= 0 ? 'cornflowerblue' : 'red'"><strong>{{ (takingInfo?.voucher?.difference || 0) | i18nCurrency }}</strong></div>
+    </div>
+  </nz-card>
+
+  <nz-card class="mb-3 be-card">
+    <strong>{{ 'cash' | transloco }}</strong>
+    <div class="taking-line">
+      <div>{{ 'payment' | transloco }}</div>
+      <div class="amount">{{ takingInfo?.cash?.payment_amount | i18nCurrency }}</div>
+    </div>
+    <div class="taking-line">
+      <div>{{ 'refund' | transloco }}</div>
+      <div class="amount">{{ takingInfo?.cash?.refund_amount | i18nCurrency }}</div>
+    </div>
+    <div class="taking-line">
+      <div>{{ 'in' | transloco }}</div>
+      <div class="amount">{{ takingInfo?.cash?.movein_amount | i18nCurrency }}</div>
+    </div>
+    <div class="taking-line">
+      <div>{{ 'out' | transloco }}</div>
+      <div class="amount">{{ takingInfo?.cash?.moveout_amount | i18nCurrency }}</div>
+    </div>
+    <hr/>
+    <div class="taking-line">
+      <div><strong>{{ 'expected_in_till' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ takingInfo?.cash?.recorded | i18nCurrency }}</strong></div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'counted' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ takingInfo?.cash?.counted | i18nCurrency }}</strong></div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'difference' | transloco }}</strong></div>
+      <div class="amount" [style.color]="takingInfo?.cash?.difference <= 0 ? 'cornflowerblue' : 'red'"><strong>{{ takingInfo?.cash?.difference | i18nCurrency }}</strong></div>
+    </div>
+    <div *ngIf="takingInfo?.cashup">
+      <hr/>
+      <strong>{{ 'cash_up_detail' | transloco }}</strong>
+      <div class="cash-up-line">
+        <div><strong>{{ 'denomination' | transloco }}</strong></div>
+        <div class="amount"><strong>{{ 'quantity' | transloco }}</strong></div>
+        <div class="amount"><strong>{{ 'amount' | transloco }}</strong></div>
+      </div>
+      <div class="cash-up-line" *ngFor="let item of takingInfo?.cashup?.items">
+        <div>{{ item.cash_name }}</div>
+        <div class="amount">{{ item.quantity }}</div>
+        <div class="amount">{{ item.amount | i18nCurrency }}</div>
+      </div>
+      <div class="cash-up-line">
+        <div><strong>{{ 'total' | transloco }}</strong></div>
+        <div></div>
+        <div class="amount"><strong>{{ takingInfo?.cashup?.total | i18nCurrency }}</strong></div>
+      </div>
+    </div>
+  </nz-card>
+
+  <nz-card class="mb-3 be-card">
+    <strong>{{ 'payment_summary' | transloco }}</strong>
+    <div class="taking-line" *ngFor="let item of takingInfo?.payments">
+      <div>{{ item.payment_method_name }}</div>
+      <div class="amount">{{ item.counted | i18nCurrency }}</div>
+    </div>
+    <div class="taking-line">
+      <div>{{ 'next_day_float' | transloco }}</div>
+      <div class="amount">{{ takingInfo?.next_day_float | i18nCurrency }}</div>
+    </div>
+    <div class="taking-line">
+      <div><strong>{{ 'total' | transloco }}</strong></div>
+      <div class="amount"><strong>{{ takingInfo?.total | i18nCurrency }}</strong></div>
+    </div>
+  </nz-card>
+  <div class="notes">
+    <em>{{ 'all_amounts_show_in' | transloco }}: {{ userInfo.currency_code }}</em>
+    <em>{{ 'generated_at' | transloco }}: {{ takingInfo.created_at | i18nDate : 'PPpp' }}</em>
+  </div>
+</nz-spin>

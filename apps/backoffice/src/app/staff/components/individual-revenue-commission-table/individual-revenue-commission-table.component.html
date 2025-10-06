@@ -1,0 +1,22 @@
+<be-flat-table-v2
+  *ngIf="calculationMethod !== COMMISSION_CALCULATION_METHOD.TIERED"
+  [dataSet]="paginatedData"
+  [isLoading]="false"
+  [pageIndex]="pageIndex$ | async"
+  [pageSize]="pageSize"
+  [reportId]="'commission-service'"
+  [showIndex]="false"
+  [totalRows]="dataSet.length"
+  [withConfigColumns]="false"
+  (onPageIndexChange)="pageIndex$.next($event)"
+>
+  <be-col header="staff.commission_rate" key="">
+    <ng-template beGridCellTemplate let-row>
+      {{revenue | i18nCurrency}}
+    </ng-template>
+  </be-col>
+  <be-col header="staff.commission_rate" key="commission_amount"  [type]="calculationBy == COMMISSION_CALCULATED_BY.AMOUNT ? REPORT_COLUMN_TYPES.CURRENCY :REPORT_COLUMN_TYPES.PERCENT">
+  </be-col>
+  <be-col header="staff.total_commission" key="amount" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+  </be-col>
+</be-flat-table-v2>

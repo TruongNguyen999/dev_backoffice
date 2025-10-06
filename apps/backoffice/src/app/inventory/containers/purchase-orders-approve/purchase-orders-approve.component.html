@@ -1,0 +1,76 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="row g-12">
+          <div class="col-md-9">
+            <be-text-input [label]="'search_text'" formControlName="search_text" placeHolder="default_search_tips"></be-text-input>
+          </div>
+          <div class="col-md-3">
+            <be-date-range formControlName="dateRange"></be-date-range>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+    </div>
+  </form>
+</nz-card>
+
+
+<be-core-table [allColumns]="allColumns" [reportId]="reportId" [isLoading]="isLoading" [rows]="rows" [useFrontPagination]="false" [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize" [page]="page" (fetchData)="goToPage($event.page)"></be-core-table>
+
+<ng-template #orderNoTpl tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a [routerLink]="[btnDetailLink + row['id']]">
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellStatus tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <span [ngClass]="getStatusClass(data)">
+      {{ getStatusName(data) | transloco }}
+    </span>
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellDate tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ data | i18nDate:'dd/MM/yyyy HH:mm:ss'}}
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellCreatedBy tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ renderCreatedBy(row) }}
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellModifiedBy tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ renderModifiedBy(row) }}
+  </ng-container>
+</ng-template>
+
+<ng-template #renderAction tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a (click)="onOpenEdit(row)" style="padding-left: 4px" *ngIf="row.status == 'draft'">
+      <i nz-icon nzType="edit" nzTheme="outline"></i>
+    </a>
+    <a nz-popconfirm [nzPopconfirmTitle]="'confirm_delete_title' | transloco" (nzOnConfirm)="onDelete(row.id)" *ngIf="row.status == 'draft'">
+      <i nz-icon nzType="delete" nzTheme="outline"></i>
+    </a>
+    <a (click)="onOpenCreateReceipt(row)" style="padding-left: 4px" *ngIf="row.transaction_category == 'purchase_order' && row.status == 'completed'">
+      <i nz-icon nzType="setting" nzTheme="outline"></i>
+    </a>
+    <a (click)="onOpenCreateIssue(row)" style="padding-left: 4px" *ngIf="row.transaction_category == 'receipt' && row.status == 'completed'">
+      <i nz-icon nzType="setting" nzTheme="outline"></i>
+    </a>
+  </ng-container>
+</ng-template>

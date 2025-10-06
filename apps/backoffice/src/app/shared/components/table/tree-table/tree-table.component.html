@@ -1,0 +1,77 @@
+<nz-table
+  [nzData]="rows"
+  class="bo-table-scroll-x"
+  nzShowPagination
+  [nzBordered]="isBordered"
+  nzShowSizeChanger
+  [nzLoading]="isLoading"
+  [nzSize]="size"
+  [nzPageSize]="pageSize"
+  [nzTotal]="numberOfRows"
+  [nzShowTotal]="rangeTemplate"
+  [nzFrontPagination]="useFrontPagination"
+  [nzPageSizeOptions]="pageSizeOptions"
+  [nzShowSizeChanger]="isShowSizeChanger"
+  [nzPageIndex]="page"
+  (nzPageIndexChange)="fetchData.emit({ page: $event })"
+  (nzCurrentPageDataChange)="currentPageDataChange($event)"
+  (nzPageSizeChange)="pageSizeChange.emit($event)"
+>
+  <thead>
+  <tr>
+    <th class="be-table-expansion-col" style="width: 1%"></th>
+    <th
+      *ngFor="let col of displayColumns"
+      [ngClass]="buildAlignment(col)"
+    >
+      {{ col.title }}
+    </th>
+  </tr>
+  </thead>
+  <tbody>
+  <ng-container *ngFor="let data of treeTable.data">
+    <ng-container *ngFor="let item of mapOfExpandedData[data.key]">
+      <tr *ngIf="(item.parent && item.parent.expand) || !item.parent">
+        <td
+          [nzShowExpand]="item.expandable"
+          [(nzExpand)]="item.expand"
+          [nzIndentSize]="item.level * 20"
+          (nzExpandChange)="collapse(mapOfExpandedData[data.key], item, $event)"
+        >
+        </td>
+        <td
+          *ngFor="let cell of item.cellsData"
+          class="bo-table-cell"
+          [ngClass]="buildAlignment(cell.colDef)"
+        >
+          <div
+            [beRenderCell]="cell"
+            [style.maxWidth]="cell.colDef.maxWidth"
+            [hasTooltip]="!!cell.colDef.maxWidth"
+            [ngStyle]="cell.colDef.meta?.style"
+            [ngClass]="cell.colDef.meta?.classList"
+          ></div>
+        </td>
+      </tr>
+    </ng-container>
+  </ng-container>
+  <tr class="bo-row-total" *ngIf="withRowTotal">
+    <th scope="col"></th>
+    <th
+      scope="col"
+      *ngFor="let cell of displayRowTotal.cellsData"
+      [ngClass]="buildAlignment(cell.colDef)"
+    >
+      <div
+        [beRenderCell]="cell"
+        [ngStyle]="cell.colDef.meta?.style"
+        [ngClass]="cell.colDef.meta?.classList"
+      ></div>
+    </th>
+  </tr>
+  </tbody>
+</nz-table>
+
+<ng-template #rangeTemplate let-range="range" let-total>
+  {{ range[0] }}-{{ range[1] }} {{ 'of' | transloco }} {{ total }} {{ 'records' | transloco }}
+</ng-template>

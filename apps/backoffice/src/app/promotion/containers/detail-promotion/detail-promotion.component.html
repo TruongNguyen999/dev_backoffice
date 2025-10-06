@@ -1,0 +1,64 @@
+<div class="promotion-detail">
+  <h2>Chi tiết chương trình khuyến mãi</h2>
+
+  <div class="detail-section">
+    <h3>Thông tin chiến dịch</h3>
+    <div class="detail-grid">
+      <div>
+        <label>Tên chiến dịch</label>
+        <p>{{ data?.name || '-' }}</p>
+      </div>
+      <div>
+        <label>Mã chiến dịch</label>
+        <p>{{ data?.code || 'Tự động sinh' }}</p>
+      </div>
+      <div class="full-width">
+        <label>Mô tả</label>
+        <p>{{ data?.description || '-' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <h3>Kênh & Thời gian áp dụng</h3>
+    <div class="detail-grid">
+      <div>
+        <label>Kênh áp dụng</label>
+        <p>{{ data?.channels?.join(', ') || '-' }}</p>
+      </div>
+      <div>
+        <label>Ngày bắt đầu - kết thúc</label>
+        <p *ngIf="data?.dateRange?.length === 2">
+          {{ data.dateRange[0] }} → {{ data.dateRange[1] }}
+        </p>
+        <p *ngIf="!data?.dateRange?.length">-</p>
+      </div>
+      <div>
+        <label>Khung giờ áp dụng (mỗi ngày)</label>
+        <p>{{ data?.timeRange || '-' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <h3>Tùy chọn nâng cao</h3>
+    <div class="detail-grid">
+      <div>
+        <label>Chạy song song</label>
+        <p>{{ data?.allowMultiple ? 'Có' : 'Không' }}</p>
+      </div>
+      <div>
+        <label>Nhãn nội bộ</label>
+        <p>{{ data?.tags?.join(', ') || '-' }}</p>
+      </div>
+      <div>
+        <label>Cảnh báo trước khi kết thúc</label>
+        <p>{{ data?.warnBeforeEnd ? 'Có' : 'Không' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button nz-button nzType="default" (click)="onClose()">Đóng</button>
+  </div>
+</div>

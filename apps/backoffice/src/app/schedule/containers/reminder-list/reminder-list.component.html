@@ -1,0 +1,92 @@
+<div class="buttons">
+  <button nz-button nzType="primary" nzBlock type="submit" [routerLink]="['/schedule','reminder', 'create']">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    {{ 'schedule.reminder_create' | transloco }}
+  </button>
+</div>
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            type="text"
+            nz-input
+            formControlName="name"
+            [placeholder]="'name' | transloco"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-site-hierarchy-filter
+            formControlName='sites'
+            label="{{ 'site_group' | transloco }}"
+          ></be-site-hierarchy-filter>
+          <be-select-filter beActiveStatus formControlName="active" mode="single" label="status" placeHolder="all_status"></be-select-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock>
+        {{ 'view' | transloco }}
+      </button>
+<!--      <be-export-->
+<!--        (excelExport)="onPressExport()"-->
+<!--        [isLoading]="isExporting"-->
+<!--      ></be-export>-->
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" #beGrid
+    [pageIndex]="state.page"
+    [reportId]="reportId"
+    (onPageIndexChange)="onPageChange($event)"
+    (onSortChange)="onSort($event)">
+    <be-col header="name" key="name"></be-col>
+    <be-col header="schedule.channel" key="channels" [type]="REPORT_COLUMN_TYPES.ARRAY"></be-col>
+    <be-col header="status" key="active">
+      <ng-template beGridCellTemplate let-row>
+        {{row.active ? ( 'active' | transloco ): ( 'inactive' | transloco)}}
+      </ng-template>
+    </be-col>
+    <be-col header="created_at" key="created_at" [type]="REPORT_COLUMN_TYPES.DATETIME">
+    </be-col>
+    <be-col header="schedule.reminder_time" key="time_shifts" [type]="REPORT_COLUMN_TYPES.ARRAY">
+    </be-col>
+    <be-col header="employee_name" key="created_by">
+    </be-col>
+    <be-col header="site" key="site_names" [type]="REPORT_COLUMN_TYPES.ARRAY">
+    </be-col>
+    <be-col header="action" key="active">
+      <ng-template beGridCellTemplate let-row>
+        <i *ngIf="row.active"
+           nz-icon nzType="pause-circle" nzTheme="outline" class="icon"
+           nz-popconfirm
+           [nzTooltipTitle]="'schedule.stop_reminder' | transloco"
+           nz-tooltip
+           [nzPopconfirmTitle]="'schedule.stop_reminder_confirm' | transloco"
+           (nzOnConfirm)="onDeactivateReminder(row)"
+        ></i>
+        <i *ngIf="!row.active"
+           nz-icon nzType="play-circle" nzTheme="outline" class="icon"
+           nz-popconfirm
+           [nzTooltipTitle]="'schedule.restart_reminder' | transloco"
+           nz-tooltip
+           [nzPopconfirmTitle]="'schedule.restart_reminder_confirm' | transloco"
+           (nzOnConfirm)="onActiveReminder(row)"
+        ></i>
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>

@@ -1,0 +1,19 @@
+<nz-modal
+  [(nzVisible)]="visible"
+  [nzTitle]="'print_barcode' | transloco"
+  (nzOnCancel)="onCloseModal()"
+  [nzFooter]="null"
+>
+  <strong>{{'product_name' | transloco}}: </strong>{{ productInfo.name }}
+  <form [formGroup]="printForm" (ngSubmit)="onPrintBarCode()">
+    <br />
+    <be-select-filter bePrintLabelType formControlName="labelTemplate" label="label_template" mode="single"></be-select-filter>
+    <span style="color: red" *ngIf="disablePrint">{{ 'jewelry_label.error' | transloco }}</span>
+    <br />
+    <be-number-input formControlName="quantity" label="quantity"></be-number-input>
+    <br />
+    <button [disabled]="disablePrint" nz-button nzType="primary" nzBlock type="submit">
+      {{ 'print' | transloco }}
+    </button>
+  </form>
+</nz-modal>

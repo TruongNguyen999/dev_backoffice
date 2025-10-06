@@ -1,0 +1,15 @@
+.buttons {
+  display: flex;
+  margin-bottom: 15px;
+  justify-content: flex-end;
+
+  ::ng-deep .ant-btn-block {
+    width: 150px;
+  }
+
+  button {
+    margin-right: 10px;
+    border: 0;
+    color: white;
+  }
+}

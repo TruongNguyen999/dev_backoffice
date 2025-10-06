@@ -1,0 +1,25 @@
+<nz-modal
+  [nzVisible]='isVisible'
+  [nzTitle]="'preview' | transloco"
+  (nzOnCancel)='this.onCancel.emit()'
+  [nzFooter]='footer'
+  [nzWidth]='800'
+>
+  <div>
+    <nz-tree
+      [nzData]='treeNodes'
+      [nzTreeTemplate]='nzTreeTemplate'
+    >
+    </nz-tree>
+  </div>
+</nz-modal>
+
+<ng-template #nzTreeTemplate let-node>
+  <img *ngIf="node?.origin?.type === 'product'" [defaultImage]="'/assets/img/no-product-image.png'"
+       [lazyLoad]='node?.origin?.data?.image' alt='img'
+       height='50'
+       width='50' class='mr-2'>
+  <span>{{node.title}}</span>
+</ng-template>
+
+<ng-template #footer></ng-template>

@@ -1,0 +1,84 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            type="text"
+            nz-input
+            [formControl]="searchText"
+            [placeholder]="['sale_no' | transloco].join(' / ')"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter [formControl]="sites"></be-hierarchy-filter>
+          <be-suggestion-filter beCustomers [formControl]="customers" label="customer" placeHolder="customer_placeholder"></be-suggestion-filter>
+          <be-suggestion-filter beEmployees [formControl]="employees" label="employee" placeHolder="employees_placeholder" [extraParams]="sites.value ? { sites: sites.value } : {}"></be-suggestion-filter>
+          <be-select-filter beSaleStatus [formControl]="status" [label]="'status'" [placeHolder]="'all_status'"></be-select-filter>
+          <be-select-filter beOrderTypes [formControl]="orderTypes" [label]="'order.types'" [placeHolder]="'all_types'"></be-select-filter>
+          <be-suggestion-filter beAdjustments [formControl]="adjustments" label="adjustment_program" placeHolder="search_for_adjustment_program"></be-suggestion-filter>
+          <be-date-range [formControl]="dateRange"></be-date-range>
+          <be-time-range [control]="timeRange"></be-time-range>
+          <be-select-filter beSourceOrder formControlName="sources" [label]="'source'" [placeHolder]="'all'"></be-select-filter>
+          <be-select-filter beSourceOrderTypes formControlName="sourceTypes" [label]="'source_type'" [placeHolder]="'all'"></be-select-filter>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">{{ 'view' | transloco }}</button>
+      <be-export (excelExport)="onPressExport()" [isLoading]="isExporting"></be-export>
+      <be-export (excelExport)="onExportSaleHistoryDetail()" [isLoading]="isExporting" label="export-sale-history-detail"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="columns"
+  [reportId]="reportId"
+  [isTreeData]="true"
+  [treeRows]="gridDataSet"
+  [rowTotal]="rowTotal"
+  [isLoading]="isLoading"
+  [useFrontPagination]="false"
+  [numberOfRows]="totalRows"
+  [pageSize]="pageSize"
+  [isShowSizeChanger]="false"
+  [page]="page.value"
+  (fetchData)='onPageChange($event.page)'
+></be-core-table>
+
+<ng-template #renderCellSaleTime tableCellDef let-data let-row="row" let-col="col">
+  <span *ngIf="!row['__is_parent__']">
+    {{ row[col['propName']] |  i18nDate:'pp' }}
+  </span>
+</ng-template>
+
+<ng-template #renderCellSaleDate tableCellDef let-data let-row="row" let-col="col">
+  <strong *ngIf="row['__is_parent__']">
+    {{ row[col['propName']] |  i18nDate:'PP' }}
+  </strong>
+  <span *ngIf="!row['__is_parent__']">
+    {{ row[col['propName']] |  i18nDate:'PP' }}
+  </span>
+</ng-template>
+
+<ng-template #renderCellSaleNo tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['id']" [routerLink]="[SaleDetailUrl, row['id']]">
+    {{ row[col['propName']]  }}
+  </a>
+</ng-template>
+
+<ng-template #renderCellStatus tableCellDef let-data let-row="row" let-col="col">
+  <span *ngIf="data"> {{ ('sale.' + data) | transloco  }} </span>
+</ng-template>
+
+<ng-template #renderOrderType tableCellDef let-data let-row="row" let-col="col">
+  <span *ngIf="data"> {{ ('order.' + data) | transloco  }} </span>
+</ng-template>

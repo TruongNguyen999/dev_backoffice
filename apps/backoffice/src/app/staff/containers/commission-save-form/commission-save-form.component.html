@@ -1,0 +1,278 @@
+<!--Start main layout-->
+<nz-spin [nzSpinning]='isGettingDetail'>
+  <form class='container' [formGroup]='commissionForm' (ngSubmit)='onSubmit()'>
+    <nz-card>
+      <label class='title'>{{(id ? 'staff.edit_commission' : 'staff.create_commission') | transloco}}</label>
+      <div class='form-container'>
+        <div class='block'>
+          <div class='block-title'>{{'staff.commission_overview' | transloco}}</div>
+
+          <div class='form-row'>
+            <div>{{'staff.commission_name' | transloco}}</div>
+            <div>
+              <input nz-input formControlName='name'>
+              <div *ngIf="commissionName.touched && commissionName.getError('required')" class='text-danger'>
+                {{ 'errors.required' | transloco }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class='block'>
+          <div class='form-row'>
+            <div class='block-title align-top'>{{'staff.apply_commission_on' | transloco}}</div>
+            <nz-radio-group formControlName='applyType' class='commission-apply-types-container'>
+              <label nz-radio [nzValue]='COMMISSION_APPLY_TYPES.NONE'>{{'staff.none' | transloco}}</label>
+              <!--              <label nz-radio [nzValue]="COMMISSION_APPLY_TYPES.REVENUE">{{'staff.revenue' | transloco}}</label>-->
+              <label nz-radio
+                     [nzValue]='COMMISSION_APPLY_TYPES.RECEIVED_AMOUNT'>{{'staff.received_amount' | transloco}}</label>
+              <label nz-radio
+                     [nzValue]='COMMISSION_APPLY_TYPES.SERVICE'>{{'staff.on_product_types' | transloco}}</label>
+            </nz-radio-group>
+          </div>
+
+          <div class='form-row' *ngIf='commissionApplyType.value !== COMMISSION_APPLY_TYPES.NONE'>
+            <div>{{'staff.commission_calculated_by' | transloco}}</div>
+            <be-select-filter beCalculatedCommissionUnits formControlName='calculatedBy'
+                              mode='single'></be-select-filter>
+          </div>
+
+          <div class='form-row' *ngIf='commissionApplyType.value !== COMMISSION_APPLY_TYPES.NONE'>
+            <div>{{'staff.commission_calculated_on_salary' | transloco}}</div>
+            <nz-switch formControlName='calculatedOnSalary'></nz-switch>
+          </div>
+        </div>
+
+        <ng-container [ngSwitch]='commissionApplyType.value'>
+          <div *ngSwitchCase='COMMISSION_APPLY_TYPES.REVENUE' [ngTemplateOutlet]='moneyTypeTpl'></div>
+          <div *ngSwitchCase='COMMISSION_APPLY_TYPES.RECEIVED_AMOUNT' [ngTemplateOutlet]='moneyTypeTpl'></div>
+          <div *ngSwitchCase='COMMISSION_APPLY_TYPES.SERVICE' [ngTemplateOutlet]='productTypeTpl'></div>
+
+        </ng-container>
+
+      </div>
+    </nz-card>
+
+    <div class='buttons'>
+      <button nz-button nzType='primary' type='submit' class='submit-btn' [nzLoading]='isSubmit'>
+        {{ 'save' | transloco }}
+      </button>
+    </div>
+  </form>
+</nz-spin>
+<!--End main layout-->
+
+<!--Template-->
+<ng-template #moneyTypeTpl>
+  <form [formGroup]='commissionForm'>
+    <div class='block'>
+      <div class='block-title'>{{('staff.' + commissionApplyType.value) | transloco}}</div>
+
+      <div class='form-row'>
+        <div>{{'staff.revenue_calculated_on' | transloco}}</div>
+        <be-select-filter beCalculatedRevenueBy formControlName='revenueCalculatedOn' mode='single'></be-select-filter>
+      </div>
+
+      <div class='form-row'>
+        <div>{{'staff.commission_calculation_method' | transloco}}</div>
+        <div>
+          <nz-radio-group formControlName='calculationMethod'>
+            <label nz-radio [nzValue]='COMMISSION_CALCULATION_METHOD.STRAIGHT'
+                   [nzDisabled]='calculatedOnSalary.value'>{{'staff.straight' | transloco}}</label>
+            <label nz-radio [nzValue]='COMMISSION_CALCULATION_METHOD.GROSS'
+                   [nzDisabled]='!calculatedOnSalary.value'>{{'staff.gross' | transloco}}</label>
+            <label nz-radio
+                   [nzValue]='COMMISSION_CALCULATION_METHOD.TIERED'>{{'staff.tiered' | transloco}}</label>
+
+          </nz-radio-group>
+          <div *ngIf="calculationMethod.touched && calculationMethod.getError('required')" class='text-danger'>
+            {{ 'errors.required' | transloco }}
+          </div>
+        </div>
+      </div>
+
+      <div class='form-row'>
+        <div>{{'staff.level_of_commission' | transloco}}</div>
+        <be-form-repeater *ngIf='revenueCalculatedOn.value === REVENUE_CALCULATED_ON.SINGLE_LOCATION'
+                          [formArray]="commissionForm.get('perLocationCommissionLevels')"
+                          [defaultValue]='defaultPerLocationCommissionLevel'>
+          <ng-template beRepeaterContentTemplate let-control>
+            <div>
+              <div
+                class='site-selector'>
+                <be-site-hierarchy-filter
+                  placeholder='site' [multiple]='false'
+                  [formControl]="control.get('siteId')"></be-site-hierarchy-filter>
+              </div>
+
+              <be-form-repeater [formArray]="control.get('levels')" [defaultValue]='defaultCommissionLevel'
+                                addButtonPosition='same-line'>
+                <ng-template beRepeaterContentTemplate let-levelControl>
+                  <div class='row-flex'>
+                    <div class='amount-input-container'>
+                      <be-percent-input *ngIf='commissionCalculatedBy.value == COMMISSION_CALCULATED_BY.PERCENT'
+                                        [formControl]="levelControl.get('commissionAmount')"></be-percent-input>
+                      <be-currency-input *ngIf='commissionCalculatedBy.value == COMMISSION_CALCULATED_BY.AMOUNT'
+                                         [formControl]="levelControl.get('commissionAmount')"></be-currency-input>
+                      <span>{{commissionLevelInstruction()}}</span>
+                      <be-currency-input [formControl]="levelControl.get('targetAmount')"></be-currency-input>
+                    </div>
+                  </div>
+                </ng-template>
+              </be-form-repeater>
+
+
+            </div>
+          </ng-template>
+        </be-form-repeater>
+        <be-form-repeater *ngIf='revenueCalculatedOn.value !== REVENUE_CALCULATED_ON.SINGLE_LOCATION'
+                          [formArray]="commissionForm.get('commissionLevels')" [defaultValue]='defaultCommissionLevel'>
+          <ng-template beRepeaterContentTemplate let-control>
+            <div class='amount-input-container'>
+              <be-percent-input *ngIf='commissionCalculatedBy.value == COMMISSION_CALCULATED_BY.PERCENT'
+                                [formControl]="control.get('commissionAmount')"></be-percent-input>
+              <be-currency-input *ngIf='commissionCalculatedBy.value == COMMISSION_CALCULATED_BY.AMOUNT'
+                                 [formControl]="control.get('commissionAmount')"></be-currency-input>
+              <span>{{commissionLevelInstruction()}}</span>
+              <be-currency-input [formControl]="control.get('targetAmount')"></be-currency-input>
+            </div>
+          </ng-template>
+        </be-form-repeater>
+      </div>
+    </div>
+  </form>
+</ng-template>
+
+<ng-template #productTypeTpl>
+  <form [formGroup]='commissionForm'>
+    <div class='block'>
+      <div class='block-title'>{{'category' | transloco}}</div>
+
+      <div class='form-row'>
+        <div>{{'staff.apply_on_category' | transloco}}</div>
+        <nz-switch formControlName='applyOnCategories'></nz-switch>
+      </div>
+
+      <div class='form-row'>
+        <div>{{'staff.choose_category' | transloco}}</div>
+        <be-form-repeater [formArray]="commissionForm.get('categoryCommissionLevel')"
+                          [defaultValue]='defaultCategoryCommissionLevel'>
+          <ng-template beRepeaterContentTemplate let-control>
+            <div class='product-commission-level-container'>
+              <be-select-filter beCategories [formControl]="control.get('serviceId')" mode='single'></be-select-filter>
+              <be-percent-input *ngIf='commissionCalculatedBy.value === COMMISSION_CALCULATED_BY.PERCENT'
+                                [formControl]="control.get('commissionAmount')"></be-percent-input>
+              <be-currency-input *ngIf='commissionCalculatedBy.value === COMMISSION_CALCULATED_BY.AMOUNT'
+                                 [formControl]="control.get('commissionAmount')"></be-currency-input>
+            </div>
+          </ng-template>
+        </be-form-repeater>
+      </div>
+    </div>
+
+    <div class='block'>
+      <div class='block-title'>{{'service' | transloco}}</div>
+
+      <div class='form-row'>
+        <div>{{'staff.apply_on_service' | transloco}}</div>
+        <nz-switch formControlName='applyOnServices'></nz-switch>
+      </div>
+
+      <div class='form-row'>
+        <div>{{'staff.choose_service' | transloco}}</div>
+        <be-form-repeater [formArray]="commissionForm.get('serviceCommissionLevel')"
+                          [defaultValue]='defaultServiceCommissionLevel'>
+          <ng-template beRepeaterContentTemplate let-control>
+            <div class='product-commission-level-container'>
+              <be-suggestion-filter beProducts [extraParams]="{types: ['service']}"
+                                    [formControl]="control.get('serviceId')" mode='single'></be-suggestion-filter>
+              <be-percent-input *ngIf='commissionCalculatedBy.value === COMMISSION_CALCULATED_BY.PERCENT'
+                                [formControl]="control.get('commissionAmount')" [disabled]=''></be-percent-input>
+              <be-currency-input *ngIf='commissionCalculatedBy.value === COMMISSION_CALCULATED_BY.AMOUNT'
+                                 [formControl]="control.get('commissionAmount')"></be-currency-input>
+            </div>
+          </ng-template>
+        </be-form-repeater>
+      </div>
+    </div>
+
+    <div class='block'>
+      <div class='block-title'>{{'product' | transloco}}</div>
+
+      <div class='form-row'>
+        <div>{{'staff.apply_on_product' | transloco}}</div>
+        <nz-switch formControlName='applyOnProducts'></nz-switch>
+      </div>
+
+      <div class='form-row'>
+        <div>{{'staff.choose_product' | transloco}}</div>
+        <be-form-repeater [formArray]="commissionForm.get('productCommissionLevel')"
+                          [defaultValue]='defaultProductCommissionLevel'>
+          <ng-template beRepeaterContentTemplate let-control>
+            <div class='product-commission-level-container'>
+              <be-suggestion-filter beProducts [formControl]="control.get('serviceId')"
+                                    [extraParams]="{types: ['product']}"
+                                    mode='single'></be-suggestion-filter>
+              <be-percent-input *ngIf='commissionCalculatedBy.value === COMMISSION_CALCULATED_BY.PERCENT'
+                                [formControl]="control.get('commissionAmount')"></be-percent-input>
+              <be-currency-input *ngIf='commissionCalculatedBy.value === COMMISSION_CALCULATED_BY.AMOUNT'
+                                 [formControl]="control.get('commissionAmount')"></be-currency-input>
+            </div>
+          </ng-template>
+        </be-form-repeater>
+      </div>
+    </div>
+
+    <div class='block'>
+      <div class='block-title'>{{'package' | transloco}}</div>
+
+      <div class='form-row'>
+        <div>{{'staff.apply_on_package' | transloco}}</div>
+        <nz-switch formControlName='applyOnPackages'></nz-switch>
+      </div>
+
+      <div class='form-row'>
+        <div>{{'staff.choose_package' | transloco}}</div>
+        <be-form-repeater [formArray]="commissionForm.get('packageCommissionLevel')"
+                          [defaultValue]='defaultPackageCommissionLevel'>
+          <ng-template beRepeaterContentTemplate let-control>
+            <div class='product-commission-level-container'>
+              <be-suggestion-filter beProducts [extraParams]="{types: ['package']}"
+                                    [formControl]="control.get('serviceId')" mode='single'></be-suggestion-filter>
+              <be-percent-input *ngIf='commissionCalculatedBy.value === COMMISSION_CALCULATED_BY.PERCENT'
+                                [formControl]="control.get('commissionAmount')"></be-percent-input>
+              <be-currency-input *ngIf='commissionCalculatedBy.value === COMMISSION_CALCULATED_BY.AMOUNT'
+                                 [formControl]="control.get('commissionAmount')"></be-currency-input>
+            </div>
+          </ng-template>
+        </be-form-repeater>
+      </div>
+    </div>
+
+    <div class='block'>
+      <div class='block-title'>{{'combo' | transloco}}</div>
+
+      <div class='form-row'>
+        <div>{{'staff.apply_on_combo' | transloco}}</div>
+        <nz-switch formControlName='applyOnCombos'></nz-switch>
+      </div>
+
+      <div class='form-row'>
+        <div>{{'staff.choose_combo' | transloco}}</div>
+        <be-form-repeater [formArray]="commissionForm.get('comboCommissionLevel')"
+                          [defaultValue]='defaultComboCommissionLevel'>
+          <ng-template beRepeaterContentTemplate let-control>
+            <div class='product-commission-level-container'>
+              <be-suggestion-filter beProducts [formControl]="control.get('serviceId')" mode='single'
+                                    [extraParams]="{types: ['combo']}"></be-suggestion-filter>
+              <be-percent-input *ngIf='commissionCalculatedBy.value === COMMISSION_CALCULATED_BY.PERCENT'
+                                [formControl]="control.get('commissionAmount')"></be-percent-input>
+              <be-currency-input *ngIf='commissionCalculatedBy.value === COMMISSION_CALCULATED_BY.AMOUNT'
+                                 [formControl]="control.get('commissionAmount')"></be-currency-input>
+            </div>
+          </ng-template>
+        </be-form-repeater>
+      </div>
+    </div>
+
+  </form>
+</ng-template>

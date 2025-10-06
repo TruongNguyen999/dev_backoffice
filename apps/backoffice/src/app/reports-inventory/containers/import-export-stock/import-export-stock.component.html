@@ -1,0 +1,75 @@
+<div class="report-container">
+  <div class="report-content">
+    <div class="report-header">
+      <h1 class="report-title">{{ 'import_export_stock_report' | transloco }}</h1>
+    </div>
+
+    <div class="filter-section">
+      <form [formGroup]="filterForm" (ngSubmit)="onSubmit()" class="filter-form">
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-label">{{ 'period' | transloco }}</div>
+            <div class="filter-control">
+              <nz-range-picker formControlName="dateRange" nzFormat="dd/MM/yyyy"></nz-range-picker>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-control">
+              <be-site-filter [control]="sitesControl" [multiple]="true"></be-site-filter>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-control">
+              <be-warehouse-filter [control]="warehousesControl" [multiple]="true"></be-warehouse-filter>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-column">
+          <div class="filter-row">
+            <div class="filter-control">
+              <be-product-category-suggestion [control]="categoriesControl"></be-product-category-suggestion>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-actions">
+          <button nz-button nzType="primary" type="submit">{{ 'view_data' | transloco }}</button>
+          <button nz-button (click)="onExcelExport()" [disabled]="!tableData.length" [nzLoading]="isExporting">{{ 'export_excel' | transloco }}</button>
+        </div>
+      </form>
+    </div>
+</div>
+
+<be-core-table
+  [allColumns]="columns"
+  [rows]="tableData"
+  [isLoading]="isLoading"
+  [page]="currentPage"
+  [pageSize]="pageSize"
+  [numberOfRows]="totalItems"
+  [isShowSizeChanger]="true"
+  [pageSizeOptions]="[10, 20, 50, 100]"
+  [reportId]="reportId"
+  (pageSizeChange)="onPageSizeChange($event)"
+  (fetchData)="onPageChange($event.page)"
+  (sortChange)="onSortChange($event)"
+>
+
+  <ng-template #valueTemplate let-row let-col="col">
+    <span class="value-cell" 
+      [ngClass]="{
+        'positive-value': row[col.key] > 0 && !row.isSummaryRow, 
+        'negative-value': row[col.key] < 0 && !row.isSummaryRow,
+        'summary-value': row.isSummaryRow
+      }">
+      {{ row[col.key] | number:'1.0-0' }} VND
+    </span>
+  </ng-template>
+</be-core-table>

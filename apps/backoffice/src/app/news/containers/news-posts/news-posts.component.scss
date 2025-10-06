@@ -1,0 +1,41 @@
+.buttons {
+  display: flex;
+  margin-bottom: 15px;
+
+  button {
+    width: auto;
+    margin-right: 10px;
+    border: 0;
+    color: white;
+  }
+}
+
+.action-container {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  grid-column-gap: 10px;
+
+  .icon {
+    font-size: 16px;
+  }
+
+  .primary {
+    color: #FC287A;
+  }
+}
+
+.status-container {
+  padding: 6px 12px 6px 12px;
+  border-radius: 30px;
+  color: #ffffff;
+  align-items: center;
+  text-align: center;
+}
+
+.draft {
+  background-color: #999999;
+}
+
+.posted {
+  background-color: #1792CC;
+}

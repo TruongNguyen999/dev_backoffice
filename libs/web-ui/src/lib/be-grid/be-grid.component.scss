@@ -1,0 +1,18 @@
+.header-cell {
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 500;
+  text-align: left;
+  background: #fafafa;
+  transition: background 0.3s ease;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.bo-table-scroll-x {
+  .ant-table-body {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

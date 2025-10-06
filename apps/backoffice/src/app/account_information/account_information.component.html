@@ -1,0 +1,94 @@
+<div class="breadcrumb-container">
+  <nz-breadcrumb>
+    <nz-breadcrumb-item>
+      <i nz-icon nzType="home" nzTheme="outline"></i>
+    </nz-breadcrumb-item>
+    <nz-breadcrumb-item>
+      <a>{{ 'user_profile_page_title' | transloco }}</a>
+    </nz-breadcrumb-item>
+  </nz-breadcrumb>
+</div>
+<div class="filter-line">
+  <div class="filter-container">
+    <div class="filter-grid">
+      <h2 class="page-title">{{ 'user_profile_page_title' | transloco }}</h2>
+    </div>
+  </div>
+</div>
+<nz-spin [nzSpinning]="loading">
+  <nz-card>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters-special">
+          <div class="user-container">
+            <div class="user-tag-container bo-overflow">
+              <form novalidate (ngSubmit)="onSubmit()" [formGroup]="rfUserProfile" class="row justify-content-md-center">
+                <div class="col-md-12">
+                  <div class="form-group row">
+                    <label for="username-input" class="col-2 col-form-label">Tên tài khoản</label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="username-input" formControlName="username" disabled>
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="role-input" class="col-2 col-form-label">Vai trò</label>
+                    <div class="col-10">
+                      <select nz-select class="form-control" id="role-input" formControlName="role" disabled>
+                        <option value="">Chọn vai trò</option>
+                        <option *ngFor="let role of currentUser?.role_names || []" [value]="role">{{ role }}</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="status-input" class="col-2 col-form-label">Trạng thái</label>
+                    <div class="col-10">
+                      <select nz-select class="form-control" id="status-input" formControlName="status" disabled>
+                        <option value="Còn hoạt động">Còn hoạt động</option>
+                        <option value="Ngưng hoạt động">Ngưng hoạt động</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="name-input" class="col-2 col-form-label">Tên</label>
+                    <div class="col-10">
+                      <div class="name-input-container">
+                        <input nz-input class="form-control" type="text" id="firstName-input" formControlName="firstName" placeholder="{{ 'staff.first_name' | transloco }}">
+                        <input nz-input class="form-control" type="text" id="middleName-input" formControlName="middleName" placeholder="{{ 'staff.middle_name' | transloco }}">
+                        <input nz-input class="form-control" type="text" id="lastName-input" formControlName="lastName" placeholder="{{ 'staff.last_name' | transloco }}">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="phoneNumber-input" class="col-2 col-form-label">Số điện thoại</label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="phoneNumber-input" formControlName="phoneNumber">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="email-input" class="col-2 col-form-label">Email</label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="email-input" formControlName="email">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="address-input" class="col-2 col-form-label">Địa chỉ</label>
+                    <div class="col-10">
+                      <input nz-input class="form-control" type="text" id="address-input" formControlName="address">
+                    </div>
+                  </div>
+                  <div class="form-group row justify-content-end">
+                    <div class="col-10">
+                      <button nz-button nzType="default" type="button" class="cancel-btn">Hủy</button>
+                      <button nz-button nzType="default" type="button"  (click)="changePassword()" class="change-password-btn">Đổi mật khẩu</button>
+                      <button nz-button nzType="primary" type="submit" class="submit-btn">Cập nhật</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nz-card>
+</nz-spin>

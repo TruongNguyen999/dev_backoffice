@@ -1,0 +1,17 @@
+export enum REPORT_COLUMN_TYPES {
+    TEXT = 'text',
+    NUMBER = 'number',
+    IMAGE = 'image',
+    CURRENCY = 'currency',
+    DATE = 'date',
+    TIME = 'time',
+    DATETIME = 'datetime',
+    TAG = 'tag',
+    PERCENT = 'percent',
+    CUSTOM = 'custom',
+    ARRAY = 'array',
+    TEMPLATE = 'template',
+    MONTH = 'month',
+    QUARTER = 'quarter',
+    DURATION = 'duration',
+}

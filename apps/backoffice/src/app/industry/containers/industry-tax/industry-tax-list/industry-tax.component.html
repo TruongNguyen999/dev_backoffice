@@ -1,0 +1,561 @@
+<div class="industry-tax-list-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h2 class="page-title">Thuế</h2>
+      </div>
+      <div class="header-actions">
+        <button nz-button class="action-btn" (click)="downloadTemplate()">
+          <i nz-icon nzType="download"></i>
+          Tải mẫu
+        </button>
+        <button nz-button class="action-btn" (click)="openImportDialog()">
+          <i nz-icon nzType="import"></i>
+          Import
+        </button>
+        <button nz-button nzType="primary" (click)="onCreate()">
+          <i nz-icon nzType="plus"></i>
+          Tạo thuế mới
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <form [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+      <div class="search-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch" class="search-input">
+          <input
+            type="text"
+            nz-input
+            formControlName="searchText"
+            placeholder="Tìm kiếm theo tên thuế"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </form>
+  </div>
+
+  <nz-card>
+    <be-flat-table-v2
+      [dataSet]="gridDataSet"
+      [isLoading]="isLoading"
+      [totalRows]="totalRows"
+      #beGrid
+      [pageIndex]="state.page"
+      [reportId]="reportId"
+      [showIndex]="true"
+      [pageSize]="pageSize"
+      (onPageIndexChange)="onPageChange($event)"
+      (onSortChange)="onSortChange($event)"
+      (onRowSelectionChange)="onRowSelectionChange($event)"
+      (onSelectAll)="onSelectAll($event)"
+    >
+      <!-- Tên thuế -->
+      <be-col header="industry_tax.name" key="name"> </be-col>
+
+      <!-- Giá trị -->
+      <be-col header="industry_tax.value" key="value">
+        <ng-template beGridCellTemplate let-row> {{ row.value }}% </ng-template>
+      </be-col>
+
+      <!-- Nguồn dữ liệu -->
+      <be-col header="industry_product_group.data_source" key="data_source">
+        <ng-template beGridCellTemplate let-row>
+          <span *ngIf="row.data_source">
+            {{ row.data_source }}
+          </span>
+        </ng-template>
+      </be-col>
+
+      <be-col header="industry_tax.created_at" key="created_at">
+        <ng-template beGridCellTemplate let-row>
+          {{ row.created_at | date: 'dd/MM/yyyy HH:mm' }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="industry_tax.updated_at" key="modified_at">
+        <ng-template beGridCellTemplate let-row>
+          {{ row.modified_at | date: 'dd/MM/yyyy HH:mm' }}
+        </ng-template>
+      </be-col>
+
+      <!-- Action -->
+      <be-col header="action" key="action">
+        <ng-template beGridCellTemplate let-row>
+          <div class="table-actions">
+            <a
+              *ngIf="canEditItem(row)"
+              (click)="onEdit(row)"
+              nz-tooltip
+              nzTooltipTitle="{{ 'edit' | transloco }}"
+            >
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </a>
+            <a
+              *ngIf="!canEditItem(row)"
+              (click)="showPermissionDialog()"
+              nz-tooltip
+              nzTooltipTitle="Không có quyền chỉnh sửa"
+              style="color: #ccc; cursor: not-allowed;"
+            >
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </a>
+
+            <a
+              *ngIf="canEditItem(row)"
+              nz-popconfirm
+              nzPopconfirmTitle="{{
+                'industry_tax.confirm_delete' | transloco
+              }}"
+              (nzOnConfirm)="onDelete(row.id)"
+              nz-tooltip
+              nzTooltipTitle="{{ 'delete' | transloco }}"
+              class="delete-action"
+            >
+              <i nz-icon nzType="delete" nzTheme="outline"></i>
+            </a>
+            <a
+              *ngIf="!canEditItem(row)"
+              (click)="showPermissionDialog()"
+              nz-tooltip
+              nzTooltipTitle="Không có quyền xóa"
+              class="delete-action"
+              style="color: #ccc; cursor: not-allowed;"
+            >
+              <i nz-icon nzType="delete" nzTheme="outline"></i>
+            </a>
+          </div>
+        </ng-template>
+      </be-col>
+    </be-flat-table-v2>
+  </nz-card>
+
+  <!-- Import Dialog -->
+  <nz-modal
+    [(nzVisible)]="isImportDialogVisible"
+    nzTitle="Import thuế"
+    (nzOnCancel)="closeImportDialog()"
+    [nzFooter]="null"
+    nzWidth="1200px"
+    [nzBodyStyle]="modalBodyStyle"
+  >
+    <div class="import-dialog-content">
+      <!-- Step 1: File Selection -->
+      <div class="import-step" *ngIf="importStep === 1">
+        <div class="step-header">
+          <h3>Chọn file Excel để import</h3>
+          <p>Hỗ trợ file .xlsx, .xls.</p>
+        </div>
+
+        <div class="file-upload-area" (click)="triggerFileInput()">
+          <div class="upload-content">
+            <i nz-icon nzType="cloud-upload" class="upload-icon"></i>
+            <div class="upload-text">
+              <p class="primary-text">Nhấn để chọn file</p>
+              <p class="secondary-text">hoặc kéo thả file vào đây</p>
+            </div>
+          </div>
+          <input
+            #fileInput
+            type="file"
+            accept=".xlsx,.xls"
+            (change)="onFileSelected($event)"
+            style="display: none;"
+          />
+        </div>
+
+        <div class="selected-file" *ngIf="selectedFile">
+          <i nz-icon nzType="file-excel"></i>
+          <span>{{ selectedFile.name }}</span>
+          <button
+            nz-button
+            nzType="text"
+            (click)="clearSelectedFile()"
+            nzDanger
+          >
+            <i nz-icon nzType="close"></i>
+          </button>
+        </div>
+
+        <div class="step-actions">
+          <button nz-button nzType="default" (click)="closeImportDialog()">
+            Hủy
+          </button>
+          <button
+            nz-button
+            nzType="primary"
+            (click)="processExcelFile()"
+            [disabled]="!selectedFile"
+            [nzLoading]="isProcessingFile"
+          >
+            Tiếp tục
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Data Preview -->
+      <div class="import-step" *ngIf="importStep === 2">
+        <div class="step-header">
+          <h3>
+            Xem trước dữ liệu import ({{ filteredImportData.length }} bản ghi)
+          </h3>
+
+          <!-- Search and Filter -->
+          <div class="preview-filters">
+            <nz-input-group [nzSuffix]="searchIcon" class="search-input">
+              <input
+                nz-input
+                [(ngModel)]="importSearchText"
+                (ngModelChange)="onImportSearch()"
+                placeholder="Tìm kiếm theo tên thuế"
+              />
+            </nz-input-group>
+            <ng-template #searchIcon>
+              <i nz-icon nzType="search"></i>
+            </ng-template>
+          </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="import-table-container">
+          <nz-table
+            #importTable
+            [nzData]="pagedImportData"
+            [nzFrontPagination]="false"
+            [nzTotal]="filteredImportData.length"
+            [nzPageSize]="importPageSize"
+            [nzPageIndex]="importPageIndex"
+            (nzPageIndexChange)="onImportPageChange($event)"
+            nzSize="small"
+          >
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Tên thuế</th>
+                <th>Giá trị (%)</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of pagedImportData; let i = index">
+                <td>{{ (importPageIndex - 1) * importPageSize + i + 1 }}</td>
+                <td>
+                  <span
+                    [class]="
+                      item.errors && item.errors.name ? 'error-text' : ''
+                    "
+                  >
+                    {{ item.name }}
+                  </span>
+                  <nz-tooltip
+                    *ngIf="item.errors && item.errors.name"
+                    [nzTitle]="item.errors.name"
+                  >
+                    <i
+                      nz-icon
+                      nzType="exclamation-circle"
+                      nzTooltip
+                      class="error-icon"
+                    ></i>
+                  </nz-tooltip>
+                </td>
+                <td>
+                  <span
+                    [class]="
+                      item.errors && item.errors.value ? 'error-text' : ''
+                    "
+                  >
+                    {{ item.value }}%
+                  </span>
+                  <nz-tooltip
+                    *ngIf="item.errors && item.errors.value"
+                    [nzTitle]="item.errors.value"
+                  >
+                    <i
+                      nz-icon
+                      nzType="exclamation-circle"
+                      nzTooltip
+                      class="error-icon"
+                    ></i>
+                  </nz-tooltip>
+                </td>
+                <td>
+                  <nz-tag [nzColor]="item.isValid ? 'green' : 'red'">
+                    {{ item.isValid ? 'Hợp lệ' : 'Lỗi' }}
+                  </nz-tag>
+                </td>
+                <td>
+                  <button
+                    nz-button
+                    nzType="text"
+                    nzDanger
+                    (click)="removeImportItem(item.rowIndex - 1)"
+                    nz-tooltip
+                    nzTooltipTitle="Xóa khỏi danh sách"
+                  >
+                    <i nz-icon nzType="delete"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+
+        <div class="step-actions">
+          <button nz-button nzType="default" (click)="backToFileSelection()">
+            Quay lại
+          </button>
+          <button
+            nz-button
+            nzType="primary"
+            (click)="confirmImport()"
+            [disabled]="!hasValidData()"
+            [nzLoading]="isImporting"
+          >
+            Import {{ getValidDataCount() }} bản ghi
+          </button>
+        </div>
+      </div>
+    </div>
+  </nz-modal>
+
+  <!-- Import Result Modal -->
+  <nz-modal
+    [(nzVisible)]="isImportResultVisible"
+    nzTitle="Kết quả Import"
+    (nzOnCancel)="closeImportResultDialog()"
+    [nzFooter]="null"
+    nzWidth="1000px"
+    [nzBodyStyle]="{ padding: '24px' }"
+    [nzZIndex]="1000"
+    nzWrapClassName="import-result-modal-wrapper"
+  >
+    <div class="import-result-dialog">
+      <!-- Tab Navigation -->
+      <div class="result-tabs-section">
+        <div class="tabs-container">
+          <div
+            class="tab-item"
+            [class.active]="importResultTab === 'overview'"
+            (click)="onImportResultTabChange('overview')"
+          >
+            <span class="tab-text">Tổng quan</span>
+          </div>
+          <div
+            class="tab-item"
+            [class.active]="importResultTab === 'errors'"
+            (click)="onImportResultTabChange('errors')"
+            *ngIf="importResult && importResult.errorCount > 0"
+          >
+            <span class="tab-text">Lỗi</span>
+            <span class="tab-badge error">{{
+              (importResult && importResult.errorCount) || 0
+            }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overview Tab -->
+      <div class="result-content" *ngIf="importResultTab === 'overview'">
+        <div class="overview-section">
+          <div class="result-summary">
+            <div class="summary-card total-card">
+              <div class="card-icon">
+                <i nz-icon nzType="file-text"></i>
+              </div>
+              <div class="card-content">
+                <div class="card-number">
+                  {{ (importResult && importResult.totalAttempted) || 0 }}
+                </div>
+                <div class="card-label">Tổng cộng</div>
+              </div>
+            </div>
+
+            <div
+              class="summary-card error-card"
+              *ngIf="importResult && importResult.errorCount > 0"
+            >
+              <div class="card-icon">
+                <i nz-icon nzType="exclamation-circle"></i>
+              </div>
+              <div class="card-content">
+                <div class="card-number">
+                  {{ (importResult && importResult.errorCount) || 0 }}
+                </div>
+                <div class="card-label">Lỗi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-message" *ngIf="importResult && importResult.msg">
+            <nz-alert
+              [nzMessage]="importResult.msg"
+              nzType="info"
+              nzShowIcon
+            ></nz-alert>
+          </div>
+        </div>
+      </div>
+
+      <!-- Errors Tab -->
+      <div class="result-content" *ngIf="importResultTab === 'errors'">
+        <div class="errors-section">
+          <div class="section-header">
+            <h4>
+              Chi tiết lỗi ({{
+                (importResult && importResult.errorCount) || 0
+              }})
+            </h4>
+          </div>
+
+          <div
+            class="error-list"
+            *ngIf="
+              importResult &&
+              importResult.warning &&
+              importResult.warning.messages &&
+              importResult.warning.messages.length > 0
+            "
+          >
+            <div
+              class="error-item"
+              *ngFor="
+                let errorMsg of importResult.warning.messages;
+                let i = index
+              "
+            >
+              <div class="error-index">{{ i + 1 }}</div>
+              <div class="error-content">
+                <nz-alert
+                  [nzMessage]="errorMsg"
+                  nzType="error"
+                  nzShowIcon
+                ></nz-alert>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="no-errors"
+            *ngIf="
+              !importResult ||
+              !importResult.warning ||
+              !importResult.warning.messages ||
+              importResult.warning.messages.length === 0
+            "
+          >
+            <div class="empty-content">
+              <i nz-icon nzType="check-circle" class="empty-icon success"></i>
+              <p class="empty-text">Không có lỗi nào</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="result-dialog-footer">
+        <button nz-button nzType="default" (click)="closeImportResultDialog()">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </nz-modal>
+
+  <!-- Tax Form Dialog -->
+  <nz-modal
+    [(nzVisible)]="isFormDialogVisible"
+    [nzTitle]="
+      isEditMode
+        ? ('industry_tax.edit_title' | transloco)
+        : ('industry_tax.create_title' | transloco)
+    "
+    (nzOnCancel)="closeFormDialog()"
+    [nzFooter]="null"
+    nzWidth="600px"
+  >
+    <form
+      [formGroup]="taxForm"
+      (ngSubmit)="onFormSubmit()"
+      class="tax-form-dialog"
+    >
+      <nz-spin [nzSpinning]="isLoading">
+        <div class="form-content">
+          <!-- Tên thuế -->
+          <div class="form-group">
+            <label class="form-label required">
+              {{ 'industry_tax.name' | transloco }}
+            </label>
+            <nz-form-item>
+              <nz-form-control
+                [nzErrorTip]="getTaxFieldError('name')"
+                [nzValidateStatus]="isTaxFieldInvalid('name') ? 'error' : ''"
+              >
+                <input
+                  nz-input
+                  formControlName="name"
+                  [placeholder]="'industry_tax.name_placeholder' | transloco"
+                  [class.error]="isTaxFieldInvalid('name')"
+                />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <!-- Giá trị thuế -->
+          <div class="form-group">
+            <label class="form-label required">
+              {{ 'industry_tax.value' | transloco }}
+            </label>
+            <nz-form-item>
+              <nz-form-control
+                [nzErrorTip]="getTaxFieldError('value')"
+                [nzValidateStatus]="isTaxFieldInvalid('value') ? 'error' : ''"
+              >
+                <nz-input-group nzSuffix="%">
+                  <input
+                    nz-input
+                    formControlName="value"
+                    [placeholder]="'industry_tax.value_placeholder' | transloco"
+                    [class.error]="isTaxFieldInvalid('value')"
+                    type="text"
+                    (input)="onValueInput($event)"
+                    (keypress)="onValueKeyPress($event)"
+                    maxlength="3"
+                  />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button
+            nz-button
+            nzType="default"
+            type="button"
+            (click)="closeFormDialog()"
+            [disabled]="isLoading"
+          >
+            {{ 'cancel' | transloco }}
+          </button>
+
+          <button
+            nz-button
+            nzType="primary"
+            type="submit"
+            [disabled]="isLoading || taxForm.invalid"
+            [nzLoading]="isLoading"
+          >
+            {{ isEditMode ? ('update' | transloco) : ('create' | transloco) }}
+          </button>
+        </div>
+      </nz-spin>
+    </form>
+  </nz-modal>
+</div>

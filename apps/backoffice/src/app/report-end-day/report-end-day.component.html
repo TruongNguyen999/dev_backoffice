@@ -1,0 +1,72 @@
+<div class="report-end-day">
+  <div class="reports-end-day-header">
+    <h2>Báo cáo kết ca</h2>
+  </div>
+  <br />
+  <div class="filters">
+    <!-- Tùy chọn nhanh -->
+    <nz-select [(ngModel)]="selectedFilter" (ngModelChange)="onFilterChange()">
+      <nz-option *ngFor="let filter of filterOptions" [nzValue]="filter.value" [nzLabel]="filter.label"></nz-option>
+    </nz-select>
+
+    <!-- Thời gian bắt đầu -->
+    <nz-date-picker [(ngModel)]="startDateValue" (ngModelChange)="onDateChange()"
+      [nzFormat]="'yyyy-MM-dd'"></nz-date-picker>
+
+    <!-- Thời gian kết thúc -->
+    <nz-date-picker [(ngModel)]="endDateValue" (ngModelChange)="onDateChange()"
+      [nzFormat]="'yyyy-MM-dd'"></nz-date-picker>
+
+    <!-- Chọn nhân viên -->
+    <nz-select [(ngModel)]="selectedEmployeeId" nzPlaceHolder="Chọn nhân viên" (ngModelChange)="onEmployeeChange()">
+      <nz-option *ngFor="let employee of employeeList" [nzValue]="employee.id" [nzLabel]="employee.name"></nz-option>
+    </nz-select>
+    
+    <!-- <nz-select [(ngModel)]="selectedBranchId" nzPlaceHolder="Chọn chi nhánh" (ngModelChange)="onSiteChange()"
+      class="filter-select">
+      <nz-option *ngFor="let br of branchList" [nzValue]="br.id" [nzLabel]="br.name"></nz-option>
+    </nz-select> -->
+    <be-site-filter style="width: 200px;" [control]="filterForm.get('sites')" [hasLabel]="false"  [multiple]="true"></be-site-filter>
+
+    <!-- Trạng thái chênh lệch -->
+    <nz-select [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange()">
+      <nz-option *ngFor="let state of differenceState" [nzValue]="state.value" [nzLabel]="state.name"></nz-option>
+    </nz-select>
+    
+    <button nz-button nzType="default" type="button" [disabled]="isExporting || rows.length === 0"
+      (click)="onExcelExport()">
+      <i nz-icon nzType="file-excel"></i>
+      Xuất báo cáo
+    </button>
+  </div>
+
+  <div class="table-container">
+    <nz-table [nzData]="rows" [nzBordered]="true" [nzPageSize]="pageSize" [nzTotal]="total" [nzPageIndex]="pageIndex"
+      [nzShowPagination]="true" [nzFrontPagination]="false" (nzPageIndexChange)="onPageChange($event)">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Tên nhân viên</th>
+          <th>Ngày kết ca</th>
+          <th>Giờ (Mở - Kết)</th>
+          <th>Tổng tiền mặt kết ca</th>
+          <th>Chênh lệch</th>
+          <th>Doanh thu trong ca</th>
+          <th>Tổng chi trong ca</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of rows; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ record.employeeName }}</td>
+          <td>{{ record.endTime }}</td>
+          <td>{{ record.hours }}</td>
+          <td>{{ record.cashHandoverTotal }}</td>
+          <td>{{ record.discrepancyAmount }}</td>
+          <td>{{ record.totalReceipts }}</td>
+          <td>{{ record.totalExpenses }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>

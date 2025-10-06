@@ -1,0 +1,49 @@
+<nz-spin [nzSpinning]="isLoading">
+  <nz-card class="mb-3 be-card">
+    <be-customer-filters
+      (requestReport)="getCustomers($event)"
+      [pendingValue]="criteria.value"
+    ></be-customer-filters>
+  </nz-card>
+
+  <nz-table
+    [nzData]="rows"
+    [nzLoading]="isLoading"
+    [nzPageSize]="pageSize"
+    [nzTotal]="numberOfRows"
+    [nzPageIndex]="page"
+    (nzPageIndexChange)="goToPage($event)"
+    [nzShowPagination]="true"
+  >
+    <thead>
+      <tr>
+        <th>
+          <label
+            nz-checkbox
+            [(ngModel)]="allChecked"
+            (ngModelChange)="onCheckAll($event)"
+          >
+          </label>
+        </th>
+        <th>Họ tên</th>
+        <th>Email</th>
+        <th>Số điện thoại</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of rows">
+        <td>
+          <label
+            nz-checkbox
+            [(ngModel)]="mapOfCheckedId[row.id]"
+            (ngModelChange)="onItemChecked(row.id, $event)"
+          >
+          </label>
+        </td>
+        <td>{{ row.name }}</td>
+        <td>{{ row.email }}</td>
+        <td>{{ row.phone }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-spin>

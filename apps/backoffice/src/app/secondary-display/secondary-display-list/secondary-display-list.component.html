@@ -1,0 +1,215 @@
+<div class="secondary-display-list-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h2 class="page-title">Màn hình phụ</h2>
+      </div>
+      <div class="header-actions">
+        <button nz-button nzType="primary" (click)="openCreateModal()">
+          <i nz-icon nzType="plus"></i>
+          Thêm mới
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Section -->
+   <div class="row page-filter-action">
+    <div class="col-10 search-section">
+      <form [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+        <div class="row">
+          <nz-input-group [nzSuffix]="suffixIconSearch" class="col-4 search-input">
+            <input
+              type="text"
+              nz-input
+              formControlName="searchText"
+              [placeholder]="'register.search_placeholder' | transloco"
+            />
+          </nz-input-group>
+          <ng-template #suffixIconSearch>
+            <span class="mr-3">
+              <i nz-icon nzType="search"></i>
+            </span>
+          </ng-template>
+
+          <!-- Status Filter -->
+          <div class="filter-select col-4">
+            <nz-select
+              formControlName="status"
+              [nzPlaceHolder]="'register.all_status' | transloco"
+              class="status-select"
+              nzAllowClear
+              (nzSelectionChange)="onStatusChange()">
+              <nz-option nzValue="active" [nzLabel]="'register.active' | transloco"></nz-option>
+              <nz-option nzValue="inactive" [nzLabel]="'register.inactive' | transloco"></nz-option>
+            </nz-select>
+          </div>
+
+          <div class="col-4 filter-item">
+            <!-- <be-site-filter formControlName="sites"  [hasLabel]="false" [multiple]="true"></be-site-filter> -->
+            <be-site-filter [control]="filterForm.get('sites')" [hasLabel]="false" [multiple]="true"></be-site-filter>
+        </div>
+        </div>
+      </form>
+    </div>
+    <div class="col-2">
+      <button nz-button nzType="primary" type="submit" nzBlock>
+        {{ 'search' | transloco }}
+      </button>
+    </div>
+   </div>
+   
+
+  <!-- Active Filters Bar -->
+  <div class="active-filters-bar" *ngIf="hasActiveFilters()">
+    <span class="filter-label">Lọc:</span>
+    <div class="filter-tags">
+      <!-- Search Text Filter -->
+      <div class="filter-tag" *ngIf="getActiveSearchText()">
+        <span class="tag-text">Từ khóa: {{ getActiveSearchText() }}</span>
+        <button class="remove-tag-btn" (click)="removeSearchFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Status Filter -->
+      <div class="filter-tag" *ngIf="getActiveStatusName()">
+        <span class="tag-text">Trạng thái: {{ getActiveStatusName() }}</span>
+        <button class="remove-tag-btn" (click)="removeStatusFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Business Field Filter -->
+      <div class="filter-tag" *ngIf="getActiveBusinessFieldName()">
+        <span class="tag-text">Lĩnh vực: {{ getActiveBusinessFieldName() }}</span>
+        <button class="remove-tag-btn" (click)="removeBusinessFieldFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Reset All Button -->
+      <button class="reset-all-btn" (click)="resetAllFilters()">
+        Đặt lại
+      </button>
+    </div>
+  </div>
+
+  <nz-card class="card-table--width">
+    <be-flat-table-v2
+      [dataSet]="gridDataSet"
+      [isLoading]="isLoading"
+      [totalRows]="totalRows"
+      #beGrid
+      [pageIndex]="state.page"
+      [reportId]="reportId"
+      [showIndex]="true"
+      [showCheckbox]="false"
+      [withConfigColumns]="false"
+      [pageSize]="pageSize"
+      (onPageIndexChange)="onPageChange($event)"
+      (onSortChange)="onSortChange($event)"
+    >
+
+      <be-col header="Mã màn hình phụ" key="contact_email" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <a class="email-link"
+            (click)="openDetailModal(row)"
+            style="color: #1890ff; cursor: pointer; text-decoration: none;">
+            <!-- {{ row['email'] || '-' }} -->
+              Code 12345
+          </a>
+        </ng-template>
+      </be-col>
+
+      <be-col header="Tên màn hình phụ" key="contact_phone" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <!-- {{ row['phone'] || '-' }} -->
+            Tên màn hình
+        </ng-template>
+      </be-col>
+
+      <be-col header="Chi nhánh áp dụng" key="name" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          
+          <span [ngClass]="'status-tag status-active'" style="margin-right: 2px;">
+            Chi nhánh 1
+          </span>
+          <span [ngClass]="'status-tag status-active'" style="margin-right: 2px;">
+            Chi nhánh 2
+          </span>
+          <span [ngClass]="'status-tag status-active'">
+            Chi nhánh 3
+          </span>
+        </ng-template>
+      </be-col>
+
+      <be-col header="Trạng thái hoạt động" key="address" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <!-- {{ row['address'] || '-' }} -->
+             <nz-switch></nz-switch>
+        </ng-template>
+      </be-col>
+
+      <!-- Ngày hết hạn gói -->
+      <be-col header="Người tạo" key="end_date" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          Nguyễn van A
+        </ng-template>
+      </be-col>
+
+      <!-- Ngày sử dụng còn lại của gói -->
+      <be-col header="Thời gian tạo" key="subscription_remaining_days" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <span [style.color]="getRemainingDaysColor(row)">
+            {{ formatDate(row.modified_at) }}
+            <!-- {{ getRemainingDaysText(row) }} -->
+          </span>
+        </ng-template>
+      </be-col>
+
+      <be-col header="Người cập nhật" key="modified_at" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          Nguyễn văn B
+          <!-- {{ formatDate(row.modified_at) }} -->
+        </ng-template>
+      </be-col>
+
+      <!-- Action Column -->
+      <be-col header="Hành động" key="action">
+        <ng-template beGridCellTemplate let-row>
+          <div class="table-actions">
+            <!-- Edit -->
+            <a (click)="openEditModal(row)"
+              nz-tooltip
+              nzTooltipTitle="Chỉnh sửa"
+              style="color: #1890ff; margin-right: 8px;">
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </a>
+
+            <a (click)="openDuplicateModal(row)"
+              nz-tooltip
+              nzTooltipTitle="Sao chép"
+              style="color: #52c41a; margin-right: 8px;"
+            >
+              <i nz-icon nzType="copy" nzTheme="outline"></i>
+            </a>
+
+            <!-- Toggle Active -->
+            <a
+              nz-popconfirm
+              [nzPopconfirmTitle]="'Bạn có chắc chắn muốn xóa?'"
+              (nzOnConfirm)="toggleActive(row.id, row.active)"
+              nz-tooltip
+              [nzTooltipTitle]="'Xóa'"
+              [style.color]="'red'"
+            >
+              <i nz-icon [nzType]="'delete'" nzTheme="outline"></i>
+            </a>
+          </div>
+        </ng-template>
+      </be-col>
+    </be-flat-table-v2>
+  </nz-card>
+</div>

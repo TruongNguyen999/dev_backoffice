@@ -1,0 +1,13 @@
+<div class="d-flex flex-column">
+  <span *ngIf="hasLabel">{{ label | transloco }}</span>
+  <nz-range-picker
+    [formControl]="dateRangeControl"
+    [nzPlaceHolder]="['start_date' | transloco, 'end_date' | transloco]"
+    [nzRanges]="presetRanges$ | async"
+    [nzDisabledDate]="!freeSelect ? disabledDate : undefined"
+    nzAllowClear
+  ></nz-range-picker>
+  <div *ngIf="control.touched && control.getError('required')" class="text-danger">
+    {{ 'errors.required' | transloco }}
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<be-common-product-info [product]='product' [formGroup]='formGroup'>
+  <tr>
+    <td>{{ 'quantity' | transloco }}</td>
+    <td>
+      <be-number-input formControlName='quantity' [min]='minimumQuantity'></be-number-input>
+    </td>
+  </tr>
+  <tr>
+    <td>{{ 'inventory.supply_price' | transloco }}</td>
+    <td>
+      <be-number-input formControlName='supplyPrice'></be-number-input>
+    </td>
+  </tr>
+  <tr>
+    <td>{{ 'inventory.save_supply_price' | transloco }}</td>
+    <td>
+      <nz-switch formControlName='saveSupplyPrice'></nz-switch>
+    </td>
+  </tr>
+
+  <tr *ngIf='showReason'>
+    <td>{{ 'inventory.reason' | transloco }}</td>
+    <td>
+      <be-select-filter beAdjustmentReasons formControlName='action' mode='single'></be-select-filter>
+    </td>
+  </tr>
+</be-common-product-info>

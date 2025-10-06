@@ -1,0 +1,132 @@
+<div class="promotion-list">
+  <div class="header-row">
+    <h3>Khai báo sản phẩm khuyến mãi</h3>
+    <div>
+      <button nz-button nzType="primary" (click)="openCreateModal()">
+        + Thêm chương trình
+      </button>
+    </div>
+  </div>
+  <!-- BỘ LỌC -->
+  <div class="filter-row">
+    <div class="filter-left">
+      <!-- Hình thức -->
+      <div class="search-box">
+        <i nz-icon nzType="search"></i>
+        <input
+          nz-input
+          [(ngModel)]="searchKeyword"
+          (ngModelChange)="onSearch()"
+          placeholder="Tìm kiếm mã & tên..."
+        />
+      </div>
+
+      <nz-select
+        class="filter-select"
+        [(ngModel)]="selectedStatus"
+        (ngModelChange)="onFilterChange()"
+        nzPlaceHolder="Tất cả nhóm"
+      >
+        <nz-option nzValue="all" nzLabel="Tất cả trạng thái"></nz-option>
+        <nz-option nzValue="true" nzLabel="Đang hoat động"></nz-option>
+        <nz-option nzValue="false" nzLabel="Không hoạt động"></nz-option>
+      </nz-select>
+
+      <nz-range-picker
+        class="filter-select"
+        [(ngModel)]="dateRange"
+        (ngModelChange)="onFilterChange()"
+      ></nz-range-picker>
+
+      <button
+        nz-button
+        nzType="default"
+        class="clear-filter-btn"
+        (click)="onClearFilters()"
+      >
+        <i nz-icon nzType="filter"></i> Xóa bộ lọc
+      </button>
+    </div>
+    <div class="filter-actions">
+      <span>Đã chọn {{ getSelectedItems().length }} mục</span>
+      <button
+        nz-button
+        nzType="primary"
+        nzDanger
+        (click)="onDeleteSelected()"
+        [disabled]="getSelectedItems().length === 0"
+      >
+        <i nz-icon nzType="delete"></i> Xoá đã chọn
+      </button>
+    </div>
+  </div>
+  <nz-table
+    [nzData]="rows"
+    [nzBordered]="true"
+    [nzPageSize]="pageSize"
+    [nzTotal]="total"
+    [nzPageIndex]="pageIndex"
+    [nzShowPagination]="true"
+    [nzFrontPagination]="false"
+    (nzPageIndexChange)="onPageChange($event)"
+  >
+    <thead>
+      <tr>
+        <th style="width: 48px; text-align: center;">
+          <label
+            nz-checkbox
+            [(ngModel)]="allChecked"
+            (ngModelChange)="onCheckAllChange($event)"
+          ></label>
+        </th>
+        <th>Mã nhóm</th>
+        <th>Tên nhóm</th>
+        <th>Tổng SL sản phẩm</th>
+        <th>Trạng thái</th>
+        <th>Ngày bắt đầu</th>
+        <th>Ngày kết thúc</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of rows; let i = index">
+        <td style="text-align: center;">
+          <label
+            nz-checkbox
+            [(ngModel)]="item.checked"
+            (ngModelChange)="onItemChecked(item)"
+          ></label>
+        </td>
+        <td>{{ item.code }}</td>
+        <td>
+          {{ item.name }}
+        </td>
+        <td>{{ item.totalProduct }}</td>
+        <td>
+          <span
+            class="status"
+            [ngClass]="item.status === 'active' ? 'active' : 'inactive'"
+          >
+            {{
+              item.status === 'active' ? 'Đang hoạt động' : 'Không hoạt động'
+            }}
+          </span>
+        </td>
+        <td>{{ item.startDate }}</td>
+        <td>{{ item.endDate }}</td>
+        <td class="action-buttons">
+          <button
+            nz-button
+            nzType="text"
+            nz-tooltip
+            nzTooltipTitle="Chỉnh sửa"
+            (click)="onEdit(item)"
+          >
+            <i nz-icon nzType="edit"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>

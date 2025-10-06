@@ -1,0 +1,48 @@
+<nz-card>
+  <div class="appointments-orders-group">
+    <div class="appointments loading">
+      <nz-spin [nzSpinning]="isLoading">
+        <ng-container *ngIf="appointments.length; else emptyTemplate">
+          <div class="text-uppercase font-weight-bold sticky">
+            {{ 'crm.upcoming_apps' | transloco }}
+          </div>
+          <table class="table appointments-table">
+            <tbody>
+            <ng-container *ngFor="let group of groupedAppointments">
+              <ng-container *ngIf="group.appointments.length">
+                <tr>
+                  <th class="text-uppercase font-weight-bold small group-header" colspan="6">
+                    {{ group.date | formatDistance:false }}
+                  </th>
+                </tr>
+                <tr *ngFor="let appointment of group.appointments">
+                  <td>
+                    <div class="d-flex flex-column">
+                      <div>{{ appointment.siteName }}</div>
+                      <div class="text-primary small">#{{ appointment.code }}</div>
+                    </div>
+                  </td>
+                  <td>{{ appointment.date | i18nDate:'d MMM' }}</td>
+                  <td>{{ appointment.date | i18nDate:'HH:mm' }}</td>
+                  <td>{{ appointment.productName }}</td>
+                  <td>{{ appointment.employeeName }}</td>
+                  <td class="text-right be-text-primary">
+                    {{ appointment.amount | i18nCurrency }}
+                  </td>
+                </tr>
+              </ng-container>
+            </ng-container>
+            </tbody>
+          </table>
+        </ng-container>
+      </nz-spin>
+    </div>
+  </div>
+</nz-card>
+
+
+<ng-template #emptyTemplate>
+  <div class="h-100">
+    <nz-empty></nz-empty>
+  </div>
+</ng-template>

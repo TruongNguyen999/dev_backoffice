@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" manifest="/assets/table/table.v1.2.1.appcache">
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=NO">
+    <meta name="theme-color" content="#000000">
+    <meta name="format-detection" content="telephone=no">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-119553221-3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-119553221-3');
+    </script>
+    <link rel="stylesheet" href="/assets/table/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/table/css/table.css">
+    <script type="text/javascript" src="/assets/table/js/jquery-3.3.1.slim.min.js"></script>
+    <script type="text/javascript" src="/assets/table/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="/assets/table/js/all.min.js"></script>
+
+    <script type="text/javascript">
+        // Global params for mxClient
+        // Disable loading style sheets
+        var mxLoadStylesheets = false;
+        // Disable loading language
+        var mxLanguage = 'none';
+    </script>
+    <script type="text/javascript" src="/assets/table/js/hammer.min.js"></script>
+    <script type="text/javascript" src="/assets/table/js/mxClient.min.js"></script>
+    <script type="text/javascript" src="/assets/table/js/tableModel.js"></script>
+
+    <script type="text/javascript">
+        let tableGraph = null;
+        let currentSectionIndex = 0;
+        let sections = [];
+        let tables = [];
+        let isFitScreenMode = false;
+        let firstUpdateForCurrentSection = true;
+
+        function initial(container) {
+            if(!mxClient.isBrowserSupported()){
+                mxUtils.error('Browser is not supported!', 200, false);
+            } else {
+                tableGraph = new mxGraph(container);
+
+                tableGraph.enabled = false;
+                tableGraph.htmlLabels = true;
+                tableGraph.autoExtend = false;
+
+                mxPanningHandler.prototype.pinchEnabled = false;
+                mxPanningHandler.prototype.panningEnabled = false;
+                //load stencils
+                let requestXml = mxUtils.load('/assets/table/js/shapes.xml');
+                let rootShapes = requestXml.getDocumentElement();
+                let shape = rootShapes.firstChild;
+
+                while(shape !== null){
+                    if (shape.nodeType === mxConstants.NODETYPE_ELEMENT){
+                        mxStencilRegistry.addStencil(shape.getAttribute('name'), new mxStencil(shape));
+                    }
+                    shape = shape.nextSibling;
+                }
+
+                let mc = new Hammer.Manager(container);
+                let tapRecognizer = new Hammer.Tap();
+                let pressRecognizer = new Hammer.Press({
+                    time: 300
+                });
+                mc.add([tapRecognizer, pressRecognizer]);
+                mc.on("tap press", function(ev) {
+                    const cell = cellAtTouchPoint(ev.center);
+                    if (!cell) {
+                        return;
+                    }
+                    // Tap handle
+                    if ('tap' === ev.type) {
+                        let tableTapHandler = window.webkit.messageHandlers.tableTap;
+                        if (tableTapHandler) {
+                            let params = {
+                                table_id: cell.id,
+                            };
+                            tableTapHandler.postMessage(params);
+                        }
+                    }
+                    // Press (long press) handle
+                    if ('press' === ev.type) {
+                        let tablePressHandler = window.webkit.messageHandlers.tablePress;
+                        if (tablePressHandler) {
+                            let params = {
+                                table_id: cell.id,
+                            };
+                            tablePressHandler.postMessage(params);
+                        }
+                    }
+                });
+            }
+        }
+
+        function cellAtTouchPoint(touchPoint){
+            let pt = mxUtils.convertPoint(tableGraph.container, touchPoint.x, touchPoint.y);
+            const cell = tableGraph.getCellAt(pt.x, pt.y);
+            return cell;
+        }
+
+        function sectionButtonClick(e, index){
+            if(index !== currentSectionIndex){
+                currentSectionIndex = index;
+                firstUpdateForCurrentSection = true;
+                updateLayout({
+                    sections: sections,
+                    tables: tables
+                });
+            }
+        }
+
+        function getStatus(status) {
+            switch (status) {
+                case "seated":
+                    return ".Seated";
+                case "idle":
+                    return ".Idle";
+                case "ordered":
+                    return ".Ordered";
+                case "subtotaled":
+                    return ".Subtotaled";
+                default:
+                    return "";
+            }
+        }
+
+        function prepareTable(tables) {
+            tables = tables.filter(table => table.name).sort((a, b) => {
+                return a.name > b.name;
+            });
+
+            const maxWidth = window.innerWidth - 80;
+
+            let currentX = 20;
+            let currentY = 20;
+            let maxTableHeight = 0;
+
+            return tables.map((table, index) => {
+                let tableModel = {};
+                if(table.type === 'bed'){
+                    tableModel = BED_MODEL[table.style || 'vertical'];
+                } else {
+                    tableModel = TABLE_MODEL[table.style || 'square'][table.size || 'average'];
+                }
+                let x = table.x;
+                let y = table.y;
+
+                if (table.x === undefined || table.y === undefined) {
+                    x = currentX;
+                    y = currentY;
+
+                    currentX += tableModel.width + 40;
+                    maxTableHeight = Math.max(maxTableHeight, tableModel.height);
+                    if ((currentX + tableModel.width) > maxWidth) {
+                        currentX = 20;
+                        currentY += maxTableHeight + 40;
+                        maxTableHeight = 0;
+                    }
+                }
+                const isBusy = table.status !== 'available';
+                const label = isBusy
+                    ? `<p style="color:#3f3f3f;font-weight:600">${table.name}:${table.number_of_guests} (${table.number_of_orders})</p><span style="color:gray;font-size:14px">${table.duration || ''}</span><p style="color:#3f3f3f;font-size:16px">${table.display_name || ""}</p>`
+                    : `<p style="color:#3f3f3f;font-weight:600">${table.name}</p>`;
+
+                return {
+                    ...table,
+                    shapeStyle: `aspect=fixed;shape=${tableModel.shape}${getStatus(table.status)}`,
+                    width: tableModel.width,
+                    height: tableModel.height,
+                    isAvailable: table.status === undefined || table.status === 'available',
+                    x: x,
+                    y: y,
+                    label: label
+                }
+            });
+        }
+
+        function getTableContainerExpectedHeight() {
+            return document.getElementById('tableLayoutContainer').clientHeight;
+        }
+
+        function getTableContainerActualHeight() {
+            return Number(document.getElementById('tableLayoutContainer').childNodes[0].style.minHeight.replace('px', ''));
+        }
+
+        function getTableContainerExpectedWidth() {
+            return document.getElementById('tableLayoutContainer').clientWidth;
+        }
+
+        function getTableContainerActualWidth() {
+            return Number(document.getElementById('tableLayoutContainer').childNodes[0].style.minWidth.replace('px', ''));
+        }
+
+        function onClickToggleButton() {
+            isFitScreenMode = !isFitScreenMode;
+            let toggleButton = document.getElementById('toogle-button');
+            toggleButton.style.backgroundColor = isFitScreenMode ? '#dc2c77' : '#808080';
+            updateScale();
+        }
+
+        function updateScale() {
+            tableGraph.view.setScale(1);
+            let rateScale = 1;
+            if(isFitScreenMode){
+                const widthScale = getTableContainerExpectedWidth() / (getTableContainerActualWidth() + 20);
+                const heightScale = getTableContainerExpectedHeight() / (getTableContainerActualHeight() + 20);
+                rateScale = Math.min(widthScale, heightScale);
+            } else {
+                if (getTableContainerActualHeight() > getTableContainerActualWidth()) {
+                    rateScale = getTableContainerExpectedWidth() / (getTableContainerActualWidth() + 20);
+                } else {
+                    rateScale = getTableContainerExpectedHeight() / (getTableContainerActualHeight() + 20);
+                }
+            }
+            if(getTableContainerActualWidth() < getTableContainerExpectedWidth()
+                && getTableContainerActualHeight() < getTableContainerExpectedHeight()){
+                rateScale = 1;
+            }
+            tableGraph.view.setScale(rateScale);
+        }
+
+        function updateLayout(data) {
+            if(tableGraph){
+                let _sections = data.sections || [];
+                let _tables = data.tables || [];
+
+                sections = _sections;
+                tables = _tables;
+
+                _sections = sections;
+                _tables = tables;
+
+                const leftPosition = tableGraph.container.scrollLeft;
+
+                //render sections selection
+                let tableSectionSelection = document.getElementById('tableSectionSelection');
+                tableSectionSelection.innerHTML = '';
+                _sections.forEach((section, index) => {
+                    let button = document.createElement('button');
+                    button.type = 'button';
+                    if(index === currentSectionIndex){
+                        button.classList.add('btn');
+                        button.classList.add('fill-available');
+                        button.classList.add('button-group-active');
+                        button.addEventListener('click', e => sectionButtonClick(e, index));
+                        button.innerHTML = `<p>${section.name}</p>`;
+                    } else {
+                        button.classList.add('btn');
+                        button.classList.add('fill-available');
+                        button.classList.add('button-group');
+                        button.addEventListener('click', e => sectionButtonClick(e, index));
+                        button.innerHTML = `<p>${section.name}</p>`;
+                    }
+                    tableSectionSelection.appendChild(button);
+                });
+
+                //filter tables
+                _tables = _tables.filter(table => table.section_id === _sections[currentSectionIndex].id);
+
+                //render tables
+                tableGraph.removeCells(tableGraph.getChildVertices(tableGraph.getDefaultParent())); //remove all current view
+                const __tables = prepareTable(_tables);
+
+                let parent = tableGraph.getDefaultParent();
+                tableGraph.getModel().beginUpdate();
+                try {
+                    __tables.forEach(table => {
+                        let vertex = tableGraph.insertVertex(
+                            parent,
+                            table.id,
+                            table.label,
+                            table.x,
+                            table.y,
+                            table.width,
+                            table.height,
+                            table.shapeStyle
+                        );
+                    })
+                } finally {
+                    tableGraph.getModel().endUpdate();
+
+                    if (firstUpdateForCurrentSection) {
+                        firstUpdateForCurrentSection = false;
+                        updateScale();
+                    } else {
+                        tableGraph.container.scrollLeft = leftPosition;
+                    }
+                }
+            }
+        }
+    </script>
+
+    <title>Table Viewer</title>
+</head>
+<body onload="initial(document.getElementById('tableLayoutContainer'));">
+    <noscript>
+        You need to enable JavaScript to run this app.
+    </noscript>
+    <div style="display: flex; flex-direction: column; height: -webkit-fill-available; height: -moz-available">
+        <div id="tableSectionSelection" class="btn-group fill-available" role="group" style="margin: 10px 20px 10px 20px"></div>
+        <div id="tableLayoutContainer" style="position: relative; overflow: scroll; -webkit-overflow-scrolling: touch; width: 100%; flex: 1"></div>
+        <div style="position: absolute; right: 20px; bottom: 20px">
+            <button id="toogle-button"
+                    style="height: 44px; width: 44px; background-color: #808080; color: #fff; border-radius: 5px; border-width: 0; padding: 0"
+                    onclick="onClickToggleButton()">
+                <i class="fas fa-expand-arrows-alt" style="font-size: 20px"></i>
+            </button>
+        </div>
+    <div/>
+</body>
+</html>

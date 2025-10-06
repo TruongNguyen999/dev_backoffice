@@ -1,0 +1,26 @@
+<nz-spin [nzSpinning]="isLoading">
+  <div [formGroup]="formGroup">
+    <nz-card [nzTitle]="'staff.over_view' | transloco" class="mb-3 be-card">
+      <div class="overview-container">
+        <div>
+          <input formControlName="name" nz-input [placeholder]="'name' | transloco" type="text" />
+          <div *ngIf="name.touched && name.getError('required')" class="text-danger">
+            {{ 'errors.required' | transloco }}
+          </div>
+        </div>
+        <input formControlName="notes" nz-input [placeholder]="'notes' | transloco" type="text" />
+      </div>
+      <div *ngIf="!!id">
+        {{ 'staff.feature_still_valid' | transloco }}
+        <nz-switch formControlName="active"></nz-switch>
+      </div>
+    </nz-card>
+
+  </div>
+
+  <div class="actions">
+    <button nz-button nzShape="round" nzType="primary" (click)="onSave()">{{ 'save' | transloco }}</button>
+    <button nz-button nzShape="round" routerLink="/settings/site-groups">{{ 'cancel' | transloco }}</button>
+    <button *ngIf="id" nz-button nzShape="round" nzType="sub-danger" nz-popconfirm [nzPopconfirmTitle]="'location.site_groups.delete_confirm' | transloco" (nzOnConfirm)="onDelete()">{{ 'delete' | transloco }}</button>
+  </div>
+</nz-spin>

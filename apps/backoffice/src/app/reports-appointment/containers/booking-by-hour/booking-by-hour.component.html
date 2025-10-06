@@ -1,0 +1,116 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <nz-input-group [nzSuffix]="suffixIconSearch">
+            <input
+              type="text"
+              nz-input
+              [formControl]="name"
+              [placeholder]="['product_name' | transloco, 'parent_code' | transloco].join(' / ')"
+            />
+          </nz-input-group>
+          <ng-template #suffixIconSearch>
+            <i nz-icon nzType="search"></i>
+          </ng-template>
+          <be-date-range label="" [formControl]="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-site-filter [control]="sites"></be-site-filter>
+          <be-employee-suggestion [control]="employees"></be-employee-suggestion>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <button nz-button nzBlock>
+        {{ 'export' | transloco }}
+      </button>
+    </div>
+  </form>
+</nz-card>
+
+<nz-table #nestedTable [nzData]="rows" [nzPageSize]="10">
+  <thead>
+  <tr>
+    <th nzShowExpand></th>
+    <th>{{ 'date' | transloco }}</th>
+    <th>{{ 'time' | transloco }}</th>
+    <th>{{ 'location' | transloco }}</th>
+    <th>{{ 'customer_no' | transloco }}</th>
+    <th>{{ 'customer_name' | transloco }}</th>
+    <th>{{ 'phone_number' | transloco }}</th>
+    <th>{{ 'address' | transloco }}</th>
+    <th>{{ 'email' | transloco }}</th>
+    <th>{{ 'booking_no' | transloco }}</th>
+    <th>{{ 'status' | transloco }}</th>
+    <th>{{ 'hashtag' | transloco }}</th>
+    <th>{{ 'total' | transloco }}</th>
+    <th>{{ 'booking_notes' | transloco }}</th>
+    <th>{{ 'customer_notes' | transloco }}</th>
+  </tr>
+  </thead>
+  <tbody>
+    <ng-template ngFor let-data [ngForOf]="nestedTable.data">
+      <tr>
+        <td nzShowExpand [(nzExpand)]="data.expand"></td>
+        <td>{{ data._start_date | date:'mediumDate'  }}</td>
+        <td>{{ data._start_date | date:'mediumTime'  }}</td>
+        <td>{{ data._site_name }}</td>
+        <td>{{ data._customer_code }}</td>
+        <td>{{ data._customer_name }}</td>
+        <td>{{ data._customer_phone }}</td>
+        <td>{{ data._customer_address }}</td>
+        <td>{{ data._customer_email }}</td>
+        <td>{{ data._booking_no }}</td>
+        <td>{{ data._status }}</td>
+        <td>{{ data._tag_names }}</td>
+        <td>{{ data._total }}</td>
+        <td>{{ data._notes }}</td>
+        <td>{{ data._customer_notes }}</td>
+      </tr>
+      <tr [nzExpand]="data.expand">
+        <td></td>
+        <td colspan="15">
+            <nz-table #innerTable [nzData]="data._items" nzSize="middle" [nzShowPagination]="false">
+            <thead>
+            <tr>
+              <th>{{ 'product_name' | transloco }}</th>
+              <th>{{ 'variant' | transloco }}</th>
+              <th>{{ 'staff' | transloco }}</th>
+              <th>{{ 'amount' | transloco }}</th>
+            </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let data of innerTable.data">
+                <td>{{ data.product_name }}</td>
+                <td>{{ data.product_variant }}</td>
+                <td>{{ data.employee_name }}</td>
+                <td>{{ data.amount }}</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </td>
+      </tr>
+    </ng-template>
+  </tbody>
+</nz-table>
+
+<!--<be-core-table-->
+<!--  [allColumns]="allColumns"-->
+<!--  [reportId]="reportId"-->
+<!--  [isLoading]="isLoading"-->
+<!--  [rows]="rows"-->
+<!--  [rowTotal]="rowTotal"-->
+<!--  [isOptimisticUpdate]="isOptimisticUpdate"-->
+<!--  [numberOfRows]="numberOfRows"-->
+<!--  [useFrontPagination]="false"-->
+<!--  (fetchData)="fetchData($event)"-->
+<!--&gt;</be-core-table>-->

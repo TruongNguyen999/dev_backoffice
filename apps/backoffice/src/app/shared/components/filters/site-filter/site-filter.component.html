@@ -1,0 +1,14 @@
+<div class="d-flex flex-column">
+  <span *ngIf="hasLabel">{{ 'site' | transloco }}</span>
+  <nz-select
+    nzAllowClear
+    [nzMode]="multiple ? 'multiple' : 'default'"
+    [nzMaxTagCount]="3"
+    [nzPlaceHolder]="'all_sites' | transloco"
+    [formControl]="control">
+    <nz-option
+      *ngFor="let option of siteOptions$ | async"
+      [nzLabel]="option.label" [nzValue]="option.key">
+    </nz-option>
+  </nz-select>
+</div>

@@ -1,0 +1,157 @@
+@import 'core';
+
+.filters {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  grid-gap: 0.6rem;
+}
+.filters-special {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  column-gap: 0.6rem;
+}
+
+.breadcrumb-container {
+  margin-bottom: 1.25rem;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  color: $bo-purple-color;
+}
+
+.filter-line {
+  display: grid;
+  grid-gap: 0.6rem;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+}
+.filter-container {
+  display: grid;
+  grid-gap: 0.6rem;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-rows: auto;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  grid-gap: 0.6rem;
+}
+
+.user-container {
+  padding: 0.6rem;
+  color: $gray-color;
+}
+.bg-grey {
+  background: $light-grey-color;
+}
+.avatar-container {
+  width: 100%;
+  max-width: 1000px;
+  min-width: 150px;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.avatar {
+  height: auto;
+  max-height: 220px;
+  max-width: 100%;
+}
+.contact-container {
+  padding-left: 1.5rem;
+}
+.contact-container h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: $bo-purple-color;
+}
+.contact {
+  text-decoration: none;
+  list-style: none;
+  padding-left: 0;
+}
+.contact .contact-icon {
+  font-size: 1rem;
+  font-weight: unset;
+  margin-right: 1.25rem;
+}
+.contact span {
+  font-size: 1rem;
+  font-weight: unset;
+  word-wrap: break-word;
+}
+.upload-container {
+  margin-top: 5px;
+}
+.choosefile-btn i {
+  margin-right: 5px;
+}
+.choosefile-btn {
+  border: 0;
+  background: transparent;
+  color: $bo-purple-color;
+  outline: none;
+  cursor: pointer;
+  box-shadow: unset;
+}
+.choosefile-btn:hover {
+  text-decoration: underline;
+}
+.upload-btn {
+  margin-right: 1rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.contact li {
+  padding: 6px 0px;
+}
+.user-tag-container {
+  padding: 0px 1.5rem 1.5rem 1.5rem;
+}
+.user-tag-part {
+  margin-top: 1.5rem;
+}
+.user-tag-part .part-title {
+  font-size: 1.25rem;
+  color: $bo-purple-color;
+  margin-bottom: 1.25rem;
+}
+.user-tag-part p {
+  font-weight: 500;
+  line-height: 40px;
+  margin-bottom: 0;
+}
+.user-tag-part .part-title i {
+  margin-right: 10px;
+}
+
+.bo-overflow {
+  overflow: auto;
+  height: calc(100vh - 250px);
+}
+.user-tag-part .part-content nz-switch {
+  margin-top: 8px;
+  max-width: 50px;
+}
+.save-btn {
+  margin-right: 1rem;
+}
+@media only screen and (max-width: $bo-small-laptop-screen) {
+  .page-title {
+    display: none;
+  }
+  .bo-overflow {
+    overflow: auto;
+    height: calc(100vh - 210px);
+  }
+}
+@media only screen and (max-width: $bo-mobile-screen) {
+  .filters-special {
+    grid-template-columns: auto;
+  }
+  .bo-overflow {
+    overflow: unset;
+    height: unset;
+  }
+}

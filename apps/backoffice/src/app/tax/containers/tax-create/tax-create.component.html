@@ -1,0 +1,43 @@
+<nz-spin [nzSpinning]="isLoading">
+  <div class="tax-create-container" [formGroup]="formGroup">
+    <div class="right-panel">
+      <nz-card [nzTitle]="'Tổng quan'" class="mb-3 be-card">
+        <div class="form-group">
+
+
+    
+          <div class="form-row">
+            <label>Tên thuế <span class="text-danger">*</span></label>
+            <input formControlName="name" nz-input placeholder="Nhập tên thuế" type="text" />
+            <div *ngIf="name.touched && name.errors?.required" class="text-danger">Bắt buộc nhập</div>
+            <div *ngIf="name.touched && name.errors?.minlength" class="text-danger">Tên phải có ít nhất 3 ký tự</div>
+          </div>
+
+      
+
+          <div class="form-row">
+            <label>Giá trị</label>
+            <input formControlName="value" nz-input placeholder="Nhập giá trị" type="number" />
+            <div *ngIf="value.touched && value.errors?.min" class="text-danger">Ưu tiên phải lớn hơn hoặc bằng 1</div>
+          </div>
+
+        
+        </div>
+      </nz-card>
+
+    
+      <div class="actions">
+        <button nz-button nzShape="round" nzType="primary" (click)="onSave()" [nzLoading]="isLoading">
+          {{ formGroup.get('id')?.value ? 'Cập nhật' : 'Tạo mới' }}
+        </button>
+        <button nz-button nzShape="round" (click)="onCancel()">
+          Hủy
+        </button>
+        <button *ngIf="formGroup.get('id')?.value" nz-button nzShape="round" nzType="danger" nz-popconfirm
+          [nzPopconfirmTitle]="'Bạn có chắc chắn muốn xóa?'" (nzOnConfirm)="onDelete()" [nzLoading]="isLoading">
+          Xóa
+        </button>
+      </div>
+    </div>
+  </div>
+</nz-spin>

@@ -1,0 +1,68 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input formControlName="search" nz-input [placeholder]="'crm_search_placeholder' | transloco" type="text" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">{{ 'search' | transloco }}</button>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table [allColumns]="allColumns" [reportId]="reportId" [isLoading]="isLoading" [rows]="rows" [useFrontPagination]="false" [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize" [page]="page" (fetchData)="gotoPage($event.page)"></be-core-table>
+
+<ng-template #renderCellStatus tableCellDef let-data let-row="row" let-col="col">
+  <div class="status-container" [ngClass]="row['is_active'] === true || row['is_active'] === 'true' ? 'active' : 'inactive'">
+    {{ row['is_active'] === true || row['is_active'] === 'true' ? 'Hoạt động' : 'Không hoạt động' }}
+  </div>
+</ng-template>
+
+<ng-template #renderCellIcons tableCellDef let-data let-row="row" let-col="col">
+  <div class="icon-container">
+    <!-- Edit Icon -->
+    <i [nzTooltipTitle]="'warehouse.edit' | transloco" nz-tooltip [routerLink]="['/warehouse/create', row['id']]" nz-icon nzType="edit" nzTheme="outline"
+      class="icon"></i>
+
+    <!-- Temporarily Lock Icon -->
+    <nz-popconfirm [nzTitle]="(row['is_active'] ? 'warehouse.deactivate_confirm' : 'warehouse.activate_confirm') | transloco" (nzOnConfirm)="onLock(row['id'])">
+      <i [nzTooltipTitle]="(row['is_active'] ? 'warehouse.deactivate' : 'warehouse.activate') | transloco" nz-tooltip nz-icon
+        [nzType]="row['is_active'] ? 'lock' : 'unlock'" nzTheme="outline" class="icon"></i>
+    </nz-popconfirm>
+
+    <!-- Delete Icon (Soft Delete) -->
+    <nz-popconfirm *ngIf="row['is_default'] === false" [nzTitle]="'warehouse.delete_campaign_confirm' | transloco" (nzOnConfirm)="onDelete(row['id'])">
+      <i [nzTooltipTitle]="'warehouse.delete' | transloco" nz-tooltip nz-icon nzType="delete" nzTheme="outline" class="icon"></i>
+    </nz-popconfirm>
+
+    <!-- New Permanent Delete Icon -->
+    <nz-popconfirm *ngIf="row['status'] === PROMOTION_STATUS.DRAFT" [nzTitle]="'warehouse.permanent_delete_confirm' | transloco"
+      (nzOnConfirm)="onPermanentDelete(row['id'])">
+      <i [nzTooltipTitle]="'warehouse.permanent_delete' | transloco" nz-tooltip nz-icon nzType="delete" nzTheme="outline" class="icon"
+        style="color: #ff4d4f;"></i>
+    </nz-popconfirm>
+  </div>
+</ng-template>
+
+
+<ng-template #renderTypeTmpl tableCellDef let-data let-row="row" let-col="col">
+  {{ row['campaign_type'] ? ('warehouse.' + row['campaign_type'] | transloco) : '' }}
+</ng-template>
+
+<ng-template #renderSummary tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['id']" [routerLink]="['/warehouse/warehouse-detail', row['id']]">
+    {{ row['name'] }}
+  </a>
+</ng-template>
+
+<ng-template #renderLevel tableCellDef let-data let-row="row" let-col="col">
+  <span>Cấp {{ row['level'] }}</span>
+</ng-template>

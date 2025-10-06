@@ -1,0 +1,27 @@
+<div class="report-groups-grid">
+  <div class="report-group">
+    <nz-card
+      nzBordered
+      [nzTitle]="'be_display.title' | transloco">
+      <div>
+        <a routerLink="/be-display/time-clock">
+          {{ 'be_display.time_clock' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/be-display/feedback-history">
+          {{ 'be_display.feedback_history' | transloco }}
+        </a>
+      </div>
+      <div>
+        <a routerLink="/be-display/feedback-overview">
+          {{ 'be_display.feedback_overview' | transloco }}
+        </a>
+      </div>
+    </nz-card>
+  </div>
+  <div class="report-group">
+  </div>
+  <div class="report-group">
+  </div>
+</div>

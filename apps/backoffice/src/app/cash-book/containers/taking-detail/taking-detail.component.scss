@@ -1,0 +1,23 @@
+.notes {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+}
+
+.taking-line {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr 1fr;
+  .amount {
+    text-align: right;
+  }
+}
+
+.cash-up-line {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
+  .amount {
+    text-align: right;
+  }
+}

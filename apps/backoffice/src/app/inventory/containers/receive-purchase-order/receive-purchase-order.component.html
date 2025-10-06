@@ -1,0 +1,81 @@
+<be-order-info-form [orderInfoForm]="stockOrderForm" [loading]="isLoading"></be-order-info-form>
+
+<be-stock-items-table
+  [stockItems]="stockItems"
+  [reportId]="tableId"
+  [additionalColumns]="columns"
+>
+  <ng-template beActionColumn let-row="row">
+    <div
+      *ngIf="
+        order.status === STOCK_ORDER_STATUS.RECEIVING ||
+        order.status === STOCK_ORDER_STATUS.DELIVERED
+      "
+      (click)="openReceiveItemDialog({ stockItem: row })"
+    >
+      <a>{{ 'inventory.receive_short' | transloco }}</a>
+    </div>
+  </ng-template>
+</be-stock-items-table>
+
+<div
+  class="d-flex flex-row justify-content-end"
+  *ngIf="
+    order &&
+    (order.status === STOCK_ORDER_STATUS.DELIVERED
+      || order.status === STOCK_ORDER_STATUS.SENT
+      || order.status === STOCK_ORDER_STATUS.RECEIVING)
+  "
+>
+<!--  <button-->
+<!--    *ngIf="canPartialClose()"-->
+<!--    class="mr-3"-->
+<!--    nz-button-->
+<!--    nzType="default"-->
+<!--    [disabled]="changingStatus"-->
+<!--    [nzLoading]="partial_closing"-->
+<!--    (click)="partialClose()"-->
+<!--  >-->
+<!--    {{ 'inventory.partial_closed' | transloco }}-->
+<!--  </button>-->
+
+  <button
+    *ngIf="_canDoAtToSite"
+    class="mr-3"
+    nz-popconfirm
+    [nzPopconfirmTitle]="'inventory.stock_order.alert.close' | transloco"
+    (nzOnConfirm)="close()"
+    nz-button
+    nzType="default"
+    [disabled]="changingStatus"
+    [nzLoading]="closing"
+  >
+    {{ 'inventory.close' | transloco }}
+  </button>
+
+  <button
+    *ngIf="_canDoAtToSite"
+    nz-button
+    nzType="primary"
+    [disabled]="changingStatus"
+    [nzLoading]="receiving"
+    (click)="receive()"
+  >
+    {{ 'inventory.receive' | transloco }}
+  </button>
+</div>
+
+<nz-modal
+  [nzVisible]="visibleReceiveItemDialog"
+  [nzTitle]="'inventory.receive_product' | transloco"
+  [nzOkText]="'save' | transloco"
+  (nzOnCancel)="this.visibleReceiveItemDialog = false;"
+  (nzOnOk)="onOkReceiveItemDialog()"
+  [nzOkLoading]="!!!currentProduct.name"
+  [nzCancelLoading]="!!!currentProduct.name"
+>
+  <be-receive-item-dialog
+    #receiveItemDialogComponent
+    [product]="currentProduct"
+  ></be-receive-item-dialog>
+</nz-modal>

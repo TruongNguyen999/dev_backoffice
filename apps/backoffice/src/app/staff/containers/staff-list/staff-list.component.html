@@ -1,0 +1,99 @@
+<div class="row align-items-center mb-3">
+  <!-- Bên trái: Tiêu đề -->
+  <div class="col-12 col-md-12">
+    <h5 class="mb-0">{{ 'employees_management' | transloco }}</h5>
+  </div>
+</div>
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input formControlName="searchText" nz-input [placeholder]="'crm_search_placeholder' | transloco"
+            type="text" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <!-- <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter> -->
+           <be-site-filter [control]="sitesControl" [multiple]="true"></be-site-filter>
+          <be-suggestion-filter beRole formControlName="roles" label="staff.role"
+            placeHolder="all"></be-suggestion-filter>
+          <be-select-filter beActiveStatus formControlName="active" mode="single" label="status"
+            placeHolder="all_status"></be-select-filter>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <!-- <button nz-button nzType="primary" routerLink="../import">
+        <i nz-icon nzType="plus" nzTheme="outline"></i>
+        {{ 'staff.import' | transloco }}
+      </button> -->
+      <button nz-button nzType="primary" type="button" routerLink="../create">
+        <i nz-icon nzType="plus" nzTheme="outline"></i>
+        {{ 'staff.create' | transloco }}
+      </button>
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <!-- <be-export
+        (excelExport)="onPressExport()"
+        [isLoading]="isExporting"
+      ></be-export> -->
+    </div>
+  </form>
+</nz-card>
+
+<!-- [totalRows]="this.reportResult ? this.reportResult.meta.totalPages : 0" 
+    [pageIndex]="state.page"
+    (onPageIndexChange)="onPageChange($event)"-->
+<nz-card>
+  <be-flat-table-v2 [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" #beGrid
+    [pageIndex]="state.page" [reportId]="reportId" [showIndex]="true" [pageSize]="pageSize"
+    (onPageIndexChange)="onPageChange($event)" (onSortChange)="onSortChange($event)">
+    <be-col header="staff.name" key="name">
+      <ng-template beGridCellTemplate let-row>
+        <a [routerLink]="['../', 'edit', row['id']]">{{ getFullName(row) }}</a>
+      </ng-template>
+    </be-col>
+    <be-col header="staff.code" key="code"> </be-col>
+    <be-col header="staff.position" key="position"> </be-col>
+    <be-col header="staff.working_site" key="sites"> </be-col>
+    <be-col header="staff.working_status" key="active">
+      <ng-template beGridCellTemplate let-row>
+        <div class="status-container" [ngClass]="row['active'] ? 'active' : 'inactive'">
+          {{ row['active'] ? ('active' | transloco) : ('inactive' | transloco) }}
+        </div>
+      </ng-template>
+    </be-col>
+    <be-col header="staff.login_account" key="account_email">
+      <ng-template beGridCellTemplate let-row>
+        <div>
+          <span *ngIf="row['account_email']; else noAccount">{{ row['account_email'] }}</span>
+          <ng-template #noAccount>
+            <span class="text-muted">Chưa có tài khoản</span>
+          </ng-template>
+        </div>
+      </ng-template>
+    </be-col>
+    <be-col header="action" key="actions">
+      <ng-template beGridCellTemplate let-row>
+        <i nz-icon nzType="delete" nzTheme="outline" class="delete-icon" (click)="onDelete(row)" nz-tooltip
+          nzTooltipTitle="{{ 'delete' | transloco }}"></i>
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>
+
+<be-create-account-form [isVisible]="isVisibleCreateAccount" [selectedStaff]="selectedStaff"
+  (onCreateAccount)="onCreateAccountSuccessfully($event)" (onCancel)="onCancelCreateAccount()"></be-create-account-form>
+
+<be-edit-account-form [isVisible]="isVisibleEditAccount" [selectedStaff]="selectedStaff"
+  (onCancel)="onCancelEditAccount()"></be-edit-account-form>

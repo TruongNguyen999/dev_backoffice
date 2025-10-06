@@ -1,0 +1,47 @@
+.permissions-items {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+  grid-gap: 10px;
+  label {
+    border-bottom: 1px solid #d9d9d9;
+    padding-bottom: 10px;
+    padding-left: 10px;
+
+    &.group {
+      background: rgba(221, 221, 221, 0.3);
+      padding-top: 10px;
+    }
+  }
+}
+
+.permissions-title {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.permissions-container {
+  height: calc(100vh - 400px);
+  overflow: auto;
+  margin: 20px 0;
+}
+
+.overview-container {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr 3fr;
+  grid-gap: 24px;
+  margin-bottom: 24px;
+}
+
+.ant-checkbox-wrapper + .ant-checkbox-wrapper {
+  margin-left: 0;
+}
+
+.actions {
+  display: flex;
+  flex-direction: row-reverse;
+  button {
+    margin-left: 10px;
+  }
+}

@@ -1,0 +1,86 @@
+<div class="crm-activity-time-line">
+<nz-card>
+  <nz-spin [nzSpinning]="isLoading">
+    <nz-tabset class="tabs">
+      <nz-tab [nzTitle]="'crm.all_activities' | transloco">
+        <ng-container *ngIf="activities.length; else emptyTemplate">
+          <nz-timeline>
+            <ng-container *ngFor="let activity of activities">
+              <be-crm-activities-timeline-item [timeLine]="this" (openEditModal)="onOpenEditModal($event)" [activity]="activity"></be-crm-activities-timeline-item>
+            </ng-container>
+          </nz-timeline>
+        </ng-container>
+      </nz-tab>
+      <nz-tab [nzTitle]="'crm.log_activity.activity.Call' | transloco">
+        <ng-container *ngIf="callActivities.length; else emptyTemplate">
+          <nz-timeline>
+            <ng-container *ngFor="let activity of callActivities">
+              <be-crm-activities-timeline-item [timeLine]="this" (openEditModal)="onOpenEditModal($event)" [activity]="activity"></be-crm-activities-timeline-item>
+            </ng-container>
+          </nz-timeline>
+        </ng-container>
+      </nz-tab>
+      <nz-tab [nzTitle]="'crm.log_activity.activity.Meeting' | transloco">
+        <ng-container *ngIf="meetingActivities.length; else emptyTemplate">
+          <nz-timeline>
+            <ng-container *ngFor="let activity of meetingActivities">
+              <be-crm-activities-timeline-item [timeLine]="this" (openEditModal)="onOpenEditModal($event)" [activity]="activity"></be-crm-activities-timeline-item>
+            </ng-container>
+          </nz-timeline>
+        </ng-container>
+      </nz-tab>
+      <nz-tab [nzTitle]="'crm.log_activity.activity.Email' | transloco">
+        <ng-container *ngIf="emailActivities.length; else emptyTemplate">
+          <nz-timeline>
+            <ng-container *ngFor="let activity of emailActivities">
+              <be-crm-activities-timeline-item [timeLine]="this" (openEditModal)="onOpenEditModal($event)" [activity]="activity"></be-crm-activities-timeline-item>
+            </ng-container>
+          </nz-timeline>
+        </ng-container>
+      </nz-tab>
+      <nz-tab [nzTitle]="'crm.log_activity.activity.Todo' | transloco">
+        <ng-container *ngIf="todoActivities.length; else emptyTemplate">
+          <nz-timeline>
+            <ng-container *ngFor="let activity of todoActivities">
+              <be-crm-activities-timeline-item [timeLine]="this" (openEditModal)="onOpenEditModal($event)" [activity]="activity"></be-crm-activities-timeline-item>
+            </ng-container>
+          </nz-timeline>
+        </ng-container>
+      </nz-tab>
+      <nz-tab [nzTitle]="'crm.log_activity.activity.Social' | transloco">
+        <ng-container *ngIf="socialActivities.length; else emptyTemplate">
+          <nz-timeline>
+            <nz-timeline>
+              <ng-container *ngFor="let activity of socialActivities">
+                <be-crm-activities-timeline-item [timeLine]="this" (openEditModal)="onOpenEditModal($event)" [activity]="activity"></be-crm-activities-timeline-item>
+              </ng-container>
+            </nz-timeline>
+          </nz-timeline>
+        </ng-container>
+      </nz-tab>
+    </nz-tabset>
+  </nz-spin>
+</nz-card>
+</div>
+
+<nz-modal
+  [(nzVisible)]="visibleEditModal"
+  [nzTitle]="null"
+  (nzOnCancel)="this.visibleEditModal = false"
+  [nzFooter]="null"
+  [nzClosable]="false"
+  nzWidth="750"
+>
+  <be-crm-log-activity-form
+    [customer]="customer"
+    [activity]="currentActivity"
+    [timeLine]="this"
+    (done)="this.visibleEditModal = false;"
+  ></be-crm-log-activity-form>
+</nz-modal>
+
+<ng-template #emptyTemplate>
+  <div class="h-100">
+    <nz-empty></nz-empty>
+  </div>
+</ng-template>

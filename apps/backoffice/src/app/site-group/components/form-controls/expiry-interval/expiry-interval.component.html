@@ -1,0 +1,15 @@
+<div class="discount-types-container">
+  <input [formControl]="control" style="display: none;">
+  <button
+    [nzType]="control.value === AUTO_CAMPAIGN_INTERVALS.DAYS ? 'primary' : 'dashed'" nz-button
+    (click)="$event.preventDefault(); onChange(AUTO_CAMPAIGN_INTERVALS.DAYS)"
+  >{{ 'marketing.days' | transloco }}</button>
+  <button
+    [nzType]="control.value === AUTO_CAMPAIGN_INTERVALS.WEEKS ? 'primary' : 'dashed'" nz-button
+    (click)="$event.preventDefault(); onChange(AUTO_CAMPAIGN_INTERVALS.WEEKS)"
+  >{{ 'marketing.weeks' | transloco }}</button>
+  <button
+    [nzType]="control.value === AUTO_CAMPAIGN_INTERVALS.MONTHS ? 'primary' : 'dashed'" nz-button
+    (click)="$event.preventDefault(); onChange(AUTO_CAMPAIGN_INTERVALS.MONTHS)"
+  >{{ 'marketing.months' | transloco }}</button>
+</div>

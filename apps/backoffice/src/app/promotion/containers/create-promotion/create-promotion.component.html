@@ -1,0 +1,575 @@
+<div class="create-promotion">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <nz-tabset [(nzSelectedIndex)]="selectedTabIndex">
+      <nz-tab nzTitle="Thông tin khuyến mãi">
+        <!-- 1. Tên chiến dịch -->
+        <nz-form-item>
+          <nz-form-label nzRequired>Tên chiến dịch</nz-form-label>
+          <nz-form-control nzErrorTip="Vui lòng nhập tên chiến dịch">
+            <input
+              nz-input
+              formControlName="name"
+              placeholder="Nhập tên chiến dịch"
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <!-- 9. Khi một khách hàng -->
+        <nz-form-item>
+          <nz-form-label>Khi một khách hàng</nz-form-label>
+          <nz-form-control>
+            <nz-select
+              formControlName="when_a_customer"
+              (ngModelChange)="resetLimitQuantity()"
+            >
+              <nz-option nzValue="" nzLabel="-- Chọn mặt hàng --"></nz-option>
+              <nz-option
+                nzValue="following_items"
+                nzLabel="Mua các mặt hàng sau"
+              ></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <div *ngIf="form.get('when_a_customer').value === 'following_items'">
+          <!-- Sử dụng số lượng min/max -->
+          <div class="switch-row">
+            <span>Số lượng min/max</span>
+            <nz-switch
+              formControlName="is_limit_quantity"
+              (ngModelChange)="resetLimitQuantity()"
+            ></nz-switch>
+          </div>
+
+          <div class="quantity-range">
+            <nz-row nzGutter="8">
+              <nz-col nzSpan="12">
+                <nz-form-item>
+                  <nz-form-label>S.lượng tối thiểu</nz-form-label>
+                  <nz-form-control>
+                    <input
+                      nz-input
+                      type="text"
+                      formControlName="limit_min_quantity"
+                      [disabled]="!form.get('is_limit_quantity').value"
+                      [min]="0"
+                      appThousandSeparator
+                    />
+                  </nz-form-control>
+                </nz-form-item>
+              </nz-col>
+              <nz-col nzSpan="12">
+                <nz-form-item>
+                  <nz-form-label>S.lượng tối đa</nz-form-label>
+                  <nz-form-control
+                    [nzErrorTip]="getFieldError('limit_max_quantity')"
+                    [nzValidateStatus]="form.get('limit_max_quantity')"
+                  >
+                    <input
+                      nz-input
+                      type="text"
+                      formControlName="limit_max_quantity"
+                      [disabled]="!form.get('is_limit_quantity').value"
+                      [min]="0"
+                      appThousandSeparator
+                      [class.error]="
+                        maxQuantityControl &&
+                        maxQuantityControl.invalid &&
+                        maxQuantityControl.touched
+                      "
+                    />
+                  </nz-form-control>
+                </nz-form-item>
+              </nz-col>
+            </nz-row>
+          </div>
+
+          <nz-form-item *ngIf="!form.get('is_limit_quantity').value">
+            <nz-form-label>Số lượng</nz-form-label>
+            <nz-form-control>
+              <input
+                nz-input
+                type="text"
+                formControlName="limit_quantity"
+                appThousandSeparator
+                [min]="0"
+              />
+            </nz-form-control>
+          </nz-form-item>
+
+          <!-- Phạm vi mặt hàng -->
+          <nz-form-item>
+            <nz-form-label>Mặt hàng áp dụng</nz-form-label>
+            <nz-form-control>
+              <nz-select formControlName="item_scope">
+                <nz-option nzValue="all" nzLabel="Tất cả"></nz-option>
+                <nz-option nzValue="assign" nzLabel="Chỉ định"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+
+          <div *ngIf="form.get('item_scope').value === 'assign'">
+            <nz-form-item>
+              <nz-form-label>Danh sách bao gồm</nz-form-label>
+              <nz-form-control>
+                <nz-select
+                  formControlName="applied_items"
+                  nzMode="multiple"
+                  nzPlaceHolder="Chọn mặt hàng"
+                >
+                  <nz-option
+                    *ngFor="let product of productList"
+                    [nzValue]="product.id"
+                    [nzLabel]="product.name"
+                    [nzDisabled]="
+                      form.get('excluded_items') &&
+                      form.get('excluded_items').value.indexOf(product.id) !==
+                        -1
+                    "
+                  ></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label>Danh sách ngoại trừ</nz-form-label>
+              <nz-form-control>
+                <nz-select
+                  formControlName="excluded_items"
+                  nzMode="multiple"
+                  nzPlaceHolder="Chọn mặt hàng"
+                >
+                  <nz-option
+                    *ngFor="let product of productList"
+                    [nzValue]="product.id"
+                    [nzLabel]="product.name"
+                    [nzDisabled]="
+                      form.get('applied_items') &&
+                      form.get('applied_items').value.indexOf(product.id) !== -1
+                    "
+                  ></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <nz-form-item>
+          <nz-form-label>Hình thức khuyến mãi</nz-form-label>
+          <nz-form-control>
+            <nz-select
+              formControlName="promotion_form"
+              nzPlaceHolder="Chọn hình thức khuyến mãi "
+              [nzDisabled]="form.get('when_a_customer').value === ''"
+            >
+              <nz-option
+                nzValue=""
+                nzLabel="--- Chọn hình thức khuyến mãi ---"
+              ></nz-option>
+              <nz-option
+                nzValue="receive"
+                nzLabel="Nhận các mặt hàng sau đây"
+              ></nz-option>
+              <nz-option
+                nzValue="discount"
+                nzLabel="Chiết khấu một giá trị nhất định"
+              ></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <div *ngIf="form.get('promotion_form').value === 'receive'">
+          <!-- <nz-form-item>
+            <nz-form-label>Loại khuyến mãi</nz-form-label>
+            <nz-form-control>
+              <nz-select
+                formControlName="promotion_type"
+                nzPlaceHolder="Chọn hình thức khuyến mãi "
+              >
+                <nz-option nzValue="free" nzLabel="Miễn phí"></nz-option>
+                <nz-option nzValue="discount" nzLabel="Chiết khấu"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item> -->
+
+          <div *ngIf="form.get('promotion_type').value === 'discount'">
+            <nz-form-item>
+              <nz-form-label>Giá trị</nz-form-label>
+              <nz-form-control>
+                <input
+                  nz-input
+                  type="text"
+                  formControlName="discount_value"
+                  placeholder="0"
+                  appThousandSeparator
+                  [min]="0"
+                />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label>Đơn vị</nz-form-label>
+              <nz-form-control>
+                <nz-select [(ngModel)]="discount_unit">
+                  <nz-option nzValue="%" nzLabel="%"></nz-option>
+                  <nz-option nzValue="$" nzLabel="$"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <nz-form-item>
+            <nz-form-label>Số lượng</nz-form-label>
+            <nz-form-control>
+              <input
+                nz-input
+                type="text"
+                formControlName="promotion_quantity"
+                placeholder="0"
+                appThousandSeparator
+                [min]="0"
+              />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Mặt hàng áp dụng</nz-form-label>
+            <nz-form-control>
+              <nz-select
+                formControlName="promotion_item_scope"
+                nzPlaceHolder="Tất cả"
+              >
+                <nz-option nzValue="assign" nzLabel="Chỉ định"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+          <div *ngIf="form.get('promotion_item_scope').value === 'assign'">
+            <nz-form-item>
+              <nz-form-label>Danh sách bao gồm</nz-form-label>
+              <nz-form-control>
+                <nz-select
+                  formControlName="reward_applied_items"
+                  nzMode="multiple"
+                  nzPlaceHolder="Chọn mặt hàng"
+                >
+                  <nz-option
+                    *ngFor="let product of productList"
+                    [nzValue]="product.id"
+                    [nzLabel]="product.name"
+                    [nzDisabled]="
+                      form.get('reward_excluded_items') &&
+                      form
+                        .get('reward_excluded_items')
+                        .value.indexOf(product.id) !== -1
+                    "
+                  ></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label>Danh sách ngoại trừ</nz-form-label>
+              <nz-form-control>
+                <nz-select
+                  formControlName="reward_excluded_items"
+                  nzMode="multiple"
+                  nzPlaceHolder="Chọn mặt hàng"
+                >
+                  <nz-option
+                    *ngFor="let product of productList"
+                    [nzValue]="product.id"
+                    [nzLabel]="product.name"
+                    [nzDisabled]="
+                      form.get('reward_applied_items') &&
+                      form
+                        .get('reward_applied_items')
+                        .value.indexOf(product.id) !== -1
+                    "
+                  ></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div *ngIf="form.get('promotion_form').value === 'discount'">
+          <nz-form-item>
+            <nz-form-label>Giá trị</nz-form-label>
+            <nz-form-control>
+              <input
+                nz-input
+                type="text"
+                formControlName="discount_value"
+                placeholder="0"
+                appThousandSeparator
+                [min]="0"
+              />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Đơn vị</nz-form-label>
+            <nz-form-control>
+              <nz-select formControlName="discount_unit">
+                <nz-option nzValue="percent" nzLabel="%"></nz-option>
+                <nz-option nzValue="amount" nzLabel="$"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+
+          <!-- <nz-form-item>
+            <nz-form-label>Chiết khấu</nz-form-label>
+            <nz-form-control>
+              <nz-select [(ngModel)]="discount_order">
+                <nz-option nzValue="all" nzLabel="Toàn bộ đơn hàng"></nz-option>
+                <nz-option
+                  nzValue=""
+                  nzLabel="Các mặt hàng chỉ định ở mặt hàng áp dụng"
+                ></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item> -->
+        </div>
+        <label class="form-label">Ghi chú</label>
+        <textarea
+          nz-input
+          rows="3"
+          placeholder="Nhập ghi chú"
+          formControlName="notes"
+        ></textarea>
+        <div *ngIf="promotionId" class="switch-row">
+          <span>Còn hiệu lực</span>
+          <nz-switch formControlName="active"></nz-switch>
+        </div>
+      </nz-tab>
+
+      <nz-tab nzTitle="Thời gian áp dụng">
+        <!-- 3. Giới hạn giờ -->
+        <div class="switch-row">
+          <span>Giới hạn giờ</span>
+          <nz-switch formControlName="is_limit_time"></nz-switch>
+        </div>
+
+        <div class="time-range">
+          <nz-row nzGutter="8">
+            <nz-col nzSpan="12">
+              <nz-form-item>
+                <nz-form-label>Từ giờ</nz-form-label>
+                <nz-form-control>
+                  <nz-time-picker
+                    formControlName="limit_from_time"
+                    [nzDisabled]="!form.get('is_limit_time').value"
+                    [nzFormat]="'HH:mm:ss'"
+                  ></nz-time-picker>
+                </nz-form-control>
+              </nz-form-item>
+            </nz-col>
+            <nz-col nzSpan="12">
+              <nz-form-item>
+                <nz-form-label>Đến giờ</nz-form-label>
+                <nz-form-control>
+                  <nz-time-picker
+                    formControlName="limit_to_time"
+                    [nzDisabled]="!form.get('is_limit_time').value"
+                  ></nz-time-picker>
+                </nz-form-control>
+              </nz-form-item>
+            </nz-col>
+          </nz-row>
+        </div>
+
+        <!-- 4. Giới hạn ngày -->
+        <div class="switch-row">
+          <span>Giới hạn ngày</span>
+          <nz-switch formControlName="is_limit_date"></nz-switch>
+        </div>
+
+        <div class="date-range">
+          <nz-row nzGutter="8">
+            <nz-col nzSpan="12">
+              <nz-form-item>
+                <nz-form-label>Từ ngày</nz-form-label>
+                <nz-form-control>
+                  <nz-date-picker
+                    formControlName="limit_from_date"
+                    [nzDisabled]="!form.get('is_limit_date').value"
+                  ></nz-date-picker>
+                </nz-form-control>
+              </nz-form-item>
+            </nz-col>
+            <nz-col nzSpan="12">
+              <nz-form-item>
+                <nz-form-label>Đến ngày</nz-form-label>
+                <nz-form-control>
+                  <nz-date-picker
+                    formControlName="limit_to_date"
+                    [nzDisabled]="!form.get('is_limit_date').value"
+                  ></nz-date-picker>
+                </nz-form-control>
+              </nz-form-item>
+            </nz-col>
+          </nz-row>
+        </div>
+
+        <!-- 5. Giới hạn theo tuần -->
+        <div class="switch-row">
+          <span>Giới hạn theo tuần</span>
+          <nz-switch formControlName="is_limit_on_day"></nz-switch>
+        </div>
+
+        <nz-form-item>
+          <nz-form-label>Chọn ngày trong tuần</nz-form-label>
+          <nz-form-control>
+            <nz-select
+              formControlName="limit_days"
+              nzMode="multiple"
+              nzPlaceHolder="Chọn các ngày"
+              [nzDisabled]="!form.get('is_limit_on_day').value"
+            >
+              <nz-option
+                *ngFor="let day of weekDays"
+                [nzValue]="day.value"
+                [nzLabel]="day.label"
+              ></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </nz-tab>
+
+      <nz-tab nzTitle="Phạm vi áp dụng">
+        <div class="switch-row">
+          <span>Áp dụng tất cả chi nhánh</span>
+          <nz-switch formControlName="available_at_all_sites"></nz-switch>
+        </div>
+
+        <nz-form-item>
+          <nz-form-label>Chọn chi nhánh</nz-form-label>
+          <nz-form-control>
+            <nz-select
+              formControlName="available_at_sites"
+              nzMode="multiple"
+              nzPlaceHolder="Chọn chi nhánh áp dụng"
+              [nzDisabled]="form.get('available_at_all_sites').value"
+            >
+              <nz-option
+                *ngFor="let site of siteList"
+                [nzValue]="site.id"
+                [nzLabel]="site.name"
+              ></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <div class="switch-row">
+          <span>Áp dụng nhóm khách hàng</span>
+          <nz-switch formControlName="apply_to_group"></nz-switch>
+        </div>
+
+        <nz-form-item>
+          <nz-form-label>Nhóm khách hàng</nz-form-label>
+          <nz-form-control>
+            <nz-select
+              formControlName="target_groups"
+              nzMode="multiple"
+              nzPlaceHolder="Chọn nhóm khách hàng"
+              [nzDisabled]="!form.get('apply_to_group').value"
+            >
+              <nz-option
+                *ngFor="let group of customerGroups"
+                [nzValue]="group.id"
+                [nzLabel]="group.name"
+              ></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <!-- <div class="switch-row">
+          <span>Áp dụng nhóm đơn hàng</span>
+          <nz-switch
+            formControlName="apply_to_specific_order_group"
+          ></nz-switch>
+        </div>
+
+        <nz-form-item>
+          <nz-form-label>Nhóm đơn hàng</nz-form-label>
+          <nz-form-control>
+            <nz-select
+              formControlName="applied_order_groups"
+              nzMode="multiple"
+              nzPlaceHolder="Chọn nhóm đơn hàng"
+              [nzDisabled]="!form.get('apply_to_specific_order_group').value"
+            >
+              <nz-option
+                *ngFor="let group of orderGroups"
+                [nzValue]="group.id"
+                [nzLabel]="group.name"
+              ></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item> -->
+
+        <div class="switch-row">
+          <span>Giới hạn giá trị đơn hàng</span>
+          <nz-switch
+            formControlName="is_limit_order_value"
+            (ngModelChange)="resetLimitValue()"
+          ></nz-switch>
+        </div>
+
+        <div class="order-value-range">
+          <nz-row nzGutter="8">
+            <nz-col nzSpan="12">
+              <nz-form-item>
+                <nz-form-label>Tối thiểu</nz-form-label>
+                <nz-form-control>
+                  <input
+                    nz-input
+                    type="text"
+                    formControlName="limit_min_value"
+                    [disabled]="!form.get('is_limit_order_value').value"
+                    [min]="0"
+                    appThousandSeparator
+                  />
+                </nz-form-control>
+              </nz-form-item>
+            </nz-col>
+            <nz-col nzSpan="12">
+              <nz-form-item>
+                <nz-form-label>Tối đa</nz-form-label>
+                <nz-form-control
+                  [nzErrorTip]="getFieldError('limit_max_value')"
+                  [nzValidateStatus]="form.get('limit_max_value')"
+                >
+                  <input
+                    nz-input
+                    type="text"
+                    formControlName="limit_max_value"
+                    [disabled]="!form.get('is_limit_order_value').value"
+                    [min]="0"
+                    appThousandSeparator
+                    [class.error]="
+                      maxValueControl &&
+                      maxValueControl.invalid &&
+                      maxValueControl.touched
+                    "
+                  />
+                </nz-form-control>
+              </nz-form-item>
+            </nz-col>
+          </nz-row>
+        </div>
+      </nz-tab>
+    </nz-tabset>
+
+    <!-- Footer -->
+    <div class="footer-actions">
+      <button
+        nz-button
+        nzType="primary"
+        [nzLoading]="isLoading"
+        [disabled]="isLoading"
+      >
+        Lưu
+      </button>
+    </div>
+  </form>
+</div>

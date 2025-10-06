@@ -1,0 +1,88 @@
+<!-- <div class="row align-items-center mb-3">
+  <div class="col-12 col-md-12">
+    <h5 class="mb-0">{{ 'product.attribute' | transloco }}</h5>
+  </div>
+</div> -->
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="row align-items-end">
+      <!-- Ô nhập liệu -->
+      <div class="col-12 col-md-8 mb-2 mb-md-0">
+        <be-text-input
+          placeHolder="product.attribute.search_text"
+          formControlName="searchText"
+        ></be-text-input>
+      </div>
+      <div class="col-12 col-md-2 mb-2 mb-md-0">
+        <be-select-filter
+          beActiveStatus
+          formControlName="status"
+          mode="single"
+          placeHolder="all_status"
+        ></be-select-filter>
+      </div>
+      <!-- Nút xem -->
+      <div class="col-12 col-md-2 d-flex justify-content-md-end">
+        <button nz-button nzType="primary" type="submit" nzBlock>
+          {{ 'search' | transloco }}
+        </button>
+        <button nz-button nzType="primary" nzBlock (click)="onCreateAttribute()">
+          <i nz-icon nzType="plus" nzTheme="outline" class="me-1"></i>
+          {{ 'create' | transloco }}
+        </button>
+      </div>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]="gridDataSet"
+    [isLoading]="isLoading"
+    [totalRows]="totalRows"
+    [pageIndex]="state.page"
+    [reportId]="reportId"
+    [showIndex]="true"
+    (onPageIndexChange)="onPageChange($event)"
+  >
+    <be-col header="name" key="name">
+      <ng-template beGridCellTemplate let-row>
+        <a (click)="onEditAttribute(row)">{{ row.name }}</a>
+      </ng-template>
+    </be-col>
+    <be-col header="value" key="value">
+      <ng-template beGridCellTemplate let-row>
+        <a (click)="onEditAttribute(row)">{{ getJoinedValues(row) }}</a>
+      </ng-template>
+    </be-col>
+    <be-col header="price_list.status" key="status">
+      <ng-template beGridCellTemplate let-row>
+        <span [ngClass]="getStatusClass(row.filter_on_pos)" class="status-pill">
+          {{ row.filter_on_pos ? ('active' | transloco) : ('inactive' | transloco) }}
+        </span>
+      </ng-template>
+    </be-col>
+    <be-col header="" key="">
+      <ng-template beGridCellTemplate let-row>
+        <div class="action-container">
+          <a
+            nz-popconfirm
+            [nzPopconfirmTitle]="'product.attribute.confirm_delete' | transloco"
+            nz-tooltip
+            [nzTooltipTitle]="'delete' | transloco"
+            (nzOnConfirm)="onDelete(row.id)"
+            ><i nz-icon nzType="delete" nzTheme="outline"></i
+          ></a>
+        </div>
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>
+
+<be-product-attribute-form
+  [isVisible]="isVisibleAttributeForm"
+  [selectedAttribute]="selectedAttribute"
+  (onSave)="onSaveAttributeSuccessfully($event)"
+  (onCancel)="onCancelAttribute()"
+></be-product-attribute-form>

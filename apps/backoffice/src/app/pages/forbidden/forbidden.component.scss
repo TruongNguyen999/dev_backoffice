@@ -1,0 +1,14 @@
+.forbidden {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .alert-box {
+    text-align: center;
+    color: #f58220;
+  }
+  .icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+  }
+}

@@ -1,0 +1,15 @@
+<nz-modal
+  [nzVisible]='isVisible'
+  [nzTitle]="'integration.add_new_category' | transloco"
+  [nzOkText]="'add' | transloco"
+  (nzOnOk)='onSubmit()'
+  (nzOnCancel)='cancelDialog()'
+  [nzOkLoading]='isLoading'
+  [nzCancelLoading]='isLoading'
+>
+  <div [formGroup]='categoryForm'>
+    <be-select-filter
+      beCategories formControlName='id' mode='single' label='category'
+      placeHolder='product_categories_placeholder' class='col'></be-select-filter>
+  </div>
+</nz-modal>

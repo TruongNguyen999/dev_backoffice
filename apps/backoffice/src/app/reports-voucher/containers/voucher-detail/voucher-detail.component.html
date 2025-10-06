@@ -1,0 +1,52 @@
+<nz-card *ngIf="voucher">
+  <div class="line-info">
+    <div><strong>{{ 'voucher_code' | transloco }}: </strong>{{ voucher.code }}</div>
+    <div><strong>{{ 'customer' | transloco }}: </strong>{{ voucher.customer_name }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'created_at' | transloco }}: </strong>{{ voucher.created_at | i18nDate : 'PPpp' }}</div>
+    <div><strong>{{ 'expiry_on' | transloco }}: </strong>{{ voucher.expiry_on | i18nDate : 'PP' }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'discount_type' | transloco }}: </strong>{{ voucher.discount_type ? ('discount_type.' + voucher.discount_type | transloco) : "" }}</div>
+    <div><strong>{{ 'discount_value' | transloco }}: </strong>{{ voucher.discount_value | number }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'type' | transloco }}: </strong>{{ voucher.type | transloco }}</div>
+    <div><strong>{{ 'status' | transloco }}: </strong>{{ voucher.status | transloco }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'item' | transloco }}: </strong>{{ voucher.product_name }}</div>
+    <div><strong>{{ 'price' | transloco }}: </strong>{{ voucher.price | i18nCurrency }}</div>
+  </div>
+</nz-card>
+<br />
+<be-core-table
+  *ngIf="voucher"
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [rows]="voucher.items"
+  [title]="'action' | transloco"
+></be-core-table>
+
+<ng-template #renderCellTranslate tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ data | transloco }}
+  </ng-container>
+</ng-template>
+
+<ng-template #orderDetailTmp tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a [routerLink]="['/reports/sale/sales-by-location/sale-detail', row['order_id']]">
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>
+
+<ng-template #customerDetailTmp tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a [routerLink]="['/customers/d', row['customer_id']]">
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>

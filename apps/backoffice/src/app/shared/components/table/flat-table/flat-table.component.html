@@ -1,0 +1,98 @@
+<nz-table
+  class="bo-table-scroll-x"
+  nzShowPagination
+  [nzBordered]="isBordered"
+  nzShowSizeChanger
+  [nzData]="displayRows"
+  [nzLoading]="isLoading"
+  [nzSize]="size"
+  [nzPageSize]="pageSize"
+  [nzTotal]="numberOfRows"
+  [nzShowTotal]="rangeTemplate"
+  [nzFrontPagination]="useFrontPagination"
+  [nzPageSizeOptions]="pageSizeOptions"
+  [nzShowSizeChanger]="isShowSizeChanger"
+  [nzPageIndex]="page"
+  (nzPageIndexChange)="fetchData.emit({ page: $event })"
+  (nzCurrentPageDataChange)="currentPageDataChange($event)"
+  (nzPageSizeChange)="pageSizeChange.emit($event)"
+>
+  <thead>
+    <tr>
+      <th
+        *ngIf="showCheckbox"
+        nzShowCheckbox
+        [(nzChecked)]="isAllDisplayDataChecked"
+        [nzIndeterminate]="isIndeterminate"
+        (nzCheckedChange)="checkAll($event)"
+      ></th>
+      <th *ngIf="showIndex">
+        <ng-container *ngIf="indexHeaderTemplate; else headerTmp">
+          <ng-container *ngTemplateOutlet="indexHeaderTemplate"></ng-container>
+        </ng-container>
+      </th>
+      <th *ngFor="let col of displayColumns" [ngClass]="buildAlignment(col)">
+        {{ col.title | transloco }}
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let data of flatTable.data; index as idx">
+      <td
+        *ngIf="showCheckbox"
+        nzShowCheckbox
+        [(nzChecked)]="checkedRows[idx.toString()]"
+        (nzCheckedChange)="onItemCheckedChange(idx, $event)"
+      ></td>
+      <td *ngIf="showIndex">{{ idx + 1 + (page - 1 || 0) * pageSize }}</td>
+      <td
+        *ngFor="let cell of data"
+        class="bo-table-cell"
+        [ngClass]="buildAlignment(cell.colDef)"
+      >
+        <div
+          class="cell"
+          [class.text-ellipsis]="!!cell.colDef.maxWidth"
+          [style.maxWidth]="cell.colDef.maxWidth"
+          [hasTooltip]="!!cell.colDef.maxWidth"
+          [ngStyle]="cell.colDef.meta?.style"
+          [ngClass]="cell.colDef.meta?.classList"
+          [beRenderCell]="cell"
+        ></div>
+      </td>
+    </tr>
+    <tr
+      class="bo-row-total"
+      *ngIf="
+        flatTable.data.length > 0 &&
+        displayRowTotal &&
+        displayRowTotal.length > 0
+      "
+    >
+      <th scope="col" class="bo-table-cell" *ngIf="showCheckbox">&nbsp;</th>
+      <th *ngIf="showIndex">&nbsp;</th>
+      <th
+        class="bo-table-cell"
+        scope="col"
+        *ngFor="let cell of displayRowTotal"
+        [ngClass]="buildAlignment(cell.colDef)"
+      >
+        <div
+          class="cell"
+          [beRenderCell]="cell"
+          [ngStyle]="cell.colDef.meta?.style"
+          [ngClass]="cell.colDef.meta?.classList"
+        ></div>
+      </th>
+    </tr>
+  </tbody>
+</nz-table>
+
+<ng-template #rangeTemplate let-range="range" let-total>
+  {{ range[0] }}-{{ range[1] }} {{ 'of' | transloco }} {{ total }}
+  {{ 'records' | transloco }}
+</ng-template>
+
+<ng-template #headerTmp>
+  No.
+</ng-template>

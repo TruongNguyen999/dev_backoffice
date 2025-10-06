@@ -1,0 +1,74 @@
+<div class="be-filters">
+  <div class="filter-line">
+    <div>
+      <button nz-button nzType="primary" (click)="goBack()">
+        <i nz-icon nzType="left"></i>{{ 'back' | transloco }}
+      </button>
+    </div>
+    <div class="form-actions">
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </div>
+</div>
+
+<nz-card>
+  <div class="line-info">
+    <div><strong>{{ 'serial_number' | transloco }}: </strong>{{ summaryInfo._code }}</div>
+    <div><strong>{{ 'added' | transloco }}: </strong>{{ summaryInfo._added | i18nCurrency }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'status' | transloco }}: </strong>{{ summaryInfo._status | transloco }}</div>
+    <div><strong>{{ 'topup' | transloco }}: </strong>{{ summaryInfo._topup | i18nCurrency }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'issuer' | transloco }}: </strong>{{ summaryInfo._issuer }}</div>
+    <div><strong>{{ 'sold' | transloco }}: </strong>{{ summaryInfo._sold | i18nCurrency }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'location' | transloco }}: </strong>{{ summaryInfo._site_name }}</div>
+    <div><strong>{{ 'adjusted' | transloco }}: </strong>{{ summaryInfo._adjusted | i18nCurrency }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'date' | transloco }}: </strong>{{ summaryInfo._created_at | i18nDate: 'PPpp' }}</div>
+    <div><strong>{{ 'redeemed' | transloco }}: </strong>{{ summaryInfo._redeemed | i18nCurrency }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'expired_date' | transloco }}: </strong>{{ summaryInfo._expired_date | i18nDate: 'PPpp' }}</div>
+    <div><strong>{{ 'balance' | transloco }}: </strong>{{ summaryInfo._balance | i18nCurrency }}</div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'employees' | transloco }}: </strong>{{ summaryInfo._employee_name }}</div>
+    <div></div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'customer' | transloco }}: </strong>{{ summaryInfo._customer_name }}</div>
+    <div></div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'customer_code' | transloco }}: </strong>{{ summaryInfo._customer_code }}</div>
+    <div></div>
+  </div>
+  <div class="line-info">
+    <div><strong>{{ 'phone_number' | transloco }}: </strong>{{ summaryInfo._customer_phone }}</div>
+    <div></div>
+  </div>
+</nz-card>
+<br />
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="null"
+></be-core-table>
+
+<ng-template #actionTmp tableCellDef let-data let-row="row" let-col="col">
+  <span> {{ row['action'] | transloco }} </span>
+</ng-template>
+
+<ng-template #saleNoTmp tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['order_id']" [routerLink]="[SaleDetailUrl, row['order_id']]">
+    {{ row['sale_no'] }}
+  </a>
+</ng-template>
+

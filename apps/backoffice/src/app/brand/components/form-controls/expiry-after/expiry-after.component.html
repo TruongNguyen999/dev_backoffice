@@ -1,0 +1,8 @@
+<div [formGroup]="formGroup" class="expiry-after-container">
+  <div class="justify-center"><nz-switch formControlName="expiry_after_enabled"></nz-switch></div>
+  <span class="justify-center">{{ 'marketing.expiry_after' | transloco }}</span>
+  <ng-container *ngIf="expiry_after_enabled.value">
+    <be-number-input [label]="null" formControlName="expiry_after"></be-number-input>
+    <be-expiry-interval formControlName="expiry_interval"></be-expiry-interval>
+  </ng-container>
+</div>

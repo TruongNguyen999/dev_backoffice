@@ -1,0 +1,320 @@
+.create-promotion {
+  padding: 16px;
+  background: #f9faff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 1100px;
+  margin: 16px auto;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+  }
+
+  nz-form-item {
+    margin-bottom: 10px;
+
+    nz-form-label {
+      font-weight: 500;
+      color: #333;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    nz-form-control {
+      display: block;
+    }
+
+    ::ng-deep .ant-select,
+    ::ng-deep .ant-picker,
+    ::ng-deep .ant-time-picker,
+    ::ng-deep .ant-input,
+    ::ng-deep .ant-input-number {
+      width: 100%;
+      border-radius: 6px;
+      font-size: 12px;
+      transition: border-color 0.3s ease;
+
+      &:hover {
+        border-color: #40a9ff;
+      }
+    }
+
+    ::ng-deep .ant-select-disabled .ant-select-selector,
+    ::ng-deep .ant-input-disabled,
+    ::ng-deep .ant-picker-disabled,
+    ::ng-deep .ant-time-picker-disabled,
+    ::ng-deep .ant-input-number-disabled {
+      background: #f5f5f0;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    ::ng-deep .ant-switch {
+      background-color: #e0e0e0;
+      &.ant-switch-checked {
+        background-color: #1890ff;
+      }
+    }
+  }
+
+  .time-range,
+  .date-range,
+  .order-value-range,
+  .quantity-range {
+    margin-top: 6px;
+    padding-left: 20px;
+    border-left: 2px solid #e8e8e8;
+  }
+
+  .footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e8e8e8;
+
+    button[nz-button] {
+      min-width: 80px;
+      border-radius: 6px;
+      font-size: 12px;
+      padding: 0 12px;
+      height: 32px;
+      line-height: 32px;
+      transition: all 0.3s ease;
+    }
+
+    button[nzType='primary'] {
+      background-color: #1890ff;
+      border-color: #1890ff;
+      &:hover {
+        background-color: #40a9ff;
+        border-color: #40a9ff;
+      }
+    }
+
+    button[nzType='default'] {
+      background: #f0f0f0;
+      color: #444;
+    }
+  }
+
+  .zalo-warning {
+    margin: 6px 0;
+    color: #fa8c16;
+    font-style: italic;
+    font-size: 11px;
+  }
+
+  @media (max-width: 768px) {
+    nz-col {
+      width: 100%;
+    }
+    .create-promotion {
+      margin: 8px;
+    }
+  }
+
+  .switch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: #444;
+    font-size: 15px;
+
+    span {
+      flex: 1;
+    }
+
+    nz-switch {
+      margin-left: 50px; /* Đặt khoảng cách 50px giữa span và nz-switch */
+    }
+  }
+
+  ::ng-deep .ant-switch {
+    min-width: 48px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 12px;
+    background-color: #d9d9d9;
+    transition: all 0.3s ease;
+
+    &.ant-switch-checked {
+      background-color: #1890ff;
+    }
+
+    .ant-switch-handle {
+      width: 20px;
+      height: 20px;
+      top: 2px;
+      border-radius: 50%;
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    &.ant-switch-checked .ant-switch-handle {
+      left: calc(100% - 22px);
+    }
+
+    &:hover {
+      background-color: #bfbfbf;
+    }
+
+    &.ant-switch-checked:hover {
+      background-color: #40a9ff;
+    }
+  }
+}
+.promotion-config {
+  margin-top: 16px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 1px solid #e8e8e8;
+}
+
+.config-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  min-height: 48px;
+}
+
+.config-row:last-child {
+  border-bottom: none;
+}
+
+.config-label {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  flex: 1;
+}
+
+.config-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.value-text {
+  font-size: 14px;
+  color: #666;
+}
+
+.arrow-icon {
+  color: #bfbfbf;
+  font-size: 12px;
+}
+
+.quantity-input,
+.discount-input {
+  width: 80px;
+  text-align: right;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+.discount-input-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.discount-unit {
+  font-size: 12px;
+  color: #666;
+  min-width: 30px;
+}
+
+.apply-select {
+  width: 160px;
+}
+
+::ng-deep .ant-tabs {
+  .ant-tabs-tab {
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .ant-tabs-tab-active {
+    background: #fff;
+    border-color: #1890ff;
+  }
+
+  .ant-tabs-content-holder {
+    padding: 0;
+  }
+}
+
+::ng-deep .ant-tabs-content {
+  padding-top: 0;
+}
+
+.promotion-content {
+  min-height: 20px;
+}
+nz-button[nzLoading] {
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .config-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .config-value {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .quantity-input,
+  .discount-input {
+    width: 100px;
+  }
+
+  .apply-select {
+    width: 140px;
+  }
+}
+
+.custom-error-message {
+  margin-top: 8px; /* Tăng khoảng cách so với mặc định */
+  padding: 8px 12px;
+  background-color: #fff0f0; /* Nền màu hồng nhạt */
+  border: 1px solid #ff4d4f; /* Viền đỏ */
+  border-radius: 6px; /* Bo góc nhẹ */
+  font-size: 14px; /* Kích thước chữ lớn hơn */
+  color: #a61d24; /* Màu chữ đỏ đậm */
+  animation: fadeIn 0.3s ease-out; /* Thêm hiệu ứng fade in */
+
+  /* Nếu bạn muốn áp dụng styling trực tiếp cho văn bản lỗi mà không dùng .ant-form-item-explain-error bên trong */
+  // .ant-form-item-explain-error {
+  //   color: inherit; /* Kế thừa màu từ parent */
+  //   font-weight: normal; /* Bỏ in đậm nếu không muốn */
+  // }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

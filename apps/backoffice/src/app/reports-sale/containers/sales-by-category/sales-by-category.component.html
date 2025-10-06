@@ -1,0 +1,46 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+          <be-select-filter beCategoriesWithMixed formControlName="categories" label="category" placeHolder="all_categories"></be-select-filter>
+          <be-date-range formControlName="dateRange"></be-date-range>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<be-sale-by-category-table
+  *ngIf="!withDetails"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  [queryParams]="queryParams"
+  [sortField]="this.filterForm.get('sortField').value"
+  [sortDirection]="this.filterForm.get('sortDirection').value"
+  (fetchData)="gotoPage($event)"
+  (onSort)="onSort($event)"
+></be-sale-by-category-table>
+
+<be-sale-by-category-nested-table
+  *ngIf="withDetails"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [numberOfRows]="numberOfRows"
+  [queryParams]="queryParams"
+  [sortField]="this.filterForm.get('sortField').value"
+  [sortDirection]="this.filterForm.get('sortDirection').value"
+  (onSort)="onSort($event)"
+></be-sale-by-category-nested-table>

@@ -1,0 +1,42 @@
+.site-container {
+  display: flex;
+}
+
+nz-card:hover {
+  transform: scale(1.01)
+}
+
+.container{
+  margin-top: 12px;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+}
+
+.title {
+  font-size: 16px;
+  color: #1F1E4D;
+  font-weight: 500;
+}
+
+.name-container {
+  flex: 1;
+  margin-left: 12px;
+}
+
+.rating-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.rate{
+  font-weight: bold;
+  font-size: 32px;
+  line-height: 37px;
+  color: #1F1E4D;
+  text-align: center;
+  margin-left: 12px;
+}

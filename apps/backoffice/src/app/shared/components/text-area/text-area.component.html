@@ -1,0 +1,12 @@
+<div class="d-flex flex-column">
+  <span>{{ label | transloco }}</span>
+  <textarea
+    nz-input
+    [rows]="4"
+    [formControl]="control"
+    [placeholder]="placeHolder | transloco"
+  ></textarea>
+  <div *ngIf="control.touched && control.getError('required')" class="text-danger">
+    {{ 'errors.required' | transloco }}
+  </div>
+</div>

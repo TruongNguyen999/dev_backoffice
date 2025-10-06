@@ -1,0 +1,77 @@
+<div class="product-ecom">
+  <h2>Theo dõi đồng bộ sản phẩm ECOM</h2>
+
+  <div class="filter-box">
+    <div class="search-box">
+      <i nz-icon nzType="search"></i>
+      <input
+        nz-input
+        [(ngModel)]="searchKeyword"
+        (ngModelChange)="onSearch()"
+        placeholder="Tìm theo mã và tên sản phẩm..."
+      />
+    </div>
+
+    <nz-select
+      [(ngModel)]="selectedSiteId"
+      nzPlaceHolder="Chọn chi nhánh"
+      class="filter-select"
+      (ngModelChange)="onSiteChange()"
+    >
+      <nz-option
+        *ngFor="let br of siteList"
+        [nzValue]="br.id"
+        [nzLabel]="'Chi nhánh: ' + br.name"
+      ></nz-option>
+    </nz-select>
+  </div>
+
+  <nz-card nzTitle="Danh sách sản phẩm đồng bộ" [nzBordered]="false">
+    <nz-table
+      [nzData]="rows"
+      [nzBordered]="true"
+      [nzPageSize]="pageSize"
+      [nzTotal]="total"
+      [nzPageIndex]="pageIndex"
+      [nzShowPagination]="true"
+      [nzFrontPagination]="false"
+      (nzPageIndexChange)="onPageChange($event)"
+    >
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Mã SP</th>
+          <th>Tên sản phẩm</th>
+          <th>Trạng thái trên ECO POS</th>
+          <th>Trạng thái trên ECOM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of rows; let i = index">
+          <td>{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td>{{ product.code }}</td>
+          <td>{{ product.name }}</td>
+          <td>
+            <span
+              [ngClass]="
+                product.ecomStatus === 'Hết hàng' ? 'tag-error' : 'tag-success'
+              "
+            >
+              {{ product.ecomStatus }}
+            </span>
+          </td>
+          <td>
+            <span
+              [ngClass]="{
+                'tag-success': product.posStatus === 'Đã đồng bộ',
+                'tag-warning': product.posStatus.startsWith('Chưa đồng bộ')
+              }"
+            >
+              {{ product.posStatus }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+</div>

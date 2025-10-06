@@ -1,0 +1,284 @@
+// Global override for nz-form-label colon removal
+:host ::ng-deep .ant-form-item-label > label::after {
+  content: none !important;
+}
+
+.register-detail-container {
+  min-height: 100vh;
+
+  // Page Header (same as create form)
+  .page-header {
+    background-color: transparent;
+    margin-bottom: 24px;
+
+    .header-content {
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .back-button {
+          height: 40px !important;
+          background-color: transparent !important;
+          border-color: transparent !important;
+          width: 40px !important;
+          cursor: pointer !important;
+                    
+          i[nz-icon] {
+            margin: 0 !important;
+            font-size: 20px !important;
+            line-height: 1 !important;
+            color: #155EEF;
+          }
+        }
+
+        .page-title {
+          margin: 0;
+          font-size: 20px;
+          font-weight: 600;
+          color: #262626;
+        }
+      }
+
+      .header-actions {
+        button {
+          padding: 0px 16px;
+          font-weight: 700;
+          font-size: 14px;
+          border-radius: 6px;
+          background-color: #155EEF;
+
+          &[disabled] {
+            background-color: #d9d9d9 !important;
+            border-color: #d9d9d9 !important;
+            color: rgba(0, 0, 0, 0.25) !important;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+  }
+
+  // Main Form (same as create form)
+  .register-detail-form {
+    .form-container {
+      width: 100%;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border-color: #efeff0;
+      padding: 16px 24px 24px;
+
+      // Two Column Layout
+      .form-row {
+        display: flex;
+        gap: 48px;
+        margin-bottom: 48px;
+
+        .form-column {
+          flex: 1;
+
+          .section-title {
+            margin-bottom: 24px;
+
+            h3 {
+              margin: 0;
+              font-size: 20px;
+              font-weight: 700;
+              color: #000624;
+              padding-bottom: 12px;
+              border-bottom: 1px solid #efeff0;
+            }
+          }
+
+          // Form group styles (same as create form)
+          .form-group {
+            margin-bottom: 24px;
+
+            .form-label {
+              font-weight: 600;
+              font-size: 16px;
+              color: #000000e0;
+              display: block;
+              margin-bottom: 8px;
+
+              &.required::after {
+                content: ' *';
+                color: #ff4d4f;
+                font-weight: bold;
+              }
+            }
+
+            input,
+            nz-select,
+            textarea,
+            nz-date-picker,
+            nz-input-number {
+              border-radius: 6px;
+              width: 100%;
+
+              // Disabled styles
+              &[disabled],
+              &[nzDisabled] {
+                background-color: #f5f5f5;
+                border-color: #d9d9d9;
+                color: #595959;
+                cursor: not-allowed;
+              }
+            }
+
+            // Force DatePicker to full width
+            nz-date-picker {
+              ::ng-deep {
+                .ant-picker {
+                  width: 100% !important;
+                }
+              }
+            }
+
+            textarea {
+              resize: vertical;
+              min-height: 80px;
+            }
+
+            // ng-zorro disabled components
+            ::ng-deep {
+              .ant-select-disabled .ant-select-selector {
+                background-color: #f5f5f5 !important;
+                border-color: #d9d9d9 !important;
+                color: #595959 !important;
+                cursor: not-allowed !important;
+              }
+
+              .ant-picker-disabled {
+                background-color: #f5f5f5 !important;
+                border-color: #d9d9d9 !important;
+                color: #595959 !important;
+                cursor: not-allowed !important;
+              }
+
+              .ant-input-number-disabled {
+                background-color: #f5f5f5 !important;
+                border-color: #d9d9d9 !important;
+                color: #595959 !important;
+                cursor: not-allowed !important;
+
+                .ant-input-number-input {
+                  background-color: #f5f5f5 !important;
+                  color: #595959 !important;
+                  cursor: not-allowed !important;
+                }
+              }
+            }
+          }
+
+          .subdomain-prefix {
+            color: #8c8c8c;
+            font-size: 14px;
+          }
+
+          // Service section within left column (same as create)
+          .service-section {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #efeff0;
+
+            .section-title {
+              margin-bottom: 20px;
+
+              h3 {
+                margin: 0;
+                font-size: 20px;
+                font-weight: 700;
+                color: #000624;
+                padding-bottom: 12px;
+                border-bottom: 1px solid #efeff0;
+              }
+            }
+
+            // Quantity fields side by side
+            .quantity-row {
+              display: flex;
+              gap: 16px;
+
+              .quantity-field {
+                flex: 1;
+                margin-bottom: 0;
+
+                .form-label {
+                  font-weight: 600;
+                  font-size: 16px;
+                  color: #000000e0;
+                  display: block;
+                  margin-bottom: 8px;
+                }
+
+                .full-width-number {
+                  width: 100%;
+                }
+              }
+            }
+          }
+
+          // Contact fields side by side
+          .phone-email-row {
+            display: flex;
+            gap: 16px;
+
+            .contact-field {
+              flex: 1;
+
+              .form-group {
+                margin-bottom: 0;
+              }
+            }
+          }
+
+          // Introducer section within right column (same as create)
+          .introducer-section {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #efeff0;
+
+            .section-title {
+              margin-bottom: 20px;
+
+              h3 {
+                margin: 0;
+                font-size: 20px;
+                font-weight: 700;
+                color: #000624;
+                padding-bottom: 12px;
+                border-bottom: 1px solid #efeff0;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    background: white;
+    border-radius: 8px;
+  }
+
+  // Password toggle styling (same as create form)
+  i[nz-icon] {
+    color: #8c8c8c;
+    cursor: pointer;
+
+    &:hover {
+      color: #1890ff;
+    }
+  }
+}

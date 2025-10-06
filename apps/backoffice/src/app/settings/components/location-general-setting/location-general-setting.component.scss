@@ -1,0 +1,58 @@
+.container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-gap: 10px;
+  padding-bottom: 10px;
+}
+
+.logo-container {
+  justify-content: center;
+  align-items: center;
+  display: grid;
+}
+
+.logo {
+  height: 200px;
+  width: 200px;
+  border-radius: 100px;
+}
+
+nz-upload {
+  align-items: center;
+  justify-content: center;
+  display: grid;
+  margin-top: 8px;
+}
+
+.logo-description {
+  text-align: center;
+  margin-top: 8px;
+  color: #666666;
+}
+
+.overview-container {
+  width: 80%;
+  align-self: center;
+  margin: 0 auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.no-margin-top {
+  margin-top: 0px;
+}
+
+.save-btn-container {
+  grid-area: 2/2/2/3;
+
+  .save-btn {
+    width: auto;
+    float: right
+  }
+}
+

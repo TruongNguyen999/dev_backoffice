@@ -1,0 +1,98 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input type="text" nz-input formControlName="search_text" [placeholder]="['trans_no' | transloco].join(' / ')" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <div class="container-fluid filter-container">
+            <div class="row g-3">
+              <div [ngClass]="FilterStatus ? 'col-md-4' : 'col-md-3'">
+                <be-select-filter beWarehouses formControlName="warehouse_id" label="inventory.purchase_transfers.from_warehouse" placeHolder="select_warehouse"
+                  mode="single"></be-select-filter>
+              </div>
+              <div [ngClass]="FilterStatus ? 'col-md-4' : 'col-md-3'">
+                <be-select-filter beWarehouses formControlName="to_warehouse_id" label="inventory.purchase_transfers.to_warehouse"
+                  placeHolder="select_warehouse" mode="single"></be-select-filter>
+              </div>
+              <div [ngClass]="FilterStatus ? 'col-md-4' : 'col-md-3'" *ngIf="!FilterStatus">
+                <be-select-filter beInventoryStatus formControlName="status" label="status" placeHolder="all_status"></be-select-filter>
+              </div>
+              <div [ngClass]="FilterStatus ? 'col-md-4' : 'col-md-3'">
+                <be-date-range formControlName="dateRange"></be-date-range>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="button" [routerLink]="'/inventory/transfer-orders/create'" *ngIf="!FilterStatus">
+        {{ 'create_transfer_order' | transloco }}
+      </button>
+      <button nz-button nzType="primary" nzBlock type="submit">
+        {{ 'search' | transloco }}
+      </button>
+      <!-- <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export> -->
+    </div>
+  </form>
+</nz-card>
+
+
+<div style="height: 15px"></div>
+
+<be-core-table [allColumns]="allColumns" [reportId]="reportId" [isLoading]="isLoading" [rows]="rows" [useFrontPagination]="false" [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize" [page]="page" (fetchData)="goToPage($event.page)"></be-core-table>
+
+<ng-template #orderNoTpl tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a (click)="goOpenDetail(row)">
+      {{ data }}
+    </a>
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellStatus tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <span [ngClass]="getStatusClass(data)">
+      {{ getStatusName(data) | transloco }}
+    </span>
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellDate tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ data | i18nDate:'dd/MM/yyyy HH:mm:ss'}}
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellCreatedBy tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ renderCreatedBy(row) }}
+  </ng-container>
+</ng-template>
+
+<ng-template #renderCellModifiedBy tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    {{ renderModifiedBy(row) }}
+  </ng-container>
+</ng-template>
+
+<ng-template #renderAction tableCellDef let-data let-row="row" let-col="col">
+  <ng-container *ngIf="data">
+    <a (click)="onOpenEdit(row)" style="padding-left: 4px" *ngIf="row.status == 'draft' && !FilterStatus">
+      <i nz-icon nzType="edit" nzTheme="outline"></i>
+    </a>
+    <a nz-popconfirm [nzPopconfirmTitle]="'confirm_delete_title' | transloco" (nzOnConfirm)="onDelete(row.id)" *ngIf="row.status == 'draft'">
+      <i nz-icon nzType="delete" nzTheme="outline"></i>
+    </a>
+  </ng-container>
+</ng-template>

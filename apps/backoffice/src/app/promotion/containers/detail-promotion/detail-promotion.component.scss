@@ -1,0 +1,51 @@
+.promotion-detail {
+  padding: 24px;
+
+  h2 {
+    margin-bottom: 24px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .detail-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #e8e8e8;
+    margin-bottom: 24px;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+
+      .full-width {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-weight: 500;
+        font-size: 13px;
+        color: #595959;
+      }
+
+      p {
+        margin: 4px 0 0;
+        font-size: 14px;
+        color: #000;
+      }
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+}

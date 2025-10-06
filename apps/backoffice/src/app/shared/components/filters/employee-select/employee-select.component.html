@@ -1,0 +1,33 @@
+<div class="d-flex flex-column">
+  <span>{{ label | transloco: labelParams }}</span>
+
+  <nz-select
+    [formControl]="control"
+    [nzPlaceHolder]="'employees_placeholder' | transloco"
+    nzAllowClear
+    nzShowSearch
+    [nzServerSearch]="true"
+    [compareWith]="compareWith"
+    (nzOnSearch)="onSearch($event)"
+    (ngModelChange)="modelChange($event)"
+    (nzScrollToBottom)="onScrollToBottom()"
+  >
+    <nz-option
+      *ngIf="!listHasControlValue && control.value"
+      [nzValue]="control.value"
+      [nzLabel]="control.value.label"
+    ></nz-option>
+    <nz-option
+      *ngFor="let option of optionList"
+      [nzValue]="option"
+      [nzLabel]="option.label">
+    </nz-option>
+    <!--  <nz-option *ngIf="displayTips" nzDisabled nzCustomContent>-->
+    <!--    {{ 'default_search_tips' | transloco }}-->
+    <!--  </nz-option>-->
+  </nz-select>
+
+  <div *ngIf="control.touched && control.getError('required')" class="text-danger">
+    {{ 'errors.required' | transloco }}
+  </div>
+</div>

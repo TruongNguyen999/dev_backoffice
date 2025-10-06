@@ -1,0 +1,73 @@
+<div class='buttons'>
+  <button nz-button nzType='primary' routerLink='./create/excel'>
+    <i nz-icon nzType='plus' nzTheme='outline'></i>
+    {{ 'inventory.add_adjustment_excel' | transloco }}
+  </button>
+  <button nz-button nzType='primary' routerLink='./create/barcode'>
+    <i nz-icon nzType='plus' nzTheme='outline'></i>
+    {{ 'inventory.add_adjustment_barcode' | transloco }}
+  </button>
+</div>
+
+
+<nz-card class='mb-3 be-card'>
+  <form class='be-filters' [formGroup]='filterForm' (ngSubmit)='onSubmit()'>
+    <div class='filter-line'>
+      <div class='filter-container'>
+        <be-search-text-filter formControlName='searchText'
+                               placeHolder='inventory.adjustment_search_text'></be-search-text-filter>
+      </div>
+    </div>
+    <div class='filter-line'>
+      <div class='filter-container'>
+        <div class='filters'>
+          <be-hierarchy-filter formControlName='sites'></be-hierarchy-filter>
+          <be-select-filter beInventoryAdjustmentStatus formControlName='status' label='status'
+                            placeHolder='all_status'></be-select-filter>
+          <be-date-range formControlName='dateRange'></be-date-range>
+        </div>
+      </div>
+      <div class='form-actions'>
+        <button nz-button nzType='primary' nzBlock type='submit'>
+          {{ 'view' | transloco }}
+        </button>
+        <be-export (excelExport)='onPressExport()' [isLoading]='isExporting'></be-export>
+      </div>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2
+    [dataSet]='gridDataSet'
+    [isLoading]='isLoading'
+    #beGrid
+    [rowTotal]='rowTotal'
+    [pageIndex]='state.page'
+    [totalRows]='totalRows'
+    [reportId]='reportId'
+    [showIndex]='true'
+    (onPageIndexChange)='onPageChange($event)'
+  >
+    <be-col header='order_no' key='order_no'>
+      <ng-template beGridCellTemplate let-item>
+        <a [routerLink]="['/inventory/adjustment-orders/detail', item['id']]">{{item.order_no}}</a>
+      </ng-template>
+    </be-col>
+    <be-col header='name' key='employee_name'>
+      <ng-template beGridCellTemplate let-item>
+        <a [routerLink]="['/inventory/adjustment-orders/detail', item['id']]">{{item.employee_name}}</a>
+      </ng-template>
+    </be-col>
+    <be-col header='created_at' key='created_at' [type]='REPORT_COLUMN_TYPES.DATE'></be-col>
+    <be-col header='inventory.adjust_date' key='closed_at' [type]='REPORT_COLUMN_TYPES.DATE'></be-col>
+    <be-col header='location' key='to_site'></be-col>
+    <be-col header='status' key='status'>
+      <ng-template beGridCellTemplate let-item>
+        <div>{{item.status | transloco}}</div>
+      </ng-template>
+    </be-col>
+    <be-col header='inventory.product_quantity' key='number_of_items'></be-col>
+    <be-col header='inventory.adjust_quantity' key='quantity'></be-col>
+  </be-flat-table-v2>
+</nz-card>

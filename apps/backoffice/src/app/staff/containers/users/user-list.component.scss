@@ -1,0 +1,35 @@
+.action {
+  cursor: pointer;
+}
+.role-tag {
+  display: inline-block;
+  background-color: #007bff; /* Blue background */
+  color: white; /* White text */
+  padding: 4px 8px; /* Compact padding for tags */
+  border-radius: 5px; /* Rounded corners */
+  font-size: 12px; /* Adjust font size */
+  margin-right: 4px; /* Space between multiple tags */
+}
+
+.role-tag:empty {
+  display: none; /* Hide if no roles */
+}
+
+.status-container {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.status-container.active {
+  color: #389e0d;
+  background-color: #f6ffed;
+  border: 1px solid #b7eb8f;
+}
+
+.status-container.inactive {
+  color: #cf1322;
+  background-color: #fff1f0;
+  border: 1px solid #ffa39e;
+}

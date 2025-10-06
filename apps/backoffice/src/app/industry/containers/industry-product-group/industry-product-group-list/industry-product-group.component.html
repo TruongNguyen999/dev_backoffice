@@ -1,0 +1,1031 @@
+<div class="industry-product-group-list-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h2 class="page-title">Nhóm hàng</h2>
+      </div>
+      <div class="header-actions">
+        <button nz-button class="action-btn" (click)="downloadTemplate()">
+          <i nz-icon nzType="download"></i>
+          Tải mẫu
+        </button>
+        <button nz-button class="action-btn" (click)="openImportDialog()">
+          <i nz-icon nzType="import"></i>
+          Import
+        </button>
+        <button
+          nz-button
+          class="action-btn"
+          (click)="exportToExcel()"
+          [nzLoading]="exporting"
+        >
+          <i nz-icon nzType="file-excel"></i>
+          Xuất Excel
+        </button>
+        <button nz-button nzType="primary" (click)="onCreate()">
+          <i nz-icon nzType="plus"></i>
+          Tạo nhóm mới
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Tabs -->
+  <div class="status-tabs-section">
+    <div class="tabs-container">
+      <div
+        class="tab-item"
+        [class.active]="
+          selectedStatusTab === IndustryProductGroupStatus.INSPECTED
+        "
+        (click)="onStatusTabChange(IndustryProductGroupStatus.INSPECTED)"
+      >
+        <span class="tab-text">Đã hậu kiểm</span>
+        <span class="tab-badge">{{ inspectedCount || 0 }}</span>
+      </div>
+      <div
+        class="tab-item"
+        [class.active]="
+          selectedStatusTab === IndustryProductGroupStatus.INSPECTING
+        "
+        (click)="onStatusTabChange(IndustryProductGroupStatus.INSPECTING)"
+      >
+        <span class="tab-text">Chờ hậu kiểm</span>
+        <span class="tab-badge">{{ pendingCount || 0 }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <form [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+      <div class="search-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch" class="search-input">
+          <input
+            type="text"
+            nz-input
+            formControlName="searchText"
+            placeholder="Tìm kiếm theo mã, tên nhóm hàng"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+
+        <!-- Business Field Filter -->
+        <div class="filter-select">
+          <nz-select
+            formControlName="business_field"
+            nzPlaceHolder="Lĩnh vực kinh doanh"
+            class="business-field-select"
+            nzAllowClear
+          >
+            <nz-option
+              *ngFor="let field of businessFieldOptions"
+              [nzValue]="field.key"
+              [nzLabel]="field.label"
+            ></nz-option>
+          </nz-select>
+        </div>
+
+        <!-- Advanced Filter Button -->
+        <button
+          nz-button
+          nzType="default"
+          class="advanced-filter-btn"
+          (click)="openAdvancedFilterModal(); $event.stopPropagation()"
+          [nzTitle]="'Lọc khác'"
+          nz-tooltip
+          type="button"
+        >
+          <i nz-icon nzType="filter"></i>
+          Lọc khác
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Active Filters Bar -->
+  <div class="active-filters-bar" *ngIf="hasActiveFilters()">
+    <span class="filter-label">Lọc:</span>
+    <div class="filter-tags">
+      <!-- Search Text Filter -->
+      <div class="filter-tag" *ngIf="getActiveSearchText()">
+        <span class="tag-text">Từ khóa: {{ getActiveSearchText() }}</span>
+        <button class="remove-tag-btn" (click)="removeSearchFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Business Field Filter -->
+      <div class="filter-tag" *ngIf="getActiveBusinessFieldName()">
+        <span class="tag-text"
+          >Lĩnh vực kinh doanh: {{ getActiveBusinessFieldName() }}</span
+        >
+        <button class="remove-tag-btn" (click)="removeBusinessFieldFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Created Date Range Filter -->
+      <div class="filter-tag" *ngIf="getCreatedDateRangeText()">
+        <span class="tag-text"
+          >Khoảng thời gian tạo: {{ getCreatedDateRangeText() }}</span
+        >
+        <button class="remove-tag-btn" (click)="removeCreatedDateFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Modified Date Range Filter -->
+      <div class="filter-tag" *ngIf="getModifiedDateRangeText()">
+        <span class="tag-text"
+          >Khoảng thời gian cập nhật: {{ getModifiedDateRangeText() }}</span
+        >
+        <button class="remove-tag-btn" (click)="removeModifiedDateFilter()">
+          <i class="remove-icon">×</i>
+        </button>
+      </div>
+
+      <!-- Reset All Button -->
+      <button class="reset-all-btn" (click)="resetAllFilters()">
+        Đặt lại
+      </button>
+    </div>
+  </div>
+
+  <!-- Bulk Actions Bar -->
+  <div class="bulk-actions-bar" *ngIf="selectedItems.length > 0">
+    <label
+      nz-checkbox
+      [ngModel]="isAllSelected()"
+      [nzIndeterminate]="isIndeterminate()"
+      (ngModelChange)="onSelectAll($event)"
+      class="select-all-checkbox"
+    >
+    </label>
+    <span class="selected-text">Đã chọn: {{ selectedItems.length }}</span>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="onBulkAction()"
+      class="action-button"
+    >
+      {{ getBulkActionText() }}
+    </button>
+  </div>
+
+  <!-- Import Modal -->
+  <nz-modal
+    [(nzVisible)]="isImportModalVisible"
+    nzTitle="{{ 'import_excel' | transloco }}"
+    (nzOnCancel)="closeImportModal()"
+    [nzFooter]="importModalFooter"
+  >
+    <div class="modal-content">
+      <!-- Branch selection -->
+      <div class="form-group mb-3">
+        <label class="form-label">{{ 'select_branch' | transloco }}</label>
+        <nz-select
+          [formControl]="branchControl"
+          nzPlaceHolder="{{ 'select_branch' | transloco }}"
+          class="w-100"
+          [nzLoading]="isLoadingBranches"
+        >
+          <nz-option
+            *ngFor="let branch of branchList"
+            [nzValue]="branch.id"
+            [nzLabel]="branch.name"
+          ></nz-option>
+        </nz-select>
+        <div *ngIf="branchList.length === 0" class="text-muted mt-2">
+          {{ 'no_branches_available' | transloco }}
+        </div>
+      </div>
+      <!-- File selection and confirmation buttons -->
+      <div class="button-group">
+        <button
+          nz-button
+          nzType="primary"
+          (click)="triggerFileInput()"
+          [disabled]="!branchControl.valid"
+          class="select-file-btn"
+        >
+          {{ 'choose_excel' | transloco }}
+        </button>
+        <button
+          nz-button
+          nzType="default"
+          (click)="confirmImport()"
+          [disabled]="!selectedFile || !branchControl.valid"
+          class="confirm-btn"
+        >
+          {{ 'confirm' | transloco }}
+        </button>
+      </div>
+    </div>
+  </nz-modal>
+
+  <ng-template #importModalFooter>
+    <button nz-button nzType="default" (click)="closeImportModal()">
+      {{ 'cancel' | transloco }}
+    </button>
+  </ng-template>
+
+  <nz-card class="card-table--width card-table--width--2">
+    <be-flat-table-v2
+      [dataSet]="gridDataSet"
+      [isLoading]="isLoading"
+      [totalRows]="totalRows"
+      #beGrid
+      [pageIndex]="state.page"
+      [reportId]="reportId"
+      [showIndex]="true"
+      [showCheckbox]="true"
+      [pageSize]="pageSize"
+      (onPageIndexChange)="onPageChange($event)"
+      (onSortChange)="onSortChange($event)"
+      (onRowSelectionChange)="onRowSelectionChange($event)"
+      (onSelectAll)="onSelectAll($event)"
+    >
+      <be-col header="image" key="images">
+        <ng-template beGridCellTemplate let-row>
+          <img
+            *ngIf="row.images && row.images.length > 0"
+            [src]="row.images[0] | fullImageUrl"
+            loading="lazy"
+            class="cell-data-image"
+            [attr.alt]="'Product Image'"
+            (error)="handleImageError($event)"
+          />
+          <img
+            *ngIf="!row.images || row.images.length === 0"
+            [src]="defaultImage"
+            loading="lazy"
+            class="cell-data-image"
+            [attr.alt]="'Default Image'"
+          />
+        </ng-template>
+      </be-col>
+
+      <be-col header="industry_product_group.code" key="code" [sortable]="true"> </be-col>
+
+      <be-col header="industry_product_group.name" key="name" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <a
+            *ngIf="row['id']"
+            [routerLink]="['/industry/product-groups/detail/', row['id']]"
+          >
+            {{ row['name'] }}
+          </a>
+        </ng-template>
+      </be-col>
+
+      <be-col
+        header="industry_product_group.business_field"
+        key="business_field" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ getBusinessFieldLabel(row.business_field) }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="industry_product_group.parent" key="parent_name" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <span *ngIf="row.parent_name">
+            {{ row.parent_name }}
+          </span>
+        </ng-template>
+      </be-col>
+
+      <be-col header="industry_product_group.data_source" key="data_source" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          <span *ngIf="row.data_source">
+            {{ row.data_source }}
+          </span>
+        </ng-template>
+      </be-col>
+
+      <be-col header="industry_product_group.created_at" key="created_at" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ row.created_at | date: 'dd/MM/yyyy HH:mm' }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="industry_product_group.updated_at" key="modified_at" [sortable]="true">
+        <ng-template beGridCellTemplate let-row>
+          {{ row.modified_at | date: 'dd/MM/yyyy HH:mm' }}
+        </ng-template>
+      </be-col>
+
+      <be-col header="industry_product_group.status" key="status">
+        <ng-template beGridCellTemplate let-row>
+          <span [ngClass]="'status-tag status-' + row.status">
+            {{ getStatusLabel(row.status) | transloco }}
+          </span>
+        </ng-template>
+      </be-col>
+
+      <!-- Thay thế cột action hiện tại bằng code này -->
+      <be-col header="action" key="action">
+        <ng-template beGridCellTemplate let-row>
+          <div class="table-actions">
+            <a
+              *ngIf="canEditItem(row)"
+              (click)="onEdit(row)"
+              nz-tooltip
+              nzTooltipTitle="{{ 'edit' | transloco }}"
+            >
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </a>
+            <a
+              *ngIf="!canEditItem(row)"
+              (click)="showPermissionDialog()"
+              nz-tooltip
+              nzTooltipTitle="Không có quyền chỉnh sửa"
+              style="color: #ccc; cursor: not-allowed;"
+            >
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </a>
+
+            <!-- Nút phê duyệt - chỉ hiển thị khi chưa phê duyệt -->
+            <a
+              *ngIf="!isInspected(row)"
+              nz-popconfirm
+              nzPopconfirmTitle="{{
+                'industry_product_group.confirm_inspect_message' | transloco
+              }}"
+              (nzOnConfirm)="onConfirmInspect(row.id)"
+              nz-tooltip
+              nzTooltipTitle="{{
+                'industry_product_group.confirm_inspect' | transloco
+              }}"
+              class="confirm-inspect-action"
+              [style.color]="'#52c41a'"
+            >
+              <i nz-icon nzType="check" nzTheme="outline"></i>
+            </a>
+
+            <!-- Nút hủy phê duyệt - chỉ hiển thị khi đã phê duyệt -->
+            <a
+              *ngIf="isInspected(row)"
+              nz-popconfirm
+              nzPopconfirmTitle="{{
+                'industry_product_group.cancel_inspect_message' | transloco
+              }}"
+              (nzOnConfirm)="onCancelInspect(row.id)"
+              nz-tooltip
+              nzTooltipTitle="{{
+                'industry_product_group.cancel_inspect' | transloco
+              }}"
+              class="cancel-inspect-action"
+              [style.color]="'#faad14'"
+            >
+              <i nz-icon nzType="redo" nzTheme="outline"></i>
+            </a>
+
+            <a
+              *ngIf="canEditItem(row)"
+              nz-popconfirm
+              nzPopconfirmTitle="{{
+                'industry_product_group.confirm_delete' | transloco
+              }}"
+              (nzOnConfirm)="onDelete(row.id)"
+              nz-tooltip
+              nzTooltipTitle="{{ 'delete' | transloco }}"
+              class="delete-action"
+            >
+              <i nz-icon nzType="delete" nzTheme="outline"></i>
+            </a>
+            <a
+              *ngIf="!canEditItem(row)"
+              (click)="showPermissionDialog()"
+              nz-tooltip
+              nzTooltipTitle="Không có quyền xóa"
+              class="delete-action"
+              style="color: #ccc; cursor: not-allowed;"
+            >
+              <i nz-icon nzType="delete" nzTheme="outline"></i>
+            </a>
+          </div>
+        </ng-template>
+      </be-col>
+    </be-flat-table-v2>
+  </nz-card>
+
+  <be-label-printer
+    [visible]="isVisibleModal"
+    (cancel)="onClosePrintBarcode()"
+    [productInfo]="currentRowPrint"
+  ></be-label-printer>
+
+  <nz-modal
+    [(nzVisible)]="isVisible"
+    nzTitle="{{ this.selectedProductName || '' }}"
+    (nzOnCancel)="handleCloseRecipeModal()"
+    [nzFooter]="recipeModalFooter"
+  >
+    <nz-spin [nzSpinning]="isFetchingRecipe">
+      <nz-tree
+        *ngIf="recipe"
+        nzBlockNode
+        [nzData]="recipe"
+        [nzTreeTemplate]="recipeTreeTml"
+      ></nz-tree>
+    </nz-spin>
+  </nz-modal>
+
+  <ng-template #recipeModalFooter>
+    <button nz-button nzType="default" (click)="handleCloseRecipeModal()">
+      Cancel
+    </button>
+  </ng-template>
+
+  <ng-template #recipeTreeTml let-node let-origin="origin">
+    <span class="text-bold">
+      {{ node.title }}
+      <span class="text-normal"
+        >{{ (node.origin.quantity || node.origin.unit) && ':' }}
+        {{ node.origin.quantity }} {{ node.origin.unit }}</span
+      >
+    </span>
+  </ng-template>
+
+  <!-- Filter Modal -->
+  <nz-modal
+    [(nzVisible)]="showFilterModal"
+    nzTitle="Bộ lọc"
+    (nzOnCancel)="closeFilterModal()"
+    [nzFooter]="null"
+    nzWidth="500px"
+  >
+    <div class="filter-modal-content" [formGroup]="filterForm">
+      <div class="filter-row">
+        <label>Trạng thái:</label>
+        <nz-select
+          formControlName="status"
+          nzPlaceHolder="Chọn trạng thái"
+          class="w-100"
+          nzAllowClear
+        >
+          <nz-option
+            *ngFor="let status of statuses"
+            [nzValue]="status.key"
+            [nzLabel]="status.label"
+          ></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="filter-row">
+        <label>Lĩnh vực kinh doanh:</label>
+        <nz-select
+          formControlName="business_field"
+          nzPlaceHolder="Chọn lĩnh vực"
+          class="w-100"
+          nzAllowClear
+        >
+          <nz-option
+            *ngFor="let field of businessFieldOptions"
+            [nzValue]="field.key"
+            [nzLabel]="field.label"
+          ></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="filter-actions">
+        <button nz-button nzType="default" (click)="clearFilters()">
+          Xóa tất cả
+        </button>
+        <button nz-button nzType="primary" (click)="applyFilters()">
+          Áp dụng
+        </button>
+      </div>
+    </div>
+  </nz-modal>
+
+  <!-- Import Dialog -->
+  <nz-modal
+    [(nzVisible)]="isImportDialogVisible"
+    nzTitle="Import nhóm hàng"
+    (nzOnCancel)="closeImportDialog()"
+    [nzFooter]="null"
+    nzWidth="1200px"
+    [nzBodyStyle]="modalBodyStyle"
+  >
+    <div class="import-dialog-content">
+      <!-- Step 1: File Selection -->
+      <div class="import-step" *ngIf="importStep === 1">
+        <div class="step-header">
+          <h3>Chọn file Excel để import</h3>
+          <p>Hỗ trợ file .xlsx, .xls.</p>
+        </div>
+
+        <div class="file-upload-area" (click)="triggerFileInput()">
+          <div class="upload-content">
+            <i nz-icon nzType="cloud-upload" class="upload-icon"></i>
+            <div class="upload-text">
+              <p class="primary-text">Nhấn để chọn file</p>
+              <p class="secondary-text">hoặc kéo thả file vào đây</p>
+            </div>
+          </div>
+          <input
+            #fileInput
+            type="file"
+            accept=".xlsx,.xls"
+            (change)="onFileSelected($event)"
+            style="display: none;"
+          />
+        </div>
+
+        <div class="selected-file" *ngIf="selectedFile">
+          <i nz-icon nzType="file-excel"></i>
+          <span>{{ selectedFile.name }}</span>
+          <button
+            nz-button
+            nzType="text"
+            (click)="clearSelectedFile()"
+            nzDanger
+          >
+            <i nz-icon nzType="close"></i>
+          </button>
+        </div>
+
+        <div class="step-actions">
+          <button nz-button nzType="default" (click)="closeImportDialog()">
+            Hủy
+          </button>
+          <button
+            nz-button
+            nzType="primary"
+            (click)="processExcelFile()"
+            [disabled]="!selectedFile"
+            [nzLoading]="isProcessingFile"
+          >
+            Tiếp tục
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Data Preview -->
+      <div class="import-step" *ngIf="importStep === 2">
+        <div class="step-header">
+          <h3>
+            Xem trước dữ liệu import ({{ filteredImportData.length }} bản ghi)
+          </h3>
+
+          <!-- Search and Filter -->
+          <div class="preview-filters">
+            <nz-input-group [nzSuffix]="searchIcon" class="search-input">
+              <input
+                nz-input
+                [(ngModel)]="importSearchText"
+                (ngModelChange)="onImportSearch()"
+                placeholder="Tìm kiếm theo mã, tên nhóm hàng"
+              />
+            </nz-input-group>
+            <ng-template #searchIcon>
+              <i nz-icon nzType="search"></i>
+            </ng-template>
+
+            <nz-select
+              [(ngModel)]="importBusinessFieldFilter"
+              (ngModelChange)="onImportFilter()"
+              nzPlaceHolder="Lọc theo lĩnh vực"
+              nzAllowClear
+              class="business-field-filter"
+            >
+              <nz-option
+                *ngFor="let field of businessFieldOptions"
+                [nzValue]="field.label"
+                [nzLabel]="field.label"
+              ></nz-option>
+            </nz-select>
+
+            <nz-select
+              [(ngModel)]="importStatusFilter"
+              (ngModelChange)="onImportFilter()"
+              nzPlaceHolder="Lọc theo trạng thái"
+              nzAllowClear
+              class="status-filter"
+            >
+              <nz-option
+                value=""
+                nzLabel="Tất cả ({{ getTotalCount() }})"
+              ></nz-option>
+              <nz-option
+                value="valid"
+                nzLabel="Hợp lệ ({{ getValidCount() }})"
+              ></nz-option>
+              <nz-option
+                value="invalid"
+                nzLabel="Lỗi ({{ getInvalidCount() }})"
+              ></nz-option>
+            </nz-select>
+          </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="import-table-container">
+          <nz-table
+            #importTable
+            [nzData]="pagedImportData"
+            [nzFrontPagination]="false"
+            [nzTotal]="filteredImportData.length"
+            [nzPageSize]="importPageSize"
+            [nzPageIndex]="importPageIndex"
+            (nzPageIndexChange)="onImportPageChange($event)"
+            nzSize="small"
+          >
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Mã nhóm hàng</th>
+                <th>Tên nhóm hàng</th>
+                <th>Lĩnh vực kinh doanh</th>
+                <th>Mã nhóm cha</th>
+                <th>Hình ảnh</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of pagedImportData; let i = index">
+                <td>{{ (importPageIndex - 1) * importPageSize + i + 1 }}</td>
+                <td>
+                  <span [class]="item.errors?.code ? 'error-text' : ''">
+                    {{ item.code }}
+                  </span>
+                  <nz-tooltip
+                    *ngIf="item.errors?.code"
+                    [nzTitle]="item.errors.code"
+                  >
+                    <i
+                      nz-icon
+                      nzType="exclamation-circle"
+                      nzTooltip
+                      class="error-icon"
+                    ></i>
+                  </nz-tooltip>
+                </td>
+                <td>
+                  <span [class]="item.errors?.name ? 'error-text' : ''">
+                    {{ item.name }}
+                  </span>
+                  <nz-tooltip
+                    *ngIf="item.errors?.name"
+                    [nzTitle]="item.errors.name"
+                  >
+                    <i
+                      nz-icon
+                      nzType="exclamation-circle"
+                      nzTooltip
+                      class="error-icon"
+                    ></i>
+                  </nz-tooltip>
+                </td>
+                <td>
+                  <span
+                    [class]="item.errors?.business_field ? 'error-text' : ''"
+                  >
+                    {{ getBusinessFieldLabel(item.business_field) }}
+                  </span>
+                  <nz-tooltip
+                    *ngIf="item.errors?.business_field"
+                    [nzTitle]="item.errors.business_field"
+                  >
+                    <i
+                      nz-icon
+                      nzType="exclamation-circle"
+                      nzTooltip
+                      class="error-icon"
+                    ></i>
+                  </nz-tooltip>
+                </td>
+                <td>{{ item.parent_code || '-' }}</td>
+                <td>
+                  <div
+                    *ngIf="item.images && item.images.length > 0"
+                    class="image-preview-cell"
+                  >
+                    <div class="image-thumbnails">
+                      <img
+                        *ngFor="
+                          let img of item.images.slice(0, 3);
+                          let i = index
+                        "
+                        [src]="img"
+                        class="thumbnail-image"
+                        (click)="openImagePreview(item.images, i)"
+                        (error)="handleImageError($event)"
+                        alt="Preview"
+                      />
+                      <div
+                        *ngIf="item.images.length > 3"
+                        class="more-images"
+                        (click)="openImagePreview(item.images, 3)"
+                      >
+                        +{{ item.images.length - 3 }}
+                      </div>
+                    </div>
+                    <div class="image-count-text">
+                      {{ getImageCountText(item.images) }}
+                    </div>
+                  </div>
+                  <span *ngIf="!item.images || item.images.length === 0"
+                    >-</span
+                  >
+                  <nz-tooltip
+                    *ngIf="item.errors?.images"
+                    [nzTitle]="item.errors.images"
+                  >
+                    <i
+                      nz-icon
+                      nzType="exclamation-circle"
+                      nzTooltip
+                      class="error-icon"
+                    ></i>
+                  </nz-tooltip>
+                </td>
+                <td>
+                  <nz-tag [nzColor]="item.isValid ? 'green' : 'red'">
+                    {{ item.isValid ? 'Hợp lệ' : 'Lỗi' }}
+                  </nz-tag>
+                </td>
+                <td>
+                  <button
+                    nz-button
+                    nzType="text"
+                    nzDanger
+                    (click)="removeImportItem(item.rowIndex - 1)"
+                    nz-tooltip
+                    nzTooltipTitle="Xóa khỏi danh sách"
+                  >
+                    <i nz-icon nzType="delete"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+
+        <div class="step-actions">
+          <button nz-button nzType="default" (click)="backToFileSelection()">
+            Quay lại
+          </button>
+          <button
+            nz-button
+            nzType="primary"
+            (click)="confirmImport()"
+            [disabled]="!hasValidData()"
+            [nzLoading]="isImporting"
+          >
+            Import {{ getValidDataCount() }} bản ghi
+          </button>
+        </div>
+      </div>
+    </div>
+  </nz-modal>
+
+  <!-- Image Preview Modal -->
+  <nz-modal
+    [(nzVisible)]="previewImageVisible"
+    nzTitle="Xem trước hình ảnh ({{ previewImageIndex + 1 }}/{{
+      previewImages.length
+    }})"
+    (nzOnCancel)="closeImagePreview()"
+    [nzFooter]="null"
+    nzWidth="800px"
+    nzCentered
+    [nzZIndex]="9999"
+    nzWrapClassName="image-preview-modal-wrapper"
+  >
+    <div class="image-preview-modal">
+      <div class="image-navigation" *ngIf="previewImages.length > 1">
+        <button
+          nz-button
+          nzType="text"
+          (click)="prevImage()"
+          [disabled]="previewImageIndex === 0"
+          class="nav-btn prev-btn"
+        >
+          <i nz-icon nzType="left"></i>
+        </button>
+        <button
+          nz-button
+          nzType="text"
+          (click)="nextImage()"
+          [disabled]="previewImageIndex === previewImages.length - 1"
+          class="nav-btn next-btn"
+        >
+          <i nz-icon nzType="right"></i>
+        </button>
+      </div>
+
+      <div class="image-container">
+        <img
+          [src]="previewImageUrl"
+          class="preview-image"
+          alt="Preview Image"
+          (error)="handleImageError($event)"
+        />
+      </div>
+
+      <div class="image-url" *ngIf="previewImageUrl">
+        <small>{{ previewImageUrl }}</small>
+      </div>
+    </div>
+  </nz-modal>
+
+  <!-- Advanced Filter Modal -->
+  <nz-modal
+    [(nzVisible)]="showAdvancedFilterModal"
+    nzTitle="Lọc nâng cao"
+    (nzOnCancel)="closeAdvancedFilterModal()"
+    [nzFooter]="null"
+    nzWidth="600px"
+  >
+    <div class="advanced-filter-modal-content" [formGroup]="advancedFilterForm">
+      <div class="filter-row">
+        <label>Khoảng thời gian tạo:</label>
+        <nz-range-picker
+          formControlName="createdDateRange"
+          [nzShowTime]="{ nzFormat: 'HH:mm' }"
+          nzFormat="dd/MM/yyyy HH:mm"
+          nzPlaceHolder="['Từ ngày', 'Đến ngày']"
+          class="w-100"
+          [nzAllowClear]="true"
+        ></nz-range-picker>
+      </div>
+
+      <div class="filter-row">
+        <label>Khoảng thời gian cập nhật:</label>
+        <nz-range-picker
+          formControlName="modifiedDateRange"
+          [nzShowTime]="{ nzFormat: 'HH:mm' }"
+          nzFormat="dd/MM/yyyy HH:mm"
+          nzPlaceHolder="['Từ ngày', 'Đến ngày']"
+          class="w-100"
+          [nzAllowClear]="true"
+        ></nz-range-picker>
+      </div>
+
+      <div class="filter-actions">
+        <button nz-button nzType="default" (click)="clearAdvancedFilters()">
+          Hủy
+        </button>
+        <button nz-button nzType="primary" (click)="applyAdvancedFilters()">
+          Áp dụng
+        </button>
+      </div>
+    </div>
+  </nz-modal>
+
+  <!-- Import Result Modal -->
+  <nz-modal
+    [(nzVisible)]="isImportResultVisible"
+    nzTitle="Kết quả Import"
+    (nzOnCancel)="closeImportResultDialog()"
+    [nzFooter]="null"
+    nzWidth="1000px"
+    [nzBodyStyle]="{ padding: '24px' }"
+    [nzZIndex]="1000"
+    nzWrapClassName="import-result-modal-wrapper"
+  >
+    <div class="import-result-dialog">
+      <!-- Tab Navigation -->
+      <div class="result-tabs-section">
+        <div class="tabs-container">
+          <div
+            class="tab-item"
+            [class.active]="importResultTab === 'overview'"
+            (click)="onImportResultTabChange('overview')"
+          >
+            <span class="tab-text">Tổng quan</span>
+          </div>
+          <div
+            class="tab-item"
+            [class.active]="importResultTab === 'errors'"
+            (click)="onImportResultTabChange('errors')"
+            *ngIf="importResult?.data?.errors && importResult.data.errors.length > 0"
+          >
+            <span class="tab-text">Lỗi</span>
+            <span class="tab-badge error">{{
+              (importResult?.data?.errors && importResult.data.errors.length) || 0
+            }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overview Tab -->
+      <div class="result-content" *ngIf="importResultTab === 'overview'">
+        <div class="overview-section">
+          <div class="result-summary">
+            <div class="summary-card total-card">
+              <div class="card-icon">
+                <i nz-icon nzType="file-text"></i>
+              </div>
+              <div class="card-content">
+                <div class="card-number">
+                  {{ importResult?.totalAttempted || 0 }}
+                </div>
+                <div class="card-label">Tổng cộng</div>
+              </div>
+            </div>
+
+            <div class="summary-card success-card">
+              <div class="card-icon">
+                <i nz-icon nzType="check-circle"></i>
+              </div>
+              <div class="card-content">
+                <div class="card-number">
+                  {{ importResult?.successCount || 0 }}
+                </div>
+                <div class="card-label">Thành công</div>
+                <div class="card-percentage">{{ getSuccessRate() }}%</div>
+              </div>
+            </div>
+
+            <div
+              class="summary-card error-card"
+              *ngIf="importResult?.data?.errors && importResult.data.errors.length > 0"
+            >
+              <div class="card-icon">
+                <i nz-icon nzType="exclamation-circle"></i>
+              </div>
+              <div class="card-content">
+                <div class="card-number">
+                  {{ (importResult?.data?.errors && importResult.data.errors.length) || 0 }}
+                </div>
+                <div class="card-label">Lỗi</div>
+                <div class="card-percentage">{{ getErrorRate() }}%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-message" *ngIf="importResult?.msg">
+            <nz-alert
+              [nzMessage]="importResult.msg"
+              nzType="info"
+              nzShowIcon
+            ></nz-alert>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Errors Tab -->
+      <div class="result-content" *ngIf="importResultTab === 'errors'">
+        <div class="errors-section">
+          <div class="section-header">
+            <h4>Chi tiết lỗi ({{ (importResult?.data?.errors && importResult.data.errors.length) || 0 }})</h4>
+          </div>
+
+          <div
+            class="error-list"
+            *ngIf="
+              importResult?.data?.errors &&
+              importResult.data.errors.length > 0
+            "
+          >
+            <div
+              class="error-item"
+              *ngFor="
+                let errorMsg of importResult.data.errors;
+                let i = index
+              "
+            >
+              <div class="error-index">{{ i + 1 }}</div>
+              <div class="error-content">
+                <nz-alert
+                  [nzMessage]="errorMsg"
+                  nzType="error"
+                  nzShowIcon
+                ></nz-alert>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="no-errors"
+            *ngIf="
+              !importResult?.data?.errors ||
+              importResult.data.errors.length === 0
+            "
+          >
+            <div class="empty-content">
+              <i nz-icon nzType="check-circle" class="empty-icon success"></i>
+              <p class="empty-text">Không có lỗi nào</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="result-dialog-footer">
+        <button nz-button nzType="default" (click)="closeImportResultDialog()">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </nz-modal>
+</div>

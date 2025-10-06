@@ -1,0 +1,101 @@
+<div class="update-wrapper" *ngIf="!loading">
+  <form [formGroup]="form" class="form-body two-columns">
+    <!-- Cột bên trái -->
+    <div class="form-column">
+      <div class="form-section">
+        <label for="name">Tên</label>
+        <input
+          nz-input
+          placeholder="Nhập tên phương thức thanh toán"
+          formControlName="name"
+        />
+      </div>
+
+      <div class="form-section">
+        <label for="type">Loại</label>
+        <nz-select formControlName="type" nzPlaceHolder="Chọn loại phương thức">
+          <nz-option nzValue="system" nzLabel="Hệ thống"></nz-option>
+          <nz-option nzValue="integrated" nzLabel="Tích hợp"></nz-option>
+          <nz-option nzValue="custom" nzLabel="Tuỳ biến"></nz-option>
+          <nz-option nzValue="electronic" nzLabel="Điện tử"></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="form-section">
+        <label class="switch-item space-between">
+          <nz-switch formControlName="allow_on_pos"></nz-switch>
+          <span>Cho phép thanh toán tại POS</span>
+        </label>
+
+        <label class="switch-item space-between">
+          <span>Bỏ qua khi đối soát</span>
+          <nz-switch
+            formControlName="ignore_counting_when_reconciling"
+          ></nz-switch>
+        </label>
+
+        <label class="switch-item space-between">
+          <nz-switch formControlName="use_as_record_payment"></nz-switch>
+          <span>Dùng ghi nhận thanh toán đơn giao hàng</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Cột bên phải -->
+    <div class="form-column">
+      <div class="form-section">
+        <label>Áp dụng cho chi nhánh</label>
+        <nz-select
+          formControlName="applicable_sites"
+          nzMode="multiple"
+          nzPlaceHolder="Chọn chi nhánh"
+        >
+          <nz-option
+            *ngFor="let site of siteList"
+            [nzValue]="site.id"
+            [nzLabel]="site.name"
+          ></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="form-section">
+        <label class="switch-item space-between">
+          <nz-switch formControlName="can_refund"></nz-switch>
+          <span>Cho phép hoàn tiền</span>
+        </label>
+        <label class="switch-item space-between">
+          <span>Cho phép hoàn tiền một phần</span>
+          <nz-switch formControlName="can_partial_refund"></nz-switch>
+        </label>
+        <label class="switch-item space-between">
+          <nz-switch formControlName="allow_for_delivery"></nz-switch>
+          <span>Cho phép thanh toán đơn giao hàng</span>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <label for="notes">Ghi chú</label>
+        <textarea
+          nz-input
+          rows="4"
+          formControlName="notes"
+          placeholder="Nhập ghi chú"
+        ></textarea>
+      </div>
+
+      <div class="form-section">
+        <label class="switch-label">
+          <nz-switch formControlName="active"></nz-switch>
+          <span>Còn hiệu lực</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="default" (click)="onCancel()">Bỏ qua</button>
+      <button nz-button nzType="primary" (click)="onSubmit()">Lưu</button>
+    </div>
+  </form>
+</div>
+
+<nz-spin *ngIf="loading"></nz-spin>

@@ -1,0 +1,220 @@
+<ng-container [formGroup]="formGroup">
+  <nz-card class="mb-3 be-card" [nzTitle]="channelTitleTmpl">
+    <div [hidden]="channel.value !== CHANNELS.EMAIL">
+      <!-- <div class="form-row">
+        <nz-switch formControlName="email_enabled"></nz-switch>
+        <div></div>
+        <div></div>
+      </div> -->
+
+      <nz-spin
+        [nzSpinning]="channel.value !== CHANNELS.EMAIL"
+        [nzIndicator]="emptySpin"
+      >
+        <div class="form-row">
+          <div class="d-flex flex-column">
+            <strong>{{ 'marketing.email_subject' | transloco }}</strong>
+            <span>({{ 'marketing.maximum_100_letters' | transloco }})</span>
+          </div>
+          <div class="d-flex flex-column">
+            <input
+              nz-input
+              formControlName="email_subject"
+              [placeholder]="'marketing.email_subject' | transloco"
+            />
+            <span *ngIf="email_subject.getError('maxlength')" class="error">{{
+              'marketing.maximum_100_letters' | transloco
+            }}</span>
+          </div>
+          <div></div>
+        </div>
+        <div class="form-row two-columns">
+          <div class="d-flex flex-column">
+            <strong>{{ 'marketing.email_content' | transloco }}</strong>
+            <span>({{ 'marketing.maximum_3000_characters' | transloco }})</span>
+          </div>
+          <div class="d-flex flex-column">
+            <editor
+              *ngIf="isInit"
+              [id]="emailContentEditorId"
+              [init]="editorConfig"
+              formControlName="email_content"
+              #emailContentEditor
+            >
+            </editor>
+            <span *ngIf="email_content.getError('maxlength')" class="error">{{
+              'marketing.maximum_3000_characters' | transloco
+            }}</span>
+          </div>
+        </div>
+      </nz-spin>
+    </div>
+    <div [hidden]="channel.value !== CHANNELS.IN_APP">
+      <!-- <div class="form-row">
+        <nz-switch formControlName="inapp_enabled"></nz-switch>
+        <div></div>
+        <div></div>
+      </div> -->
+      <nz-spin
+        [nzSpinning]="channel.value !== CHANNELS.IN_APP"
+        [nzIndicator]="emptySpin"
+      >
+        <div class="form-row">
+          <div class="d-flex flex-column">
+            <strong>{{ 'marketing.inapp_message_title' | transloco }}</strong>
+            <span>({{ 'marketing.maximum_100_letters' | transloco }})</span>
+          </div>
+          <div class="d-flex flex-column">
+            <input
+              nz-input
+              formControlName="inapp_message_title"
+              [placeholder]="'marketing.inapp_message_title' | transloco"
+            />
+            <span
+              *ngIf="inapp_message_title.getError('maxlength')"
+              class="error"
+              >{{ 'marketing.maximum_100_letters' | transloco }}</span
+            >
+          </div>
+          <div></div>
+        </div>
+        <div class="form-row">
+          <div class="d-flex flex-column">
+            <strong>{{ 'marketing.inapp_message_content' | transloco }}</strong>
+            <span>({{ 'marketing.maximum_100_letters' | transloco }})</span>
+          </div>
+          <div class="d-flex flex-column">
+            <textarea
+              rows="4"
+              nz-input
+              formControlName="inapp_message_content"
+              [placeholder]="'marketing.inapp_message_content' | transloco"
+            ></textarea>
+            <span
+              *ngIf="inapp_message_content.getError('maxlength')"
+              class="error"
+              >{{ 'marketing.maximum_100_letters' | transloco }}</span
+            >
+          </div>
+          <div></div>
+        </div>
+      </nz-spin>
+    </div>
+    <div [hidden]="channel.value !== CHANNELS.SMS">
+      <!-- <div class="form-row">
+        <nz-switch formControlName="sms_enabled"></nz-switch>
+        <div></div>
+        <div></div>
+      </div> -->
+      <nz-spin
+        [nzSpinning]="channel.value !== CHANNELS.SMS"
+        [nzIndicator]="emptySpin"
+      >
+        <div class="form-row">
+          <div class="d-flex flex-column">
+            <strong>{{ 'marketing.sms_content' | transloco }}</strong>
+            <span>({{ 'marketing.maximum_500_characters' | transloco }})</span>
+          </div>
+          <div class="d-flex flex-column">
+            <textarea
+              rows="4"
+              nz-input
+              formControlName="sms_content"
+              [placeholder]="'marketing.sms_content' | transloco"
+            ></textarea>
+            <span *ngIf="sms_content.getError('maxlength')" class="error">{{
+              'marketing.maximum_500_characters' | transloco
+            }}</span>
+          </div>
+          <div></div>
+        </div>
+      </nz-spin>
+    </div>
+    <div [hidden]="channel.value !== CHANNELS.ZALO">
+      <div *ngIf="!getLastConnect(connectZalo)">
+        <div class="div-note">{{ 'connect_3rdparty.note' | transloco }}</div>
+        <a
+          class="btn-zalo"
+          href="{{ rootUrl }}/settings/company?tab-index=3"
+          class="btn-zalo"
+          nz-button
+          nzShape="round"
+        >
+          {{ 'connect_3rdparty.link_of_connection' | transloco }}
+        </a>
+      </div>
+      <div *ngIf="getLastConnect(connectZalo)" class="form-row">
+        <!-- <nz-switch *ngIf="countExpireTime() > 90" formControlName="zalo_enabled"></nz-switch> -->
+        <div *ngIf="countExpireTime() <= 90">
+          <div class="div-note">{{ 'connect_3rdparty.note' | transloco }}</div>
+          <a
+            class="btn-zalo"
+            href="{{ rootUrl }}/settings/company?tab-index=3"
+            class="btn-zalo"
+            nz-button
+            nzShape="round"
+          >
+            {{ 'connect_3rdparty.link_of_connection' | transloco }}
+          </a>
+        </div>
+        <div></div>
+        <div></div>
+      </div>
+      <nz-spin
+        [nzSpinning]="channel.value !== CHANNELS.ZALO"
+        [nzIndicator]="emptySpin"
+      >
+        <div class="form-row">
+          <div class="d-flex flex-column">
+            <strong>{{ 'marketing.zalo_template' | transloco }}</strong>
+            <!-- <span>({{ 'marketing.maximum_500_characters' | transloco }})</span> -->
+          </div>
+          <div class="d-flex flex-column">
+            <be-suggestion-filter
+              beZaloTemplate
+              formControlName="zalo_template_id"
+              mode="single"
+              placeHolder="marketing.zalo_template"
+              [disabled]="getDisabledZaloTemplate"
+              (onChange)="onZaloTemplateChange($event)"
+            ></be-suggestion-filter>
+            <iframe
+              class="mt-2"
+              *ngIf="!!zalo_template.value"
+              [src]="zalo_template.value.previewUrl | safeUrl"
+              style="height:600px;max-width:600px;width:100%;border:none;overflow:hidden;"
+              scrolling="no"
+            ></iframe>
+          </div>
+          <div></div>
+        </div>
+      </nz-spin>
+    </div>
+  </nz-card>
+</ng-container>
+
+<ng-template #channelTitleTmpl>
+  <div class="form-row" [formGroup]="formGroup">
+    <span>{{ 'marketing.channel' | transloco }}</span>
+    <nz-radio-group
+      formControlName="channel"
+      class="d-flex ant-row-flex-space-between"
+    >
+      <label nz-radio [nzValue]="CHANNELS.EMAIL">{{
+        'marketing.email' | transloco
+      }}</label>
+      <label nz-radio [nzValue]="CHANNELS.IN_APP">{{
+        'marketing.in_app' | transloco
+      }}</label>
+      <label nz-radio [nzValue]="CHANNELS.SMS">{{
+        'marketing.sms' | transloco
+      }}</label>
+      <label nz-radio [nzValue]="CHANNELS.ZALO" [nzDisabled]="disabledZalo">{{
+        'marketing.zalo' | transloco
+      }}</label>
+    </nz-radio-group>
+    <div></div>
+  </div>
+</ng-template>
+
+<ng-template #emptySpin> </ng-template>

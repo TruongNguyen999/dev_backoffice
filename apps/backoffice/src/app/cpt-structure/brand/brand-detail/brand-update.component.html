@@ -1,0 +1,112 @@
+<div class="brand-form">
+  <div class="row">
+    <div class="col">
+      <h4>Thông tin chung</h4>
+      <div>
+        <label>Mã thương hiệu *</label>
+        <input nz-input [value]="brand.code" disabled />
+      </div>
+      <div>
+        <label>Tên thương hiệu *</label>
+        <input nz-input [(ngModel)]="brand.name" />
+      </div>
+      <div>
+        <label>Lĩnh vực kinh doanh *</label>
+        <input nz-input [(ngModel)]="brand.businessField" />
+      </div>
+      <div>
+        <label>Trạng thái hoạt động *</label>
+        <nz-select [(ngModel)]="brand.status">
+          <nz-option nzValue="active" nzLabel="Đang hoạt động"></nz-option>
+          <nz-option nzValue="inactive" nzLabel="Ngừng hoạt động"></nz-option>
+        </nz-select>
+      </div>
+      <div>
+        <label>Tên miền phụ *</label>
+        <input nz-input [(ngModel)]="brand.subdomain" />
+      </div>
+      <div>
+        <label>Website</label>
+        <input nz-input [(ngModel)]="brand.website" />
+      </div>
+      <div>
+        <label>Logo công ty</label>
+        <img class="logo-preview" [src]="brand.logoUrl" />
+      </div>
+    </div>
+
+    <div class="col">
+      <h4>Thông tin liên hệ</h4>
+      <div>
+        <label>Người đại diện *</label>
+        <input nz-input [(ngModel)]="brand.representative" />
+      </div>
+      <div>
+        <label>Mã số thuế</label>
+        <input nz-input [(ngModel)]="brand.taxCode" />
+      </div>
+      <div>
+        <label>Số điện thoại</label>
+        <input nz-input [(ngModel)]="brand.phone" />
+      </div>
+      <div>
+        <label>Địa chỉ *</label>
+        <input nz-input [(ngModel)]="brand.address" />
+      </div>
+      <div>
+        <label>Thời gian làm việc</label>
+        <input nz-input [(ngModel)]="brand.workTime" />
+      </div>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button nz-button (click)="close()">Hủy</button>
+    <button nz-button nzType="primary" (click)="save()">Lưu chỉnh sửa</button>
+  </div>
+
+  <div class="policy-section">
+    <div class="header">
+      <h4>Thông tin pháp lý</h4>
+      <button nz-button nzType="primary" nzSize="small">
+        Thêm chính sách
+      </button>
+    </div>
+    <nz-table
+      [nzData]="policies"
+      [nzBordered]="true"
+      [nzSize]="'small'"
+      [nzPagination]="false"
+    >
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Tên chính sách</th>
+          <th>Ngày tạo</th>
+          <th>Trạng thái</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of policies; index as i">
+          <td>{{ i + 1 }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.date }}</td>
+          <td>
+            <nz-tag [nzColor]="p.status === 'Đang áp dụng' ? 'blue' : 'orange'">
+              {{ p.status }}
+            </nz-tag>
+          </td>
+          <td>
+            <i
+              nz-icon
+              nzType="edit"
+              class="action-icon"
+              (click)="editPolicy(p.id)"
+            ></i>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>

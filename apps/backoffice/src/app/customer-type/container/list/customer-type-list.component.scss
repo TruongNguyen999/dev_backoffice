@@ -1,0 +1,130 @@
+.promotion-list {
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .nz-spin-container {
+    position: relative;
+    min-height: 200px;
+  }
+  .filter-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+
+    .filter-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filter-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      span {
+        font-weight: 500;
+      }
+    }
+  }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    i[nz-icon] {
+      position: absolute;
+      left: 8px;
+      color: #999;
+      font-size: 16px;
+    }
+
+    input[nz-input] {
+      padding-left: 30px;
+      height: 38px;
+      border-radius: 8px;
+      min-width: 220px;
+    }
+  }
+
+  .filter-select {
+    min-width: 180px;
+    .ant-select-selector {
+      border-radius: 8px !important;
+      height: 38px;
+      align-items: center;
+      display: flex;
+    }
+  }
+
+  .clear-filter-btn {
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tag.type {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: #e6f7ff;
+    color: #1890ff;
+  }
+
+  .status {
+    padding: 2px 8px;
+    border-radius: 4px;
+    &.active {
+      background-color: #f6ffed;
+      color: #52c41a;
+    }
+    &.inactive {
+      background-color: #fff1f0;
+      color: #f5222d;
+    }
+  }
+  .action-buttons {
+    display: flex;
+    gap: 4px;
+
+    button {
+      padding: 0 6px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+
+      i {
+        font-size: 16px;
+      }
+    }
+
+    .danger-button i {
+      color: #ff4d4f;
+    }
+
+    .danger-button:hover i {
+      color: #cf1322;
+    }
+  }
+}
+nz-upload {
+  display: inline-block;
+  border: 1px dashed #d9d9d9;
+  padding: 8px;
+  text-align: center;
+  width: 100px;
+  height: 100px;
+}

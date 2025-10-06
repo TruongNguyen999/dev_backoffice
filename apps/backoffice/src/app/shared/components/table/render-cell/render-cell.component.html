@@ -1,0 +1,76 @@
+<ng-container *ngIf="beRenderCell && beRenderCell.colDef">
+  <span [ngSwitch]="beRenderCell.colDef.dataType"
+        nz-tooltip
+        nzTooltipPlacement="topLeft"
+        [nzTooltipTitle]="hasTooltip ? beRenderCell.data : ''">
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.NUMBER">
+      {{ beRenderCell.data | i18nDecimal }}
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.PERCENT">
+       {{ beRenderCell.data | i18nDecimal }}%
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.CURRENCY">
+       {{ beRenderCell.data | i18nCurrency }}
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.DATE">
+       {{ beRenderCell.data | i18nDate : 'PP' }}
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.DATETIME">
+       {{ beRenderCell.data | i18nDate : 'PPpp' }}
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.TIME">
+       {{ beRenderCell.data | i18nDate : 'pp' }}
+    </ng-container>
+     <ng-container *ngSwitchCase="TABLE_DATA_TYPES.ARRAY">
+       <div style="display: flex">
+         <nz-tag *ngFor="let item of beRenderCell.data">{{item | titlecase}}</nz-tag>
+       </div>
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.IMAGE">
+       <img *ngIf="!beRenderCell.isRowTotal" [src]="beRenderCell.data" [alt]="beRenderCell.data"
+            loading="lazy" class="lazyload cell-data-image" (error)="onImageError($event)">
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.CUSTOM">
+       <span [innerHTML]="beRenderCell.data"></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.TEMPLATE">
+      <ng-container *ngIf="!beRenderCell.isRowTotal">
+        <ng-container
+          *ngTemplateOutlet="beRenderCell.template.ref || defaultTemplate;
+            context: beRenderCell.template.context || {
+            $implicit: beRenderCell.data
+         }"></ng-container>
+      </ng-container>
+       <ng-container *ngIf="beRenderCell.isRowTotal">
+         <ng-container *ngIf="!beRenderCell.totalTemplate">
+           {{ beRenderCell.data }}
+         </ng-container>
+         <ng-container *ngIf="beRenderCell.totalTemplate">
+             <ng-container
+               *ngTemplateOutlet="beRenderCell.totalTemplate.ref || defaultTemplate;
+                context: beRenderCell.template.context || {
+                $implicit: beRenderCell.data
+             }"></ng-container>
+         </ng-container>
+       </ng-container>
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.MONTH">
+      {{ beRenderCell.data | i18nDate : 'LL-yyyy' }}
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.QUARTER">
+      {{ beRenderCell.data | i18nDate : 'QQQ yyyy' }}
+    </ng-container>
+    <ng-container *ngSwitchCase="TABLE_DATA_TYPES.DURATION">
+      {{ beRenderCell.data | formatDuration }}
+    </ng-container>
+    <ng-container *ngSwitchDefault>
+      <ng-container *ngTemplateOutlet="defaultTemplate; context: {
+        $implicit: beRenderCell.data
+      }"></ng-container>
+    </ng-container>
+  </span>
+</ng-container>
+
+<ng-template #defaultTemplate let-data>
+  {{ data }}
+</ng-template>

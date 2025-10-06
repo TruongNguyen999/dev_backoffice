@@ -1,0 +1,108 @@
+<nz-card class='mb-3 be-card'>
+  <form class='be-filters' [formGroup]='filterForm' (ngSubmit)='onSubmit()'>
+    <div class='filter-line'>
+      <div class='filter-container'>
+        <div class='filters'>
+          <be-hierarchy-filter formControlName='sites'></be-hierarchy-filter>
+          <be-category-filter mode='multiple' formControlName='categories'></be-category-filter>
+          <be-suggestion-filter beServices formControlName='services' label='service'
+                                placeHolder='all_services'
+                                [extraParams]='categories && categories.value ? { category_id: categories.value } : {}'></be-suggestion-filter>
+          <be-date-range formControlName='dateRange'></be-date-range>
+          <be-suggestion-filter beCustomers formControlName='customers' label='customer'
+                                placeHolder='customer_placeholder'></be-suggestion-filter>
+        </div>
+      </div>
+    </div>
+    <div class='form-actions'>
+      <button nz-button nzType='primary' nzBlock type='submit'>
+        {{ 'view' | transloco }}
+      </button>
+      <be-export (excelExport)='onPressExport()' [isLoading]='isExporting'></be-export>
+    </div>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-nested-table-v2
+    [dataSet]='this.reportResult ? this.reportResult.rows : []'
+    [isLoading]='isLoading'
+    [totalRows]='this.reportResult ? this.reportResult.meta.no_of_rows : 0'
+    #beGrid
+    [pageIndex]='state.page'
+    [reportId]='reportId'
+    childrenKey='items'
+    (onPageIndexChange)='onPageChange($event)'
+  >
+    <be-col beParentCol header='first_name' key='first_name'>
+    </be-col>
+    <be-col beParentCol header='last_name' key='last_name'>
+    </be-col>
+    <be-col beParentCol header='phone_number' key='mobile_phone'>
+    </be-col>
+    <be-col beParentCol header='email' key='email'>
+    </be-col>
+    <be-col beParentCol header='customer_code' key='customer_code'>
+    </be-col>
+    <be-col beParentCol header='marketing_allowed' key='marketing_allowed'>
+      <ng-template beGridCellTemplate let-row>
+        <div>
+          {{'marketing_allowed.' + row['marketing_allowed'] | transloco }}
+        </div>
+      </ng-template>
+    </be-col>
+    <be-col beParentCol header='last_visit' key='last_visit_at' [type]='REPORT_COLUMN_TYPES.DATETIME'>
+    </be-col>
+    <be-col beParentCol header='amount_spent' key='total_paid_amount' [type]='REPORT_COLUMN_TYPES.NUMBER'>
+    </be-col>
+    <be-col beParentCol header='number_of_sales' key='number_of_sales' [type]='REPORT_COLUMN_TYPES.NUMBER'>
+    </be-col>
+    <be-col beParentCol header='total_quantity' key='sold_service_quantity' [type]='REPORT_COLUMN_TYPES.NUMBER'>
+    </be-col>
+    <be-col beParentCol header='number_of_used_services' key='number_of_services_had' [type]='REPORT_COLUMN_TYPES.NUMBER'>
+    </be-col>
+    <be-col beChildCol header='sale_no' key='sale_no' [type]='REPORT_COLUMN_TYPES.TEXT'>
+      <ng-template beGridCellTemplate let-row>
+        <a [routerLink]="[SaleDetailUrl, row['order_id']]">
+          {{row['sale_no']}}
+        </a>
+      </ng-template>
+    </be-col>
+    <be-col beChildCol header='site_group' key='site_group' [type]='REPORT_COLUMN_TYPES.TEXT'>
+    </be-col>
+    <be-col beChildCol header='site' key='site' [type]='REPORT_COLUMN_TYPES.TEXT'>
+    </be-col>
+    <be-col beChildCol header='sale_date' key='sale_date' [type]='REPORT_COLUMN_TYPES.DATETIME'>
+    </be-col>
+    <be-col beChildCol header='service_name' key='product_name' [type]='REPORT_COLUMN_TYPES.TEXT'>
+    </be-col>
+    <be-col beChildCol header='product_code' key='product_code' [type]='REPORT_COLUMN_TYPES.TEXT'>
+    </be-col>
+    <be-col beChildCol header='category' key='category_names' [type]='REPORT_COLUMN_TYPES.ARRAY'>
+    </be-col>
+    <be-col beChildCol header='cashier' key='cashier' [type]='REPORT_COLUMN_TYPES.TEXT'>
+    </be-col>
+    <be-col beChildCol header='assigned_staff' key='assigned_staff' [type]='REPORT_COLUMN_TYPES.TEXT'>
+    </be-col>
+    <be-col beChildCol header='quantity' key='quantity' [type]='REPORT_COLUMN_TYPES.NUMBER'>
+    </be-col>
+    <be-col beChildCol header='price' key='price' [type]='REPORT_COLUMN_TYPES.CURRENCY'>
+    </be-col>
+    <be-col beChildCol header='net' key='net' [type]='REPORT_COLUMN_TYPES.CURRENCY'>
+    </be-col>
+    <be-col beChildCol header='discount' key='discount' [type]='REPORT_COLUMN_TYPES.CURRENCY'>
+    </be-col>
+    <be-col beChildCol header='discount_reward' key='discount_reward' [type]='REPORT_COLUMN_TYPES.CURRENCY'>
+    </be-col>
+    <be-col beChildCol header='discount_coupon' key='discount_coupon' [type]='REPORT_COLUMN_TYPES.CURRENCY'>
+    </be-col>
+    <!--    <be-col beChildCol header='coupon' key='discount_coupon' [type]='REPORT_COLUMN_TYPES.CURRENCY'>-->
+    <!--    </be-col>-->
+    <be-col beChildCol header='tax' key='tax' [type]='REPORT_COLUMN_TYPES.CURRENCY'>
+    </be-col>
+    <be-col beChildCol header='surcharge' key='surcharge' [type]='REPORT_COLUMN_TYPES.CURRENCY'>
+    </be-col>
+    <be-col beChildCol header='revenue' key='revenue' [type]='REPORT_COLUMN_TYPES.CURRENCY'>
+    </be-col>
+  </be-nested-table-v2>
+</nz-card>

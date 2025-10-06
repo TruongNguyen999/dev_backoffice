@@ -1,0 +1,13 @@
+<div class="d-flex flex-column">
+  <span>{{ 'booking_status' | transloco }}</span>
+  <nz-select
+    nzAllowClear
+    nzMode="multiple"
+    [nzPlaceHolder]="'all_booking_status' | transloco"
+    [formControl]="control">
+    <nz-option
+      *ngFor="let option of siteOptions$"
+      [nzLabel]="('booking.status.' + option.label) | transloco" [nzValue]="option.key">
+    </nz-option>
+  </nz-select>
+</div>

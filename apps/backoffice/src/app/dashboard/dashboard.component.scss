@@ -1,0 +1,56 @@
+@import 'core';
+
+.filters {
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 0.6rem;
+
+  ::ng-deep nz-range-picker {
+    nz-picker {
+      span.ant-calendar-picker {
+        width: 100%;
+      }
+
+      .ant-calendar-picker-icon {
+        line-height: 0;
+      }
+    }
+  }
+
+}
+
+.breadcrumb-container{
+  margin-bottom: 1.25rem;
+}
+
+.page-title{
+  font-size: 1.75rem;
+  color: $bo-purple-color;
+}
+
+.filter-line {
+  display: grid;
+  grid-gap: 0.6rem;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+  margin-bottom: 0.6rem;
+}
+.filter-container {
+  display: grid;
+  grid-gap: 0.6rem;
+}
+
+.filters2 {
+  display: grid;
+  grid-template-rows: auto;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  grid-gap: 0.6rem;
+}
+
+@media only screen and (max-width: $bo-small-laptop-screen) {
+  .page-title{
+    display: none;
+  }
+}
+

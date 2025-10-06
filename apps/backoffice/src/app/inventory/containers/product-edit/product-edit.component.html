@@ -1,0 +1,721 @@
+<div class="grid-container">
+  <div class="row">
+    <div class="col-md-12">
+      <nz-card nzBordered [nzTitle]="formProductDetailTitle">
+        <div class="card-body-container mb-5">
+          <form nz-form [formGroup]="formProductDetail">
+            <div class="row">
+              <div class="col-md-2">
+                <div class="upload-scroll-wrapper">
+                  <!-- Ảnh preview -->
+                  <div
+                    class="preview-image-wrapper"
+                    *ngFor="let img of imagePreviews; let i = index"
+                  >
+                    <img
+                      [src]="img | fullImageUrl"
+                      class="preview-image"
+                      (click)="openPreview(img)"
+                    />
+                    <button
+                      class="delete-btn"
+                      type="button"
+                      (click)="removeImage(i, $event)"
+                    >
+                      <i nz-icon nzType="delete"></i>
+                    </button>
+                  </div>
+
+                  <!-- Nút upload -->
+                  <nz-upload
+                    [nzBeforeUpload]="beforeUploadImage"
+                    [nzShowUploadList]="false"
+                    [nzMultiple]="true"
+                    nzListType="picture-card"
+                    nzFileType="image/png,image/jpeg,image/jpg,image/webp"
+                    class="upload-box"
+                  >
+                    <i nz-icon nzType="plus"></i>
+                    <div class="ant-upload-text">Upload</div>
+                  </nz-upload>
+                </div>
+
+                <!-- Modal preview ảnh -->
+                <nz-modal
+                  [nzVisible]="previewVisible"
+                  [nzFooter]="null"
+                  (nzOnCancel)="previewVisible = false"
+                  [nzWidth]="600"
+                  nzCentered
+                >
+                  <img
+                    [src]="previewImage | fullImageUrl"
+                    alt="Preview"
+                    style="width: 100%"
+                  />
+                </nz-modal>
+              </div>
+              <div class="col-md-6">
+                <div class="grid-container">
+                  <div class="grid-line">
+                    <div class="row align-items-center mb-3">
+                      <div class="col-md-3 col-12">
+                        <label class="form-label">{{
+                          'product_code' | transloco
+                        }}</label>
+                      </div>
+                      <div class="col-md-9 col-12">
+                        <nz-input-group [nzSuffix]="productCodeSuffix">
+                          <input
+                            type="text"
+                            nz-input
+                            formControlName="code"
+                            [placeholder]="'product_code' | transloco"
+                          />
+                        </nz-input-group>
+                        <ng-template #productCodeSuffix>
+                          <a
+                            href="#"
+                            (click)="
+                              $event.preventDefault(); generateProductCode()
+                            "
+                          >
+                            {{ 'refresh' | transloco }}
+                          </a>
+                        </ng-template>
+                      </div>
+                    </div>
+                    <div class="row align-items-center mb-3">
+                      <div class="col-md-3 col-12">
+                        <label class="form-label">{{
+                          'product_name' | transloco
+                        }}</label>
+                      </div>
+                      <div class="col-md-9 col-12">
+                        <be-text-input
+                          formControlName="name"
+                          placeHolder="product_name"
+                        ></be-text-input>
+                      </div>
+                    </div>
+                    <div class="row align-items-center mb-3">
+                      <div class="col-md-3 col-12">
+                        <label class="form-label">{{
+                          'sku_barcode' | transloco
+                        }}</label>
+                      </div>
+                      <div class="col-md-9 col-12">
+                        <be-text-input
+                          formControlName="barcode"
+                          placeHolder="sku_barcode"
+                        ></be-text-input>
+                      </div>
+                    </div>
+                    <div class="row align-items-center mb-3">
+                      <div class="col-md-3 col-12">
+                        <label class="form-label">{{
+                          'product_categories' | transloco
+                        }}</label>
+                      </div>
+                      <div class="col-md-9 col-12">
+                        <div class="d-flex align-items-stretch">
+                          <be-select-filter
+                            beCategories
+                            mode="single"
+                            formControlName="category_id"
+                            placeHolder="all_categories"
+                            class="w-100"
+                          ></be-select-filter>
+
+                          <!-- Icon thêm -->
+                          <button
+                            type="button"
+                            class="btn btn-outline-primary ms-2 add-new-button"
+                            (click)="onCreateCategory()"
+                            title="'product_brand.add' | transloco"
+                          >
+                            <i nz-icon nzType="plus"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row align-items-center mb-3">
+                      <div class="col-md-3 col-12">
+                        <label class="form-label">{{
+                          'product_brand' | transloco
+                        }}</label>
+                      </div>
+                      <div class="col-md-9 col-12">
+                        <div class="d-flex align-items-stretch">
+                          <be-select-filter
+                            beBrands
+                            mode="single"
+                            formControlName="brand_id"
+                            placeHolder="all_brands"
+                            class="flex-grow-1"
+                          ></be-select-filter>
+
+                          <!-- Icon thêm -->
+                          <button
+                            type="button"
+                            class="btn btn-outline-primary ms-2 add-new-button"
+                            (click)="onCreateBrand()"
+                            title="'product_brand.add' | transloco"
+                          >
+                            <i nz-icon nzType="plus"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="grid-container">
+                  <div class="grid-line">
+                    <div class="row align-items-center mb-3">
+                      <div class="col-md-3 col-12">
+                        <label class="form-label">{{
+                          'product_cost' | transloco
+                        }}</label>
+                      </div>
+                      <div class="col-md-9 col-12">
+                        <be-currency-input
+                          formControlName="cost_price"
+                          placeHolder="product_cost"
+                        ></be-currency-input>
+                      </div>
+                    </div>
+                    <div class="row align-items-center mb-3">
+                      <div class="col-md-3 col-12">
+                        <label class="form-label">{{
+                          'product_price' | transloco
+                        }}</label>
+                      </div>
+                      <div class="col-md-9 col-12">
+                        <be-currency-input
+                          formControlName="sale_price"
+                          placeHolder="product_price"
+                        ></be-currency-input>
+                      </div>
+                    </div>
+                    <div class="row align-items-center mb-3">
+                      <div class="col-md-3 col-12">
+                        <label class="form-label">{{
+                          'stock_on_hand' | transloco
+                        }}</label>
+                      </div>
+                      <div class="col-md-9 col-12">
+                        <be-number-input
+                          formControlName="stock_quantity"
+                          placeHolder="stock_on_hand"
+                        ></be-number-input>
+                      </div>
+                    </div>
+                    <div class="row align-items-center mb-3">
+                      <div class="col-md-3 col-12">
+                        <label class="form-label">{{
+                          'Tax' | transloco
+                        }}</label>
+                      </div>
+                      <div class="col-md-9 col-12">
+                        <be-select-filter
+                          beTaxs
+                          mode="single"
+                          formControlName="tax_id"
+                          placeHolder="select_placeholder"
+                          class="w-100"
+                        ></be-select-filter>
+                      </div>
+                    </div>
+                    <div class="row align-items-center mb-3">
+                      <div class="col-md-3 col-12">
+                        <label class="form-label">{{
+                          'product_label' | transloco
+                        }}</label>
+                      </div>
+                      <div class="col-md-9 col-12">
+                        <be-text-input
+                          formControlName="label"
+                          placeHolder="product_label"
+                        ></be-text-input>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-body-container">
+          <form nz-form [formGroup]="formProductInventory">
+            <div class="row mb-3">
+              <div class="col-md-6 col-12">
+                <div class="mb-3">
+                  <nz-switch
+                    class="switch"
+                    formControlName="inventory_management_type"
+                  ></nz-switch
+                  >{{ 'product.inventory_management_type' | transloco }}
+                </div>
+                <div class="mb-3">
+                  <nz-switch
+                    class="switch"
+                    formControlName="can_group_by_sub_code"
+                  ></nz-switch
+                  >{{ 'product.can_group_by_sub_code' | transloco }}
+                </div>
+                <div class="mb-3">
+                  <nz-switch
+                    class="switch"
+                    formControlName="allow_negative_stock"
+                  ></nz-switch>
+                  {{ 'product.allow_negative_stock' | transloco }}
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="row mb-3">
+                  <div class="col-4">
+                    <label class="form-label">{{
+                      'product.min_stock' | transloco
+                    }}</label>
+                  </div>
+                  <div class="col-8">
+                    <be-number-input
+                      formControlName="min_stock"
+                      placeHolder="product.min_stock"
+                    ></be-number-input>
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-4">
+                    <label class="form-label">{{
+                      'product.max_stock' | transloco
+                    }}</label>
+                  </div>
+                  <div class="col-8">
+                    <be-number-input
+                      formControlName="max_stock"
+                      placeHolder="product.max_stock"
+                    ></be-number-input>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-4">
+                    <label class="form-label">{{
+                      'site_group' | transloco
+                    }}</label>
+                  </div>
+                  <div class="col-8">
+                    <be-site-hierarchy-filter
+                      formControlName="available_at_sites"
+                      class="w-100"
+                      [allowPatch]="false"
+                    ></be-site-hierarchy-filter>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </nz-card>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-md-6">
+      <form nz-form [formGroup]="formProductAttribute">
+        <nz-card
+          nzBordered
+          [nzTitle]="'product.attribute' | transloco"
+          [nzExtra]="addAttributeButton"
+        >
+          <ng-template #addAttributeButton>
+            <div class="button-row">
+              <button nz-button nzType="primary" (click)="onAddAttribute()">
+                {{ 'product.attribute_add' | transloco }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary ms-2 add-new-button"
+                (click)="onCreateAttribute()"
+                title="'product_brand.add' | transloco"
+              >
+                <i nz-icon nzType="plus"></i>
+              </button>
+            </div>
+          </ng-template>
+          <div class="card-body-container">
+            <div class="grid-container">
+              <div class="grid-line">
+                <nz-table
+                  [nzData]="productAttributesFormArray.value"
+                  [nzBordered]="true"
+                  [nzSize]="'small'"
+                  [nzShowPagination]="false"
+                >
+                  <thead>
+                    <tr>
+                      <th>{{ 'product.attribute_name' | transloco }}</th>
+                      <th style="width: 30px;"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <ng-container
+                      *ngFor="
+                        let attributeControl of productAttributesFormArray.controls;
+                        let i = index
+                      "
+                    >
+                      <tr>
+                        <td>
+                          <be-select-filter
+                            beProductAttributes
+                            mode="single"
+                            [formControl]="attributeControl.get('id')"
+                            (onChange)="onAttributeChanged($event, i)"
+                            placeHolder="all_attributes"
+                            class="w-100"
+                          ></be-select-filter>
+                          <input
+                            type="hidden"
+                            [formControl]="attributeControl.get('name')"
+                          />
+                          <input
+                            type="hidden"
+                            [formControl]="attributeControl.get('values')"
+                          />
+                        </td>
+                        <td style="width: 30px; text-align: center;">
+                          <a (click)="onRemoveAttribute(i)" class="ml-3"
+                            ><i nz-icon nzType="delete" nzTheme="outline"></i
+                          ></a>
+                        </td>
+                      </tr>
+                    </ng-container>
+                  </tbody>
+                </nz-table>
+              </div>
+            </div>
+          </div>
+        </nz-card>
+      </form>
+    </div>
+    <div class="col-md-6">
+      <form nz-form [formGroup]="formProductUnit">
+        <nz-card
+          nzBordered
+          [nzTitle]="'product_units' | transloco"
+          [nzExtra]="addUnitButton"
+        >
+          <ng-template #addUnitButton>
+            <button nz-button nzType="primary" (click)="onAddUnit()">
+              {{ 'product.product_units_add' | transloco }}
+            </button>
+          </ng-template>
+          <div class="card-body-container">
+            <div class="grid-container">
+              <div class="grid-line">
+                <nz-table
+                  [nzData]="productUnitsFormArray.value"
+                  [nzBordered]="true"
+                  [nzSize]="'small'"
+                  [nzShowPagination]="false"
+                >
+                  <thead>
+                    <tr>
+                      <th>{{ 'product.unit' | transloco }}</th>
+                      <th>{{ 'product.conversion_value' | transloco }}</th>
+                      <th>{{ 'product_price' | transloco }}</th>
+                      <th>{{ 'product.is_base_unit' | transloco }}</th>
+                      <th>{{ 'product.can_sell_directly' | transloco }}</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <ng-container
+                      *ngFor="
+                        let unitControl of productUnitsFormArray.controls;
+                        let i = index
+                      "
+                    >
+                      <tr>
+                        <td>
+                          <be-text-input
+                            [formControl]="unitControl.get('name')"
+                          ></be-text-input>
+                        </td>
+                        <td style="width: 100px;">
+                          <be-currency-input
+                            [formControl]="unitControl.get('conversion_value')"
+                          ></be-currency-input>
+                        </td>
+                        <td>
+                          <be-currency-input
+                            [formControl]="unitControl.get('sale_price')"
+                          ></be-currency-input>
+                          <input
+                            type="hidden"
+                            [formControl]="unitControl.get('price_after_tax')"
+                          />
+                        </td>
+                        <td style="width: 100px; text-align: center;">
+                          <nz-switch
+                            [formControl]="unitControl.get('is_base_unit')"
+                          ></nz-switch>
+                        </td>
+                        <td style="width: 100px; text-align: center;">
+                          <nz-switch
+                            [formControl]="unitControl.get('can_sell_directly')"
+                          ></nz-switch>
+                        </td>
+                        <td style="width: 30px; text-align: center;">
+                          <a (click)="onRemoveUnit(i)" class="ml-3"
+                            ><i nz-icon nzType="delete" nzTheme="outline"></i
+                          ></a>
+                        </td>
+                      </tr>
+                    </ng-container>
+                  </tbody>
+                </nz-table>
+              </div>
+            </div>
+          </div>
+        </nz-card>
+      </form>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-6" *ngIf="product_type == 'hidden'">
+      <nz-card nzBordered [nzTitle]="'product_attacheds' | transloco">
+        <div class="card-body-container">
+          <div class="grid-container">
+            <div class="grid-line">
+              <nz-table
+                [nzData]="product_attacheds"
+                [nzBordered]="true"
+                [nzSize]="'small'"
+                [nzShowPagination]="false"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ 'product.unit' | transloco }}</th>
+                    <th>{{ 'product.conversion_value' | transloco }}</th>
+                    <th>{{ 'product_price' | transloco }}</th>
+                    <th>{{ 'product.can_sell_directly' | transloco }}</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of product_units">
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.conversion_value }}</td>
+                    <td>{{ item.sale_price }}</td>
+                    <td>{{ item.can_sell_directly }}</td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </div>
+          </div>
+        </div>
+      </nz-card>
+    </div>
+
+    <div class="col-md-6">
+      <form nz-form [formGroup]="formProductPriceList">
+        <nz-card
+          nzBordered
+          [nzTitle]="'price_list' | transloco"
+          [nzExtra]="addPriceListButton"
+        >
+          <ng-template #addPriceListButton>
+            <div class="button-row">
+              <button nz-button nzType="primary" (click)="onAddPriceList()">
+                {{ 'price_list.add' | transloco }}
+              </button>
+            </div>
+          </ng-template>
+          <div class="card-body-container">
+            <div class="grid-container">
+              <div class="grid-line">
+                <nz-table
+                  [nzData]="productPriceListFormArray.value"
+                  [nzBordered]="true"
+                  [nzSize]="'small'"
+                  [nzShowPagination]="false"
+                >
+                  <thead>
+                    <tr>
+                      <th>{{ 'price_list' | transloco }}</th>
+                      <th>{{ 'price' | transloco }}</th>
+                      <th>{{ 'price_list.is_default' | transloco }}</th>
+                      <th>{{ 'price_list.is_main_product' | transloco }}</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <ng-container
+                      *ngFor="
+                        let pricelistControl of productPriceListFormArray.controls;
+                        let i = index
+                      "
+                    >
+                      <tr>
+                        <td>
+                          <be-select-filter
+                            bePriceLists
+                            mode="single"
+                            [formControl]="pricelistControl.get('price_id')"
+                            placeHolder="price_list.is_default"
+                            class="w-100"
+                          ></be-select-filter>
+                        </td>
+                        <td style="width: 120px;">
+                          <be-currency-input
+                            [formControl]="pricelistControl.get('price')"
+                            placeHolder="price"
+                          ></be-currency-input>
+                        </td>
+                        <td style="width: 80px;">
+                          <nz-switch
+                            [formControl]="pricelistControl.get('is_default')"
+                          ></nz-switch>
+                        </td>
+                        <td style="width: 80px;">
+                          <nz-switch
+                            [formControl]="
+                              pricelistControl.get('is_main_product')
+                            "
+                          ></nz-switch>
+                        </td>
+                        <td style="width: 30px; text-align: center;">
+                          <a (click)="onRemovePriceList(i)" class="ml-3"
+                            ><i nz-icon nzType="delete" nzTheme="outline"></i
+                          ></a>
+                        </td>
+                      </tr>
+                    </ng-container>
+                  </tbody>
+                </nz-table>
+              </div>
+            </div>
+          </div>
+        </nz-card>
+      </form>
+    </div>
+  </div>
+
+  <div class="row buttons">
+    <button
+      nz-button
+      nzType="default"
+      nzShape="round"
+      type="button"
+      (click)="onCancel()"
+    >
+      {{ 'cancel' | transloco }}
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      type="button"
+      nzShape="round"
+      class="submit-btn"
+      (click)="onSubmit()"
+    >
+      {{ 'save' | transloco }}
+    </button>
+  </div>
+</div>
+
+<nz-modal
+  [(nzVisible)]="isVisibleModalReStock"
+  [nzTitle]="'re_stock_product' | transloco"
+  (nzOnCancel)="handleCancel()"
+>
+  <form nz-form [formGroup]="formReStock">
+    <div class="grid-line">
+      <div class="grid-container">
+        <be-select-filter
+          beSuppliers
+          label="supplier"
+          formControlName="product_supplier"
+          placeHolder="all_suppliers"
+          mode="default"
+        ></be-select-filter>
+        <be-hierarchy-filter
+          [formControl]="sites"
+          [multiple]="multipleSelectedSite"
+        ></be-hierarchy-filter>
+        <be-number-input
+          label="quantity"
+          formControlName="product_quantity"
+        ></be-number-input>
+        <be-number-input
+          label="price"
+          formControlName="product_supply_price"
+        ></be-number-input>
+      </div>
+    </div>
+    <div *nzModalFooter>
+      <button
+        *ngIf="productDetail.sku_barcode"
+        nz-button
+        nzType="default"
+        (click)="handleSaveAndPrint()"
+        [disabled]="disableSaveAction"
+        [nzLoading]="loadingSaveAndPrint_btn"
+      >
+        {{ 'save_and_print_barcode' | transloco }}
+      </button>
+      <button
+        nz-button
+        nzType="primary"
+        (click)="handleSaveStockOnly()"
+        [disabled]="disableSaveAction"
+        [nzLoading]="loadingSaveOnly_btn"
+      >
+        {{ 'save' | transloco }}
+      </button>
+    </div>
+  </form>
+</nz-modal>
+
+<be-label-printer
+  [visible]="isVisiblePrinter"
+  (cancel)="handleClosePrintBarcode()"
+  [productInfo]="currentRowPrint"
+></be-label-printer>
+
+<!-- <be-product-unit-dialog
+    [resetNewForm]="resetNewForm"
+    [isVisible]="isProductUnitDialog"
+    (onCancel)="this.isProductUnitDialog = false"
+    (onSave)="onAddProductUnit($event)"
+  >
+  </be-product-unit-dialog> -->
+
+<be-product-brand-form
+  [isVisible]="isVisibleBrandForm"
+  [selectedBrand]="selectedBrand"
+  (onSave)="onSaveBrandSuccessfully($event)"
+  (onCancel)="onCancelBrand()"
+></be-product-brand-form>
+<be-product-category-form
+  [isVisible]="isVisibleCategoryForm"
+  [selectedCategory]="selectedCategory"
+  (onSave)="onSaveCategorySuccessfully($event)"
+  (onCancel)="onCancelCategory()"
+></be-product-category-form>
+
+<be-product-attribute-form
+  [isVisible]="isVisibleAttributeForm"
+  [selectedAttribute]="selectedAttribute"
+  (onSave)="onSaveAttributeSuccessfully($event)"
+  (onCancel)="onCancelAttribute()"
+></be-product-attribute-form>

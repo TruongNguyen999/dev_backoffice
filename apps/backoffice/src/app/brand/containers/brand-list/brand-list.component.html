@@ -1,0 +1,112 @@
+<div class="buttons">
+  <button nz-button nzType="primary" [routerLink]="['/brand', 'create']">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    Tạo mới
+  </button>
+</div>
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            formControlName="search_text"
+            nz-input
+            [placeholder]="'crm_search_placeholder' | transloco"
+            type="text"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button nz-button nzType="primary" nzBlock type="submit">Tìm kiếm</button>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table>
+
+<ng-template #renderCellStatus tableCellDef let-data let-row="row" let-col="col">
+  <div class="status-container" [ngClass]="row['active'] === true || row['active'] === 'true' ? 'active' : 'inactive'">
+    {{ row['active'] === true || row['active'] === 'true' ? 'Hoạt động' : 'Không hoạt động' }}
+  </div>
+</ng-template>
+
+
+<ng-template #renderCellAction tableCellDef let-data let-row="row" let-col="col">
+  <div class="action-container">
+    <i
+      [nzTooltipTitle]="'brand.clone' | transloco"
+      nz-tooltip
+      [routerLink]="['/brand/clone', row['id']]"
+      nz-icon nzType="copy"
+      nzTheme="outline"
+      class="icon"
+    ></i>
+    <i
+      *ngIf="row['status'] === PROMOTION_STATUS.DRAFT"
+      nz-icon nzType="delete"
+      nzTheme="outline"
+      class="icon"
+      nz-popconfirm
+      [nzTooltipTitle]="'brand.delete_campaign' | transloco"
+      nz-tooltip
+      [nzPopconfirmTitle]="'brand.delete_campaign_confirm' | transloco"
+      (nzOnConfirm)="onDelete(row['id'])"
+    ></i>
+    <ng-container *ngIf="row['type'] === CAMPAIGN_TYPES.AUTO">
+      <i
+        *ngIf="row['status'] === PROMOTION_STATUS.STOPPED"
+        nz-icon nzType="play-circle"
+        nzTheme="outline"
+        class="icon"
+        nz-popconfirm
+        [nzTooltipTitle]="'brand.restart_campaign' | transloco"
+        nz-tooltip
+        [nzPopconfirmTitle]="'brand.restart_auto_campaign_confirm' | transloco"
+        (nzOnConfirm)="onRestartAutoCampaign(row['id'])"
+      ></i>
+      <i
+        *ngIf="row['status'] === PROMOTION_STATUS.SCHEDULED"
+        nz-icon nzType="pause-circle"
+        nzTheme="outline"
+        class="icon"
+        nz-popconfirm
+        [nzTooltipTitle]="'brand.stop_campaign' | transloco"
+        nz-tooltip
+        [nzPopconfirmTitle]="'brand.stop_auto_campaign_confirm' | transloco"
+        (nzOnConfirm)="onStopAutoCampaign(row['id'])"
+      ></i>
+    </ng-container>
+  </div>
+</ng-template>
+
+<ng-template #renderTypeTmpl tableCellDef let-data let-row="row" let-col="col">
+  {{ row['campaign_type'] ? ('brand.' + row['campaign_type'] | transloco) : '' }}
+</ng-template>
+
+<ng-template #renderSummary tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['id']" [routerLink]="['/brand/create', row['id']]">
+    {{ row['name'] }}
+  </a>
+</ng-template>
+
+<ng-template #renderLevel tableCellDef let-data let-row="row" let-col="col">
+  <!-- Prepend "Cấp" to the level value -->
+  <span>Cấp {{ row['level'] }}</span>
+</ng-template>

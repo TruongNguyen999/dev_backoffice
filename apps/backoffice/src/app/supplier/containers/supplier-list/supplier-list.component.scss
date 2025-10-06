@@ -1,0 +1,152 @@
+.text-bold {
+  font-weight: 500;
+}
+
+.text-normal {
+  font-weight: normal;
+}
+
+.cell-data-image {
+  max-width: 80px;
+  max-height: 90px;
+}
+.modal-content {
+  padding: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+
+  .form-group {
+    margin-bottom: 1.5rem;
+
+    .form-label {
+      display: block;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    .ant-select {
+      width: 100%;
+      border-radius: 4px;
+      border: 1px solid #d9d9d9;
+
+      &.ant-select-focused {
+        border-color: #1890ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+      }
+
+      .ant-select-selector {
+        padding: 8px 12px !important;
+        height: auto !important;
+      }
+    }
+
+    .text-muted {
+      color: #999;
+      font-size: 0.875rem;
+    }
+  }
+
+  .button-group {
+    display: flex;
+    gap: 12px; // Space between buttons
+    margin-top: 1rem;
+
+    .select-file-btn {
+      flex: 1; // Take available space
+      font-size: 1rem;
+      border-radius: 4px;
+      background-color: #1890ff;
+      border: none;
+      color: white;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: #40a9ff;
+      }
+
+      &:disabled {
+        background-color: #d9d9d9;
+        cursor: not-allowed;
+      }
+    }
+
+    .confirm-btn {
+      font-size: 1rem;
+      border-radius: 4px;
+      background-color: #52c41a; // Green for confirm
+      border: none;
+      color: white;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: #73d13d;
+      }
+
+      &:disabled {
+        background-color: #d9d9d9;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  ::ng-deep .ant-modal-footer {
+    border-top: none;
+    padding-top: 0;
+
+    button {
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+  }
+
+  ::ng-deep .ant-modal {
+    .ant-modal-content {
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .ant-modal-header {
+      border-bottom: 1px solid #f0f0f0;
+      padding: 16px 24px;
+    }
+
+    .ant-modal-body {
+      padding: 0 24px 24px;
+    }
+  }
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 120px;
+
+  &-active {
+    background-color: #e6f9f0;
+    color: #27ae60;
+    border-color: #27ae60;
+  }
+
+  &-inactive {
+    background-color: #f2f2f2;
+    color: #7f8c8d;
+    border-color: #bfbfbf;
+  }
+
+  &-partially_fulfilled {
+    background-color: #f0fff4;
+    color: #2ecc71;
+    border-color: #2ecc71;
+  }
+}

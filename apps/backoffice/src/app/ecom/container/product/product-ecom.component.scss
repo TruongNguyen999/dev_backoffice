@@ -1,0 +1,101 @@
+.product-ecom {
+  padding: 24px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .filter-box {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    input,
+    nz-date-picker {
+      width: 200px;
+    }
+
+    button {
+      white-space: nowrap;
+    }
+  }
+  .filter-select {
+    width: 200px;
+  }
+  .reload-btn {
+    float: right;
+    margin-bottom: 12px;
+  }
+
+  .tag-success {
+    background: #f6ffed;
+    color: #52c41a;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .tag-warning {
+    background: #fffbe6;
+    color: #faad14;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .tag-error {
+    background: #fff1f0;
+    color: #f5222d;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    i[nz-icon] {
+      position: absolute;
+      left: 10px;
+      z-index: 1;
+      font-size: 16px;
+      color: #999;
+      line-height: 1;
+    }
+
+    input[nz-input] {
+      padding-left: 30px;
+      height: 38px;
+      border-radius: 8px;
+      min-width: 220px;
+      background-color: #fff;
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 4px;
+
+    button {
+      padding: 0 6px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+
+      i {
+        font-size: 16px;
+      }
+    }
+
+    .danger-button i {
+      color: #ff4d4f;
+    }
+
+    .danger-button:hover i {
+      color: #cf1322;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<form [formGroup]="createStaffForm">
+  <div class="setting-container">
+    <div class="title">{{'staff.setting' | transloco}}</div>
+
+    <div class="content-container">
+      <be-text-input formControlName="position" placeHolder="staff.position"></be-text-input>
+      <be-site-hierarchy-filter formControlName="workingSites" placeHolder="staff.working_site" class="w-100"></be-site-hierarchy-filter>
+      <!-- <be-currency-input
+        formControlName="salary"></be-currency-input> -->
+      <!-- <be-suggestion-filter beRole formControlName="roles" placeHolder="staff.roles"></be-suggestion-filter> -->
+    </div>
+
+  </div>
+
+  <!-- <div class="note-container">
+    <div class="title">{{'staff.note' | transloco}}</div>
+
+    <div class="content-container">
+      <textarea formControlName="note" rows="7" nz-input class="row" placeholder="{{'staff.note' | transloco}}"></textarea>
+    </div>
+  </div> -->
+
+  <div class="working-status-container">
+    {{'staff.still_working' | transloco}}
+    <nz-switch class="switch" formControlName="isStillWorking"></nz-switch>
+  </div>
+</form>

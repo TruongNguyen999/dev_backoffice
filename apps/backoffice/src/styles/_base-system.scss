@@ -1,0 +1,46 @@
+// bootstrap
+@import 'vendor/bootstrap';
+
+// ::ng-deep .cdk-overlay-pane {
+//     background: red;
+//     left: 240px !important;
+// }
+
+// settings
+@import 'core';
+// generic
+@import 'generic/box-sizing';
+@import 'generic/typo';
+
+// elements
+
+// @import "elements/headings";
+// @import "elements/tables";
+
+// objects
+@import 'objects/animations';
+
+// components
+@import 'components/pages';
+@import 'components/input';
+@import 'components/button';
+@import 'components/text';
+@import 'components/dialog';
+@import 'components/signin';
+@import 'components/indicators';
+@import 'components/navigation';
+@import 'components/table';
+@import 'components/group-table';
+@import 'components/filters';
+@import 'components/card';
+@import 'components/breadcrumb';
+@import 'components/form';
+
+// trumps
+@import 'trumps/cursor';
+@import 'trumps/clearfix';
+@import 'trumps/utils';
+@import 'trumps/colors';
+@import 'trumps/background-colors';
+@import 'trumps/icon';
+@import 'trumps/fonts';

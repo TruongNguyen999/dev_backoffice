@@ -1,0 +1,292 @@
+<div class="detail-container">
+  <!-- Loading Spinner -->
+  <nz-spin [nzSpinning]="isLoading">
+    <!-- Breadcrumb Header -->
+    <div class="breadcrumb-header">
+      <span class="breadcrumb-back" (click)="onBack()">
+        <i nz-icon nzType="arrow-left"></i>
+        {{ 'industry_product_group.detail' | transloco }}
+      </span>
+      <div class="header-actions">
+        <button
+          *ngIf="canEditItem()"
+          nz-button
+          nzType="default"
+          (click)="onEdit()"
+          [nzLoading]="isLoading"
+        >
+          {{ 'edit' | transloco }}
+        </button>
+
+        <!-- Nút chấp nhận - chỉ hiển thị khi chưa được chấp nhận -->
+        <button
+          *ngIf="!isInspected()"
+          nz-button
+          nzType="primary"
+          nz-popconfirm
+          [nzPopconfirmTitle]="
+            'industry_product_group.confirm_inspect_message' | transloco
+          "
+          (nzOnConfirm)="onConfirmInspect()"
+          [nzLoading]="isLoading"
+          style="background-color: #52c41a; border-color: #52c41a;"
+        >
+          <i nz-icon nzType="check"></i>
+          {{ 'industry_product_group.confirm_inspect' | transloco }}
+        </button>
+
+        <!-- Nút hủy chấp nhận - chỉ hiển thị khi đã được chấp nhận -->
+        <button
+          *ngIf="isInspected()"
+          nz-button
+          [nzType]="'primary'"
+          nz-popconfirm
+          [nzPopconfirmTitle]="
+            'industry_product_group.cancel_inspect_message' | transloco
+          "
+          (nzOnConfirm)="onCancelInspect()"
+          [nzLoading]="isLoading"
+          style="background-color: #faad14; border-color: #faad14;"
+        >
+          <i nz-icon nzType="redo"></i>
+          {{ 'industry_product_group.cancel_inspect' | transloco }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="detail-content" *ngIf="productGroupData">
+      <!-- Left Column - General Information -->
+      <div class="info-section left-section">
+        <h6 class="section-title">
+          {{ 'industry_product_group.general_info' | transloco }}
+        </h6>
+
+        <!-- Mã nhóm hàng -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product_group.code' | transloco }}
+            <span class="required">*</span>
+          </label>
+          <div class="info-input">
+            {{ safeGet(productGroupData, 'code', '') }}
+          </div>
+        </div>
+
+        <!-- Tên nhóm hàng -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product_group.name' | transloco }}
+            <span class="required">*</span>
+          </label>
+          <div class="info-input">
+            {{ safeGet(productGroupData, 'name', '') }}
+          </div>
+        </div>
+
+        <!-- Lĩnh vực kinh doanh -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product_group.business_field' | transloco }}
+            <span class="required">*</span>
+          </label>
+          <div class="info-select">
+            <span>{{
+              getBusinessFieldLabel(productGroupData.business_field) || 'Retail'
+            }}</span>
+            <i nz-icon nzType="down" class="select-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Tên nhóm hàng cha -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product_group.parent' | transloco }}
+          </label>
+          <div class="info-select">
+            <span class="placeholder-text">{{ getParentName() }}</span>
+            <i nz-icon nzType="down" class="select-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Nguồn dữ liệu -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'industry_product_group.data_source' | transloco }}
+          </label>
+          <div class="info-input">
+            {{ safeGet(productGroupData, 'data_source', 'Admin') }}
+          </div>
+        </div>
+
+        <!-- Hình ảnh -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'image' | transloco }}
+          </label>
+          <div class="image-container">
+            <div class="image-preview" *ngIf="hasImages()">
+              <img
+                [src]="getImages()[0] | fullImageUrl"
+                class="detail-image"
+                (click)="openPreview(getImages()[0])"
+                (error)="handleImageError($event)"
+                alt="Product Image"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Edit/Update Information -->
+      <div class="info-section right-section">
+        <h6 class="section-title">
+          {{ 'industry_product_group.update_info' | transloco }}
+        </h6>
+
+        <!-- Thời gian tạo -->
+        <div class="info-item half-width">
+          <label class="info-label">
+            {{ 'industry_product_group.created_at' | transloco }}
+          </label>
+          <div class="info-date">
+            <span>{{
+              getFormattedDateTime(productGroupData.created_at) ||
+                '20:20 - 20/12/2022'
+            }}</span>
+            <i nz-icon nzType="calendar" class="date-icon"></i>
+          </div>
+        </div>
+
+        <!-- Thời gian cập nhật -->
+        <div class="info-item half-width">
+          <label class="info-label">
+            {{ 'industry_product_group.updated_at' | transloco }}
+          </label>
+          <div class="info-date">
+            <span>{{
+              getFormattedDateTime(productGroupData.modified_at) ||
+                '20:20 - 20/12/2022'
+            }}</span>
+            <i nz-icon nzType="calendar" class="date-icon"></i>
+          </div>
+        </div>
+
+        <!-- Trạng thái -->
+        <div class="info-item">
+          <label class="info-label">
+            {{ 'status' | transloco }}
+          </label>
+          <div class="status-container">
+            <span [ngClass]="'status-tag status-' + productGroupData.status">
+              {{ getStatusLabel(productGroupData.status) }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Lịch sử chỉnh sửa -->
+        <div class="info-item full-width" *ngIf="getChangeHistory().length > 0">
+          <label class="info-label">
+            {{ 'industry_product_group.edit_history' | transloco }}
+          </label>
+          <div class="change-history-container">
+            <div class="history-item" *ngFor="let historyItem of getChangeHistory()">
+              <div class="history-header">
+                <span class="user-email">{{ historyItem.created_by }}</span>
+                <span class="action-text">{{ getActionDescription(historyItem.action) }}</span>
+                <span class="separator">•</span>
+                <span class="history-time">{{ getFormattedDateTime(historyItem.created_at) }}</span>
+              </div>
+              
+              <div class="history-table" *ngIf="historyItem.details && historyItem.details.length > 0">
+                <table>
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>{{ 'industry_product_group.history.old_value' | transloco }}</th>
+                      <th>{{ 'industry_product_group.history.new_value' | transloco }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let detail of historyItem.details">
+                      <td>{{ getFieldLabel(detail.value_name) }}</td>
+                      <td>
+                        <span 
+                          *ngIf="!isImageField(detail.value_name)"
+                          >{{ detail.old_display_value || detail.old_value || '' }}</span>
+                        <span 
+                          *ngIf="isImageField(detail.value_name)" 
+                          class="image-value-link"
+                          (click)="openImageGallery(detail.old_value, 'Giá trị cũ: ' + (detail.old_display_value || 'Hình ảnh'))"
+                          >{{ detail.old_display_value || detail.old_value || '' }}</span>
+                      </td>
+                      <td>
+                        <span 
+                          *ngIf="!isImageField(detail.value_name)"
+                          >{{ detail.new_display_value || detail.new_value || '' }}</span>
+                        <span 
+                          *ngIf="isImageField(detail.value_name)" 
+                          class="image-value-link"
+                          (click)="openImageGallery(detail.new_value, 'Giá trị mới: ' + (detail.new_display_value || 'Hình ảnh'))"
+                          >{{ detail.new_display_value || detail.new_value || '' }}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nz-spin>
+
+  <!-- Image Preview Modal -->
+  <nz-modal
+    [(nzVisible)]="previewVisible"
+    (nzOnCancel)="previewVisible = false"
+    [nzFooter]="null"
+    nzWidth="800px"
+  >
+    <div class="preview-container">
+      <img
+        [src]="previewImage | fullImageUrl"
+        class="preview-full-image"
+        [alt]="'Preview Image'"
+      />
+    </div>
+  </nz-modal>
+
+  <!-- Image Gallery Modal -->
+  <nz-modal
+    [(nzVisible)]="imageGalleryVisible"
+    [nzTitle]="imageGalleryTitle"
+    (nzOnCancel)="closeImageGallery()"
+    [nzFooter]="null"
+    nzWidth="900px"
+    nzClassName="image-gallery-modal"
+  >
+    <div class="image-gallery-container">
+      <div class="gallery-grid">
+        <div 
+          class="gallery-item" 
+          *ngFor="let imageUrl of imageGalleryList; let i = index"
+          (click)="openImageFromGallery(imageUrl)">
+          <img
+            [src]="imageUrl | fullImageUrl"
+            class="gallery-image"
+            [alt]="'Hình ảnh ' + (i + 1)"
+            (error)="handleImageError($event)"
+          />
+          <div class="gallery-overlay">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="imageGalleryList.length === 0" class="no-images">
+        <i nz-icon nzType="picture" nzTheme="outline"></i>
+        <p>Không có hình ảnh</p>
+      </div>
+    </div>
+  </nz-modal>
+</div>

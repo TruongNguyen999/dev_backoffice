@@ -1,0 +1,71 @@
+@import 'core';
+
+$statuses: 'in-progress', 'pending', 'deactivate', 'completed', 'expired';
+$status-colors: (
+  #d92d77,
+  $bo-blue-color,
+  #f44336,
+  #61b137,
+  $gray-color
+);
+
+:host {
+  //display: block;
+}
+
+.package-detail-view {
+  margin-bottom: 20px;
+  border: 1px solid $gray-color;
+  border-radius: 5px;
+}
+
+@each $status in $statuses {
+  $status-color: nth($status-colors, index($statuses, $status));
+  .pkg-status-#{$status} {
+    border-left: 5px solid $status-color;
+    .pkg-dv-heading {
+      color: $status-color;
+    }
+  }
+}
+
+.pkg-dv-header {
+  border-bottom: 1px solid $gray-color;
+  padding: 8px 1rem;
+}
+
+.pkg-dv-content {
+  display: flex;
+  padding: 8px 1rem;
+}
+
+.pkg-progress {
+  padding: 0 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.5rem;
+}
+
+.pkg-item-list {
+  flex: 1;
+}
+
+.pkg-item {
+  display: flex;
+}
+
+.pk-item-name {
+  flex: 1;
+  justify-content: space-between;
+}
+
+.pkg-dv-heading {
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.pkg-status-icon {
+  vertical-align: middle;
+}

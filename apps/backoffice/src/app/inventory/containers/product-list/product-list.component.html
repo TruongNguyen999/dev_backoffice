@@ -1,0 +1,188 @@
+<!-- <div class="row align-items-center mb-3">
+  <div class="col-12 col-md-12">
+    <h5 class="mb-0">{{ 'products_management' | transloco }}</h5>
+  </div>
+</div> -->
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="container-fluid filter-container">
+        <div class="row g-3">
+          <div class="col-md-12 filter-container">
+            <nz-input-group [nzSuffix]="suffixIconSearch">
+              <input type="text" nz-input formControlName="searchText"
+                [placeholder]="'product_name_code' | transloco" />
+            </nz-input-group>
+            <ng-template #suffixIconSearch>
+              <i nz-icon nzType="search"></i>
+            </ng-template>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <be-site-hierarchy-filter formControlName="sites" [label]="'site_group' | transloco"
+              class="w-100"></be-site-hierarchy-filter>
+          </div>
+          <div class="col-md-3">
+            <be-select-filter beCategories formControlName="categories" label="category" placeHolder="all_categories"
+              class="w-100"></be-select-filter>
+          </div>
+          <div class="col-md-3">
+            <be-select-filter beProductTypes formControlName="types" label="type" placeHolder="all_types"
+              class="w-100"></be-select-filter>
+          </div>
+          <div class="col-md-3">
+            <be-select-filter beActiveStatus formControlName="active" mode="single" label="status"
+              placeHolder="all_status" class="w-100"></be-select-filter>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <nz-dropdown>
+        <button nz-button nzType="primary" nz-dropdown type="button">
+          <i nz-icon nzType="plus"></i>
+          {{ 'add' | transloco }}
+          <i nz-icon nzType="down"></i>
+        </button>
+        <ul nz-menu>
+          <li nz-menu-item *ngFor="let type of productTypes" (click)="onCreateProduct(type.key)">
+            {{ type.label }}
+          </li>
+        </ul>
+      </nz-dropdown>
+      <button nz-button nzType="default" type="button" (click)="openImportModal()">
+        {{ 'import_excel' | transloco }}
+      </button>
+      <button nz-button nzType="default" type="button" (click)="downloadSampleExcel()">
+        {{ 'download_sample_excel' | transloco }}
+      </button>
+      <button nz-button nzType="primary" nzBlock>
+        {{ 'search' | transloco }}
+      </button>
+      <input type="file" #fileInput style="display: none" accept=".xlsx, .xls" (change)="onFileSelected($event)" />
+    </div>
+
+    <!-- Import Modal -->
+    <nz-modal [(nzVisible)]="isImportModalVisible" nzTitle="{{ 'import_excel' | transloco }}"
+      (nzOnCancel)="closeImportModal()" [nzFooter]="importModalFooter">
+      <div class="modal-content">
+        <!-- Branch selection -->
+        <div class="form-group mb-3">
+          <label class="form-label">{{ 'select_branch' | transloco }}</label>
+          <be-site-filter [control]="filterForm.get('sites_v1')" [hasLabel]="false" [multiple]="true"></be-site-filter>
+        </div>
+        <!-- File selection and confirmation buttons -->
+        <div class="button-group">
+          <button nz-button nzType="primary" (click)="triggerFileInput()" [disabled]="!branchControl.valid"
+            class="select-file-btn">
+            {{ 'choose_excel' | transloco }}
+          </button>
+          <button nz-button nzType="default" (click)="confirmImport()"
+            [disabled]="!selectedFile || !branchControl.valid" class="confirm-btn">
+            {{ 'confirm' | transloco }}
+          </button>
+        </div>
+      </div>
+    </nz-modal>
+
+    <ng-template #importModalFooter>
+      <button nz-button nzType="default" (click)="closeImportModal()">
+        {{ 'cancel' | transloco }}
+      </button>
+    </ng-template>
+  </form>
+</nz-card>
+
+<nz-card>
+  <be-flat-table-v2 [dataSet]="gridDataSet" [isLoading]="isLoading" [totalRows]="totalRows" #beGrid
+    [pageIndex]="state.page" [reportId]="reportId" [showIndex]="true" [pageSize]="pageSize"
+    (onPageIndexChange)="onPageChange($event)" (onSortChange)="onSortChange($event)">
+    <be-col header="image" key="images">
+      <ng-template beGridCellTemplate let-row>
+        <img *ngIf="row.images && row.images.length > 0" [src]="row.images[0] | fullImageUrl" loading="lazy"
+          class="cell-data-image" [attr.alt]="'Product Image'" (error)="handleImageError($event)" />
+        <img *ngIf="!row.images || row.images.length === 0" [src]="defaultImage" loading="lazy" class="cell-data-image"
+          [attr.alt]="'Default Image'" />
+      </ng-template>
+    </be-col>
+    <be-col header="product_code" key="code"> </be-col>
+    <be-col header="product_name" key="name">
+      <ng-template beGridCellTemplate let-row>
+        <a *ngIf="row['id']" [routerLink]="['/inventory/products/detail/', row['id']]">
+          {{ row['name'] }}
+        </a>
+      </ng-template>
+    </be-col>
+    <be-col header="barcode" key="barcode"> </be-col>
+    <be-col header="category" key="category_name" [type]="REPORT_COLUMN_TYPES.TEXT">
+    </be-col>
+    <be-col header="Tax" key="tax_name" [type]="REPORT_COLUMN_TYPES.TEXT"></be-col>
+    <be-col header="product_cost" key="cost_price">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.cost_price | currency: 'VND':'symbol':'1.0-0':'vi' }}
+      </ng-template>
+    </be-col>
+    <be-col header="product_price" key="sale_price">
+      <ng-template beGridCellTemplate let-row>
+        {{ row.sale_price | currency: 'VND':'symbol':'1.0-0':'vi' }}
+      </ng-template>
+    </be-col>
+    <be-col header="type" key="type">
+      <ng-template beGridCellTemplate let-row>
+        {{ 'product_type.' + (row.type | lowercase) | transloco }}
+      </ng-template>
+    </be-col>
+    <!-- <be-col header="status" key="active">
+      <ng-template beGridCellTemplate let-row>
+        <div>
+          <span [ngClass]="getStatusClass(row.active)">
+            {{ row.active ? ('active' | transloco) : ('inactive' | transloco) }}
+          </span>
+        </div>
+      </ng-template>
+    </be-col> -->
+    <be-col header="action" key="action">
+      <ng-template beGridCellTemplate let-row>
+        <ng-container>
+          <a (click)="onShowRecipe(row)" nz-tooltip nzTooltipTitle="{{ 'show_recipe' | transloco }}"
+            *ngIf="row['has_recipe']">
+            <i nz-icon nzType="book" nzTheme="outline"></i>
+          </a>
+          <a (click)="onOpenPrintBarcode(row)" nz-tooltip nzTooltipTitle="{{ 'print_barcode' | transloco }}"
+            style="padding-left: 4px" *ngIf="row['bar_code']">
+            <i nz-icon nzType="printer" nzTheme="outline"></i>
+          </a>
+          <a nz-popconfirm [nzPopconfirmTitle]="'product_list.confirm_delete' | transloco"
+            (nzOnConfirm)="onDelete(row.id)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </a>
+        </ng-container>
+      </ng-template>
+    </be-col>
+  </be-flat-table-v2>
+</nz-card>
+
+<be-label-printer [visible]="isVisibleModal" (cancel)="onClosePrintBarcode()"
+  [productInfo]="currentRowPrint"></be-label-printer>
+
+<nz-modal [(nzVisible)]="isVisible" nzTitle="{{ this.selectedProductName || '' }}"
+  (nzOnCancel)="handleCloseRecipeModal()" [nzFooter]="recipeModalFooter">
+  <nz-spin [nzSpinning]="isFetchingRecipe">
+    <nz-tree *ngIf="recipe" nzBlockNode [nzData]="recipe" [nzTreeTemplate]="recipeTreeTml"></nz-tree>
+  </nz-spin>
+</nz-modal>
+
+<ng-template #recipeModalFooter>
+  <button nz-button nzType="default" (click)="handleCloseRecipeModal()">
+    Cancel
+  </button>
+</ng-template>
+
+<ng-template #recipeTreeTml let-node let-origin="origin">
+  <span class="text-bold">
+    {{ node.title }}
+    <span class="text-normal">{{ (node.origin.quantity || node.origin.unit) && ':' }}
+      {{ node.origin.quantity }} {{ node.origin.unit }}</span>
+  </span>
+</ng-template>

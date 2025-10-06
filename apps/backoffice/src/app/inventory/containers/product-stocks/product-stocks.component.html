@@ -1,0 +1,88 @@
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-hierarchy-filter formControlName="sites"></be-hierarchy-filter>
+          <be-category-filter mode="single" formControlName="categories"
+                              [extraParams]="sites.value ? { sites: sites.value } : {}"></be-category-filter>
+          <be-suggestion-filter beProducts formControlName="products" label="products"
+                                placeHolder="products_placeholder"
+                                [extraParams]="{ category_id: categories.value }"></be-suggestion-filter>
+          <be-select-filter label="active" beBooleans formControlName="active" mode="default" placeHolder="all">
+          </be-select-filter>
+        </div>
+        <div class="grid-checkbox-container">
+          <div class="checkbox-item">
+            <label class="checkbox-label" nz-checkbox formControlName="lower_stock"></label>
+            <span>{{ 'is_lower_stock' | transloco }}</span>
+          </div>
+          <div class="checkbox-item">
+            <label class="checkbox-label" nz-checkbox formControlName="out_of_stock"></label>
+            <span>{{ 'is_out_of_stock' | transloco }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button nz-button nzType="primary" nzBlock type="submit">
+          {{ 'view' | transloco }}
+        </button>
+        <be-export (excelExport)="onExcelExport()" [isLoading]="isExporting"></be-export>
+      </div>
+    </div>
+  </form>
+</nz-card>
+
+<be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [rowTotal]="rowTotal"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="goToPage($event.page)"
+></be-core-table>
+
+<ng-template #renderCellDetail tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['id']" [routerLink]="['/inventory/product', row['id']]">
+    {{ row['name'] }}
+  </a>
+</ng-template>
+
+<ng-template #renderCellActions tableCellDef let-data let-row="row" let-col="col">
+  <ng-container>
+    <a (click)="onShowRecipe(row)" nz-tooltip nzTooltipTitle="{{ 'show_recipe' | transloco }}" *ngIf="row['has_recipe']">
+      <i nz-icon nzType="book" nzTheme="outline"></i>
+    </a>
+    <a (click)="onOpenPrintBarcode(row)" nz-tooltip nzTooltipTitle="{{ 'print_barcode' | transloco }}" style="padding-left: 4px" *ngIf="row['bar_code']">
+      <i nz-icon nzType="printer" nzTheme="outline"></i>
+    </a>
+  </ng-container>
+</ng-template>
+
+<be-label-printer
+  [visible]="isVisibleModal"
+  (cancel)="onClosePrintBarcode()"
+  [productInfo]="currentRowPrint"
+></be-label-printer>
+
+<nz-modal [(nzVisible)]="isVisible" nzTitle="{{this.selectedProductName || ''}}" (nzOnCancel)="handleCancelModal()"
+          [nzFooter]="modalFooter">
+  <nz-spin [nzSpinning]="isFetchingRecipe">
+    <nz-tree *ngIf="recipe" nzBlockNode [nzData]="recipe" [nzTreeTemplate]="nzTreeTemplate"></nz-tree>
+  </nz-spin>
+</nz-modal>
+
+<ng-template #modalFooter>
+  <button nz-button nzType="default" (click)="handleCancelModal()">Cancel</button>
+</ng-template>
+
+<ng-template #nzTreeTemplate let-node let-origin="origin">
+  <span class="text-bold">
+       {{node.title}}
+    <span class="text-normal">{{(node.origin.quantity || node.origin.unit) && ':'}} {{node.origin.quantity}} {{node.origin.unit}}</span>
+  </span>
+</ng-template>

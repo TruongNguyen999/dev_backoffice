@@ -1,0 +1,51 @@
+<nz-timeline-item
+  [nzDot]="
+    activity.type === ACTIVITY_TYPES.CALL
+    ? dotCall
+    : (
+      activity.type === ACTIVITY_TYPES.EMAIL
+      ? dotEmail
+      : (
+        activity.type === ACTIVITY_TYPES.MEETING
+        ? dotMeeting
+        : dotTodo
+      )
+    )
+  "
+>
+  <div class="crm-activity-time-line-content">
+    <div class="title">
+      <span class="time">{{ activity.actual_date_time | i18nDate: 'PPpp' }}</span>
+      <div class="action" (click)="$event.preventDefault(); onOpenEditModal()">
+        <i nz-icon nzType="edit" nzTheme="outline"></i>
+      </div>
+      <div
+        class="action"
+        nz-popconfirm
+        [nzPopconfirmTitle]="'crm.log_activity.confirm_delete' | transloco"
+        (nzOnConfirm)="onDelete()"
+      >
+        <i nz-icon nzType="delete" nzTheme="outline"></i>
+      </div>
+    </div>
+    <div class="title">{{ activity.title }}</div>
+    <div class="discussion" *ngIf="!!activity.discussion">{{ activity.discussion }}</div>
+  </div>
+</nz-timeline-item>
+
+<ng-template #dotCall>
+  <i nz-icon nzType="bo:crm_activity_call" style="font-size: 25px"></i>
+</ng-template>
+
+<ng-template #dotEmail>
+  <i nz-icon nzType="bo:crm_activity_email" style="font-size: 25px"></i>
+</ng-template>
+
+<ng-template #dotMeeting>
+  <i nz-icon nzType="bo:crm_activity_meeting" style="font-size: 25px"></i>
+</ng-template>
+
+<ng-template #dotTodo>
+  <i nz-icon nzType="bo:crm_activity_todo" style="font-size: 25px"></i>
+</ng-template>
+

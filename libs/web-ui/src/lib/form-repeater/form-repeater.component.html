@@ -1,0 +1,37 @@
+<div class="controls-container">
+  <div *ngFor="let control of formArray.controls; let i = index">
+    <div class="control-item-container">
+      <div class="control-item">
+        <ng-container [ngTemplateOutlet]="tplContentItem.templateRef"
+                      [ngTemplateOutletContext]="{$implicit: control}"></ng-container>
+      </div>
+
+      <div *ngIf="!(i === formArray.length - 1 && addButtonPosition === 'same-line')" class="icon-container"
+           (click)="onRemoveBtnClick(i)">
+        <i nz-icon nzType="minus" nzTheme="outline" class="remove-icon"></i>
+      </div>
+
+      <div *ngIf="(i === formArray.length - 1 && addButtonPosition === 'same-line')" class="icon-container"
+           (click)="onAddBtnClick()">
+        <i nz-icon nzType="plus" nzTheme="outline" class="add-icon"></i>
+      </div>
+    </div>
+
+    <ng-container *ngIf="control.touched">
+      <div *ngFor="let errorKey of getErrorKeysByControl(control)" class="text-danger">
+        {{'errors.' + errorKey | transloco}}
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+<ng-container *ngIf="formArray.touched">
+  <div *ngFor="let errorKey of getErrorKeysByControl(formArray)" class="text-danger">
+    {{'errors.' + errorKey | transloco}}
+  </div>
+</ng-container>
+
+<div *ngIf="((!maxLength || formArray.length < maxLength) && addButtonPosition === 'next-line')"
+     class="icon-container add-btn-container" (click)="onAddBtnClick()">
+  <i nz-icon nzType="plus" nzTheme="outline" class="add-icon"></i>
+</div>

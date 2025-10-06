@@ -1,0 +1,73 @@
+<div class="member-list">
+  <div class="header">
+    <h2>Quản lý nhóm thành viên</h2>
+    <button nz-button nzType="primary" (click)="addNew()">+ Thêm mới</button>
+  </div>
+
+  <div class="filters">
+    <input
+      nz-input
+      [(ngModel)]="searchText"
+      placeholder="Tìm kiếm mã/tên nhóm..."
+    />
+    <nz-select
+      [(ngModel)]="selectedStatus"
+      (ngModelChange)="filterStatus()"
+      style="width: 200px;"
+    >
+      <nz-option nzValue="" nzLabel="Tất cả trạng thái"></nz-option>
+      <nz-option nzValue="active" nzLabel="Active"></nz-option>
+      <nz-option nzValue="inactive" nzLabel="Inactive"></nz-option>
+    </nz-select>
+  </div>
+
+  <nz-table
+    [nzData]="filteredList"
+    [nzPageSize]="10"
+    [nzFrontPagination]="true"
+    [nzShowPagination]="true"
+    [nzScroll]="{ x: '1000px' }"
+  >
+    <thead>
+      <tr>
+        <th>STT</th>
+        <th>Mã nhóm</th>
+        <th>Tên nhóm</th>
+        <th>Chiết khấu (%)</th>
+        <th>CK Sinh nhật (%)</th>
+        <th>Ghi chú</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of filteredList; index as i">
+        <td>{{ i + 1 }}</td>
+        <td>{{ item.code }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.discount }}</td>
+        <td>{{ item.birthdayDiscount }}</td>
+        <td>{{ item.note }}</td>
+        <td>
+          <nz-tag [nzColor]="item.status === 'Active' ? 'green' : 'red'">
+            {{ item.status }}
+          </nz-tag>
+        </td>
+        <td>
+          <i
+            nz-icon
+            nzType="edit"
+            class="action-icon"
+            (click)="editItem(item)"
+          ></i>
+          <i
+            nz-icon
+            nzType="delete"
+            class="action-icon"
+            (click)="deleteItem(item)"
+          ></i>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>

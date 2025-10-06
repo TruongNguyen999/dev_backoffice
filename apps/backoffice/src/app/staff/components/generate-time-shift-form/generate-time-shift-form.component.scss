@@ -1,0 +1,48 @@
+.date {
+    font-weight: 500;
+    line-height: 17px;
+    color: #666666;
+    font-size: 12px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: flex-start;
+    margin-top: 12px;
+
+    .input-title {
+        font-size: 14px;
+        line-height: 17px;
+        color: #4a4a4a;
+    }
+}
+
+.content-container {
+    width: 80%;
+    align-self: center;
+    margin: 0 auto;
+}
+
+.time-shift-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 8px;
+}
+
+.end-date-picker {
+    width: 100%;
+    flex: 1
+}
+
+.center {
+    align-items: center;
+}
+
+.warning {
+    color: #FFCC00;
+}
+
+.no-margin {
+    margin: 0px
+}

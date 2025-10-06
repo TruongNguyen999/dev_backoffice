@@ -1,0 +1,52 @@
+<div class="panel-overlay" [class.visible]="visible" (click)="onClose()">
+  <div class="panel-container" [class.slide-in]="visible" (click)="$event.stopPropagation()">
+    
+    <!-- Panel Header -->
+    <div class="panel-header">
+      <h3 class="panel-title">Lịch sử sử dụng gói</h3>
+      <button class="close-btn" (click)="onClose()">
+        <i nz-icon nzType="close"></i>
+      </button>
+    </div>
+
+    <!-- Panel Content -->
+    <div class="panel-content">
+      <nz-spin [nzSpinning]="loading">    
+        <div class="change-history-container" *ngIf="changeLogs.length > 0">
+          <div class="history-item" *ngFor="let historyItem of changeLogs">
+            <div class="history-header">
+              <span class="user-email">{{ historyItem.created_by }}</span>
+              <span class="action-text">{{ getActionDescription(historyItem.action) }}</span>
+              <span class="separator">•</span>
+              <span class="history-time">{{ getFormattedDateTime(historyItem.created_at) }}</span>
+            </div>
+            
+            <div class="history-table" *ngIf="historyItem.details && historyItem.details.length > 0">
+              <table>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Giá trị cũ</th>
+                    <th>Giá trị mới</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let detail of historyItem.details">
+                    <td>{{ getFieldLabel(detail.value_name) }}</td>
+                    <td>{{ formatValue(detail.value_name, detail.old_value) || '' }}</td>
+                    <td>{{ formatValue(detail.value_name, detail.new_value) || '' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="!loading && changeLogs.length === 0">
+          <nz-empty [nzNotFoundContent]="'Không có lịch sử thay đổi nào'"></nz-empty>
+        </div>
+      </nz-spin>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<nz-modal
+  [nzVisible]='isVisible'
+  [nzTitle]='defaultValue.name'
+  [nzOkText]="'add' | transloco"
+  (nzOnOk)='onSubmit()'
+  (nzOnCancel)='onCancel.emit()'
+  [nzOkLoading]='isLoading'
+  [nzCancelLoading]='isLoading'
+  (nzAfterClose)='onAfterClose.emit()'
+>
+  <div class='configuration-container'>
+    <div>
+      <div>{{'source' | transloco}}</div>
+      <be-form-repeater [formArray]='sourcesFormArray' [defaultValue]='defaultSource'>
+        <ng-template beRepeaterContentTemplate let-control>
+          <div class='row'>
+            <be-select-filter class='col' beMenuSource mode='single' [formControl]="control.get('id')" placeHolder='source'
+                              [allowClear]='false' [disabledValues]='disabledSourceIds'></be-select-filter>
+            <be-suggestion-filter beMenu class='col' mode='single' placeHolder='menu'
+                                  [formControl]='control.get("menu")' [pendingValue]='pendingMenuValues' [extraParams]='{sites: [defaultValue.id]}' ></be-suggestion-filter>
+          </div>
+        </ng-template>
+      </be-form-repeater>
+    </div>
+
+
+    <div>
+      <div>{{'tax' | transloco}} (%)</div>
+      <be-number-input [formControl]='taxFormControl' [formatter]='taxFormatter' [max]='100'></be-number-input>
+    </div>
+  </div>
+</nz-modal>

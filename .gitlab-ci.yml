@@ -1,0 +1,14 @@
+variables:
+  GROUP_PROJECT: ecopos # This is group of project (maybe is domain of project)
+  BUILD_SERVICE: backoffice # This is service name (using to name the docker image and pod name)
+  DOCKERFILE_PATH: ./Dockerfile # This is the docker file path
+stages:
+  - build    
+
+include:
+  - project: 'devops/ci-templates'
+    ref: v2
+    file: 'build-templates/general/build-api-image.gitlab-ci.yml'
+
+ci-product-service:
+  extends: .image-template

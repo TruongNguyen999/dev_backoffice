@@ -1,0 +1,16 @@
+<div class="detail-title">
+  <strong style="margin-right: 15px">#{{ booking?.booking_no }}</strong>
+  <nz-tag [nzColor]="BOOKING_COLOR[booking?.status]">
+    {{ booking ? (('booking.' + (booking?.status || BOOKING_STATUS.UNSCHEDULED)) | transloco) : null }}
+  </nz-tag>
+  <span class="source">
+    <i nz-icon [nzType]="booking ? 'bo:source_' + booking?.source : null" style="font-size: 22px"></i>
+  </span>
+</div>
+<be-base-schedule-detail
+  [formGroup]="formGroup"
+  [booking]="booking"
+  [bookingItems]="bookingItems"
+  [isLoading]="isLoading"
+  [disabledRemoveService]="disabledRemoveService"
+></be-base-schedule-detail>

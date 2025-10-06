@@ -1,0 +1,30 @@
+<be-nested-table-v2
+  #beGrid
+  [dataSet]="paginatedData"
+  [isLoading]="false"
+  [pageIndex]="pageIndex$ | async"
+  [pageSize]="pageSize"
+  [reportId]="'commission-service'"
+  [showIndex]="false"
+  [totalRows]="dataSet.length"
+  [withConfigColumns]="false"
+  (onPageIndexChange)="pageIndex$.next($event)"
+  [childrenKey]="'items'"
+>
+  <be-col beParentCol header="product_name" key="name" >
+  </be-col>
+  <be-col beParentCol header="product_categories" key="categories" [type]="REPORT_COLUMN_TYPES.ARRAY">
+  </be-col>
+  <be-col beParentCol header="quantity" key="quantity" [type]="REPORT_COLUMN_TYPES.NUMBER">
+  </be-col>
+  <be-col beParentCol header="staff.commission_amount" key="commission_amount" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+  </be-col>
+  <be-col beParentCol header="total" key="total_amount" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+  </be-col>
+  <be-col beChildCol header="sale_date" key="sale_date" [type]="REPORT_COLUMN_TYPES.DATETIME">
+  </be-col>
+  <be-col beChildCol header="quantity" key="quantity" [type]="REPORT_COLUMN_TYPES.NUMBER">
+  </be-col>
+  <be-col beChildCol header="total" key="amount" [type]="REPORT_COLUMN_TYPES.CURRENCY">
+  </be-col>
+</be-nested-table-v2>

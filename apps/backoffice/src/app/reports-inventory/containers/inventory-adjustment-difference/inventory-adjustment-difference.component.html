@@ -1,0 +1,137 @@
+<div class="report-container">
+  <div class="report-content">
+    <div class="report-header">
+      <h1 class="report-title">{{ 'reports_inventory.inventory_adjustment_difference_report' | transloco }}</h1>
+      <p class="report-period" *ngIf="dateRange.value">
+        {{ 'reports_inventory.date_range' | transloco }}: {{ dateRange.value[0] | date: 'dd/MM/yyyy' }} - {{ dateRange.value[1] | date: 'dd/MM/yyyy' }}
+      </p>
+    </div>
+  
+    <div class="filter-section">
+      <form [formGroup]="filterForm" (ngSubmit)="onSubmit()" class="filter-form">
+        <div class="filter-row">
+        <!-- Khoảng thời gian -->
+        <div class="filter-item">
+          <label for="dateRange">{{ 'reports_inventory.date_range' | transloco }}</label>
+          <nz-range-picker 
+            id="dateRange"
+            formControlName="dateRange" 
+            nzFormat="dd/MM/yyyy" 
+            class="w-100"
+            [nzAllowClear]="false"
+            [nzPlaceHolder]="'reports_inventory.select_date_range' | transloco"
+          ></nz-range-picker>
+        </div>
+  
+        <!-- Chi nhánh -->
+        <div class="filter-item">
+          <be-site-filter [control]="sites" [multiple]="true"></be-site-filter>
+        </div>
+  
+        <!-- Kho hàng -->
+        <div class="filter-item">
+          <be-warehouse-filter [control]="warehouses" [multiple]="true"></be-warehouse-filter>
+        </div>
+
+        <!-- Loại sản phẩm -->
+        <div class="filter-item">
+          <be-product-category-suggestion 
+            [control]="categories" 
+            [label]="'reports_inventory.product_category'"
+          ></be-product-category-suggestion>
+        </div>
+      </div>
+      
+      <div class="filter-row">
+        <!-- Sản phẩm -->
+        <div class="filter-item">
+          <be-product-select
+            formControlName="products"
+            [label]="'reports_inventory.product' | transloco"
+            [multiple]="true"
+          ></be-product-select>
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="filter-actions">
+            <button 
+              nz-button 
+              nzType="primary" 
+              type="submit" 
+              [disabled]="isLoading"
+              class="mr-2"
+            >
+              <i nz-icon nzType="search"></i>
+              {{ 'reports_inventory.view_report' | transloco }}
+            </button>
+            <button 
+              nz-button 
+              nzType="default" 
+              type="button" 
+              [disabled]="isExporting || tableData.length === 0"
+              (click)="onExcelExport()"
+            >
+              <i nz-icon nzType="file-excel"></i>
+              {{ 'reports_inventory.export_data' | transloco }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Kết quả báo cáo -->
+    <div class="report-results">
+      <h2 class="results-title">{{ 'reports_inventory.report_results' | transloco }}</h2>
+      
+      <!-- Thẻ tổng hợp -->
+      <div class="summary-cards">
+        <div class="summary-card">
+          <div class="summary-card-title">{{ 'reports_inventory.total_inventory_products' | transloco }}</div>
+          <div class="summary-card-value">{{ totalInventoryProducts | number:'1.0-0' }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card-title">{{ 'reports_inventory.total_overage_quantity' | transloco }}</div>
+          <div class="summary-card-value" [ngClass]="{'positive-value': totalOverageQuantity > 0}">{{ totalOverageQuantity | number:'1.0-0' }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card-title">{{ 'reports_inventory.total_shortage_quantity' | transloco }}</div>
+          <div class="summary-card-value" [ngClass]="{'negative-value': totalShortageQuantity > 0}">{{ totalShortageQuantity | number:'1.0-0' }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card-title">{{ 'reports_inventory.total_difference' | transloco }}</div>
+          <div class="summary-card-value" [ngClass]="{
+            'positive-value': totalDifference > 0,
+            'negative-value': totalDifference < 0
+          }">{{ totalDifference | number:'1.0-0' }}</div>
+        </div>
+      </div>
+    
+      <!-- Bảng dữ liệu -->
+      <be-core-table
+        [allColumns]="columns"
+        [rows]="tableData"
+        [isLoading]="isLoading"
+        [page]="currentPage"
+        [pageSize]="pageSize"
+        [numberOfRows]="totalItems"
+        [isShowSizeChanger]="true"
+        [pageSizeOptions]="[10, 20, 50, 100]"
+        [reportId]="reportId"
+        (pageSizeChange)="onPageSizeChange($event)"
+        (fetchData)="onPageChange($event.page)"
+        (sortChange)="onSortChange($event)"
+      >
+        <!-- Template tùy chỉnh cho cột số lượng -->
+        <ng-template #quantityTemplate let-row let-col="col">
+          <span class="quantity-cell" 
+            [ngClass]="{
+              'positive-value': row[col.key] > 0 && col.key !== 'shortage_quantity', 
+              'negative-value': (row[col.key] < 0) || (col.key === 'shortage_quantity' && row[col.key] > 0)
+            }">
+            {{ row[col.key] | number:'1.0-0' }}
+          </span>
+        </ng-template>
+      </be-core-table>
+    </div>
+  </div>
+</div>

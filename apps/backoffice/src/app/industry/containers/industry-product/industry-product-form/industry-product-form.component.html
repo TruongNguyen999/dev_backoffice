@@ -1,0 +1,325 @@
+<div class="grid-container">
+  <nz-card class="mb-3 be-card">
+    <div class="card-body-container">
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+        <div class="breadcrumb-header">
+          <span class="breadcrumb-back" (click)="onBack()">
+            <i nz-icon nzType="arrow-left"></i>
+            {{ 'industry_product.list' | transloco }}
+          </span>
+          <div class="header-actions">
+            <button
+              nz-button
+              nzType="primary"
+              type="submit"
+              [nzLoading]="isLoading"
+            >
+              {{ 'save' | transloco }}
+            </button>
+          </div>
+        </div>
+        <div class="grid-main-line">
+          <!-- Thông tin chung -->
+          <div class="left-section">
+            <h6 class="section-title mb-3">
+              {{ 'industry_product.general_info' | transloco }}
+            </h6>
+
+            <!-- SKU hàng hóa -->
+            <div class="form-group mb-3">
+              <label class="form-label required">
+                SKU hàng hóa
+              </label>
+              <input
+                nz-input
+                formControlName="sku"
+                placeholder="Nhập SKU hàng hóa"
+                [class.error]="
+                  skuControl && skuControl.invalid && skuControl.touched
+                "
+              />
+              <div
+                *ngIf="skuControl && skuControl.invalid && skuControl.touched"
+                class="error-message"
+              >
+                <span *ngIf="skuControl.hasError('required')"
+                  >SKU hàng hóa là bắt buộc</span
+                >
+              </div>
+            </div>
+
+            <!-- Tên hàng hóa -->
+            <div class="form-group mb-3">
+              <label class="form-label required">
+                Tên hàng hóa
+              </label>
+              <input
+                nz-input
+                formControlName="name"
+                placeholder="Nhập tên hàng hóa"
+                [class.error]="
+                  nameControl && nameControl.invalid && nameControl.touched
+                "
+              />
+              <div
+                *ngIf="
+                  nameControl && nameControl.invalid && nameControl.touched
+                "
+                class="error-message"
+              >
+                <span *ngIf="nameControl.hasError('required')"
+                  >Tên hàng hóa là bắt buộc</span
+                >
+              </div>
+            </div>
+
+            <!-- Đơn vị cơ bản và Thuế -->
+            <div class="mb-3">
+              <div style="display: flex; gap: 16px;">
+                <!-- Đơn vị cơ bản -->
+                <div style="flex: 1;">
+                  <div class="form-group">
+                    <label class="form-label required">
+                      Đơn vị cơ bản
+                    </label>
+                    <nz-select
+                      formControlName="unit_id"
+                      nzPlaceHolder="Chọn đơn vị cơ bản"
+                      class="w-100"
+                      nzAllowClear
+                      nzShowSearch
+                      [nzFilterOption]="nzFilterOption"
+                      [class.error]="
+                        unitControl && unitControl.invalid && unitControl.touched
+                      "
+                    >
+                      <nz-option
+                        *ngFor="let option of unitOptions"
+                        [nzValue]="option.key"
+                        [nzLabel]="option.name"
+                      >
+                      </nz-option>
+                    </nz-select>
+                    <div
+                      *ngIf="unitControl && unitControl.invalid && unitControl.touched"
+                      class="error-message"
+                    >
+                      <span *ngIf="unitControl.hasError('required')"
+                        >Đơn vị cơ bản là bắt buộc</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Thuế -->
+                <div style="flex: 1;">
+                  <div class="form-group">
+                    <label class="form-label required">
+                      Thuế
+                    </label>
+                    <nz-select
+                      formControlName="tax_id"
+                      nzPlaceHolder="Chọn thuế"
+                      class="w-100"
+                      nzAllowClear
+                      nzShowSearch
+                      [nzFilterOption]="nzFilterOption"
+                      [class.error]="
+                        taxControl && taxControl.invalid && taxControl.touched
+                      "
+                    >
+                      <nz-option
+                        *ngFor="let option of taxOptions"
+                        [nzValue]="option.key"
+                        [nzLabel]="option.name">
+                      </nz-option>
+                    </nz-select>
+                    <div
+                      *ngIf="taxControl && taxControl.invalid && taxControl.touched"
+                      class="error-message"
+                    >
+                      <span *ngIf="taxControl.hasError('required')"
+                        >Thuế là bắt buộc</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mã vạch -->
+            <div class="form-group mb-3">
+              <label class="form-label required">
+                Mã vạch
+              </label>
+              <input
+                nz-input
+                formControlName="barcode"
+                placeholder="Nhập mã vạch"
+                [class.error]="
+                  barcodeControl && barcodeControl.invalid && barcodeControl.touched
+                "
+              />
+              <div
+                *ngIf="barcodeControl && barcodeControl.invalid && barcodeControl.touched"
+                class="error-message"
+              >
+                <span *ngIf="barcodeControl.hasError('required')"
+                  >Mã vạch là bắt buộc</span
+                >
+              </div>
+            </div>
+
+            <!-- Nhóm hàng và Mã nhóm hàng -->
+            <div class="mb-3">
+              <div style="display: flex; gap: 16px;">
+                <!-- Nhóm hàng -->
+                <div style="flex: 2;">
+                  <div class="form-group">
+                    <label class="form-label required">
+                      Nhóm hàng
+                    </label>
+                    <nz-select
+                      formControlName="group_id"
+                      nzPlaceHolder="Chọn nhóm hàng"
+                      class="w-100"
+                      nzAllowClear
+                      nzShowSearch
+                      [nzFilterOption]="nzFilterOption"
+                      (ngModelChange)="onGroupChange($event)"
+                      [class.error]="
+                        groupIdControl &&
+                        groupIdControl.invalid &&
+                        groupIdControl.touched
+                      "
+                    >
+                      <nz-option
+                        *ngFor="let option of productGroupOptions"
+                        [nzValue]="option.key"
+                        [nzLabel]="option.name"
+                      >
+                      </nz-option>
+                    </nz-select>
+                    <div
+                      *ngIf="
+                        groupIdControl &&
+                        groupIdControl.invalid &&
+                        groupIdControl.touched
+                      "
+                      class="error-message"
+                    >
+                      <span *ngIf="groupIdControl.hasError('required')"
+                        >Nhóm hàng là bắt buộc</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mã nhóm hàng -->
+                <div style="flex: 1;">
+                  <div class="form-group">
+                    <label class="form-label">
+                      Mã nhóm hàng
+                    </label>
+                    <input
+                      nz-input
+                      formControlName="group_code"
+                      placeholder="Mã nhóm hàng sẽ tự động điền"
+                      readonly
+                      style="background-color: rgba(0, 0, 0, 0.04);"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hình ảnh -->
+            <div class="form-group mb-3">
+              <label class="form-label">
+                Hình ảnh
+              </label>
+              <div class="upload-container">
+                <!-- Preview images -->
+                <div
+                  class="upload-scroll-wrapper"
+                  *ngIf="imagePreviews.length > 0"
+                >
+                  <div
+                    class="preview-image-wrapper"
+                    *ngFor="let preview of imagePreviews; let i = index"
+                  >
+                    <img
+                      [src]="preview | fullImageUrl"
+                      class="preview-image"
+                      (click)="openPreview(preview)"
+                      alt="Preview"
+                    />
+                    <button
+                      class="delete-btn"
+                      (click)="removeImage(i)"
+                      type="button"
+                    >
+                      <i nz-icon nzType="close"></i>
+                    </button>
+                  </div>
+
+                  <!-- Nút upload -->
+                  <nz-upload
+                    [nzBeforeUpload]="beforeUploadImage"
+                    [nzShowUploadList]="false"
+                    [nzMultiple]="true"
+                    nzListType="picture-card"
+                    nzFileType="image/png,image/jpeg,image/jpg,image/webp"
+                    class="upload-box"
+                    *ngIf="imagePreviews.length < maxFiles"
+                  >
+                    <i nz-icon nzType="plus"></i>
+                    <div class="ant-upload-text">Upload</div>
+                  </nz-upload>
+                </div>
+
+                <!-- Upload area khi chưa có ảnh -->
+                <div *ngIf="imagePreviews.length === 0" class="upload-area">
+                  <nz-upload
+                    nzType="drag"
+                    [nzBeforeUpload]="beforeUploadImage"
+                    [nzShowUploadList]="false"
+                    [nzMultiple]="true"
+                    [nzAccept]="'image/*'"
+                    class="upload-drag-area"
+                  >
+                    <p class="ant-upload-drag-icon">
+                      <i nz-icon nzType="inbox"></i>
+                    </p>
+                    <p class="ant-upload-text">
+                      Kéo thả hoặc nhấp để tải lên hình ảnh
+                    </p>
+                    <p class="ant-upload-hint">
+                      Hỗ trợ tải lên các định dạng: PNG, JPG, JPEG, WEBP (Tối đa
+                      {{ maxFiles }} ảnh, mỗi ảnh ≤ 5MB)
+                    </p>
+                  </nz-upload>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </nz-card>
+
+  <!-- Image Preview Modal -->
+  <nz-modal
+    [(nzVisible)]="previewVisible"
+    nzTitle="Xem trước hình ảnh"
+    (nzOnCancel)="previewVisible = false"
+    [nzFooter]="null"
+    nzWidth="800px"
+  >
+    <img
+      [src]="previewImage | fullImageUrl"
+      style="width: 100%; height: auto;"
+      alt="Preview"
+    />
+  </nz-modal>
+</div>

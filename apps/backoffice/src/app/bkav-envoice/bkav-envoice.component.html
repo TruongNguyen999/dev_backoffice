@@ -1,0 +1,463 @@
+<div class="bkav-envoice">
+  <h3>{{ 'hoa_don_dien_tu' | transloco }}</h3>
+  <br />
+  <div class="filter-row">
+    <div class="search-box">
+      <i nz-icon nzType="search"></i>
+      <input
+        nz-input
+        [placeholder]="'nhap_ma_don_hang' | transloco"
+        [(ngModel)]="searchKeyword"
+        (ngModelChange)="onSearch()"
+      />
+    </div>
+
+    <nz-select
+      class="filter-select"
+      nzPlaceHolder="Chọn chi nhánh"
+      [(ngModel)]="selectedBranchId"
+      (ngModelChange)="onFilterChange()"
+    >
+      <nz-option
+        *ngFor="let br of branchList"
+        [nzValue]="br.id"
+        [nzLabel]="br.name"
+      ></nz-option>
+    </nz-select>
+
+    <nz-select
+      class="filter-select"
+      nzPlaceHolder="Chọn nhân viên"
+      [(ngModel)]="selectedEmployeeId"
+      (ngModelChange)="onFilterChange()"
+    >
+      <nz-option
+        *ngFor="let emp of employeeList"
+        [nzValue]="emp.id"
+        [nzLabel]="emp.name"
+      ></nz-option>
+    </nz-select>
+    <nz-select
+      class="filter-select"
+      nzPlaceHolder="Loại khách hàng"
+      [(ngModel)]="selectedCustomerType"
+      (ngModelChange)="onFilterChange()"
+    >
+      <nz-option nzValue="business" nzLabel="Doanh nghiệp"></nz-option>
+      <nz-option nzValue="personal" nzLabel="Cá nhân"></nz-option>
+      <nz-option nzValue="visitor" nzLabel="Khách lẻ/ vãng lai"></nz-option>
+    </nz-select>
+    <nz-select
+      class="filter-select"
+      nzPlaceHolder="Trạng thái đơn hàng"
+      [(ngModel)]="selectedStatus"
+      (ngModelChange)="onFilterChange()"
+    >
+      <nz-option nzValue="completed" nzLabel="Chưa đối soát"></nz-option>
+      <nz-option nzValue="finalized" nzLabel="Hoàn tất"></nz-option>
+    </nz-select>
+    <nz-select
+      class="filter-select"
+      nzPlaceHolder="Trạng thái HĐĐT"
+      [(ngModel)]="selectIssueInvoiceStatus"
+      (ngModelChange)="onFilterChange()"
+    >
+      <nz-option nzValue="1" nzLabel="Đã xuất"></nz-option>
+      <nz-option nzValue="0" nzLabel="Chưa xuất"></nz-option> </nz-select
+    ><nz-select
+      class="filter-select"
+      nzPlaceHolder="Phương thức thanh toán"
+      [(ngModel)]="selectPaymentMethod"
+      (ngModelChange)="onFilterChange()"
+    >
+      <nz-option nzValue="cash" nzLabel="Tiền mặt"></nz-option>
+    </nz-select>
+    <button
+      nz-button
+      nzType="default"
+      class="clear-filter-btn"
+      (click)="onClearFilters()"
+    >
+      <i nz-icon nzType="filter"></i> Xóa bộ lọc
+    </button>
+    <button nz-button nzType="default" (click)="openCreateModal()">
+      <i nz-icon nzType="setting" class="mr-1"></i>
+      {{ 'thiet_lap_thong_tin_bkav_ehoadon' | transloco }}
+    </button>
+  </div>
+
+  <!-- Bảng dữ liệu -->
+  <nz-table
+    class="order-table"
+    [nzData]="rows"
+    [nzBordered]="true"
+    [nzPageSize]="pageSize"
+    [nzTotal]="total"
+    [nzPageIndex]="pageIndex"
+    [nzShowPagination]="true"
+    [nzFrontPagination]="false"
+    (nzPageIndexChange)="onPageChange($event)"
+  >
+    <thead>
+      <tr>
+        <th>{{ 'stt' | transloco }}</th>
+        <th>{{ 'ma_don_hang' | transloco }}</th>
+        <th>{{ 'nhan_vien' | transloco }}</th>
+        <th>{{ 'cua_hang' | transloco }}</th>
+        <th>{{ 'gia_tri' | transloco }}</th>
+        <th>{{ 'ngay_tao' | transloco }}</th>
+        <th>{{ 'trang_thai_hoa_don' | transloco }}</th>
+        <th>{{ 'thao_tac' | transloco }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of rows; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ order.code }}</td>
+        <td>{{ order.employee }}</td>
+        <td>{{ order.branch }}</td>
+        <td>{{ order.total }}</td>
+        <td>{{ order.date | date: 'dd/MM/yyyy' }}</td>
+        <td>
+          <span
+            [ngClass]="{
+              'tag-success': order.invoiceStatus === ('da_xuat' | transloco),
+              'tag-warning': order.invoiceStatus === ('chua_xuat' | transloco),
+              'tag-error':
+                order.invoiceStatus === ('xuat_chua_thanh_cong' | transloco)
+            }"
+          >
+            {{ order.invoiceStatus }}
+          </span>
+        </td>
+
+        <td>
+          <button nz-button nzType="link" (click)="viewOrderDetail(order)">
+            {{ 'xem_chi_tiet' | transloco }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>
+<nz-modal
+  [(nzVisible)]="detailModalVisible"
+  [nzTitle]="'chi_tiet_don_hang' | transloco"
+  [nzFooter]="null"
+  (nzOnCancel)="detailModalVisible = false"
+  *ngIf="selectedOrderDetail"
+  nzWidth="800"
+>
+  <div class="order-detail-modal">
+    <h5>{{ 'thong_tin_don_hang' | transloco }}</h5>
+    <div class="form-grid">
+      <div class="form-item">
+        <label>{{ 'ma_don_hang' | transloco }}:</label>
+        <div>{{ selectedOrderDetail.order_no }}</div>
+      </div>
+      <div class="form-item">
+        <label>{{ 'loai_don' | transloco }}:</label>
+        <div>{{ selectedOrderDetail.type }}</div>
+      </div>
+      <div class="form-item">
+        <label>{{ 'trang_thai' | transloco }}:</label>
+        <div>{{ selectedOrderDetail.status }}</div>
+      </div>
+      <div class="form-item">
+        <label>{{ 'ngay_ban' | transloco }}:</label>
+        <div>{{ selectedOrderDetail.sale_date | date: 'short' }}</div>
+      </div>
+      <div class="form-item full-width">
+        <label>{{ 'ghi_chu' | transloco }}:</label>
+        <div>{{ selectedOrderDetail.notes || '-' }}</div>
+      </div>
+    </div>
+
+    <h4>{{ 'danh_sach_san_pham' | transloco }}</h4>
+    <div style="max-height: 240px; overflow-y: auto;">
+      <nz-table
+        [nzData]="selectedOrderDetail.items"
+        [nzBordered]="true"
+        [nzSize]="'small'"
+        [nzShowPagination]="false"
+      >
+        <thead>
+          <tr>
+            <th>{{ 'ten_sp' | transloco }}</th>
+            <th>{{ 'don_gia' | transloco }}</th>
+            <th>{{ 'so_luong' | transloco }}</th>
+            <th>{{ 'thanh_tien' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of selectedOrderDetail.items">
+            <td>{{ item.name }}</td>
+            <td>{{ item.price | number: '1.0-0' }}</td>
+            <td>{{ item.amount }}</td>
+            <td>{{ item.price * item.amount | number: '1.0-0' }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+
+    <h4>Thanh toán</h4>
+    <div class="form-grid">
+      <div class="form-item">
+        <label>{{ 'phuong_thuc' | transloco }}:</label>
+        <div>{{ selectedOrderDetail.payments[0]?.method_name || '-' }}</div>
+      </div>
+      <div class="form-item">
+        <label>{{ 'tien_khach_dua' | transloco }}:</label>
+        <div>
+          {{ selectedOrderDetail.payments[0]?.tendered | number: '1.0-0' }}đ
+        </div>
+      </div>
+      <div class="form-item">
+        <label>{{ 'tien_tra_lai' | transloco }}:</label>
+        <div>
+          {{ selectedOrderDetail.payments[0]?.change | number: '1.0-0' }}đ
+        </div>
+      </div>
+      <div class="form-item">
+        <label>{{ 'tong_tien' | transloco }}:</label>
+        <div>{{ selectedOrderDetail.total | number: '1.0-0' }}đ</div>
+      </div>
+    </div>
+  </div>
+  <!-- Thông tin khách hàng nếu đã xuất hóa đơn -->
+  <div
+    *ngIf="
+      selectedOrderDetail?.issue_invoice_result?.isOk === true &&
+      selectedOrderDetail?.issue_invoice_info
+    "
+  >
+    <h4>{{ 'thong_tin_xuat_hoa_don' | transloco }}</h4>
+    <table class="invoice-info-table">
+      <tr>
+        <td>{{ 'ten_khach_hang' | transloco }}:</td>
+        <td>{{ selectedOrderDetail.issue_invoice_info.customer_name }}</td>
+      </tr>
+      <tr>
+        <td>Email:</td>
+        <td>{{ selectedOrderDetail.issue_invoice_info.email }}</td>
+      </tr>
+      <tr>
+        <td>{{ 'so_dien_thoai' | transloco }}:</td>
+        <td>{{ selectedOrderDetail.issue_invoice_info.phone || '-' }}</td>
+      </tr>
+      <tr>
+        <td>{{ 'ma_so_thue' | transloco }}:</td>
+        <td>{{ selectedOrderDetail.issue_invoice_info.tax_code }}</td>
+      </tr>
+      <tr>
+        <td>{{ 'dia_chi' | transloco }}:</td>
+        <td>{{ selectedOrderDetail.issue_invoice_info.address || '-' }}</td>
+      </tr>
+      <tr>
+        <td>{{ 'phuong_thuc_nhan' | transloco }}:</td>
+        <td>
+          {{
+            selectedOrderDetail.issue_invoice_info.receive_method === 'email'
+              ? 'Email'
+              : selectedOrderDetail.issue_invoice_info.receive_method
+          }}
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="modal-footer" style="margin-top: 20px; text-align: right;">
+    <ng-container
+      *ngIf="
+        selectedOrderDetail?.issue_invoice_result?.success == true;
+        else exportBtn
+      "
+    >
+      <button nz-button nzType="primary" (click)="openInvoiceLink()">
+        {{ 'xem_thong_tin_hoa_don' | transloco }}
+      </button>
+    </ng-container>
+    <ng-template #exportBtn>
+      <button nz-button nzType="primary" (click)="openExportInvoiceModal()">
+        {{ 'xuat_hoa_don_dien_tu' | transloco }}
+      </button>
+    </ng-template>
+  </div>
+</nz-modal>
+<nz-modal
+  [(nzVisible)]="sendInvoiceModalVisible"
+  nzTitle="Gửi thông tin hoá đơn"
+  (nzOnCancel)="sendInvoiceModalVisible = false; this.detailModalVisible = true"
+  (nzOnOk)="confirmSendInvoice()"
+  [nzOkText]="'Gửi'"
+  [nzCancelText]="'Hủy'"
+  [nzZIndex]="1100"
+>
+  <div class="form-grid">
+    <div class="form-item full-width">
+      <label>Email:</label>
+      <input
+        nz-input
+        [(ngModel)]="sendInvoiceForm.email"
+        placeholder="Nhập email nhận hóa đơn"
+      />
+    </div>
+    <div class="form-item full-width">
+      <label>Số điện thoại:</label>
+      <input
+        nz-input
+        [(ngModel)]="sendInvoiceForm.phone"
+        placeholder="Nhập số điện thoại (nếu có)"
+      />
+    </div>
+  </div>
+</nz-modal>
+
+<nz-modal
+  [(nzVisible)]="exportInvoiceModalVisible"
+  nzTitle="Xuất hoá đơn điện tử"
+  [nzOkText]="'Xác nhận'"
+  [nzCancelText]="'Hủy bỏ'"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="submitExportInvoice()"
+  [nzWidth]="800"
+>
+  <!-- Thông tin bên bán -->
+  <div class="form-section">
+    <h4>Thông tin bên bán</h4>
+    <div class="form-grid">
+      <div class="form-item">
+        <label>Mã số địa điểm kinh doanh</label>
+        <input nz-input [value]="bkavConfig.taxCode" disabled />
+      </div>
+      <div class="form-item">
+        <label>Tên đơn vị bán hàng</label>
+        <input nz-input [value]="bkavConfig.storeName" disabled />
+      </div>
+      <div class="form-item">
+        <label>Địa chỉ bán hàng</label>
+        <input nz-input [value]="bkavConfig.address" disabled />
+      </div>
+      <div class="form-item">
+        <label>Ký hiệu hóa đơn</label>
+        <input nz-input [value]="bkavConfig.series" disabled />
+      </div>
+      <div class="form-item">
+        <label>Mã đơn hàng</label>
+        <input nz-input [value]="selectedOrderDetail?.order_no" disabled />
+      </div>
+      <div class="form-item">
+        <label>Tổng tiền thanh toán</label>
+        <input
+          nz-input
+          [value]="selectedOrderDetail?.total | number: '1.0-0'"
+          disabled
+        />
+      </div>
+    </div>
+  </div>
+  <br />
+  <!-- Thông tin bên mua -->
+  <div class="form-section">
+    <h5>Thông tin bên mua</h5>
+    <div class="form-item full-width">
+      <label>Loại khách hàng <span class="required">*</span></label>
+      <nz-radio-group
+        [(ngModel)]="exportInvoiceForm.customerType"
+        class="radio-row"
+      >
+        <label nz-radio [nzValue]="'business'">Doanh nghiệp</label>
+        <label nz-radio [nzValue]="'personal'">Cá nhân</label>
+        <label nz-radio [nzValue]="'visitor'">Khách lẻ/ vãng lai</label>
+      </nz-radio-group>
+    </div>
+
+    <!-- Doanh nghiệp -->
+    <ng-container *ngIf="exportInvoiceForm.customerType === 'business'">
+      <div class="form-grid">
+        <div class="form-item">
+          <label>Mã số thuế <span class="required">*</span></label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.taxCode" />
+        </div>
+        <div class="form-item">
+          <label>Tên doanh nghiệp <span class="required">*</span></label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.companyName" />
+        </div>
+        <div class="form-item">
+          <label>Số điện thoại <span class="required">*</span></label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.phone" />
+        </div>
+        <div class="form-item">
+          <label>Email <span class="required">*</span></label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.email" />
+        </div>
+        <div class="form-item">
+          <label>Họ tên người mua <span class="required">*</span></label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.customerName" />
+        </div>
+        <div class="form-item">
+          <label
+            >Phương thức nhận hóa đơn <span class="required">*</span></label
+          >
+          <nz-select [(ngModel)]="exportInvoiceForm.receiveMethod">
+            <nz-option nzValue="email" nzLabel="Email"></nz-option>
+            <nz-option nzValue="phone" nzLabel="Tin nhắn"></nz-option>
+            <nz-option nzValue="both" nzLabel="Cả hai"></nz-option>
+          </nz-select>
+        </div>
+        <div class="form-item full-width">
+          <label>Địa chỉ <span class="required">*</span></label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.address" />
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Cá nhân -->
+    <ng-container *ngIf="exportInvoiceForm.customerType === 'personal'">
+      <div class="form-grid">
+        <div class="form-item">
+          <label>Mã số thuế</label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.taxCode" />
+        </div>
+        <div class="form-item">
+          <label>Tên khách hàng <span class="required">*</span></label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.customerName" />
+        </div>
+        <div class="form-item">
+          <label>Số điện thoại <span class="required">*</span></label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.phone" />
+        </div>
+        <div class="form-item">
+          <label>Email <span class="required">*</span></label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.email" />
+        </div>
+        <div class="form-item">
+          <label>CCCD</label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.CCCD" />
+        </div>
+        <div class="form-item">
+          <label
+            >Phương thức nhận hóa đơn <span class="required">*</span></label
+          >
+          <nz-select [(ngModel)]="exportInvoiceForm.receiveMethod">
+            <nz-option nzValue="email" nzLabel="Email"></nz-option>
+            <nz-option nzValue="phone" nzLabel="Tin nhắn"></nz-option>
+            <nz-option nzValue="both" nzLabel="Cả hai"></nz-option>
+          </nz-select>
+        </div>
+        <div class="form-item full-width">
+          <label>Địa chỉ</label>
+          <input nz-input [(ngModel)]="exportInvoiceForm.address" />
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Khách lẻ -->
+    <ng-container *ngIf="exportInvoiceForm.customerType === 'visitor'">
+      <div class="form-item full-width">
+        <label>Tên khách hàng <span class="required">*</span></label>
+        <input nz-input placeholder="Khách hàng không lấy hoá đơn" disabled />
+      </div>
+    </ng-container>
+  </div>
+</nz-modal>

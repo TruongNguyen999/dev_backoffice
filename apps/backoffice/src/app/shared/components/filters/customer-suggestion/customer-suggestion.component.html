@@ -1,0 +1,20 @@
+<span>{{ label | transloco }}</span>
+
+<nz-select
+  nzMode="default"
+  [formControl]="control"
+  [nzPlaceHolder]="'customer_placeholder' | transloco"
+  nzAllowClear
+  nzShowSearch
+  [nzServerSearch]="true"
+  (nzOnSearch)="onSearch($event)"
+>
+  <nz-option
+    *ngFor="let o of options"
+    [nzValue]="o.id"
+    [nzLabel]="o.name"
+  ></nz-option>
+  <nz-option *ngIf="displayTips" nzDisabled nzCustomContent>
+    {{ 'employees_search_tips' | transloco }}
+  </nz-option>
+</nz-select>

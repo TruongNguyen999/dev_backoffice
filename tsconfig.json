@@ -1,0 +1,52 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "downlevelIteration": true,
+    "target": "es2015",
+    "module": "esnext",
+    "typeRoots": [
+      "node_modules/@types"
+    ],
+    "lib": [
+      "es2020",
+      "dom"
+    ],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@bo": [
+        "./apps/backoffice/src/app"
+      ],
+      "@bo/*": [
+        "./apps/backoffice/src/app/*"
+      ],
+      "@bepos/web-ui": [
+        "libs/web-ui/src/index.ts"
+      ],
+      "@bepos/web-ui/*": [
+        "libs/web-ui/src/*"
+      ],
+      "@bepos/models-v1": [
+        "libs/models-v1/src/index.ts"
+      ],
+      "@bw": [
+        "./apps/booking-widget/src/app"
+      ],
+      "@bw/*": [
+        "./apps/booking-widget/src/app/*"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}

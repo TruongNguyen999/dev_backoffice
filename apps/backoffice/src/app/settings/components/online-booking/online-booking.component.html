@@ -1,0 +1,129 @@
+<div class="container">
+  <nz-card class="booking-container">
+    <label class="title">{{'online_booking.online_booking_page' | transloco}}</label>
+    <div class="description">{{'online_booking.description_online_booking' | transloco}}</div>
+    <div class="sub-title">{{'online_booking.link' | transloco}}</div>
+    <div>
+      <a class="link" target="_blank" [href]="onlineBookingLink">{{onlineBookingLink}}</a>
+    </div>
+
+    <button
+      nz-button
+      nzType="primary"
+      nzBlock
+      nzShape="round"
+      class="copy-button"
+      (click)="$event.preventDefault(); onCopyLink(onlineBookingLink);"
+    >
+      {{ 'online_booking.copy_link' | transloco }}
+    </button>
+  </nz-card>
+
+  <nz-card class="order-container">
+    <label class="title">{{'online_booking.online_order' | transloco}}</label>
+    <div class="description">{{'online_booking.description_online_order' | transloco}}</div>
+    <div class="sub-title">{{'online_booking.link' | transloco}}</div>
+    <div>
+      <a class="link" target="_blank" [href]="onlineOrderLink">{{onlineOrderLink}}</a>
+    </div>
+
+    <button
+      nz-button
+      nzType="primary"
+      nzBlock
+      nzShape="round"
+      class="copy-button"
+      (click)="$event.preventDefault(); onCopyLink(onlineOrderLink);"
+    >
+      {{ 'online_booking.copy_link' | transloco }}
+    </button>
+  </nz-card>
+
+  <nz-card class="booking-button-container">
+    <label class="title">{{'online_booking.online_booking_order_button' | transloco}}</label>
+    <div class="description">{{'online_booking.description_online_booking_button' | transloco}}</div>
+
+    <nz-tabset class="content-container">
+      <nz-tab [nzTitle]="'online_booking.online_booking_button' | transloco">
+        <be-online-button-config
+          [buttonCodePreview]="bookingButtonPreview"
+          [buttonText]="bookingButtonText"
+          (onSelectColor)="onSelectBookingColor($event)"
+          (onButtonTextChange)="onBookingTextChange($event)"
+          (onCopyEmbeddedCode)="onCopyLink(bookingButtonPreview)"
+        >
+        </be-online-button-config>
+      </nz-tab>
+
+      <nz-tab [nzTitle]="'online_booking.online_order_button' | transloco">
+        <be-online-button-config
+          [buttonCodePreview]="orderButtonPreview"
+          [buttonText]="orderButtonText"
+          (onSelectColor)="onSelectOrderColor($event)"
+          (onButtonTextChange)="onOrderTextChange($event)"
+          (onCopyEmbeddedCode)="onCopyLink(orderButtonPreview)"
+        >
+        </be-online-button-config>
+      </nz-tab>
+    </nz-tabset>
+  </nz-card>
+
+  <nz-card class="online-widget">
+    <label class="title">{{'online_booking.booking_widget' | transloco}}</label>
+    <form [formGroup]="bookingWidgetForm">
+      <div class="widget-content-container">
+        <div class="row row-title">{{'online_booking.code_for_web' | transloco}}</div>
+        <div class="row">
+          <div>{{"online_booking.language" | transloco}}</div>
+          <be-select-filter beLanguage class="input" formControlName="language"
+                            mode="single"></be-select-filter>
+        </div>
+        <div class="row">
+          <div>{{"online_booking.web_element" | transloco}}</div>
+          <input nz-input placeholder="{{'optional' | transloco}}" formControlName="elementId"/>
+        </div>
+        <div class="row">
+          <div>{{"online_booking.booking_widget_code" | transloco}}</div>
+          <div>
+            <textarea rows="6" nz-input formControlName="bookingScript"></textarea>
+            <button
+              nz-button
+              nzType="primary"
+              nzBlock
+              nzShape="round"
+              class="copy-button"
+              (click)="$event.preventDefault(); onCopyLink(bookingWidgetScript.value);"
+            >
+              {{ 'online_booking.copy_embedded_code' | transloco }}
+            </button>
+          </div>
+        </div>
+        <div class="row">
+          <div>{{"online_booking.order_widget_code" | transloco}}</div>
+          <div>
+            <textarea rows="6" nz-input formControlName="orderScript"></textarea>
+            <button
+              nz-button
+              nzType="primary"
+              nzBlock
+              nzShape="round"
+              class="copy-button"
+              (click)="$event.preventDefault(); onCopyLink(orderWidgetScript.value);"
+            >
+              {{ 'online_booking.copy_embedded_code' | transloco }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </nz-card>
+
+  <nz-card class="mb-3 booking-tools-container">
+    <div class="title">
+      {{'online_booking.online_booking_tools' | transloco}}
+    </div>
+    <div class="description">{{'online_booking.description_online_tools' | transloco}}</div>
+
+    <be-booking-tools-form></be-booking-tools-form>
+  </nz-card>
+</div>

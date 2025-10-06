@@ -1,0 +1,231 @@
+<div class="buttons">
+  <button
+    nz-button
+    nzType="primary"
+    nzBlock
+    type="submit"
+    (click)="openCreateCampaignModal()"
+  >
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    {{ 'marketing.create_campaign' | transloco }}
+  </button>
+  <button
+    nz-button
+    nzType="primary"
+    nzBlock
+    type="submit"
+    (click)="openCreateCampaignAutoModal()"
+  >
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    {{ 'marketing.create_auto_campaign' | transloco }}
+  </button>
+</div>
+
+<nz-card class="mb-3 be-card">
+  <form class="be-filters" [formGroup]="filterForm">
+    <div class="filter-line">
+      <div class="filter-container">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            formControlName="search_text"
+            nz-input
+            [placeholder]="'crm_search_placeholder' | transloco"
+            type="text"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="filter-line">
+      <div class="filter-container">
+        <div class="filters">
+          <be-select-filter
+            beMarketingType
+            formControlName="type"
+            mode="default"
+            label="marketing.type"
+            placeHolder="all"
+          ></be-select-filter>
+          <be-select-filter
+            beMarketingChannel
+            formControlName="channels"
+            label="marketing.channels"
+            placeHolder="all"
+          ></be-select-filter>
+          <be-date-range
+            [formControl]="dateRange"
+            [label]="'period'"
+          ></be-date-range>
+        </div>
+      </div>
+    </div>
+  </form>
+</nz-card>
+
+<!-- <be-core-table
+  [allColumns]="allColumns"
+  [reportId]="reportId"
+  [isLoading]="isLoading"
+  [rows]="rows"
+  [useFrontPagination]="false"
+  [numberOfRows]="numberOfRows"
+  [pageSize]="pageSize"
+  [page]="page"
+  (fetchData)="gotoPage($event.page)"
+></be-core-table> -->
+
+<nz-table
+  [nzData]="rows"
+  [nzBordered]="true"
+  [nzPageSize]="pageSize"
+  [nzTotal]="total"
+  [nzPageIndex]="pageIndex"
+  [nzShowPagination]="true"
+  [nzFrontPagination]="false"
+  (nzPageIndexChange)="gotoPage($event)"
+  [nzLoading]="loading"
+>
+  <thead>
+    <tr>
+      <th>Tên chiến dịch</th>
+      <th>Ngày bắt đầu</th>
+      <th>Ngày kết thúc</th>
+      <th>Hình thức</th>
+      <th>Nhóm</th>
+      <th>Số đối tượng</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let item of rows; let i = index">
+      <td>{{ item.name }}</td>
+      <td>{{ item.limit_from_date | date: 'dd/MM/yyyy' }}</td>
+      <td>{{ item.limit_to_date | date: 'dd/MM/yyyy' }}</td>
+      <td>
+        <span
+          [ngClass]="{
+            'badge-manual': item.type === 'manual',
+            'badge-auto': item.type === 'auto'
+          }"
+          class="badge-type"
+        >
+          {{ item.type === 'manual' ? 'Chương trình' : 'Chương trình tự động' }}
+        </span>
+      </td>
+      <td>{{ item.channels }}</td>
+      <td>{{ item.customer_join?.length || 0 }}</td>
+      <!-- <td class="action-buttons">
+        <button
+          nz-button
+          nzType="text"
+          nz-tooltip
+          nzTooltipTitle="Chỉnh sửa"
+          (click)="onEdit(item)"
+        >
+          <i nz-icon nzType="edit"></i>
+        </button>
+      </td> -->
+    </tr>
+  </tbody>
+</nz-table>
+
+<ng-template
+  #renderCellStatus
+  tableCellDef
+  let-data
+  let-row="row"
+  let-col="col"
+>
+  <div class="status-badge" [ngClass]="row['active'] ? 'active' : 'inactive'">
+    {{ row['active'] ? 'Đang hoạt động' : 'Không hoạt động' }}
+  </div>
+</ng-template>
+
+<ng-template
+  #renderCellAction
+  tableCellDef
+  let-data
+  let-row="row"
+  let-col="col"
+>
+  <div class="action-container">
+    <i
+      [nzTooltipTitle]="'marketing.clone' | transloco"
+      nz-tooltip
+      [routerLink]="['/marketing/clone', row['id']]"
+      nz-icon
+      nzType="copy"
+      nzTheme="outline"
+      class="icon"
+    ></i>
+    <i
+      *ngIf="row['status'] === PROMOTION_STATUS.DRAFT"
+      [routerLink]="['/marketing/detail', row['id']]"
+      [nzTooltipTitle]="'marketing.edit' | transloco"
+      nz-tooltip
+      nz-icon
+      nzType="edit"
+      nzTheme="outline"
+      class="icon"
+    ></i>
+    <i
+      *ngIf="row['status'] === PROMOTION_STATUS.DRAFT"
+      nz-icon
+      nzType="delete"
+      nzTheme="outline"
+      class="icon"
+      nz-popconfirm
+      [nzTooltipTitle]="'marketing.delete_campaign' | transloco"
+      nz-tooltip
+      [nzPopconfirmTitle]="'marketing.delete_campaign_confirm' | transloco"
+      (nzOnConfirm)="onDelete(row['id'])"
+    ></i>
+    <ng-container *ngIf="row['type'] === CAMPAIGN_TYPES.AUTO">
+      <i
+        *ngIf="row['status'] === PROMOTION_STATUS.STOPPED"
+        nz-icon
+        nzType="play-circle"
+        nzTheme="outline"
+        class="icon"
+        nz-popconfirm
+        [nzTooltipTitle]="'marketing.restart_campaign' | transloco"
+        nz-tooltip
+        [nzPopconfirmTitle]="
+          'marketing.restart_auto_campaign_confirm' | transloco
+        "
+        (nzOnConfirm)="onRestartAutoCampaign(row['id'])"
+      ></i>
+      <i
+        *ngIf="row['status'] === PROMOTION_STATUS.SCHEDULED"
+        nz-icon
+        nzType="pause-circle"
+        nzTheme="outline"
+        class="icon"
+        nz-popconfirm
+        [nzTooltipTitle]="'marketing.stop_campaign' | transloco"
+        nz-tooltip
+        [nzPopconfirmTitle]="'marketing.stop_auto_campaign_confirm' | transloco"
+        (nzOnConfirm)="onStopAutoCampaign(row['id'])"
+      ></i>
+    </ng-container>
+  </div>
+</ng-template>
+
+<ng-template #renderTypeTmpl tableCellDef let-data let-row="row" let-col="col">
+  {{
+    row['type'] === 'manual'
+      ? 'Chương trình'
+      : row['type'] === 'auto'
+      ? 'Chương trình tự động'
+      : ''
+  }}
+</ng-template>
+
+<ng-template #renderSummary tableCellDef let-data let-row="row" let-col="col">
+  <a *ngIf="row['id']" [routerLink]="['/marketing/summary', row['id']]">
+    {{ row['name'] }}
+  </a>
+</ng-template>
