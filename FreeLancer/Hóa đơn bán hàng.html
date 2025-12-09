@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)https://ecopos-cdn-dev.finviet.com.vn/dev/hoa-don-ban-hang.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+
+    <title>Hóa đơn bán hàng</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        margin: 20px;
+        line-height: 1.4;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .company-name {
+        font-weight: bold;
+        font-size: 16px;
+        margin-bottom: 5px;
+        margin-top: 40px;
+      }
+
+      .company-info {
+        font-size: 16px;
+        margin-bottom: 3px;
+        text-align: left;
+      }
+
+      .invoice-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin: 20px 0;
+        text-align: center;
+      }
+
+      .customer-info {
+        width: 100%;
+        margin-bottom: 14px;
+        font-size: 14px;
+      }
+
+      .c-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        gap: 10px; /* khoảng cách giữa các cột */
+      }
+
+      .c-col {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        padding: 3px 0;
+      }
+
+      .c-right {
+        justify-content: flex-end;
+        flex: none;
+      }
+
+      .c-full {
+        flex: 1 0 100%;
+      }
+
+      .c-underline {
+        flex: 1; /* chạy hết dòng còn lại */
+        border-bottom: 1px dashed #000;
+        margin-left: 6px; /* cách chữ tiêu đề một chút */
+        padding: 0 2px;
+        min-height: 20px;
+      }
+      .customer-row {
+        margin-bottom: 8px;
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+
+      .table th,
+      .table td {
+        border: 1px solid #cdd9e7;
+        padding: 6px;
+        text-align: center;
+        font-size: 11px;
+      }
+
+      .table th {
+        background-color: #f0f0f0;
+        font-weight: bold;
+      }
+
+      .table .text-left {
+        text-align: left;
+      }
+
+      .table .text-right {
+        text-align: right;
+      }
+
+      .total-row {
+        font-weight: bold;
+      }
+
+      .total-text {
+        margin: 15px 0;
+        font-size: 11px;
+      }
+
+      .signature-section {
+        margin-top: 50px;
+      }
+
+      .signature-row {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .signature-col {
+        text-align: center;
+        padding: 0 10px;
+        flex: 1;
+      }
+
+      .signature-col div {
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .date-section {
+        text-align: end;
+        margin: 20px 0;
+      }
+
+      /* Enhancements for printed layout and dotted lines */
+      .customer-row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .label {
+        white-space: nowrap;
+      }
+
+      .dot-line {
+        flex: 1;
+        border-bottom: 1px dotted #000;
+        height: 14px;
+        position: relative;
+      }
+
+      .dot-line.short {
+        flex: 0 0 120px;
+      }
+
+      .dot-line .value {
+        position: absolute;
+        left: 4px;
+        top: -1px;
+      }
+
+      thead {
+        background-color: rgb(225, 242, 255);
+        display: table-header-group;
+      }
+      tfoot {
+        display: table-row-group;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+
+      .company-name {
+        margin-bottom: 20px;
+        font-size: 20px;
+        text-transform: uppercase;
+      }
+      .invoice-title {
+        color: rgb(75, 75, 248);
+        text-transform: uppercase;
+        margin: 20px 0px 80px 0px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header">
+      <div class="company-name">{{company.name}}</div>
+
+      <div style="
+          display: flex;
+          gap: 10px;
+          justify-content: space-between;
+          flex: 1;
+        ">
+        <div style="display: flex; flex-direction: column; align-items: start">
+          <div class="company-info">ĐC: {{company.address}}</div>
+          <div class="company-info">STK:</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: start">
+          <div class="company-info">ĐT: {{company.phone}}</div>
+          <div class="company-info">CTK:</div>
+        </div>
+      </div>
+    </div>
+    <h2 class="invoice-title">HÓA ĐƠN BÁN HÀNG</h2>
+    <hr style="
+        height: 1px;
+        border: none;
+        background-color: black;
+        margin-bottom: 20px;
+      ">
+    <div class="customer-info">
+      <div class="c-row">
+        <div class="c-col">
+          <strong>Họ tên người mua hàng:</strong>
+          <span class="c-underline"></span>
+        </div>
+        <div class="c-col c-right">
+          <strong>Ngày:</strong>
+          <span class="c-underline">{{invoiceDate}}</span>
+        </div>
+      </div>
+
+      <div class="c-row">
+        <div class="c-col c-full">
+          <strong>Địa chỉ:</strong>
+          <span class="c-underline">{{customer.address}}</span>
+        </div>
+      </div>
+    </div>
+    <hr style="
+        height: 1px;
+        border: none;
+        background-color: black;
+        margin-bottom: 50px;
+        margin-top: 32px;
+      ">
+
+    
+        {{#each items}}
+        
+        {{/each}} {{#times 1}} {{/times}}
+
+        <table class="table">
+      <thead>
+        <tr>
+          <th style="width: 8%">Số TT</th>
+          <th style="width: 35%">Tên hàng</th>
+          <th style="width: 12%">Đơn vị tính</th>
+          <th style="width: 10%">Số lượng</th>
+          <th style="width: 15%">Giá đơn vị</th>
+          <th style="width: 20%">Thành tiền</th>
+        </tr>
+      </thead>
+      <tbody><tr>
+          <td>{{add @index 1}}</td>
+          <td class="text-left">{{this.name}}</td>
+          <td>{{this.unit}}</td>
+          <td>{{this.quantity}}</td>
+          <td class="text-right">{{formatNumber this.unitPrice}}</td>
+          <td class="text-right">{{formatNumber this.amount}}</td>
+        </tr><tr class="total-row">
+          <td colspan="4" style="color: rgb(75, 75, 248); border-right: none" class="text-right">
+            Cộng
+          </td>
+          <td colspan="2" style="color: rgb(75, 75, 248); border-left: none" class="text-right">
+            {{formatNumber total}} VNĐ
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="date-section">
+      <div style="
+          display: flex;
+          justify-content: space-between;
+          max-width: 300px;
+          margin-left: auto;
+        ">
+        <strong>Tổng tiền hàng</strong> <span>{{formatNumber total}} VNĐ</span>
+      </div>
+    </div>
+    <div class="date-section">
+      <div style="
+          display: flex;
+          justify-content: space-between;
+          max-width: 300px;
+          margin-left: auto;
+        ">
+        <strong>VAT</strong> <span>{{formatNumber totalTax}} VNĐ</span>
+      </div>
+      <div class="date-section">
+        <div style="
+            display: flex;
+            justify-content: space-between;
+            max-width: 300px;
+            margin-left: auto;
+          ">
+          <strong>Chiết khấu </strong>
+          <span>{{formatNumber totalDiscount}} VNĐ</span>
+        </div>
+      </div>
+      <div class="date-section">
+        <div style="
+            display: flex;
+            justify-content: space-between;
+            max-width: 300px;
+            margin-left: auto;
+          ">
+          <strong>Phụ thu </strong>
+          <span>{{formatNumber totalCharge}} VNĐ</span>
+        </div>
+        <div class="date-section">
+          <div style="
+              display: flex;
+              justify-content: space-between;
+              max-width: 300px;
+              margin-left: auto;
+            ">
+            <strong>Thành tiền </strong>
+            <span>{{formatNumber finalTotal}} VNĐ</span>
+          </div>
+        </div>
+        <div class="date-section">
+          <div style="
+              display: flex;
+              justify-content: space-between;
+              margin-left: auto;
+            ">
+            <span style="font-weight: bold">Số tiền bằng chữ: {{totalInWords}}</span>
+            <span>Ngày.........tháng........năm........</span>
+          </div>
+        </div>
+        <div class="signature-section">
+          <div class="signature-row">
+            <div class="signature-col">
+              <div>Người nhận hàng</div>
+              <div class="c-underline" style="margin-left: 0px"></div>
+            </div>
+            <div class="signature-col">
+              <div>Đã nhận đủ tiền</div>
+              <div class="c-underline" style="margin-left: 0px"></div>
+            </div>
+            <div class="signature-col">
+              <div>Người viết hóa đơn</div>
+              <div class="c-underline" style="margin-left: 0px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+
+</body></html>
